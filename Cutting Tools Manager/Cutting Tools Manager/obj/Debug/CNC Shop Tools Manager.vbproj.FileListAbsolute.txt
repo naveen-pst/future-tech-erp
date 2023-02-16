@@ -1,0 +1,278 @@
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.exe.config
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.exe
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.xml
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.pdb
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.exe
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.pdb
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.xml
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\MySql.Data.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DevExpress.Pdf.v16.1.Core.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DevExpress.Data.v16.1.xml
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DevExpress.Printing.v16.1.Core.xml
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DevExpress.Sparkline.v16.1.Core.xml
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DevExpress.Utils.v16.1.xml
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DevExpress.XtraEditors.v16.1.xml
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\MySql.Data.xml
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DevExpress.Pdf.v16.1.Core.xml
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\de\DevExpress.Data.v16.1.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\es\DevExpress.Data.v16.1.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ja\DevExpress.Data.v16.1.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ru\DevExpress.Data.v16.1.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\de\DevExpress.Printing.v16.1.Core.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\es\DevExpress.Printing.v16.1.Core.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ja\DevExpress.Printing.v16.1.Core.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ru\DevExpress.Printing.v16.1.Core.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\de\DevExpress.Sparkline.v16.1.Core.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\es\DevExpress.Sparkline.v16.1.Core.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ja\DevExpress.Sparkline.v16.1.Core.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ru\DevExpress.Sparkline.v16.1.Core.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\de\DevExpress.Utils.v16.1.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\es\DevExpress.Utils.v16.1.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ja\DevExpress.Utils.v16.1.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ru\DevExpress.Utils.v16.1.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\de\DevExpress.XtraEditors.v16.1.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\es\DevExpress.XtraEditors.v16.1.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ja\DevExpress.XtraEditors.v16.1.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ru\DevExpress.XtraEditors.v16.1.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\de\DevExpress.Pdf.v16.1.Core.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\es\DevExpress.Pdf.v16.1.Core.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ja\DevExpress.Pdf.v16.1.Core.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ru\DevExpress.Pdf.v16.1.Core.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Form1.resources
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.MainForm.resources
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.New_Tool_Form.resources
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Resources.resources
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Tools_Issue.resources
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Tools_Return.resources
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\CNC Shop Tools Manager.vbproj.GenerateResource.Cache
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.exe.licenses
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\CNC Shop Tools Manager.vbprojResolveAssemblyReference.cache
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.exe.config
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.exe
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.pdb
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.xml
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\TestWinForm.exe
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\TestWinForm.pdb
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\CNC Shop Tools Manager.vbprojResolveAssemblyReference.cache
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.ComboBoxEx.resources
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Form1.resources
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.MainForm.resources
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.New_Tool_Form.resources
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Resources.resources
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Tools_Issue.resources
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Tools_Return.resources
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\CNC Shop Tools Manager.vbproj.GenerateResource.Cache
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.exe.licenses
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.exe
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.xml
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.pdb
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DisabledControls.exe
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DisabledControls.pdb
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DisabledControls.xml
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Login.resources
+E:\Business\Software Projects\FT Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.exe.config
+E:\Business\Software Projects\FT Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.exe
+E:\Business\Software Projects\FT Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.xml
+E:\Business\Software Projects\FT Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.pdb
+E:\Business\Software Projects\FT Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.exe
+E:\Business\Software Projects\FT Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.pdb
+E:\Business\Software Projects\FT Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.xml
+E:\Business\Software Projects\FT Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DisabledControls.exe
+E:\Business\Software Projects\FT Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\TestWinForm.exe
+E:\Business\Software Projects\FT Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DisabledControls.pdb
+E:\Business\Software Projects\FT Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DisabledControls.xml
+E:\Business\Software Projects\FT Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\TestWinForm.pdb
+E:\Business\Software Projects\FT Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\CNC Shop Tools Manager.vbprojResolveAssemblyReference.cache
+E:\Business\Software Projects\FT Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.ComboBoxEx.resources
+E:\Business\Software Projects\FT Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Form1.resources
+E:\Business\Software Projects\FT Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Login.resources
+E:\Business\Software Projects\FT Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.MainForm.resources
+E:\Business\Software Projects\FT Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.New_Tool_Form.resources
+E:\Business\Software Projects\FT Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Resources.resources
+E:\Business\Software Projects\FT Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Tools_Issue.resources
+E:\Business\Software Projects\FT Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Tools_Return.resources
+E:\Business\Software Projects\FT Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\CNC Shop Tools Manager.vbproj.GenerateResource.Cache
+E:\Business\Software Projects\FT Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.exe.licenses
+D:\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.exe.config
+D:\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.exe
+D:\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.xml
+D:\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.pdb
+D:\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\CNC Shop Tools Manager.vbprojResolveAssemblyReference.cache
+D:\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.ComboBoxEx.resources
+D:\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Form1.resources
+D:\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Login.resources
+D:\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.MainForm.resources
+D:\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.New_Tool_Form.resources
+D:\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Resources.resources
+D:\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Tools_Issue.resources
+D:\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Tools_Return.resources
+D:\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\CNC Shop Tools Manager.vbproj.GenerateResource.Cache
+D:\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.exe.licenses
+D:\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.exe
+D:\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.pdb
+D:\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.xml
+D:\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DisabledControls.pdb
+D:\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DisabledControls.xml
+D:\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\TestWinForm.pdb
+Z:\Webserver\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.exe.config
+Z:\Webserver\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.exe
+Z:\Webserver\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.xml
+Z:\Webserver\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.pdb
+Z:\Webserver\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.exe
+Z:\Webserver\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.pdb
+Z:\Webserver\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.xml
+Z:\Webserver\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DisabledControls.pdb
+Z:\Webserver\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DisabledControls.xml
+Z:\Webserver\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\TestWinForm.pdb
+Z:\Webserver\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\CNC Shop Tools Manager.vbprojResolveAssemblyReference.cache
+Z:\Webserver\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.ComboBoxEx.resources
+Z:\Webserver\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Form1.resources
+Z:\Webserver\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Login.resources
+Z:\Webserver\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.MainForm.resources
+Z:\Webserver\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.New_Tool_Form.resources
+Z:\Webserver\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Resources.resources
+Z:\Webserver\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Tools_Issue.resources
+Z:\Webserver\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Tools_Return.resources
+Z:\Webserver\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\CNC Shop Tools Manager.vbproj.GenerateResource.Cache
+Z:\Webserver\Projects\New Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.exe.licenses
+\\vmware-host\Shared Folders\Projects\Future Tech Projects\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.exe.config
+\\vmware-host\Shared Folders\Projects\Future Tech Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.exe
+\\vmware-host\Shared Folders\Projects\Future Tech Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.xml
+\\vmware-host\Shared Folders\Projects\Future Tech Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.pdb
+\\vmware-host\Shared Folders\Projects\Future Tech Projects\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.exe
+\\vmware-host\Shared Folders\Projects\Future Tech Projects\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.pdb
+\\vmware-host\Shared Folders\Projects\Future Tech Projects\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.xml
+\\vmware-host\Shared Folders\Projects\Future Tech Projects\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DisabledControls.pdb
+\\vmware-host\Shared Folders\Projects\Future Tech Projects\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DisabledControls.xml
+\\vmware-host\Shared Folders\Projects\Future Tech Projects\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\TestWinForm.pdb
+\\vmware-host\Shared Folders\Projects\Future Tech Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\CNC Shop Tools Manager.vbprojResolveAssemblyReference.cache
+\\vmware-host\Shared Folders\Projects\Future Tech Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.ComboBoxEx.resources
+\\vmware-host\Shared Folders\Projects\Future Tech Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Form1.resources
+\\vmware-host\Shared Folders\Projects\Future Tech Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Login.resources
+\\vmware-host\Shared Folders\Projects\Future Tech Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.MainForm.resources
+\\vmware-host\Shared Folders\Projects\Future Tech Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.New_Tool_Form.resources
+\\vmware-host\Shared Folders\Projects\Future Tech Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Resources.resources
+\\vmware-host\Shared Folders\Projects\Future Tech Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Tools_Issue.resources
+\\vmware-host\Shared Folders\Projects\Future Tech Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Tools_Return.resources
+\\vmware-host\Shared Folders\Projects\Future Tech Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\CNC Shop Tools Manager.vbproj.GenerateResource.Cache
+\\vmware-host\Shared Folders\Projects\Future Tech Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.exe.licenses
+E:\Projects\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.exe.config
+E:\Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.exe
+E:\Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.xml
+E:\Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.pdb
+E:\Projects\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.exe
+E:\Projects\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.pdb
+E:\Projects\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.xml
+E:\Projects\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DisabledControls.pdb
+E:\Projects\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DisabledControls.xml
+E:\Projects\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\TestWinForm.pdb
+E:\Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\CNC Shop Tools Manager.vbprojResolveAssemblyReference.cache
+E:\Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.ComboBoxEx.resources
+E:\Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Form1.resources
+E:\Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Login.resources
+E:\Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.MainForm.resources
+E:\Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.New_Tool_Form.resources
+E:\Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Resources.resources
+E:\Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Tools_Issue.resources
+E:\Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Tools_Return.resources
+E:\Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\CNC Shop Tools Manager.vbproj.GenerateResource.Cache
+E:\Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.exe.licenses
+E:\Projects\Jagannath\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.exe.config
+E:\Projects\Jagannath\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.exe
+E:\Projects\Jagannath\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.xml
+E:\Projects\Jagannath\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.pdb
+C:\Users\User1\Desktop\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.exe.config
+C:\Users\User1\Desktop\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.exe
+C:\Users\User1\Desktop\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.xml
+C:\Users\User1\Desktop\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.pdb
+C:\Users\User1\Desktop\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.exe
+C:\Users\User1\Desktop\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.pdb
+C:\Users\User1\Desktop\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.xml
+C:\Users\User1\Desktop\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DisabledControls.pdb
+C:\Users\User1\Desktop\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DisabledControls.xml
+C:\Users\User1\Desktop\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\TestWinForm.pdb
+C:\Users\User1\Desktop\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\CNC Shop Tools Manager.vbprojResolveAssemblyReference.cache
+C:\Users\User1\Desktop\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.ComboBoxEx.resources
+C:\Users\User1\Desktop\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Form1.resources
+C:\Users\User1\Desktop\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Login.resources
+C:\Users\User1\Desktop\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.MainForm.resources
+C:\Users\User1\Desktop\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.New_Tool_Form.resources
+C:\Users\User1\Desktop\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Resources.resources
+C:\Users\User1\Desktop\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Tools_Issue.resources
+C:\Users\User1\Desktop\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Tools_Return.resources
+C:\Users\User1\Desktop\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\CNC Shop Tools Manager.vbproj.GenerateResource.Cache
+C:\Users\User1\Desktop\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.exe.licenses
+E:\Darshan\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.exe.config
+E:\Darshan\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.exe
+E:\Darshan\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.xml
+E:\Darshan\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.pdb
+E:\Darshan\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.exe
+E:\Darshan\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.pdb
+E:\Darshan\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.xml
+E:\Darshan\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DisabledControls.pdb
+E:\Darshan\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DisabledControls.xml
+E:\Darshan\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\TestWinForm.pdb
+E:\Darshan\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\CNC Shop Tools Manager.vbprojResolveAssemblyReference.cache
+E:\Darshan\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.ComboBoxEx.resources
+E:\Darshan\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Form1.resources
+E:\Darshan\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Login.resources
+E:\Darshan\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.MainForm.resources
+E:\Darshan\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.New_Tool_Form.resources
+E:\Darshan\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Resources.resources
+E:\Darshan\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Tools_Issue.resources
+E:\Darshan\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Tools_Return.resources
+E:\Darshan\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\CNC Shop Tools Manager.vbproj.GenerateResource.Cache
+E:\Darshan\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.exe.licenses
+E:\Projects\Darshan\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.exe.config
+E:\Projects\Darshan\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.exe
+E:\Projects\Darshan\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.xml
+E:\Projects\Darshan\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.pdb
+E:\Projects\Darshan\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.exe
+E:\Projects\Darshan\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.pdb
+E:\Projects\Darshan\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.xml
+E:\Projects\Darshan\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DisabledControls.pdb
+E:\Projects\Darshan\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DisabledControls.xml
+E:\Projects\Darshan\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\TestWinForm.pdb
+E:\Projects\Darshan\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\CNC Shop Tools Manager.vbprojResolveAssemblyReference.cache
+E:\Projects\Darshan\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.ComboBoxEx.resources
+E:\Projects\Darshan\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Form1.resources
+E:\Projects\Darshan\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Login.resources
+E:\Projects\Darshan\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.MainForm.resources
+E:\Projects\Darshan\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.New_Tool_Form.resources
+E:\Projects\Darshan\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Resources.resources
+E:\Projects\Darshan\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Tools_Issue.resources
+E:\Projects\Darshan\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Tools_Return.resources
+E:\Projects\Darshan\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\CNC Shop Tools Manager.vbproj.GenerateResource.Cache
+E:\Projects\Darshan\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.exe.licenses
+E:\Projects\Jagannath\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.exe
+E:\Projects\Jagannath\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.pdb
+E:\Projects\Jagannath\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.xml
+E:\Projects\Jagannath\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\CNC Shop Tools Manager.vbprojResolveAssemblyReference.cache
+E:\Projects\Jagannath\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.ComboBoxEx.resources
+E:\Projects\Jagannath\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Form1.resources
+E:\Projects\Jagannath\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Login.resources
+E:\Projects\Jagannath\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.MainForm.resources
+E:\Projects\Jagannath\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.New_Tool_Form.resources
+E:\Projects\Jagannath\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Resources.resources
+E:\Projects\Jagannath\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Tools_Issue.resources
+E:\Projects\Jagannath\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Tools_Return.resources
+E:\Projects\Jagannath\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\CNC Shop Tools Manager.vbproj.GenerateResource.Cache
+E:\Projects\Jagannath\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.exe.licenses
+F:\Projects\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.exe.config
+F:\Projects\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.exe
+F:\Projects\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.xml
+F:\Projects\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.pdb
+F:\Projects\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.exe
+F:\Projects\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.pdb
+F:\Projects\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.xml
+F:\Projects\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\CNC Shop Tools Manager.vbprojResolveAssemblyReference.cache
+F:\Projects\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.ComboBoxEx.resources
+F:\Projects\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Form1.resources
+F:\Projects\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Login.resources
+F:\Projects\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.MainForm.resources
+F:\Projects\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.New_Tool_Form.resources
+F:\Projects\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Resources.resources
+F:\Projects\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Tools_Issue.resources
+F:\Projects\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Tools_Return.resources
+F:\Projects\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\CNC Shop Tools Manager.vbproj.GenerateResource.Cache
+F:\Projects\Future Tech ERP\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.exe.licenses

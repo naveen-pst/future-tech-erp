@@ -1,0 +1,1786 @@
+D:\Projects\Darshan\Future Tech ERP\Project\bin\Debug\eTrans.exe.config
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.csproj.ResolveComReference.cache
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.csprojResolveAssemblyReference.cache
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\Interop.VBIDE.dll
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.BoMDetials.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.ClassDomain.frmscn.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.CompanyLogo.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Form1.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmAlternativeMachineDetials.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmAssignItems.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmAssignVendors.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmBanks.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmBankTrans.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmBOM.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmCommunicationMode.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmConsiderationView.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmConsumable.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmContractReview.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmCurrencyType.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDBPath.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCInvoice.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCInwardsLGRN.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDcInwardsLGRNGridDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDcInwardsLGRN_ItemDesc.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCOutgoing.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDCSubConInGridDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDCSubConOutGridDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDepartment.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmEDC.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmEnquiryFeasibility.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmEnquiryItem.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmExpense.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmFileUpload.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmFixtureDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmBillOfFixtureElements.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmFixtureElementDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmFixtureItemDetials.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmHiringCriteria.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIIPGridDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIIPSPGridDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmIncome.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInstrumentCalibration.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInstrumentDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInstrumentType.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInterviewQuestions.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoiceProforma.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmAttendance.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCformDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDbCrNote.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDC.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCIncoming.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDCSubConIn.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCSubConOut.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmeSugam.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmExcise.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmForm39.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoice.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoiceL.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoiceSC.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoiceScGridDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInwardInspection.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInwardInspectionParams.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmItem.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmItemMachineDetials.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmLabourDeliveryChallenOutGridDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.FrmLabourPO.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmLabourPoGridDetails1.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmLeave.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmAlterUser.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmItemAssign.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCodeSetup.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmLeaveFrom.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmLeaveType.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMachine.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMailApproval.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMainProcess.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMBQRates.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMfgPO.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMfgPOGridDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMisc.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMiscellenious.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMiscelleniousItems.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmOPInstructionList.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmOPInstructions.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPartShape.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPartType.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPayments.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPODetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmProjectItemDetials.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmProjects.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPurchaseDGRNGridDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseGRN.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseGRNGridDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseIndent.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseIndentGridDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseInvoice.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseInvoiceGridDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPurchasePO.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchasePOGriDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseQuotation.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseQuoteGridDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseRFQ.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseRfqEnqiry.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseRfqEnquiryMoreDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseSCN.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPurchaseSCNGridDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchRfqGridDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmQuatationGridDetails1.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmQuotationBOMDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmQuotationDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmReceipts.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmRejection.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmGridRemarks.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmResumeMangement.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRMDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRootCardGeneration.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRootCardGenerationGridDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardPlanning.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardPlanningGridDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardTemplate.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardTemplateGridDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSalary.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiry.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryBOMDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryGridDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryGridMoreDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSalesEnquiryImportExportCost.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSalesEnquiryMachiningAccurateHoles.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryMachiningDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryMachiningGridDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryMoreDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMfgPOContractReview.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquirySpecialProcess.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquirySpecialProcessGridDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmServiceBills.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDcInwardsLSCNGridDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDcInwardsLSCN.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmServicePO.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServicePOGriDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceQuotation.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceQuoteGridDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServices.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmShiftAllocation.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSidePanel.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSidePanelForIndents.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSidePanelForPurchGRN.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSkillMatrix.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSkillmatrixGridDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSkillType.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSpecialProcess.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmStaff.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSTN.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmStock.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmStockIssue.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmStore.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConIIPGridDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConInwardInspection.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSubConPO.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConPoGridDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConQuotation.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConQuoteGridDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConRFQ.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConRfqGridDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSupplier.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmTermsAndConditions.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmUserEntry.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCustomerEOU.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCustomer.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMiscMore.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPrintInfo.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPTDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmQuotation.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmUserRights.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmVendorEOU.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmVendor.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmViewAllDCINV_OUT.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmViewBalLabSubConDC.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.QuotationsDeatisl.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.FrmDBBackUp.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.FrmLicense.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.FrmLogin.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.FrmView.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.HomePage.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Properties.Resources.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCformPending.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Reports.FrmCnfrmAcc.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInstrumentList.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMailApprovalRequest.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRptOpeningBal.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmRptTaxDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Reports.FrmRptViewPending.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSkillMatrixLIst.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Reports.FrmViewPOPendg.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.csproj.GenerateResource.Cache
+D:\Projects\Darshan\Future Tech ERP\Project\bin\Debug\eTrans.exe
+D:\Projects\Darshan\Future Tech ERP\Project\bin\Debug\eTrans.pdb
+D:\Projects\Darshan\Future Tech ERP\Project\bin\Debug\Microsoft.QualityTools.Testing.Fakes.dll
+D:\Projects\Darshan\Future Tech ERP\Project\bin\Debug\MySql.Data.dll
+D:\Projects\Darshan\Future Tech ERP\Project\bin\Debug\System.Web.Services.dll
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.exe
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.pdb
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSimilarTemplate.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardTemplateReviseDetails.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMultiRMQtySpec.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSpecialPermission.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIssueOfMaterials.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIssueOfMaterialsGridDetails.resources
+D:\Projects\New folder\Future Tech ERP\Project\bin\Debug\eTrans.exe.config
+D:\Projects\New folder\Future Tech ERP\Project\obj\Debug\Interop.Microsoft.Office.Core.dll
+D:\Projects\New folder\Future Tech ERP\Project\obj\Debug\Interop.Microsoft.Office.Interop.Word.dll
+D:\Projects\New folder\Future Tech ERP\Project\obj\Debug\Interop.VBIDE.dll
+D:\Projects\New folder\Future Tech ERP\Project\obj\Debug\eTrans.csproj.ResolveComReference.cache
+D:\Projects\New folder\Future Tech ERP\Project\obj\Debug\eTrans.exe
+D:\Projects\New folder\Future Tech ERP\Project\obj\Debug\eTrans.pdb
+D:\Projects\Sunil\Future Tech ERP\Project\bin\Debug\eTrans.exe.config
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\Interop.VBIDE.dll
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.csproj.ResolveComReference.cache
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.exe
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.pdb
+D:\Projects\Sunil\Future Tech ERP\Project\bin\Debug\eTrans.exe
+D:\Projects\Sunil\Future Tech ERP\Project\bin\Debug\eTrans.pdb
+D:\Projects\Sunil\Future Tech ERP\Project\bin\Debug\Microsoft.QualityTools.Testing.Fakes.dll
+D:\Projects\Sunil\Future Tech ERP\Project\bin\Debug\MySql.Data.dll
+D:\Projects\Sunil\Future Tech ERP\Project\bin\Debug\System.Web.Services.dll
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.csprojResolveAssemblyReference.cache
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.BoMDetials.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.ClassDomain.frmscn.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.CompanyLogo.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Form1.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmAlternativeMachineDetials.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmAssignItems.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmAssignVendors.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmBanks.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmBankTrans.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmBOM.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmCommunicationMode.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmConsiderationView.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmConsumable.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmContractReview.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmCurrencyType.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDBPath.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCInvoice.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCInwardsLGRN.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDcInwardsLGRNGridDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDcInwardsLGRN_ItemDesc.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCOutgoing.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDCSubConInGridDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDCSubConOutGridDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDepartment.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmEDC.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmEnquiryFeasibility.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmEnquiryItem.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmExpense.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmFileUpload.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmFixtureDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmBillOfFixtureElements.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmFixtureElementDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmFixtureItemDetials.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmHiringCriteria.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIIPGridDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIIPSPGridDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmIncome.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInstrumentCalibration.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInstrumentDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInstrumentType.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInterviewQuestions.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoiceProforma.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmAttendance.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCformDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDbCrNote.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDC.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCIncoming.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDCSubConIn.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCSubConOut.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmeSugam.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmExcise.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmForm39.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoice.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoiceL.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoiceSC.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoiceScGridDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInwardInspection.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInwardInspectionParams.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIssueOfMaterials.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIssueOfMaterialsGridDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmItem.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmItemMachineDetials.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmLabourDeliveryChallenOutGridDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.FrmLabourPO.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmLabourPoGridDetails1.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmLeave.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmAlterUser.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmItemAssign.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCodeSetup.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmLeaveFrom.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmLeaveType.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMachine.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMailApproval.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMainProcess.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMBQRates.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMfgPO.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMfgPOGridDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMisc.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMiscellenious.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMiscelleniousItems.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMultiRMQtySpec.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmOPInstructionList.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmOPInstructions.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPartShape.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPartType.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPayments.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPODetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmProjectItemDetials.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmProjects.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPurchaseDGRNGridDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseGRN.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseGRNGridDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseIndent.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseIndentGridDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseInvoice.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseInvoiceGridDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPurchasePO.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchasePOGriDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseQuotation.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseQuoteGridDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseRFQ.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseRfqEnqiry.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseRfqEnquiryMoreDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseSCN.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPurchaseSCNGridDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchRfqGridDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmQuatationGridDetails1.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmQuotationBOMDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmQuotationDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmReceipts.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmRejection.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmGridRemarks.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmResumeMangement.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRMDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRootCardGeneration.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRootCardGenerationGridDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardPlanning.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardPlanningGridDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardTemplate.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardTemplateGridDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardTemplateReviseDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSalary.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiry.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryBOMDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryGridDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryGridMoreDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSalesEnquiryImportExportCost.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSalesEnquiryMachiningAccurateHoles.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryMachiningDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryMachiningGridDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryMoreDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMfgPOContractReview.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquirySpecialProcess.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquirySpecialProcessGridDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmServiceBills.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDcInwardsLSCNGridDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDcInwardsLSCN.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmServicePO.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServicePOGriDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceQuotation.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceQuoteGridDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServices.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmShiftAllocation.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSidePanel.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSidePanelForIndents.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSidePanelForPurchGRN.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSimilarTemplate.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSkillMatrix.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSkillmatrixGridDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSkillType.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSpecialProcess.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmStaff.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSTN.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmStock.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmStockIssue.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmStore.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConIIPGridDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConInwardInspection.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSubConPO.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConPoGridDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConQuotation.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConQuoteGridDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConRFQ.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConRfqGridDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSupplier.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmTermsAndConditions.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmUserEntry.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCustomerEOU.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCustomer.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMiscMore.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPrintInfo.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPTDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmQuotation.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmUserRights.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmVendorEOU.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmVendor.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmViewAllDCINV_OUT.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmViewBalLabSubConDC.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.QuotationsDeatisl.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.FrmDBBackUp.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.FrmLicense.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.FrmLogin.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.FrmView.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.HomePage.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Properties.Resources.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCformPending.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Reports.FrmCnfrmAcc.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInstrumentList.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMailApprovalRequest.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRptOpeningBal.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmRptTaxDetails.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Reports.FrmRptViewPending.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSkillMatrixLIst.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSpecialPermission.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Reports.FrmViewPOPendg.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.csproj.GenerateResource.Cache
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPPCconfiguration.resources
+D:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRootCardView.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPPCconfiguration.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRootCardView.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmHSN_Number.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSCNforFinishedMaterials.resources
+D:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIssueOfMaterialsOPGridDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.csprojResolveAssemblyReference.cache
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\Interop.VBIDE.dll
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.exe
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.pdb
+E:\Projects\Darshan\Future Tech ERP\Project\bin\Debug\eTrans.exe.config
+E:\Projects\Darshan\Future Tech ERP\Project\bin\Debug\eTrans.exe
+E:\Projects\Darshan\Future Tech ERP\Project\bin\Debug\eTrans.pdb
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.csproj.ResolveComReference.cache
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.BoMDetials.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.ClassDomain.frmscn.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.CompanyLogo.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Form1.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmAlternativeMachineDetials.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmAssignItems.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmAssignVendors.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmBanks.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmBankTrans.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmBOM.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmCommunicationMode.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmConsiderationView.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmConsumable.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmContractReview.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmCurrencyType.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDBPath.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCInvoice.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCInwardsLGRN.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDcInwardsLGRNGridDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDcInwardsLGRN_ItemDesc.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCOutgoing.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDCSubConInGridDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDCSubConOutGridDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDepartment.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmEDC.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmEnquiryFeasibility.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmEnquiryItem.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmExpense.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmFileUpload.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmFixtureDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmBillOfFixtureElements.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmFixtureElementDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmFixtureItemDetials.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmHiringCriteria.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmHSN_Number.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIIPGridDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIIPSPGridDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmIncome.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInstrumentCalibration.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInstrumentDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInstrumentType.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInterviewQuestions.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoiceProforma.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmAttendance.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCformDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDbCrNote.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDC.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCIncoming.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDCSubConIn.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCSubConOut.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmeSugam.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmExcise.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmForm39.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoice.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoiceL.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoiceSC.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoiceScGridDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInwardInspection.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInwardInspectionParams.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIssueOfMaterials.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIssueOfMaterialsGridDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIssueOfMaterialsOPGridDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmItem.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmItemMachineDetials.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmLabourDeliveryChallenOutGridDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.FrmLabourPO.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmLabourPoGridDetails1.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmLeave.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmAlterUser.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmItemAssign.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCodeSetup.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmLeaveFrom.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmLeaveType.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMachine.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMailApproval.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMainProcess.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMBQRates.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMfgPO.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMfgPOGridDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMisc.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMiscellenious.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMiscelleniousItems.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMultiRMQtySpec.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmOPInstructionList.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmOPInstructions.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPartShape.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPartType.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPayments.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPODetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPPCconfiguration.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmProjectItemDetials.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmProjects.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPurchaseDGRNGridDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseGRN.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseGRNGridDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseIndent.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseIndentGridDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseInvoice.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseInvoiceGridDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPurchasePO.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchasePOGriDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseQuotation.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseQuoteGridDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseRFQ.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseRfqEnqiry.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseRfqEnquiryMoreDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseSCN.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPurchaseSCNGridDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchRfqGridDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmQuatationGridDetails1.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmQuotationBOMDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmQuotationDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmReceipts.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmRejection.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmGridRemarks.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmResumeMangement.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRMDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRootCardGeneration.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRootCardGenerationGridDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRootCardView.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardPlanning.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardPlanningGridDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardTemplate.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardTemplateGridDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardTemplateReviseDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSalary.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiry.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryBOMDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryGridDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryGridMoreDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSalesEnquiryImportExportCost.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSalesEnquiryMachiningAccurateHoles.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryMachiningDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryMachiningGridDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryMoreDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMfgPOContractReview.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquirySpecialProcess.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquirySpecialProcessGridDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSCNforFinishedMaterials.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmServiceBills.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDcInwardsLSCNGridDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDcInwardsLSCN.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmServicePO.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServicePOGriDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceQuotation.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceQuoteGridDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServices.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmShiftAllocation.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSidePanel.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSidePanelForIndents.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSidePanelForPurchGRN.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSimilarTemplate.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSkillMatrix.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSkillmatrixGridDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSkillType.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSpecialProcess.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmStaff.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSTN.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmStock.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmStockIssue.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmStore.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConIIPGridDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConInwardInspection.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSubConPO.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConPoGridDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConQuotation.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConQuoteGridDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConRFQ.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConRfqGridDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSupplier.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmTermsAndConditions.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmUserEntry.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCustomerEOU.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCustomer.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMiscMore.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPrintInfo.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPTDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmQuotation.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmUserRights.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmVendorEOU.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmVendor.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmViewAllDCINV_OUT.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmViewBalLabSubConDC.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.QuotationsDeatisl.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.FrmDBBackUp.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.FrmLicense.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.FrmLogin.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.FrmView.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.HomePage.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Properties.Resources.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCformPending.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Reports.FrmCnfrmAcc.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInstrumentList.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMailApprovalRequest.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRptOpeningBal.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmRptTaxDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Reports.FrmRptViewPending.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSkillMatrixLIst.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSpecialPermission.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Reports.FrmViewPOPendg.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.csproj.GenerateResource.Cache
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMachinesReports.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRCDepartment.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmResourceAllocation.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\bin\Debug\eTrans.exe.config
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\Interop.VBIDE.dll
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.csproj.ResolveComReference.cache
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.exe
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.pdb
+E:\Projects\Jagannath\Future Tech ERP\Project\bin\Debug\eTrans.exe
+E:\Projects\Jagannath\Future Tech ERP\Project\bin\Debug\eTrans.pdb
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.csprojResolveAssemblyReference.cache
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.BoMDetials.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.ClassDomain.frmscn.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.CompanyLogo.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Form1.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmAlternativeMachineDetials.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmAssignItems.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmAssignVendors.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmBanks.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmBankTrans.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmBOM.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmCommunicationMode.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmConsiderationView.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmConsumable.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmContractReview.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmCurrencyType.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDBPath.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCInvoice.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCInwardsLGRN.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDcInwardsLGRNGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDcInwardsLGRN_ItemDesc.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCOutgoing.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDCSubConInGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDCSubConOutGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDepartment.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmEDC.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmEnquiryFeasibility.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmEnquiryItem.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmExpense.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmFileUpload.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmFixtureDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmBillOfFixtureElements.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmFixtureElementDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmFixtureItemDetials.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmGridRemarks.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmHiringCriteria.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmHSN_Number.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIIPGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIIPSPGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmIncome.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInstrumentCalibration.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInstrumentDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInstrumentType.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInterviewQuestions.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoiceProforma.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmAttendance.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCformDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDbCrNote.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDC.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCIncoming.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDCSubConIn.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCSubConOut.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmeSugam.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmExcise.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmForm39.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoice.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoiceL.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoiceSC.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoiceScGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInwardInspection.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInwardInspectionParams.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIssueOfMaterials.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIssueOfMaterialsGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIssueOfMaterialsOPGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmItem.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmItemMachineDetials.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmLabourDeliveryChallenOutGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.FrmLabourPO.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmLabourPoGridDetails1.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmLeave.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmAlterUser.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmItemAssign.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCodeSetup.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmLeaveFrom.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmLeaveType.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMachine.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMailApproval.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMainProcess.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMBQRates.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMfgPO.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMfgPOGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMisc.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMiscellenious.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMiscelleniousItems.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMultiRMQtySpec.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmOPInstructionList.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmOPInstructions.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPartShape.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPartType.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPayments.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPODetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPPCconfiguration.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmProjectItemDetials.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmProjects.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPurchaseDGRNGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseGRN.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseGRNGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseIndent.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseIndentGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseInvoice.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseInvoiceGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPurchasePO.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchasePOGriDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseQuotation.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseQuoteGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseRFQ.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseRfqEnqiry.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseRfqEnquiryMoreDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseSCN.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPurchaseSCNGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchRfqGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmQuatationGridDetails1.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmQuotationBOMDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmQuotationDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRCDepartment.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmReceipts.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmRejection.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmResourceAllocation.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmResumeMangement.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRMDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRootCardGeneration.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRootCardGenerationGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRootCardView.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardPlanning.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardPlanningGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardTemplate.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardTemplateGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardTemplateReviseDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSalary.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiry.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryBOMDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryGridMoreDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSalesEnquiryImportExportCost.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSalesEnquiryMachiningAccurateHoles.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryMachiningDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryMachiningGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryMoreDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMfgPOContractReview.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquirySpecialProcess.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquirySpecialProcessGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSCNforFinishedMaterials.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmServiceBills.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDcInwardsLSCNGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDcInwardsLSCN.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmServicePO.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServicePOGriDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceQuotation.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceQuoteGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServices.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmShiftAllocation.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSidePanel.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSidePanelForIndents.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSidePanelForPurchGRN.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSimilarTemplate.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSkillMatrix.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSkillmatrixGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSkillType.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSpecialProcess.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmStaff.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSTN.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmStock.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmStockIssue.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmStore.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConIIPGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConInwardInspection.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSubConPO.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConPoGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConQuotation.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConQuoteGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConRFQ.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConRfqGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSupplier.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmTermsAndConditions.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmUserEntry.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCustomerEOU.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCustomer.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMiscMore.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPrintInfo.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPTDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmQuotation.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmUserRights.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmVendorEOU.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmVendor.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmViewAllDCINV_OUT.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmViewBalLabSubConDC.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.QuotationsDeatisl.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.FrmDBBackUp.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.FrmLicense.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.FrmLogin.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.FrmView.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.HomePage.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Properties.Resources.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCformPending.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Reports.FrmCnfrmAcc.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInstrumentList.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMachinesReports.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMailApprovalRequest.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRptOpeningBal.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmRptTaxDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Reports.FrmRptViewPending.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSkillMatrixLIst.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSpecialPermission.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Reports.FrmViewPOPendg.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.csproj.GenerateResource.Cache
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMasterforRawMaterials.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\bin\Debug\eTrans.exe.config
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\Interop.VBIDE.dll
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.csproj.ResolveComReference.cache
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.exe
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.pdb
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\bin\Debug\eTrans.exe
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\bin\Debug\eTrans.pdb
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.csprojResolveAssemblyReference.cache
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.BoMDetials.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.ClassDomain.frmscn.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.CompanyLogo.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Form1.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmAlternativeMachineDetials.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmAssignItems.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmAssignVendors.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmBanks.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmBankTrans.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmBOM.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmCommunicationMode.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmConsiderationView.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmConsumable.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmContractReview.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmCurrencyType.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDBPath.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCInvoice.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCInwardsLGRN.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDcInwardsLGRNGridDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDcInwardsLGRN_ItemDesc.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCOutgoing.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDCSubConInGridDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDCSubConOutGridDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDepartment.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmEDC.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmEnquiryFeasibility.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmEnquiryItem.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmExpense.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmFileUpload.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmFixtureDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmBillOfFixtureElements.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmFixtureElementDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmFixtureItemDetials.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmGridRemarks.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmHiringCriteria.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmHSN_Number.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIIPGridDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIIPSPGridDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmIncome.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInstrumentCalibration.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInstrumentDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInstrumentType.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInterviewQuestions.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoiceProforma.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmAttendance.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCformDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDbCrNote.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDC.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCIncoming.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDCSubConIn.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCSubConOut.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmeSugam.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmExcise.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmForm39.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoice.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoiceL.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoiceSC.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoiceScGridDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInwardInspection.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInwardInspectionParams.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIssueOfMaterials.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIssueOfMaterialsGridDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIssueOfMaterialsOPGridDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmItem.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmItemMachineDetials.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmLabourDeliveryChallenOutGridDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.FrmLabourPO.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmLabourPoGridDetails1.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmLeave.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmAlterUser.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmItemAssign.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCodeSetup.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmLeaveFrom.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmLeaveType.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMachine.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMailApproval.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMainProcess.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMasterforRawMaterials.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMBQRates.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMfgPO.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMfgPOGridDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMisc.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMiscellenious.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMiscelleniousItems.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMultiRMQtySpec.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmOPInstructionList.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmOPInstructions.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPartShape.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPartType.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPayments.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPODetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPPCconfiguration.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmProjectItemDetials.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmProjects.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPurchaseDGRNGridDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseGRN.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseGRNGridDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseIndent.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseIndentGridDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseInvoice.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseInvoiceGridDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPurchasePO.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchasePOGriDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseQuotation.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseQuoteGridDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseRFQ.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseRfqEnqiry.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseRfqEnquiryMoreDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseSCN.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPurchaseSCNGridDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchRfqGridDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmQuatationGridDetails1.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmQuotationBOMDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmQuotationDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRCDepartment.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmReceipts.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmRejection.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmResourceAllocation.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmResumeMangement.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRMDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRootCardGeneration.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRootCardGenerationGridDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRootCardView.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardPlanning.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardPlanningGridDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardTemplate.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardTemplateGridDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardTemplateReviseDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSalary.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiry.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryBOMDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryGridDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryGridMoreDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSalesEnquiryImportExportCost.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSalesEnquiryMachiningAccurateHoles.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryMachiningDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryMachiningGridDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryMoreDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMfgPOContractReview.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquirySpecialProcess.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquirySpecialProcessGridDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSCNforFinishedMaterials.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmServiceBills.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDcInwardsLSCNGridDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDcInwardsLSCN.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmServicePO.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServicePOGriDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceQuotation.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceQuoteGridDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServices.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmShiftAllocation.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSidePanel.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSidePanelForIndents.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSidePanelForPurchGRN.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSimilarTemplate.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSkillMatrix.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSkillmatrixGridDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSkillType.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSpecialProcess.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmStaff.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSTN.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmStock.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmStockIssue.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmStore.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConIIPGridDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConInwardInspection.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSubConPO.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConPoGridDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConQuotation.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConQuoteGridDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConRFQ.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConRfqGridDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSupplier.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmTermsAndConditions.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmUserEntry.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCustomerEOU.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCustomer.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMiscMore.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPrintInfo.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPTDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmQuotation.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmUserRights.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmVendorEOU.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmVendor.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmViewAllDCINV_OUT.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmViewBalLabSubConDC.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.QuotationsDeatisl.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.FrmDBBackUp.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.FrmLicense.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.FrmLogin.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.FrmView.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.HomePage.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Properties.Resources.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCformPending.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Reports.FrmCnfrmAcc.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInstrumentList.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMachinesReports.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMailApprovalRequest.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRptOpeningBal.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmRptTaxDetails.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Reports.FrmRptViewPending.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSkillMatrixLIst.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSpecialPermission.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.Reports.FrmViewPOPendg.resources
+E:\Projects\Sunil\New Futuretech\Future Tech ERP\Project\obj\Debug\eTrans.csproj.GenerateResource.Cache
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSpecialProcessDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmUpdateOPStatusGridDetails.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmIn_ProcessInspection.resources
+E:\Darshan\Future Tech ERP\Project\bin\Debug\eTrans.exe.config
+E:\Darshan\Future Tech ERP\Project\obj\Debug\Interop.VBIDE.dll
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.csproj.ResolveComReference.cache
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.exe
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.pdb
+E:\Darshan\Future Tech ERP\Project\bin\Debug\eTrans.exe
+E:\Darshan\Future Tech ERP\Project\bin\Debug\eTrans.pdb
+E:\Darshan\Future Tech ERP\Project\bin\Debug\Microsoft.QualityTools.Testing.Fakes.dll
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.csprojResolveAssemblyReference.cache
+E:\Darshan\Future Tech ERP\Project\obj\Debug\Interop.Microsoft.Office.Core.dll
+E:\Darshan\Future Tech ERP\Project\obj\Debug\Interop.Microsoft.Office.Interop.Word.dll
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.BoMDetials.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.ClassDomain.frmscn.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.CompanyLogo.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Form1.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmAlternativeMachineDetials.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmAssignItems.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmAssignVendors.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmBanks.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmBankTrans.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmBOM.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmCommunicationMode.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmConsiderationView.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmConsumable.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmContractReview.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmCurrencyType.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDBPath.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCInvoice.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCInwardsLGRN.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDcInwardsLGRNGridDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDcInwardsLGRN_ItemDesc.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCOutgoing.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDCSubConInGridDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDCSubConOutGridDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDepartment.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmEDC.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmEnquiryFeasibility.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmEnquiryItem.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmExpense.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmFileUpload.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmFixtureDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmBillOfFixtureElements.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmFixtureElementDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmFixtureItemDetials.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmGridRemarks.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmHiringCriteria.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmHSN_Number.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIIPGridDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIIPSPGridDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmIncome.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInstrumentCalibration.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInstrumentDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInstrumentType.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInterviewQuestions.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoiceProforma.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmAttendance.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCformDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDbCrNote.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDC.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCIncoming.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDCSubConIn.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCSubConOut.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmeSugam.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmExcise.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmForm39.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoice.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoiceL.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoiceSC.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoiceScGridDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInwardInspection.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInwardInspectionParams.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmIn_ProcessInspection.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIssueOfMaterials.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIssueOfMaterialsGridDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIssueOfMaterialsOPGridDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmItem.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmItemMachineDetials.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmLabourDeliveryChallenOutGridDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.FrmLabourPO.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmLabourPoGridDetails1.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmLeave.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmAlterUser.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmItemAssign.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCodeSetup.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmLeaveFrom.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmLeaveType.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMachine.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMailApproval.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMainProcess.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMasterforRawMaterials.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMBQRates.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMfgPO.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMfgPOGridDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMisc.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMiscellenious.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMiscelleniousItems.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMultiRMQtySpec.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmOPInstructionList.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmOPInstructions.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPartShape.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPartType.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPayments.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPODetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPPCconfiguration.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmProjectItemDetials.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmProjects.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPurchaseDGRNGridDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseGRN.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseGRNGridDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseIndent.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseIndentGridDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseInvoice.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseInvoiceGridDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPurchasePO.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchasePOGriDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseQuotation.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseQuoteGridDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseRFQ.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseRfqEnqiry.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseRfqEnquiryMoreDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseSCN.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPurchaseSCNGridDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchRfqGridDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmQuatationGridDetails1.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmQuotationBOMDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmQuotationDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRCDepartment.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmReceipts.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmRejection.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmResourceAllocation.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmResumeMangement.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRMDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRootCardGeneration.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRootCardGenerationGridDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRootCardView.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardPlanning.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardPlanningGridDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardTemplate.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardTemplateGridDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardTemplateReviseDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSalary.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiry.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryBOMDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryGridDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryGridMoreDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSalesEnquiryImportExportCost.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSalesEnquiryMachiningAccurateHoles.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryMachiningDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryMachiningGridDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryMoreDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMfgPOContractReview.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquirySpecialProcess.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquirySpecialProcessGridDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSCNforFinishedMaterials.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmServiceBills.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDcInwardsLSCNGridDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDcInwardsLSCN.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmServicePO.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServicePOGriDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceQuotation.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceQuoteGridDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServices.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmShiftAllocation.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSidePanel.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSidePanelForIndents.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSidePanelForPurchGRN.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSimilarTemplate.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSkillMatrix.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSkillmatrixGridDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSkillType.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSpecialProcess.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSpecialProcessDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmStaff.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSTN.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmStock.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmStockIssue.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmStore.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConIIPGridDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConInwardInspection.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSubConPO.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConPoGridDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConQuotation.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConQuoteGridDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConRFQ.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConRfqGridDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSupplier.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmTermsAndConditions.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmUpdateOPStatusGridDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmUserEntry.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCustomerEOU.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCustomer.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMiscMore.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPrintInfo.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPTDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmQuotation.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmUserRights.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmVendorEOU.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmVendor.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmViewAllDCINV_OUT.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmViewBalLabSubConDC.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.QuotationsDeatisl.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.FrmDBBackUp.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.FrmLicense.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.FrmLogin.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.FrmView.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.HomePage.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Properties.Resources.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCformPending.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Reports.FrmCnfrmAcc.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInstrumentList.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMachinesReports.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMailApprovalRequest.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRptOpeningBal.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmRptTaxDetails.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Reports.FrmRptViewPending.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSkillMatrixLIst.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSpecialPermission.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Reports.FrmViewPOPendg.resources
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.csproj.GenerateResource.Cache
+E:\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmItemDescriptionforAnnexure.resources
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\Interop.Microsoft.Office.Core.dll
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\Interop.Microsoft.Office.Interop.Word.dll
+E:\Projects\Darshan\Future Tech ERP\Project\bin\Debug\Microsoft.QualityTools.Testing.Fakes.dll
+E:\Projects\Darshan\Future Tech ERP\Project\bin\Debug\MySql.Data.dll
+E:\Projects\Darshan\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmItemDescriptionforAnnexure.resources
+E:\Projects\Sunil\Future Tech ERP\Project\bin\Debug\eTrans.exe.config
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\Interop.Microsoft.Office.Core.dll
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\Interop.Microsoft.Office.Interop.Word.dll
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\Interop.VBIDE.dll
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.csproj.ResolveComReference.cache
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.exe
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.pdb
+E:\Projects\Sunil\Future Tech ERP\Project\bin\Debug\eTrans.exe
+E:\Projects\Sunil\Future Tech ERP\Project\bin\Debug\eTrans.pdb
+E:\Projects\Sunil\Future Tech ERP\Project\bin\Debug\Microsoft.QualityTools.Testing.Fakes.dll
+E:\Projects\Sunil\Future Tech ERP\Project\bin\Debug\MySql.Data.dll
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.csprojResolveAssemblyReference.cache
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.BoMDetials.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.ClassDomain.frmscn.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.CompanyLogo.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Form1.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmAlternativeMachineDetials.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmAssignItems.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmAssignVendors.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmBanks.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmBankTrans.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmBOM.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmCommunicationMode.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmConsiderationView.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmConsumable.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmContractReview.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmCurrencyType.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDBPath.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCInvoice.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCInwardsLGRN.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDcInwardsLGRNGridDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDcInwardsLGRN_ItemDesc.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCOutgoing.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDCSubConInGridDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDCSubConOutGridDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDepartment.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmEDC.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmEnquiryFeasibility.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmEnquiryItem.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmExpense.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmFileUpload.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmFixtureDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmBillOfFixtureElements.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmFixtureElementDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmFixtureItemDetials.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmGridRemarks.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmHiringCriteria.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmHSN_Number.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIIPGridDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIIPSPGridDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmIncome.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInstrumentCalibration.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInstrumentDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInstrumentType.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInterviewQuestions.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoiceProforma.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmAttendance.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCformDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDbCrNote.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDC.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCIncoming.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDCSubConIn.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCSubConOut.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmeSugam.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmExcise.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmForm39.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoice.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoiceL.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoiceSC.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoiceScGridDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInwardInspection.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInwardInspectionParams.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmIn_ProcessInspection.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIssueOfMaterials.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIssueOfMaterialsGridDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIssueOfMaterialsOPGridDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmItem.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmItemDescriptionforAnnexure.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmItemMachineDetials.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmLabourDeliveryChallenOutGridDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.FrmLabourPO.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmLabourPoGridDetails1.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmLeave.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmAlterUser.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmItemAssign.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCodeSetup.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmLeaveFrom.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmLeaveType.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMachine.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMailApproval.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMainProcess.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMasterforRawMaterials.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMBQRates.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMfgPO.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMfgPOGridDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMisc.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMiscellenious.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMiscelleniousItems.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMultiRMQtySpec.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmOPInstructionList.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmOPInstructions.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmOutsourcingIndent.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPartShape.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPartType.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPayments.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPODetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPPCconfiguration.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmProjectItemDetials.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmProjects.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPurchaseDGRNGridDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseGRN.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseGRNGridDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseIndent.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseIndentGridDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseInvoice.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseInvoiceGridDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPurchasePO.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchasePOGriDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseQuotation.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseQuoteGridDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseRFQ.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseRfqEnqiry.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseRfqEnquiryMoreDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseSCN.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPurchaseSCNGridDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchRfqGridDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmQuatationGridDetails1.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmQuotationBOMDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmQuotationDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRCDepartment.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmReceipts.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmRejection.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmResourceAllocation.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmResumeMangement.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRMDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRootCardGeneration.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRootCardGenerationGridDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRootCardView.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardPlanning.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardPlanningGridDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardTemplate.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardTemplateGridDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardTemplateReviseDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSalary.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiry.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryBOMDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryGridDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryGridMoreDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSalesEnquiryImportExportCost.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSalesEnquiryMachiningAccurateHoles.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryMachiningDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryMachiningGridDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryMoreDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMfgPOContractReview.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquirySpecialProcess.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquirySpecialProcessGridDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSCNforFinishedMaterials.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmServiceBills.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDcInwardsLSCNGridDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDcInwardsLSCN.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmServicePO.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServicePOGriDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceQuotation.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceQuoteGridDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServices.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmShiftAllocation.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSidePanel.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSidePanelForIndents.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSidePanelForPurchGRN.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSimilarTemplate.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSkillMatrix.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSkillmatrixGridDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSkillType.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSpecialProcess.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSpecialProcessDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmStaff.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSTN.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmStock.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmStockIssue.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmStore.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConIIPGridDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConInwardInspection.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSubConPO.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConPoGridDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConQuotation.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConQuoteGridDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConRFQ.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConRfqGridDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSupplier.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmTermsAndConditions.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmUpdateOPStatusGridDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmUserEntry.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCustomerEOU.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCustomer.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMiscMore.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPrintInfo.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPTDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmQuotation.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmUserRights.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmVendorEOU.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmVendor.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmViewAllDCINV_OUT.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmViewBalLabSubConDC.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.QuotationsDeatisl.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.FrmDBBackUp.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.FrmLicense.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.FrmLogin.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.FrmView.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.HomePage.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Properties.Resources.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCformPending.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Reports.FrmCnfrmAcc.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInstrumentList.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMachinesReports.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMailApprovalRequest.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRptOpeningBal.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmRptTaxDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Reports.FrmRptViewPending.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSkillMatrixLIst.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSpecialPermission.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Reports.FrmViewPOPendg.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.csproj.GenerateResource.Cache
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmOutsourcingIndentGridDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmOnlineUsers.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPurchaseIndentGridQty.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCurrencyConversion.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmStandard.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceIndent.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceIndentGridDetails.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceRFQ.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceRfqGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\Interop.Microsoft.Office.Core.dll
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\Interop.Microsoft.Office.Interop.Word.dll
+E:\Projects\Jagannath\Future Tech ERP\Project\bin\Debug\Microsoft.QualityTools.Testing.Fakes.dll
+E:\Projects\Jagannath\Future Tech ERP\Project\bin\Debug\MySql.Data.dll
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCurrencyConversion.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmIn_ProcessInspection.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmItemDescriptionforAnnexure.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMasterforRawMaterials.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmOutsourcingIndent.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmOutsourcingIndentGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPurchaseIndentGridQty.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceIndent.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceIndentGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceRFQ.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceRfqGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSpecialProcessDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmStandard.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmUpdateOPStatusGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmOnlineUsers.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceGRN.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceGRNGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceGRN.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceGRNGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmAdvanceLicense.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmAdvanceLicense.resources
+E:\Projects\Sunil\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmAdvanceLicenseGridDetails.resources
+E:\Projects\Jagannath\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmAdvanceLicenseGridDetails.resources
+F:\Projects\Future Tech ERP\Project\bin\Debug\eTrans.exe.config
+F:\Projects\Future Tech ERP\Project\obj\Debug\Interop.Microsoft.Office.Core.dll
+F:\Projects\Future Tech ERP\Project\obj\Debug\Interop.Microsoft.Office.Interop.Word.dll
+F:\Projects\Future Tech ERP\Project\obj\Debug\Interop.VBIDE.dll
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.csproj.ResolveComReference.cache
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.exe
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.pdb
+F:\Projects\Future Tech ERP\Project\bin\Debug\eTrans.exe
+F:\Projects\Future Tech ERP\Project\bin\Debug\eTrans.pdb
+F:\Projects\Future Tech ERP\Project\bin\Debug\Microsoft.QualityTools.Testing.Fakes.dll
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.csprojResolveAssemblyReference.cache
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.BoMDetials.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.ClassDomain.frmscn.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.CompanyLogo.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Form1.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmAdvanceLicense.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmAdvanceLicenseGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmAlternativeMachineDetials.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmAssignItems.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmAssignVendors.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmBanks.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmBankTrans.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmBillOfFixtureElements.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmBOM.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmCommunicationMode.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmConsiderationView.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmConsumable.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmContractReview.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCurrencyConversion.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmCurrencyType.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDBPath.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCInvoice.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCInwardsLGRN.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDcInwardsLGRNGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDcInwardsLGRN_ItemDesc.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCOutgoing.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDCSubConInGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDCSubConOutGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDepartment.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmEDC.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmEnquiryFeasibility.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmEnquiryItem.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmExpense.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmFileUpload.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmFixtureDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmFixtureElementDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmFixtureItemDetials.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmGridRemarks.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmHiringCriteria.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmHSN_Number.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIIPGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIIPSPGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmIncome.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInstrumentCalibration.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInstrumentDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInstrumentType.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInterviewQuestions.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoiceProforma.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmAttendance.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCformDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDbCrNote.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDC.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCIncoming.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDCSubConIn.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmDCSubConOut.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmeSugam.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmExcise.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmForm39.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoice.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoiceL.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoiceSC.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInvoiceScGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmInwardInspection.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInwardInspectionParams.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmIn_ProcessInspection.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIssueOfMaterials.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIssueOfMaterialsGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmIssueOfMaterialsOPGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmItem.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmItemDescriptionforAnnexure.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmItemMachineDetials.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmLabourDeliveryChallenOutGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.FrmLabourPO.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmLabourPoGridDetails1.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmLeave.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmAlterUser.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmItemAssign.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCodeSetup.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmLeaveFrom.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmLeaveType.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMachine.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMailApproval.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMainProcess.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMasterforRawMaterials.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMBQRates.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMfgPO.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMfgPOGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMisc.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMiscellenious.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMiscelleniousItems.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMultiRMQtySpec.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmOPInstructionList.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmOPInstructions.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmOutsourcingIndent.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmOutsourcingIndentGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPartShape.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPartType.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPayments.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPODetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPPCconfiguration.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmProjectItemDetials.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmProjects.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPurchaseDGRNGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseGRN.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseGRNGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseIndent.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseIndentGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPurchaseIndentGridQty.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseInvoice.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseInvoiceGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPurchasePO.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchasePOGriDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseQuotation.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseQuoteGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseRFQ.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseRfqEnqiry.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseRfqEnquiryMoreDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchaseSCN.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPurchaseSCNGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmPurchRfqGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmQuatationGridDetails1.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmQuotationBOMDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmQuotationDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRCDepartment.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmReceipts.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmRejection.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmResourceAllocation.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmResumeMangement.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRMDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRootCardGeneration.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRootCardGenerationGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRootCardView.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardPlanning.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardPlanningGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardTemplate.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardTemplateGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRouteCardTemplateReviseDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSalary.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiry.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryBOMDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryGridMoreDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSalesEnquiryImportExportCost.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSalesEnquiryMachiningAccurateHoles.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryMachiningDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryMachiningGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquiryMoreDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmMfgPOContractReview.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquirySpecialProcess.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSalesEnquirySpecialProcessGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSCNforFinishedMaterials.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmServiceBills.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDcInwardsLSCNGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmDcInwardsLSCN.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceGRN.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceGRNGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceIndent.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceIndentGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmServicePO.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServicePOGriDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceQuotation.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceQuoteGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceRFQ.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServiceRfqGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmServices.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmShiftAllocation.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSidePanel.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSidePanelForIndents.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSidePanelForPurchGRN.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSimilarTemplate.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSkillMatrix.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSkillmatrixGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSkillType.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSpecialProcess.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSpecialProcessDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmStaff.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmStandard.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSTN.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmStock.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmStockIssue.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmStore.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConIIPGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConInwardInspection.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSubConPO.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConPoGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConQuotation.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConQuoteGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConRFQ.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmSubConRfqGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSupplier.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmTermsAndConditions.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmUpdateOPStatusGridDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmUserEntry.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCustomerEOU.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCustomer.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMiscMore.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPrintInfo.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmPTDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmQuotation.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmUserRights.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmVendorEOU.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmVendor.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmViewAllDCINV_OUT.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmViewBalLabSubConDC.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.QuotationsDeatisl.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.FrmDBBackUp.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.FrmLicense.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.FrmLogin.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.FrmView.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.HomePage.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Properties.Resources.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmCformPending.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Reports.FrmCnfrmAcc.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmInstrumentList.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMachinesReports.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmMailApprovalRequest.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmOnlineUsers.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.frmRptOpeningBal.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmRptTaxDetails.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Reports.FrmRptViewPending.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSkillMatrixLIst.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Forms.FrmSpecialPermission.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.Reports.FrmViewPOPendg.resources
+F:\Projects\Future Tech ERP\Project\obj\Debug\eTrans.csproj.GenerateResource.Cache

@@ -1,0 +1,19 @@
+ALTER TABLE `future_tech_erp`.`purchpo` 
+ADD COLUMN `DeliveryTerms` VARCHAR(100) NULL DEFAULT NULL COMMENT '' AFTER `ImportPO`;
+
+ALTER TABLE `future_tech_erp`.`purchpo` 
+ADD COLUMN `PriceTerms` VARCHAR(100) NULL DEFAULT NULL COMMENT '' AFTER `DeliveryTerms`;
+
+
+29-09-2022
+
+ALTER TABLE `future_tech_erp`.`services` 
+ADD COLUMN `Annexure` LONGTEXT NULL DEFAULT NULL COMMENT '' AFTER `UOM`;
+
+
+
+ALTER TABLE `future_tech_erp`.`item` 
+ADD COLUMN `SlNo` INT(5) NULL DEFAULT '0' COMMENT '' AFTER `CurrencyRate`,
+ADD COLUMN `RefCompId` VARCHAR(45) NULL DEFAULT NULL COMMENT '' AFTER `SlNo`;
+
+

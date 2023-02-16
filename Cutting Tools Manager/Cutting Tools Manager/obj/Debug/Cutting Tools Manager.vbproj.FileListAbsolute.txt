@@ -1,0 +1,122 @@
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.exe.config
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.exe
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.pdb
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.xml
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.vbprojResolveAssemblyReference.cache
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.New_Tool_Form.resources
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Resources.resources
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.vbproj.GenerateResource.Cache
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.exe
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.xml
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.pdb
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Tools_Issue.resources
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Tools_Return.resources
+E:\Business\Software Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.MainForm.resources
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.exe.config
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.exe
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.xml
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.pdb
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.exe
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.pdb
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.xml
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.vbprojResolveAssemblyReference.cache
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.MainForm.resources
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.New_Tool_Form.resources
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Resources.resources
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Tools_Issue.resources
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Tools_Return.resources
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.vbproj.GenerateResource.Cache
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\MySql.Data.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\MySql.Data.xml
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.exe.config
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.exe
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.xml
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.pdb
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.vbprojResolveAssemblyReference.cache
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.MainForm.resources
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.New_Tool_Form.resources
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Resources.resources
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Tools_Issue.resources
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Tools_Return.resources
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.vbproj.GenerateResource.Cache
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.exe
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.pdb
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.xml
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\MySql.Data.dll
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\MySql.Data.xml
+\\Home-FS-1\Public\Software_Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.exe.config
+\\Home-FS-1\Public\Software_Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.exe
+\\Home-FS-1\Public\Software_Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.xml
+\\Home-FS-1\Public\Software_Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.pdb
+\\Home-FS-1\Public\Software_Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.vbprojResolveAssemblyReference.cache
+\\Home-FS-1\Public\Software_Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.MainForm.resources
+\\Home-FS-1\Public\Software_Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.New_Tool_Form.resources
+\\Home-FS-1\Public\Software_Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Resources.resources
+\\Home-FS-1\Public\Software_Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Tools_Issue.resources
+\\Home-FS-1\Public\Software_Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Tools_Return.resources
+\\Home-FS-1\Public\Software_Projects\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.vbproj.GenerateResource.Cache
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DevExpress.Pdf.v16.1.Core.dll
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DevExpress.Data.v16.1.xml
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DevExpress.Printing.v16.1.Core.xml
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DevExpress.Sparkline.v16.1.Core.xml
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DevExpress.Utils.v16.1.xml
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DevExpress.XtraEditors.v16.1.xml
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DevExpress.Pdf.v16.1.Core.xml
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\de\DevExpress.Data.v16.1.resources.dll
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\es\DevExpress.Data.v16.1.resources.dll
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ja\DevExpress.Data.v16.1.resources.dll
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ru\DevExpress.Data.v16.1.resources.dll
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\de\DevExpress.Printing.v16.1.Core.resources.dll
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\es\DevExpress.Printing.v16.1.Core.resources.dll
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ja\DevExpress.Printing.v16.1.Core.resources.dll
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ru\DevExpress.Printing.v16.1.Core.resources.dll
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\de\DevExpress.Sparkline.v16.1.Core.resources.dll
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\es\DevExpress.Sparkline.v16.1.Core.resources.dll
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ja\DevExpress.Sparkline.v16.1.Core.resources.dll
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ru\DevExpress.Sparkline.v16.1.Core.resources.dll
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\de\DevExpress.Utils.v16.1.resources.dll
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\es\DevExpress.Utils.v16.1.resources.dll
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ja\DevExpress.Utils.v16.1.resources.dll
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ru\DevExpress.Utils.v16.1.resources.dll
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\de\DevExpress.XtraEditors.v16.1.resources.dll
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\es\DevExpress.XtraEditors.v16.1.resources.dll
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ja\DevExpress.XtraEditors.v16.1.resources.dll
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ru\DevExpress.XtraEditors.v16.1.resources.dll
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\de\DevExpress.Pdf.v16.1.Core.resources.dll
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\es\DevExpress.Pdf.v16.1.Core.resources.dll
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ja\DevExpress.Pdf.v16.1.Core.resources.dll
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ru\DevExpress.Pdf.v16.1.Core.resources.dll
+U:\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.exe.licenses
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DevExpress.Pdf.v16.1.Core.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DevExpress.Data.v16.1.xml
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DevExpress.Printing.v16.1.Core.xml
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DevExpress.Sparkline.v16.1.Core.xml
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DevExpress.Utils.v16.1.xml
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DevExpress.XtraEditors.v16.1.xml
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\DevExpress.Pdf.v16.1.Core.xml
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\de\DevExpress.Data.v16.1.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\es\DevExpress.Data.v16.1.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ja\DevExpress.Data.v16.1.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ru\DevExpress.Data.v16.1.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\de\DevExpress.Printing.v16.1.Core.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\es\DevExpress.Printing.v16.1.Core.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ja\DevExpress.Printing.v16.1.Core.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ru\DevExpress.Printing.v16.1.Core.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\de\DevExpress.Sparkline.v16.1.Core.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\es\DevExpress.Sparkline.v16.1.Core.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ja\DevExpress.Sparkline.v16.1.Core.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ru\DevExpress.Sparkline.v16.1.Core.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\de\DevExpress.Utils.v16.1.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\es\DevExpress.Utils.v16.1.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ja\DevExpress.Utils.v16.1.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ru\DevExpress.Utils.v16.1.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\de\DevExpress.XtraEditors.v16.1.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\es\DevExpress.XtraEditors.v16.1.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ja\DevExpress.XtraEditors.v16.1.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ru\DevExpress.XtraEditors.v16.1.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\de\DevExpress.Pdf.v16.1.Core.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\es\DevExpress.Pdf.v16.1.Core.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ja\DevExpress.Pdf.v16.1.Core.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\ru\DevExpress.Pdf.v16.1.Core.resources.dll
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.exe.licenses
+E:\Development\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Form1.resources

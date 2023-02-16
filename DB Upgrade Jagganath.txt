@@ -1,0 +1,61 @@
+ALTER TABLE `future_tech_erp`.`purchposub` 
+ADD COLUMN `Remarks` VARCHAR(500) NULL AFTER `CustomsCess_Surcharge`;
+
+ALTER TABLE `future_tech_erp`.`enquirysales` 
+ADD COLUMN `ProjectId` INT(4) NULL DEFAULT 0 AFTER `ModifiedOn`;
+
+
+
+ALTER TABLE `future_tech_erp`.`settings_tool_holder_master` 
+CHANGE COLUMN `Type_SNo` `Type_SNo` INT(11) NOT NULL COMMENT 'This is UID' ;
+
+ALTER TABLE `future_tech_erp`.`settings_tool_holder_master` 
+ADD COLUMN `AID` VARCHAR(45) NOT NULL AFTER `Collet_UID`;
+
+
+ALTER TABLE `future_tech_erp`.`settings_tool_holder_master` 
+CHANGE COLUMN `AID` `AID` VARCHAR(45) NOT NULL AFTER `Type`;
+
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='GTH' WHERE `Type_SNo`='101';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='ER8I' WHERE `Type_SNo`='102';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='ER8S' WHERE `Type_SNo`='103';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='ER11I' WHERE `Type_SNo`='104';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='ER11S' WHERE `Type_SNo`='105';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='ER16I' WHERE `Type_SNo`='106';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='ER16S' WHERE `Type_SNo`='107';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='ER20I' WHERE `Type_SNo`='108';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='ER20S' WHERE `Type_SNo`='109';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='ER25I' WHERE `Type_SNo`='110';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='ER25S' WHERE `Type_SNo`='111';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='ER32I' WHERE `Type_SNo`='112';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='ER40I', `Collet_UID`='32' WHERE `Type_SNo`='113';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='ER50I' WHERE `Type_SNo`='114';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='SKS6' WHERE `Type_SNo`='115';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='SKS10' WHERE `Type_SNo`='116';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='SKS16' WHERE `Type_SNo`='117';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='SKS25' WHERE `Type_SNo`='118';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='SD16' WHERE `Type_SNo`='119';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='PNER16' WHERE `Type_SNo`='120';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='PNER25' WHERE `Type_SNo`='121';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='MC20' WHERE `Type_SNo`='122';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='MC32' WHERE `Type_SNo`='123';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='HC' WHERE `Type_SNo`='124';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='SFI' WHERE `Type_SNo`='125';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='SFM' WHERE `Type_SNo`='126';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='FMA' WHERE `Type_SNo`='127';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='SBL6' WHERE `Type_SNo`='128';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='SLEX' WHERE `Type_SNo`='129';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='DCI' WHERE `Type_SNo`='130';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='DCM' WHERE `Type_SNo`='131';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='SLI' WHERE `Type_SNo`='132';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='AHI' WHERE `Type_SNo`='133';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='PNOZ25' WHERE `Type_SNo`='134';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='PROE16' WHERE `Type_SNo`='135';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='PROE20' WHERE `Type_SNo`='136';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='PROE25' WHERE `Type_SNo`='137';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='PRO332' WHERE `Type_SNo`='138';
+UPDATE `future_tech_erp`.`settings_tool_holder_master` SET `AID`='SK3I' WHERE `Type_SNo`='139';
+
+
+UPDATE `future_tech_erp`.`tools_master_list` SET `AID`='SK3I-90001' WHERE `UID`='1390001';
+

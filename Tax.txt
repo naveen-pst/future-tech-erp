@@ -1,0 +1,22 @@
+item price = 100
+
+
+
+BCD Value = ItemPrice(100\BCD%)
+
+
+
+Cess Value = BCD Value*(100\Cess%)
+
+
+Total value = (ItemPrice + BCD VAlue + Cess Value )*(GST%)
+
+
+
+1.convertion cost = (RM cost \ MCing Cost)
+
+2.convertion cost with SP = RM cost \ (MCing Cost  + SP cost)
+
+
+
+

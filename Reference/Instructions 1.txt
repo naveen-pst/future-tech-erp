@@ -1,0 +1,77 @@
+Instructions 1 :
+
+For Machining processes :
+
+For Milling, Turning and Grinding :
+
+Generic for all OP's
+
+For Milling :
+*CNC MILLING AS PER NC PROGRAM SUMMARY SHEET : OP-### - FT_Part_Code
+*NC ಪ್ರೊಗ್ರಾಮ್ ಸಮ್ಮರಿ ಶೀಟ್ ನ ಪ್ರಕಾರ CNC ಮಿಲ್ಲಿಂಗ್ ಮಾಡುವುದು
+
+
+For Turning :
+CNC TURNING AS PER NC PROGRAM SUMMARY SHEET : OP-### - FT_Part_Code
+*NC ಪ್ರೊಗ್ರಾಮ್ ಸಮ್ಮರಿ ಶೀಟ್ ನ ಪ್ರಕಾರ CNC ಟರ್ನಿಂಗ್ ಮಾಡುವುದು
+
+For Grinding:
+*GRINDING AS PER NC PROGRAM SUMMARY SHEET : OP-### - FT_Part_Code
+
+The below statement can also be used so that you can just pick up the process name from process field :
+*#Mc_Process# AS PER NC PROGRAM SUMMARY SHEET : OP-### - FT_Part_Code
+
+*VERIFY PROGRAM SUMMARY SHEETS AND REVISION NUMBER FOR FIRST PART OF THE BATCH		
+			
+
+Specific to First Milling OP of the part :
+
+1. INSPECT ALL CUTTING TOOLS VISUALLY FOR SHARPNESS OF THE CUTTING EDGE, DIMENSION AND PROFILE CORRECTNESS AND MOUNT ON THE MACHINE AS PER TOOL LIST					
+
+2. ENSURE THAT THE TOOL TIP RUNOUT IS LESS THAN 0.02mm BEFORE SENDING THE TOOL TO ATC					
+
+3. LOAD WORKPIECE ON THE MACHINE AS PER SETUP DRAWING FOR OP-### - FT_Part_Code
+
+
+Subsequent Milling OP's after first OP :
+
+If Loading OP and Load & Unload OP :
+1. DEBURR AND RELOAD THE WORKPIECE ON THE MACHINE AS PER SETUP DRAWING FOR OP-### - FT_Part_Code
+
+If Mid OP and Unload OP :
+1. CLAMPING OF WORKPIECE ON THE MACHINE CONTINUED FROM PREVIOUS OPERATION AS PER SETUP DRAWING FOR OP-### - FT_Part_Code
+
+Specific to First Turning OP of the part :
+
+1. INSPECT ALL CUTTING TOOLS VISUALLY FOR SHARPNESS OF THE CUTTING EDGE, DIMENSION AND PROFILE CORRECTNESS AND MOUNT ON THE MACHINE AS PER TOOL LIST					
+
+2. ENSURE THAT THE PART RUNOUT IS WITHIN ACCEPTABLE LIMITS FOR THE OPERATION BEFORE STARTING THE MACHINING OPERATION				
+
+3. LOAD WORKPIECE ON THE MACHINE AS PER SETUP DRAWING FOR OP-### - FT_Part_Code
+
+
+Specific to First Grinding OP of the part :
+
+1. ENSURE THE GRINDING WHEEL IS IN GOOD CONDITION.					
+
+2. LOAD WORKPIECE ON THE MACHINE AS PER SETUP DRAWING FOR OP-### - FT_Part_Code
+
+
+Generic after all notes For Milling and Turning :
+MACHINE AS PER NC PROGRAM SUMMARY SHEET					
+
+
+
+Generic after all notes For Grinding :
+MACHINE AS PER SUMMARY SHEET	
+
+
+Generic for all machining processes
+If in process inspection time is applicable for the OP then :
+
+IN PROCESS INSPECTION TO BE DONE AS PER PLAN.  ASSIGNED TIME IS 2 MINS						
+
+
+
+					
+

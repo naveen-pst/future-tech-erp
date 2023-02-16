@@ -1,0 +1,17 @@
+1.  Raw material master - Add Density
+2.  Part Type- Remove Casting  (have to do in client system)
+3.  Sales-Quotation - View Criterial not working for string (Contains)  
+4.  Sales-PO Rejection Retracking should be checked by default (po add button)
+5.  Raw material assigning form: Unit Rate Mandatory, Add Currency
+6.  One form for Currency Exchange which is common for all forms
+7.  Sales-GRN : Batch No entry: fetch all data from RM Master, Size can be editable
+8.  Sales Job work PO: Grid: Add column Item SlNo, Part No can be repeated
+9.  Sales-GRN: Remove Item SlNo Rename as PO Item SlNo:Add advance lisc-take information from Harish
+10. Item Master
+11. Inward Inspection: Standard Refered Text box when Sampling: Display COC
+12. Both SCN : Stock Qty should come from inspection: Remove NRC No
+13. Stock Statement : Party wise filter
+14. Stock Reduction: Remove Issued to whom
+
+RM Inward
+Vendor - Invoice No-GRN-COC-LineItemSlNo

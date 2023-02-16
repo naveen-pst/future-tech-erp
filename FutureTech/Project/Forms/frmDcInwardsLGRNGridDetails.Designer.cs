@@ -1,0 +1,603 @@
+﻿namespace eTrans.Forms
+{
+    partial class frmDcInwardsLGRNGridDetails
+    {
+        /// <summary>
+        /// Required designer variable.
+        /// </summary>
+        private System.ComponentModel.IContainer components = null;
+
+        /// <summary>
+        /// Clean up any resources being used.
+        /// </summary>
+        /// <param name="disposing">true if managed resources should be disposed; otherwise, false.</param>
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && (components != null))
+            {
+                components.Dispose();
+            }
+            base.Dispose(disposing);
+        }
+
+        #region Windows Form Designer generated code
+
+        /// <summary>
+        /// Required method for Designer support - do not modify
+        /// the contents of this method with the code editor.
+        /// </summary>
+        private void InitializeComponent()
+        {
+            System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmDcInwardsLGRNGridDetails));
+            this.grpMain = new System.Windows.Forms.GroupBox();
+            this.textBox1 = new System.Windows.Forms.TextBox();
+            this.label3 = new System.Windows.Forms.Label();
+            this.cmbItemCodeOut = new System.Windows.Forms.ComboBox();
+            this.dtptargetDate = new System.Windows.Forms.DateTimePicker();
+            this.txtCustomerWoNo = new System.Windows.Forms.TextBox();
+            this.label25 = new System.Windows.Forms.Label();
+            this.txtItemSlNo = new System.Windows.Forms.TextBox();
+            this.label23 = new System.Windows.Forms.Label();
+            this.txtDifference = new System.Windows.Forms.TextBox();
+            this.label22 = new System.Windows.Forms.Label();
+            this.txtThickness = new System.Windows.Forms.TextBox();
+            this.label21 = new System.Windows.Forms.Label();
+            this.txtWidth = new System.Windows.Forms.TextBox();
+            this.label20 = new System.Windows.Forms.Label();
+            this.label19 = new System.Windows.Forms.Label();
+            this.txtRawMaterial = new System.Windows.Forms.TextBox();
+            this.label14 = new System.Windows.Forms.Label();
+            this.label6 = new System.Windows.Forms.Label();
+            this.txtDcId = new System.Windows.Forms.TextBox();
+            this.txtWoNo = new System.Windows.Forms.TextBox();
+            this.txtBatchNo = new System.Windows.Forms.TextBox();
+            this.label13 = new System.Windows.Forms.Label();
+            this.label11 = new System.Windows.Forms.Label();
+            this.txtBalQtyOut = new System.Windows.Forms.TextBox();
+            this.label27 = new System.Windows.Forms.Label();
+            this.txtPoBalQTy = new System.Windows.Forms.TextBox();
+            this.label7 = new System.Windows.Forms.Label();
+            this.txtQtyOut = new System.Windows.Forms.TextBox();
+            this.label4 = new System.Windows.Forms.Label();
+            this.txtRemarks = new System.Windows.Forms.TextBox();
+            this.txtQtyIn = new System.Windows.Forms.TextBox();
+            this.txtSlNo = new System.Windows.Forms.TextBox();
+            this.Label12 = new System.Windows.Forms.Label();
+            this.Label5 = new System.Windows.Forms.Label();
+            this.label26 = new System.Windows.Forms.Label();
+            this.Label2 = new System.Windows.Forms.Label();
+            this.Label1 = new System.Windows.Forms.Label();
+            this.cmbItemCodeIN = new System.Windows.Forms.ComboBox();
+            this.btnQuit = new System.Windows.Forms.Button();
+            this.btnAdd = new System.Windows.Forms.Button();
+            this.grpMain.SuspendLayout();
+            this.SuspendLayout();
+            // 
+            // grpMain
+            // 
+            this.grpMain.Controls.Add(this.textBox1);
+            this.grpMain.Controls.Add(this.label3);
+            this.grpMain.Controls.Add(this.cmbItemCodeOut);
+            this.grpMain.Controls.Add(this.dtptargetDate);
+            this.grpMain.Controls.Add(this.txtCustomerWoNo);
+            this.grpMain.Controls.Add(this.label25);
+            this.grpMain.Controls.Add(this.txtItemSlNo);
+            this.grpMain.Controls.Add(this.label23);
+            this.grpMain.Controls.Add(this.txtDifference);
+            this.grpMain.Controls.Add(this.label22);
+            this.grpMain.Controls.Add(this.txtThickness);
+            this.grpMain.Controls.Add(this.label21);
+            this.grpMain.Controls.Add(this.txtWidth);
+            this.grpMain.Controls.Add(this.label20);
+            this.grpMain.Controls.Add(this.label19);
+            this.grpMain.Controls.Add(this.txtRawMaterial);
+            this.grpMain.Controls.Add(this.label14);
+            this.grpMain.Controls.Add(this.label6);
+            this.grpMain.Controls.Add(this.txtDcId);
+            this.grpMain.Controls.Add(this.txtWoNo);
+            this.grpMain.Controls.Add(this.txtBatchNo);
+            this.grpMain.Controls.Add(this.label13);
+            this.grpMain.Controls.Add(this.label11);
+            this.grpMain.Controls.Add(this.txtBalQtyOut);
+            this.grpMain.Controls.Add(this.label27);
+            this.grpMain.Controls.Add(this.txtPoBalQTy);
+            this.grpMain.Controls.Add(this.label7);
+            this.grpMain.Controls.Add(this.txtQtyOut);
+            this.grpMain.Controls.Add(this.label4);
+            this.grpMain.Controls.Add(this.txtRemarks);
+            this.grpMain.Controls.Add(this.txtQtyIn);
+            this.grpMain.Controls.Add(this.txtSlNo);
+            this.grpMain.Controls.Add(this.Label12);
+            this.grpMain.Controls.Add(this.Label5);
+            this.grpMain.Controls.Add(this.label26);
+            this.grpMain.Controls.Add(this.Label2);
+            this.grpMain.Controls.Add(this.Label1);
+            this.grpMain.Controls.Add(this.cmbItemCodeIN);
+            this.grpMain.Location = new System.Drawing.Point(6, 5);
+            this.grpMain.Name = "grpMain";
+            this.grpMain.Size = new System.Drawing.Size(690, 341);
+            this.grpMain.TabIndex = 49;
+            this.grpMain.TabStop = false;
+            // 
+            // textBox1
+            // 
+            this.textBox1.Enabled = false;
+            this.textBox1.Location = new System.Drawing.Point(157, 169);
+            this.textBox1.Multiline = true;
+            this.textBox1.Name = "textBox1";
+            this.textBox1.Size = new System.Drawing.Size(162, 25);
+            this.textBox1.TabIndex = 6;
+            this.textBox1.Visible = false;
+            // 
+            // label3
+            // 
+            this.label3.AutoSize = true;
+            this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label3.ForeColor = System.Drawing.Color.RoyalBlue;
+            this.label3.Location = new System.Drawing.Point(105, 175);
+            this.label3.Name = "label3";
+            this.label3.Size = new System.Drawing.Size(50, 13);
+            this.label3.TabIndex = 110;
+            this.label3.Text = "Length:";
+            this.label3.Visible = false;
+            // 
+            // cmbItemCodeOut
+            // 
+            this.cmbItemCodeOut.FormattingEnabled = true;
+            this.cmbItemCodeOut.Location = new System.Drawing.Point(516, 14);
+            this.cmbItemCodeOut.Name = "cmbItemCodeOut";
+            this.cmbItemCodeOut.Size = new System.Drawing.Size(162, 21);
+            this.cmbItemCodeOut.TabIndex = 11;
+            this.cmbItemCodeOut.SelectionChangeCommitted += new System.EventHandler(this.cmbItemCodeOut_SelectionChangeCommitted);
+            // 
+            // dtptargetDate
+            // 
+            this.dtptargetDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtptargetDate.Location = new System.Drawing.Point(516, 152);
+            this.dtptargetDate.Name = "dtptargetDate";
+            this.dtptargetDate.Size = new System.Drawing.Size(102, 20);
+            this.dtptargetDate.TabIndex = 108;
+            // 
+            // txtCustomerWoNo
+            // 
+            this.txtCustomerWoNo.Location = new System.Drawing.Point(516, 272);
+            this.txtCustomerWoNo.Multiline = true;
+            this.txtCustomerWoNo.Name = "txtCustomerWoNo";
+            this.txtCustomerWoNo.Size = new System.Drawing.Size(162, 25);
+            this.txtCustomerWoNo.TabIndex = 18;
+            // 
+            // label25
+            // 
+            this.label25.AutoSize = true;
+            this.label25.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label25.ForeColor = System.Drawing.Color.RoyalBlue;
+            this.label25.Location = new System.Drawing.Point(407, 280);
+            this.label25.Name = "label25";
+            this.label25.Size = new System.Drawing.Size(98, 13);
+            this.label25.TabIndex = 104;
+            this.label25.Text = "CustomerWoNo:";
+            // 
+            // txtItemSlNo
+            // 
+            this.txtItemSlNo.Enabled = false;
+            this.txtItemSlNo.Location = new System.Drawing.Point(516, 241);
+            this.txtItemSlNo.Multiline = true;
+            this.txtItemSlNo.Name = "txtItemSlNo";
+            this.txtItemSlNo.Size = new System.Drawing.Size(162, 25);
+            this.txtItemSlNo.TabIndex = 17;
+            // 
+            // label23
+            // 
+            this.label23.AutoSize = true;
+            this.label23.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label23.ForeColor = System.Drawing.Color.RoyalBlue;
+            this.label23.Location = new System.Drawing.Point(435, 249);
+            this.label23.Name = "label23";
+            this.label23.Size = new System.Drawing.Size(66, 13);
+            this.label23.TabIndex = 100;
+            this.label23.Text = "Item SlNo:";
+            // 
+            // txtDifference
+            // 
+            this.txtDifference.Enabled = false;
+            this.txtDifference.Location = new System.Drawing.Point(157, 253);
+            this.txtDifference.Multiline = true;
+            this.txtDifference.Name = "txtDifference";
+            this.txtDifference.Size = new System.Drawing.Size(162, 25);
+            this.txtDifference.TabIndex = 9;
+            this.txtDifference.Visible = false;
+            // 
+            // label22
+            // 
+            this.label22.AutoSize = true;
+            this.label22.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label22.ForeColor = System.Drawing.Color.RoyalBlue;
+            this.label22.Location = new System.Drawing.Point(84, 253);
+            this.label22.Name = "label22";
+            this.label22.Size = new System.Drawing.Size(70, 13);
+            this.label22.TabIndex = 98;
+            this.label22.Text = "Difference:";
+            this.label22.Visible = false;
+            // 
+            // txtThickness
+            // 
+            this.txtThickness.Enabled = false;
+            this.txtThickness.Location = new System.Drawing.Point(157, 225);
+            this.txtThickness.Multiline = true;
+            this.txtThickness.Name = "txtThickness";
+            this.txtThickness.Size = new System.Drawing.Size(162, 25);
+            this.txtThickness.TabIndex = 8;
+            this.txtThickness.Visible = false;
+            // 
+            // label21
+            // 
+            this.label21.AutoSize = true;
+            this.label21.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label21.ForeColor = System.Drawing.Color.RoyalBlue;
+            this.label21.Location = new System.Drawing.Point(85, 228);
+            this.label21.Name = "label21";
+            this.label21.Size = new System.Drawing.Size(69, 13);
+            this.label21.TabIndex = 96;
+            this.label21.Text = "Thickness:";
+            this.label21.Visible = false;
+            // 
+            // txtWidth
+            // 
+            this.txtWidth.Enabled = false;
+            this.txtWidth.Location = new System.Drawing.Point(157, 196);
+            this.txtWidth.Multiline = true;
+            this.txtWidth.Name = "txtWidth";
+            this.txtWidth.Size = new System.Drawing.Size(162, 25);
+            this.txtWidth.TabIndex = 7;
+            this.txtWidth.Visible = false;
+            // 
+            // label20
+            // 
+            this.label20.AutoSize = true;
+            this.label20.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label20.ForeColor = System.Drawing.Color.RoyalBlue;
+            this.label20.Location = new System.Drawing.Point(110, 202);
+            this.label20.Name = "label20";
+            this.label20.Size = new System.Drawing.Size(44, 13);
+            this.label20.TabIndex = 94;
+            this.label20.Text = "Width:";
+            this.label20.Visible = false;
+            // 
+            // label19
+            // 
+            this.label19.AutoSize = true;
+            this.label19.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label19.ForeColor = System.Drawing.Color.RoyalBlue;
+            this.label19.Location = new System.Drawing.Point(342, 20);
+            this.label19.Name = "label19";
+            this.label19.Size = new System.Drawing.Size(159, 13);
+            this.label19.TabIndex = 92;
+            this.label19.Text = "Item Code/Part No. - OUT:";
+            // 
+            // txtRawMaterial
+            // 
+            this.txtRawMaterial.Enabled = false;
+            this.txtRawMaterial.Location = new System.Drawing.Point(157, 139);
+            this.txtRawMaterial.Multiline = true;
+            this.txtRawMaterial.Name = "txtRawMaterial";
+            this.txtRawMaterial.Size = new System.Drawing.Size(162, 25);
+            this.txtRawMaterial.TabIndex = 5;
+            this.txtRawMaterial.Click += new System.EventHandler(this.txtRawMaterial_Click);
+            // 
+            // label14
+            // 
+            this.label14.AutoSize = true;
+            this.label14.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label14.ForeColor = System.Drawing.Color.RoyalBlue;
+            this.label14.Location = new System.Drawing.Point(34, 145);
+            this.label14.Name = "label14";
+            this.label14.Size = new System.Drawing.Size(120, 13);
+            this.label14.TabIndex = 80;
+            this.label14.Text = "RawMaterialDetails:";
+            // 
+            // label6
+            // 
+            this.label6.AutoSize = true;
+            this.label6.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label6.ForeColor = System.Drawing.Color.IndianRed;
+            this.label6.Location = new System.Drawing.Point(53, 287);
+            this.label6.Name = "label6";
+            this.label6.Size = new System.Drawing.Size(101, 13);
+            this.label6.TabIndex = 75;
+            this.label6.Text = "*SlaesLGrnDcId:";
+            this.label6.Visible = false;
+            // 
+            // txtDcId
+            // 
+            this.txtDcId.Enabled = false;
+            this.txtDcId.Location = new System.Drawing.Point(157, 284);
+            this.txtDcId.Name = "txtDcId";
+            this.txtDcId.Size = new System.Drawing.Size(162, 20);
+            this.txtDcId.TabIndex = 10;
+            this.txtDcId.Visible = false;
+            // 
+            // txtWoNo
+            // 
+            this.txtWoNo.Enabled = false;
+            this.txtWoNo.Location = new System.Drawing.Point(516, 76);
+            this.txtWoNo.Multiline = true;
+            this.txtWoNo.Name = "txtWoNo";
+            this.txtWoNo.Size = new System.Drawing.Size(162, 25);
+            this.txtWoNo.TabIndex = 13;
+            // 
+            // txtBatchNo
+            // 
+            this.txtBatchNo.Location = new System.Drawing.Point(157, 108);
+            this.txtBatchNo.Multiline = true;
+            this.txtBatchNo.Name = "txtBatchNo";
+            this.txtBatchNo.Size = new System.Drawing.Size(162, 25);
+            this.txtBatchNo.TabIndex = 4;
+            this.txtBatchNo.Click += new System.EventHandler(this.txtBatchNo_Click);
+            this.txtBatchNo.TextChanged += new System.EventHandler(this.txtBatchNo_TextChanged);
+            this.txtBatchNo.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtBatchNo_KeyPress);
+            // 
+            // label13
+            // 
+            this.label13.AutoSize = true;
+            this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label13.ForeColor = System.Drawing.Color.RoyalBlue;
+            this.label13.Location = new System.Drawing.Point(455, 82);
+            this.label13.Name = "label13";
+            this.label13.Size = new System.Drawing.Size(46, 13);
+            this.label13.TabIndex = 69;
+            this.label13.Text = "WoNo:";
+            // 
+            // label11
+            // 
+            this.label11.AutoSize = true;
+            this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label11.ForeColor = System.Drawing.Color.RoyalBlue;
+            this.label11.Location = new System.Drawing.Point(27, 112);
+            this.label11.Name = "label11";
+            this.label11.Size = new System.Drawing.Size(126, 13);
+            this.label11.TabIndex = 67;
+            this.label11.Text = "BatchNo/Heat Code:";
+            // 
+            // txtBalQtyOut
+            // 
+            this.txtBalQtyOut.Enabled = false;
+            this.txtBalQtyOut.Location = new System.Drawing.Point(516, 209);
+            this.txtBalQtyOut.Multiline = true;
+            this.txtBalQtyOut.Name = "txtBalQtyOut";
+            this.txtBalQtyOut.Size = new System.Drawing.Size(162, 25);
+            this.txtBalQtyOut.TabIndex = 16;
+            // 
+            // label27
+            // 
+            this.label27.AutoSize = true;
+            this.label27.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label27.ForeColor = System.Drawing.Color.RoyalBlue;
+            this.label27.Location = new System.Drawing.Point(423, 214);
+            this.label27.Name = "label27";
+            this.label27.Size = new System.Drawing.Size(78, 13);
+            this.label27.TabIndex = 61;
+            this.label27.Text = "BalQty OUT:";
+            // 
+            // txtPoBalQTy
+            // 
+            this.txtPoBalQTy.Enabled = false;
+            this.txtPoBalQTy.Location = new System.Drawing.Point(516, 178);
+            this.txtPoBalQTy.Multiline = true;
+            this.txtPoBalQTy.Name = "txtPoBalQTy";
+            this.txtPoBalQTy.Size = new System.Drawing.Size(162, 25);
+            this.txtPoBalQTy.TabIndex = 15;
+            // 
+            // label7
+            // 
+            this.label7.AutoSize = true;
+            this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label7.ForeColor = System.Drawing.Color.RoyalBlue;
+            this.label7.Location = new System.Drawing.Point(436, 184);
+            this.label7.Name = "label7";
+            this.label7.Size = new System.Drawing.Size(67, 13);
+            this.label7.TabIndex = 61;
+            this.label7.Text = "Po BalQty:";
+            // 
+            // txtQtyOut
+            // 
+            this.txtQtyOut.Location = new System.Drawing.Point(516, 45);
+            this.txtQtyOut.Multiline = true;
+            this.txtQtyOut.Name = "txtQtyOut";
+            this.txtQtyOut.Size = new System.Drawing.Size(162, 25);
+            this.txtQtyOut.TabIndex = 12;
+            this.txtQtyOut.TextChanged += new System.EventHandler(this.txtQtyOut_TextChanged);
+            // 
+            // label4
+            // 
+            this.label4.AutoSize = true;
+            this.label4.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label4.ForeColor = System.Drawing.Color.RoyalBlue;
+            this.label4.Location = new System.Drawing.Point(451, 50);
+            this.label4.Name = "label4";
+            this.label4.Size = new System.Drawing.Size(50, 13);
+            this.label4.TabIndex = 57;
+            this.label4.Text = "QtyOut:";
+            // 
+            // txtRemarks
+            // 
+            this.txtRemarks.Location = new System.Drawing.Point(516, 107);
+            this.txtRemarks.Multiline = true;
+            this.txtRemarks.Name = "txtRemarks";
+            this.txtRemarks.Size = new System.Drawing.Size(162, 40);
+            this.txtRemarks.TabIndex = 14;
+            // 
+            // txtQtyIn
+            // 
+            this.txtQtyIn.Location = new System.Drawing.Point(157, 77);
+            this.txtQtyIn.Multiline = true;
+            this.txtQtyIn.Name = "txtQtyIn";
+            this.txtQtyIn.Size = new System.Drawing.Size(162, 25);
+            this.txtQtyIn.TabIndex = 3;
+            this.txtQtyIn.TextChanged += new System.EventHandler(this.txtQtyIn_TextChanged);
+            this.txtQtyIn.KeyPress += new System.Windows.Forms.KeyPressEventHandler(this.txtQtyIn_KeyPress);
+            // 
+            // txtSlNo
+            // 
+            this.txtSlNo.Enabled = false;
+            this.txtSlNo.Location = new System.Drawing.Point(157, 20);
+            this.txtSlNo.Multiline = true;
+            this.txtSlNo.Name = "txtSlNo";
+            this.txtSlNo.Size = new System.Drawing.Size(162, 25);
+            this.txtSlNo.TabIndex = 1;
+            // 
+            // Label12
+            // 
+            this.Label12.AutoSize = true;
+            this.Label12.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Label12.ForeColor = System.Drawing.Color.IndianRed;
+            this.Label12.Location = new System.Drawing.Point(111, 23);
+            this.Label12.Name = "Label12";
+            this.Label12.Size = new System.Drawing.Size(43, 13);
+            this.Label12.TabIndex = 51;
+            this.Label12.Text = "*SlNo:";
+            // 
+            // Label5
+            // 
+            this.Label5.AutoSize = true;
+            this.Label5.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Label5.ForeColor = System.Drawing.Color.RoyalBlue;
+            this.Label5.Location = new System.Drawing.Point(107, 83);
+            this.Label5.Name = "Label5";
+            this.Label5.Size = new System.Drawing.Size(47, 13);
+            this.Label5.TabIndex = 44;
+            this.Label5.Text = "Qty IN:";
+            // 
+            // label26
+            // 
+            this.label26.AutoSize = true;
+            this.label26.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label26.ForeColor = System.Drawing.Color.RoyalBlue;
+            this.label26.Location = new System.Drawing.Point(422, 157);
+            this.label26.Name = "label26";
+            this.label26.Size = new System.Drawing.Size(79, 13);
+            this.label26.TabIndex = 40;
+            this.label26.Text = "Target Date:";
+            // 
+            // Label2
+            // 
+            this.Label2.AutoSize = true;
+            this.Label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Label2.ForeColor = System.Drawing.Color.RoyalBlue;
+            this.Label2.Location = new System.Drawing.Point(441, 112);
+            this.Label2.Name = "Label2";
+            this.Label2.Size = new System.Drawing.Size(60, 13);
+            this.Label2.TabIndex = 40;
+            this.Label2.Text = "Remarks:";
+            // 
+            // Label1
+            // 
+            this.Label1.AutoSize = true;
+            this.Label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.Label1.ForeColor = System.Drawing.Color.IndianRed;
+            this.Label1.Location = new System.Drawing.Point(3, 55);
+            this.Label1.Name = "Label1";
+            this.Label1.Size = new System.Drawing.Size(151, 13);
+            this.Label1.TabIndex = 38;
+            this.Label1.Text = "*Item Code/Part No. - IN:";
+            // 
+            // cmbItemCodeIN
+            // 
+            this.cmbItemCodeIN.FormattingEnabled = true;
+            this.cmbItemCodeIN.Location = new System.Drawing.Point(157, 50);
+            this.cmbItemCodeIN.Name = "cmbItemCodeIN";
+            this.cmbItemCodeIN.Size = new System.Drawing.Size(162, 21);
+            this.cmbItemCodeIN.TabIndex = 2;
+            this.cmbItemCodeIN.SelectedIndexChanged += new System.EventHandler(this.cmbPartName_SelectedIndexChanged);
+            this.cmbItemCodeIN.SelectionChangeCommitted += new System.EventHandler(this.cmbItemCodeIN_SelectionChangeCommitted);
+            // 
+            // btnQuit
+            // 
+            this.btnQuit.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnQuit.ForeColor = System.Drawing.Color.RoyalBlue;
+            this.btnQuit.Image = ((System.Drawing.Image)(resources.GetObject("btnQuit.Image")));
+            this.btnQuit.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btnQuit.Location = new System.Drawing.Point(646, 352);
+            this.btnQuit.Name = "btnQuit";
+            this.btnQuit.Size = new System.Drawing.Size(51, 39);
+            this.btnQuit.TabIndex = 20;
+            this.btnQuit.Text = "&Quit";
+            this.btnQuit.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.btnQuit.UseVisualStyleBackColor = true;
+            this.btnQuit.Click += new System.EventHandler(this.btnQuit_Click);
+            // 
+            // btnAdd
+            // 
+            this.btnAdd.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnAdd.ForeColor = System.Drawing.Color.RoyalBlue;
+            this.btnAdd.Image = ((System.Drawing.Image)(resources.GetObject("btnAdd.Image")));
+            this.btnAdd.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btnAdd.Location = new System.Drawing.Point(565, 352);
+            this.btnAdd.Name = "btnAdd";
+            this.btnAdd.Size = new System.Drawing.Size(75, 39);
+            this.btnAdd.TabIndex = 19;
+            this.btnAdd.Text = "&Add";
+            this.btnAdd.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.btnAdd.UseVisualStyleBackColor = true;
+            this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
+            // 
+            // frmDcInwardsLGRNGridDetails
+            // 
+            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
+            this.ClientSize = new System.Drawing.Size(700, 403);
+            this.Controls.Add(this.btnQuit);
+            this.Controls.Add(this.btnAdd);
+            this.Controls.Add(this.grpMain);
+            this.Name = "frmDcInwardsLGRNGridDetails";
+            this.Load += new System.EventHandler(this.frmDcInwardsLGRNGridDetails_Load);
+            this.grpMain.ResumeLayout(false);
+            this.grpMain.PerformLayout();
+            this.ResumeLayout(false);
+
+        }
+
+        #endregion
+
+        internal System.Windows.Forms.GroupBox grpMain;
+        internal System.Windows.Forms.Label label6;
+        internal System.Windows.Forms.TextBox txtDcId;
+        internal System.Windows.Forms.TextBox txtWoNo;
+        internal System.Windows.Forms.TextBox txtBatchNo;
+        internal System.Windows.Forms.Label label13;
+        internal System.Windows.Forms.Label label11;
+        internal System.Windows.Forms.TextBox txtPoBalQTy;
+        internal System.Windows.Forms.Label label7;
+        internal System.Windows.Forms.TextBox txtQtyOut;
+        internal System.Windows.Forms.Label label4;
+        internal System.Windows.Forms.TextBox txtRemarks;
+        internal System.Windows.Forms.TextBox txtQtyIn;
+        internal System.Windows.Forms.TextBox txtSlNo;
+        internal System.Windows.Forms.Label Label12;
+        internal System.Windows.Forms.Label Label5;
+        internal System.Windows.Forms.Label Label2;
+        internal System.Windows.Forms.Label Label1;
+        internal System.Windows.Forms.ComboBox cmbItemCodeIN;
+        internal System.Windows.Forms.Button btnQuit;
+        internal System.Windows.Forms.Button btnAdd;
+        internal System.Windows.Forms.TextBox txtRawMaterial;
+        internal System.Windows.Forms.Label label14;
+        internal System.Windows.Forms.Label label19;
+        internal System.Windows.Forms.TextBox txtWidth;
+        internal System.Windows.Forms.Label label20;
+        internal System.Windows.Forms.TextBox txtThickness;
+        internal System.Windows.Forms.Label label21;
+        internal System.Windows.Forms.TextBox txtDifference;
+        internal System.Windows.Forms.Label label22;
+        internal System.Windows.Forms.TextBox txtItemSlNo;
+        internal System.Windows.Forms.Label label23;
+        internal System.Windows.Forms.TextBox txtCustomerWoNo;
+        internal System.Windows.Forms.Label label25;
+        internal System.Windows.Forms.DateTimePicker dtptargetDate;
+        internal System.Windows.Forms.Label label26;
+        internal System.Windows.Forms.TextBox txtBalQtyOut;
+        internal System.Windows.Forms.Label label27;
+        internal System.Windows.Forms.ComboBox cmbItemCodeOut;
+        internal System.Windows.Forms.TextBox textBox1;
+        internal System.Windows.Forms.Label label3;
+    }
+}

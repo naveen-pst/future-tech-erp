@@ -1,0 +1,29 @@
+Sales Enquiry
+
+
+Change label > Completed Enquiries (for AA)
+
+Enquiry No Mouseover "Enter Customer Provided Number OR Self Ref No."
+Customer Drop down colour to white
+Populate only active customers
+
+frmSalesEnquiryGridDetails >
+Clear fields when radio is changed
+
+Rm Details :
+part type DD > Bold
+Part Form > Bold
+UOM < Defeault set to No.s
+Other forms clear UOM DD at form open
+Currency > Exchange Rate label
+Hide rate field when Rupees
+
+Delete Parts without FTCode in DB
+Enq-When new item is selected change propery of Part No Combo
+On Adding existing part - dont display 'Item Created' message
+Mfg Batch Size-Make mandatory
+Enquiry-More Details-RM costing should be mandatory
+Currency combo : Change Rupees to INR and it should come on top and default selected
+Basic Rate: Display Currency Symbol
+After saving Enq, load latest enquiry by default in View
+SalesQnq Machining OP - Load OPs from Route Card Template

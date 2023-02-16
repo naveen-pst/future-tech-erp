@@ -1,0 +1,59 @@
+1. Terms and Conditions Master-significance of notes should be tested
+2. User rights-assigning rights to multiple users
+3  User rights rename subtopic to formname
+4  Greay misc items menu in master
+5. Bug fixin and testing of BOM master 
+6. Machine Master - new field Axis Qty
+7  Grey consumable menu
+8. Procees Master remove Process cost
+9. Discuss with chetan about conversion factor in Process specificatiion
+10 Instrument Master- Discuss with chetan
+11 remove freight master in finance
+12. Material return days field for Jobwork GRN
+13. Gatepass only with checkbox
+14. GRN ForPartcode-OUT remove from grid
+15. GRN Sub form - Nesting Qty from latest Rev of Route Card
+16. RC Template > Nesting to be picked from Part master for OP01 & OP02
+17. Calibrarion details to be edited for dates correction
+18. Serial number for Guages 
+19. Instrument / gauges inward entry serial number testing
+20. Purchase GRN Grid table FTCode means FT part Code (Clarify)
+21. Customer Master > Business Type > 100% EOU
+22. Company Details > registered / plant address. Option for additional address.
+23. IGST and SGST grey out based on GST state code.
+24. Note to be put all forms with GST % data for common % to be entered on top.
+25. Inward inspection Add "Outsourcing" to source after discussion.
+26. Admin / Chetan to test resume management
+27. Admin / Chetan to test skill matrix
+28. Admin / Chetan to test Hiring Criteria. To check department names.
+29. Questions to ask and information to pass are seperate.
+30. Hiring Criteria > Interview From
+31. Skill matrix > All skill types for selected Dept + Designation to be populated into grid.
+32. Additional form not required for adding rows.
+33. Once Skill matrix is updated, feedaback from testing on same day.
+34. Outsourcing module
+35. EPCG anb Advance licence to be incorporated into invoicing module.
+36. EBRC (for advance licence and EPCG)
+37. Date should be blanked for uncalibrated instruments. Check from where instruments are populated.
+38. Alerts needed 2 weeks before calibration required.
+39. Inspection module pending.
+40. Inward Insp for special process needs OP wise templates.
+41. DC needs to have value of goods in total.
+42. COC number and date display in Inward inspection.
+43. COC Doc scan and upload at Inward GRN Stage.
+44. COC doc hyperlink at inward inspection stage.
+45  COC module in QC.
+
+
+
+PPC > RC Issue > Material Draw > RC movement.
+For OP’s being  outsourced.
+Only material which is passed the previous OP has to be available.
+When outsourcing for special process, partial Qty is not permitted. Route card has to be split to move partial Qty. to outsourcing.
+OP starts with DC generation
+OP ends with SCN  after DC Inward.
+
+
+
+
+ 

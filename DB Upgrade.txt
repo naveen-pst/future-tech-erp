@@ -1,0 +1,26 @@
+CREATE TABLE `future_tech_erp_testing`.`ppcmachinedetailes` (
+  `RCPID` INT(9) NOT NULL COMMENT '',
+  `OPNum` INT(5) NULL DEFAULT '0' COMMENT '',
+  `DepartmentId` INT(5) NULL DEFAULT '0' COMMENT '',
+  `MachineId` INT(5) NULL DEFAULT '0' COMMENT '',
+  `FreeFrom` DATETIME NULL DEFAULT NULL COMMENT '',
+  `BookedFrom` DATETIME NULL DEFAULT NULL COMMENT '',
+  `Qty` DOUBLE NULL DEFAULT '0' COMMENT '',
+  `OperationTime` DOUBLE NULL DEFAULT '0' COMMENT '',
+  `BookedTill` DATETIME NULL DEFAULT NULL COMMENT '');
+
+
+
+
+ALTER TABLE `future_tech_erp_testing`.`ppcdaysdetails` 
+ADD COLUMN `MachineId` VARCHAR(150) NULL DEFAULT NULL COMMENT '' AFTER `ResourceAllocation`;
+
+
+
+
+
+
+
+ALTER TABLE `future_tech_erp`.`purchpo` 
+ADD COLUMN `PORejectedbyVendor` TINYINT(1) NULL DEFAULT '0' AFTER `POPrefix`;
+

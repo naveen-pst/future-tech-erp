@@ -1,0 +1,71 @@
+
+
+
+ALTER TABLE `future_tech_erp`.`rc_op_ref` 
+ADD COLUMN `InstructionsIDs` VARCHAR(45) NULL DEFAULT NULL COMMENT '' AFTER `ItemId`;
+
+
+<<<<<<< .mine
+ALTER TABLE `future_tech_erp`.`userrights` 
+ADD COLUMN `mnuOpInstructions` INT(11) NULL DEFAULT '0' COMMENT '' AFTER `mnuSkillMatrix`;
+||||||| .r57
+=======
+ALTER TABLE `future_tech_erp`.`userrights` 
+ADD COLUMN `mnuLeaveFrom` INT(11) NULL DEFAULT '0' COMMENT '' AFTER `mnuOpInstructions`;
+>>>>>>> .r59
+
+
+<<<<<<< .mine
+UPDATE `future_tech_erp`.`userrights` SET `mnuOpInstructions`='12' WHERE `UserId`='1';
+||||||| .r57
+=======
+UPDATE `future_tech_erp`.`userrights` SET `mnuLeaveFrom`='12' WHERE `UserId`='1';
+>>>>>>> .r59
+
+
+<<<<<<< .mine
+INSERT INTO `future_tech_erp`.`viewrights` (`SlNo`, `Topic`, `SubTopic`, `CtrlKey`, `frmName`) VALUES ('85', 'MASTER - Inventory', 'Route card', 'mnuOPInstructions', 'frmOPInstructions');
+||||||| .r57
+
+
+
+
+CREATE TABLE `future_tech_erp`.`opinstructions` (
+  `OPInstructionId` INT NOT NULL AUTO_INCREMENT COMMENT '',
+  `InstructEnglish` VARCHAR(1000) NULL DEFAULT NULL COMMENT '',
+  `InstructKannada` VARCHAR(1000) NULL DEFAULT NULL COMMENT '',
+  `CompanyId` INT(4) NULL DEFAULT '1' COMMENT '',
+  PRIMARY KEY (`OPInstructionId`)  COMMENT '');
+
+ALTER TABLE `future_tech_erp`.`rc_op_ref` 
+ADD COLUMN `InstructionsIDs` VARCHAR(45) NULL DEFAULT NULL COMMENT '' AFTER `ItemId`;
+=======
+INSERT INTO `future_tech_erp`.`viewrights` (`SlNo`, `Topic`, `SubTopic`, `CtrlKey`, `frmName`) VALUES ('86', 'Human Resource', 'LeaveForm', 'mnuLeaveForm', 'frmLeaveFrom');
+
+
+
+
+
+
+
+
+
+
+CREATE TABLE `future_tech_erp`.`opinstructions` (
+  `OPInstructionId` INT NOT NULL AUTO_INCREMENT COMMENT '',
+  `InstructEnglish` VARCHAR(1000) NULL DEFAULT NULL COMMENT '',
+  `InstructKannada` VARCHAR(1000) NULL DEFAULT NULL COMMENT '',
+  `CompanyId` INT(4) NULL DEFAULT '1' COMMENT '',
+  PRIMARY KEY (`OPInstructionId`)  COMMENT '');
+
+ALTER TABLE `future_tech_erp`.`rc_op_ref` 
+ADD COLUMN `InstructionsIDs` VARCHAR(45) NULL DEFAULT NULL COMMENT '' AFTER `ItemId`;
+>>>>>>> .r59
+
+
+
+
+
+ALTER TABLE `future_tech_erp`.`rc_op_ref` 
+ADD COLUMN `refFixtureId` INT(11) NULL DEFAULT '0' COMMENT '' AFTER `SPInstructions`,
+ADD COLUMN `refRadiobtnValue` INT(11) NULL DEFAULT '0' COMMENT '' AFTER `refFixtureId`;

@@ -1,0 +1,2653 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="12.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>9.0.21022</ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{71201186-37F6-4394-AF94-CE8E67E1A555}</ProjectGuid>
+    <OutputType>WinExe</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>eTrans</RootNamespace>
+    <AssemblyName>eTrans</AssemblyName>
+    <TargetFrameworkVersion>v4.0</TargetFrameworkVersion>
+    <FileAlignment>512</FileAlignment>
+    <IsWebBootstrapper>false</IsWebBootstrapper>
+    <FileUpgradeFlags>
+    </FileUpgradeFlags>
+    <UpgradeBackupLocation>
+    </UpgradeBackupLocation>
+    <OldToolsVersion>3.5</OldToolsVersion>
+    <TargetFrameworkProfile>
+    </TargetFrameworkProfile>
+    <PublishUrl>publish\</PublishUrl>
+    <Install>true</Install>
+    <InstallFrom>Disk</InstallFrom>
+    <UpdateEnabled>false</UpdateEnabled>
+    <UpdateMode>Foreground</UpdateMode>
+    <UpdateInterval>7</UpdateInterval>
+    <UpdateIntervalUnits>Days</UpdateIntervalUnits>
+    <UpdatePeriodically>false</UpdatePeriodically>
+    <UpdateRequired>false</UpdateRequired>
+    <MapFileExtensions>true</MapFileExtensions>
+    <ApplicationRevision>0</ApplicationRevision>
+    <ApplicationVersion>1.0.0.%2a</ApplicationVersion>
+    <UseApplicationTrust>false</UseApplicationTrust>
+    <BootstrapperEnabled>true</BootstrapperEnabled>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\Debug\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+    <CodeAnalysisRuleSet>AllRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\Release\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+    <PlatformTarget>x86</PlatformTarget>
+    <CodeAnalysisRuleSet>AllRules.ruleset</CodeAnalysisRuleSet>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <PropertyGroup>
+    <ApplicationIcon>icon.ico</ApplicationIcon>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.Build" />
+    <Reference Include="Microsoft.Build.Conversion.v4.0" />
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="Microsoft.Office.Interop.Excel, Version=15.0.0.0, Culture=neutral, PublicKeyToken=71e9bce111e9429c, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+      <HintPath>bin\Debug\Microsoft.Office.Interop.Excel.dll</HintPath>
+    </Reference>
+    <Reference Include="Microsoft.QualityTools.Testing.Fakes, Version=12.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+    </Reference>
+    <Reference Include="MySql.Data, Version=6.9.6.0, Culture=neutral, PublicKeyToken=c5687fc88969c44d, processorArchitecture=MSIL" />
+    <Reference Include="System" />
+    <Reference Include="System.configuration" />
+    <Reference Include="System.Core">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Management" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Web.Services, Version=2.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a, processorArchitecture=MSIL">
+      <SpecificVersion>False</SpecificVersion>
+      <HintPath>C:\WINDOWS\assembly\GAC_MSIL\System.Web.Services\2.0.0.0__b03f5f7f11d50a3a\System.Web.Services.dll</HintPath>
+    </Reference>
+    <Reference Include="System.Xml.Linq">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data.DataSetExtensions">
+      <RequiredTargetFramework>3.5</RequiredTargetFramework>
+    </Reference>
+    <Reference Include="System.Data" />
+    <Reference Include="System.Deployment" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Xml" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="BoMDetials.cs">
+      <SubType>UserControl</SubType>
+    </Compile>
+    <Compile Include="BoMDetials.Designer.cs">
+      <DependentUpon>BoMDetials.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ClassDomain\clsVAdvanceLicense.cs" />
+    <Compile Include="ClassDomain\clsVAdvanceLicenseGridDetails.cs" />
+    <Compile Include="ClassDomain\clsVAlterUser.cs" />
+    <Compile Include="ClassDomain\clsVAttendance.cs" />
+    <Compile Include="ClassDomain\clsVBank.cs" />
+    <Compile Include="ClassDomain\clsVBankTrans.cs" />
+    <Compile Include="ClassDomain\clsVBOM.cs" />
+    <Compile Include="ClassDomain\clsVCformDetails.cs" />
+    <Compile Include="ClassDomain\clsVCodeSetup.cs" />
+    <Compile Include="ClassDomain\clsVCommunicationMode.cs" />
+    <Compile Include="ClassDomain\clsVConsiderationReview.cs" />
+    <Compile Include="ClassDomain\clsVConsumable.cs" />
+    <Compile Include="ClassDomain\clsVContractReview.cs" />
+    <Compile Include="ClassDomain\clsVCurrencyConversion.cs" />
+    <Compile Include="ClassDomain\clsVCurrencyType.cs" />
+    <Compile Include="ClassDomain\clsVDbCrnote.cs" />
+    <Compile Include="ClassDomain\clsVDBPath.cs" />
+    <Compile Include="ClassDomain\clsVDC.cs" />
+    <Compile Include="ClassDomain\clsVDCIncoming.cs" />
+    <Compile Include="ClassDomain\clsVDcInvoice.cs" />
+    <Compile Include="ClassDomain\clsVDcInwardsLGRN.cs" />
+    <Compile Include="ClassDomain\clsVDCInwardsLGRNGriddeatils.cs" />
+    <Compile Include="ClassDomain\clsVDcInwardsLGRN_ItemDesc.cs" />
+    <Compile Include="ClassDomain\clsVDCInwardsLSCN.cs" />
+    <Compile Include="ClassDomain\clsVDcInwardsLSCNGridDetails.cs" />
+    <Compile Include="ClassDomain\clsVDCOutgoing.cs" />
+    <Compile Include="ClassDomain\clsVDCSubConIn.cs" />
+    <Compile Include="ClassDomain\clsVDCSubConInGridDetails.cs" />
+    <Compile Include="ClassDomain\clsVDCSubConOut.cs" />
+    <Compile Include="ClassDomain\clsVDepartment.cs" />
+    <Compile Include="ClassDomain\clsVExpense.cs" />
+    <Compile Include="ClassDomain\clsVForm39.cs" />
+    <Compile Include="ClassDomain\clsVHiringCriteria.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassDomain\clsVHSN_Number.cs" />
+    <Compile Include="ClassDomain\clsVInstrumentCalibration.cs" />
+    <Compile Include="ClassDomain\clsVInstrumentType.cs" />
+    <Compile Include="ClassDomain\clsVInterviewQuestions.cs" />
+    <Compile Include="ClassDomain\clsVInwardInspection.cs" />
+    <Compile Include="ClassDomain\clsVInwardInspectionParams.cs" />
+    <Compile Include="ClassDomain\clsVIn_ProcessInspection.cs" />
+    <Compile Include="ClassDomain\clsVIssueOfMaterials.cs" />
+    <Compile Include="ClassDomain\clsVLeaveForm.cs" />
+    <Compile Include="ClassDomain\clsVLeaveType.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassDomain\clsVMachine.cs" />
+    <Compile Include="ClassDomain\clsVMainProcess.cs" />
+    <Compile Include="ClassDomain\clsVMasterForRawMaterials.cs" />
+    <Compile Include="ClassDomain\clsVMfgPOGridDetails.cs" />
+    <Compile Include="ClassDomain\clsVOPInstructions.cs" />
+    <Compile Include="ClassDomain\clsVOutsourcingIndent.cs" />
+    <Compile Include="ClassDomain\clsVOutsourcingIndentGridDetails.cs" />
+    <Compile Include="ClassDomain\clsVPartShape.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassDomain\clsVPartType.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassDomain\clsVProjects.cs" />
+    <Compile Include="ClassDomain\clsVPurchaseGRN .cs" />
+    <Compile Include="ClassDomain\clsVPurchaseGRNGridDetails.cs" />
+    <Compile Include="ClassDomain\clsVPurchaseIndent.cs" />
+    <Compile Include="ClassDomain\clsVPurchaseIndentGridDeatils.cs" />
+    <Compile Include="ClassDomain\clsVPurchaseInvoiceGridDetails.cs" />
+    <Compile Include="ClassDomain\clsVPurchasePOGridDetails.cs" />
+    <Compile Include="ClassDomain\clsVIncome.cs" />
+    <Compile Include="ClassDomain\clsVInvoice.cs" />
+    <Compile Include="ClassDomain\clsVInvoiceL.cs" />
+    <Compile Include="ClassDomain\clsVInvoiceSC.cs" />
+    <Compile Include="ClassDomain\clsVItem.cs" />
+    <Compile Include="ClassDomain\clsVLabourPO.cs" />
+    <Compile Include="ClassDomain\clsVMfgPO.cs" />
+    <Compile Include="ClassDomain\clsVMisc.cs" />
+    <Compile Include="ClassDomain\clsVMiscellenious.cs" />
+    <Compile Include="ClassDomain\clsVMiscelleniousItems.cs" />
+    <Compile Include="ClassDomain\clsVPayments.cs" />
+    <Compile Include="ClassDomain\clsVPurchase.cs" />
+    <Compile Include="ClassDomain\clsVPurchaseQuotation.cs" />
+    <Compile Include="ClassDomain\clsVPurchaseQuoteGridDetails.cs" />
+    <Compile Include="ClassDomain\clsVPurchaseRFq.cs" />
+    <Compile Include="ClassDomain\clsVPurchaseRfqEnquiryMoreDeatils.cs" />
+    <Compile Include="ClassDomain\clsVPurchaseSCN.cs" />
+    <Compile Include="ClassDomain\clsVPurchaseSCNGridDetails.cs" />
+    <Compile Include="ClassDomain\clsVPurchPO.cs" />
+    <Compile Include="ClassDomain\clsVPurchRfqGridDeatils.cs" />
+    <Compile Include="ClassDomain\clsVQuatationGrdiDetails1.cs" />
+    <Compile Include="ClassDomain\clsVRCDepartment.cs" />
+    <Compile Include="ClassDomain\clsVReceipts.cs" />
+    <Compile Include="ClassDomain\clsVRejection.cs" />
+    <Compile Include="ClassDomain\clsVResumeManagement.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassDomain\clsVRFQGrdiDetails1.cs" />
+    <Compile Include="ClassDomain\clsVRootCardGeneration.cs" />
+    <Compile Include="ClassDomain\clsVRootCardGenerationGridDeatils.cs" />
+    <Compile Include="ClassDomain\clsVRootCardPlanning.cs" />
+    <Compile Include="ClassDomain\clsVRootCardPlanningGridDeatils.cs" />
+    <Compile Include="ClassDomain\clsVRouteCardTemplate.cs" />
+    <Compile Include="ClassDomain\clsVRouteCardTemplateGridDeatils.cs" />
+    <Compile Include="ClassDomain\clsVRouteCardView.cs" />
+    <Compile Include="ClassDomain\clsVSalary.cs" />
+    <Compile Include="ClassDomain\clsVSalesEnquiry.cs" />
+    <Compile Include="ClassDomain\clsVSalesEnquiryGridMoreDdetails.cs" />
+    <Compile Include="ClassDomain\clsVSalesEnquiryMachiningGridDetails.cs" />
+    <Compile Include="ClassDomain\clsVSalesEnquirySpecialProcessGridDetails.cs" />
+    <Compile Include="ClassDomain\clsVServiceBills.cs" />
+    <Compile Include="ClassDomain\clsVServiceGRN.cs" />
+    <Compile Include="ClassDomain\clsVServiceGRNGridDetails.cs" />
+    <Compile Include="ClassDomain\clsVServiceIndent.cs" />
+    <Compile Include="ClassDomain\clsVServiceIndentGridDetails.cs" />
+    <Compile Include="ClassDomain\clsVServicePO.cs" />
+    <Compile Include="ClassDomain\clsVServiceQuotation.cs" />
+    <Compile Include="ClassDomain\clsVServiceQuoteGridDetails.cs" />
+    <Compile Include="ClassDomain\clsVServiceRFQ.cs" />
+    <Compile Include="ClassDomain\clsVServiceRfqGridDetails.cs" />
+    <Compile Include="ClassDomain\ClsVServices.cs" />
+    <Compile Include="ClassDomain\clsVSkillMatrix.cs" />
+    <Compile Include="ClassDomain\clsVSkillType.cs" />
+    <Compile Include="ClassDomain\clsVSpecialPermission.cs" />
+    <Compile Include="ClassDomain\clsVSpecialProcess.cs" />
+    <Compile Include="ClassDomain\clsVStaff.cs" />
+    <Compile Include="ClassDomain\clsVStandard.cs" />
+    <Compile Include="ClassDomain\clsVSTN.cs" />
+    <Compile Include="ClassDomain\clsVStockIssue.cs" />
+    <Compile Include="ClassDomain\clsVStores.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassDomain\clsVSubConInwardInspection.cs" />
+    <Compile Include="ClassDomain\clsVSubConPO.cs" />
+    <Compile Include="ClassDomain\clsVSubConQuotation.cs" />
+    <Compile Include="ClassDomain\clsVSubConQuoteGridDetails.cs" />
+    <Compile Include="ClassDomain\clsVSubConRFq.cs" />
+    <Compile Include="ClassDomain\clsVSubConRfqGridDeatils.cs" />
+    <Compile Include="ClassDomain\clsVUserEntry.cs" />
+    <Compile Include="ClassDomain\clsVCustomerEOU.cs" />
+    <Compile Include="ClassDomain\clsVCustomer.cs" />
+    <Compile Include="ClassDomain\clsVMiscMore.cs" />
+    <Compile Include="ClassDomain\clsVQuotation.cs" />
+    <Compile Include="ClassDomain\clsVStockEntry.cs" />
+    <Compile Include="ClassDomain\clsVSupplier.cs" />
+    <Compile Include="ClassDomain\clsVVendorEOU.cs" />
+    <Compile Include="ClassDomain\clsVVendor.cs" />
+    <Compile Include="ClassDomain\ClsVTaxMaxter.cs" />
+    <Compile Include="ClassDomain\clsVInvoiceProforma.cs" />
+    <Compile Include="ClassImpl\clsAdvanceLicense.cs" />
+    <Compile Include="ClassImpl\clsAdvanceLicenseGridDetails.cs" />
+    <Compile Include="ClassImpl\clsCurrencyConversion.cs" />
+    <Compile Include="ClassImpl\clsCurrencyType.cs" />
+    <Compile Include="ClassImpl\clsDepartment.cs" />
+    <Compile Include="ClassImpl\clsHiringCriteria.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsHSN_Number.cs" />
+    <Compile Include="ClassImpl\clsIn_ProcessInspection.cs" />
+    <Compile Include="ClassImpl\clsIssueOfMaterials.cs" />
+    <Compile Include="ClassImpl\clsLeaveForm.cs" />
+    <Compile Include="ClassImpl\clsLeaveType.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsMainProcess.cs" />
+    <Compile Include="ClassImpl\clsMasterforRawMaterials.cs" />
+    <Compile Include="ClassImpl\clsOPInstructions.cs" />
+    <Compile Include="ClassImpl\clsOutsourcingIndent.cs" />
+    <Compile Include="ClassImpl\clsOutsourcingIndentGridDetails.cs" />
+    <Compile Include="ClassImpl\clsPartShape.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsPartType.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsProjects.cs" />
+    <Compile Include="ClassImpl\clsPurchaseGRN .cs" />
+    <Compile Include="ClassImpl\clsPurchaseGRNGridDetails.cs" />
+    <Compile Include="ClassImpl\clsPurchaseIndent.cs" />
+    <Compile Include="ClassImpl\clsPurchaseIndentGridDetails.cs" />
+    <Compile Include="ClassImpl\clsPurchaseRfq.cs" />
+    <Compile Include="ClassImpl\clsPurchRfqGridDetails.cs" />
+    <Compile Include="ClassImpl\clsRCDepartment.cs" />
+    <Compile Include="ClassImpl\clsRouteCardTemplate.cs" />
+    <Compile Include="ClassImpl\clsRouteCardView.cs" />
+    <Compile Include="ClassImpl\clsServiceGRN.cs" />
+    <Compile Include="ClassImpl\clsServiceGRNGridDetails.cs" />
+    <Compile Include="ClassImpl\clsServiceIndent.cs" />
+    <Compile Include="ClassImpl\clsServiceIndentGridDetails.cs" />
+    <Compile Include="ClassImpl\clsServicePO.cs" />
+    <Compile Include="ClassImpl\clsServicePOGridDetails.cs" />
+    <Compile Include="ClassImpl\clsServiceQouteGridDetails.cs" />
+    <Compile Include="ClassImpl\clsServiceQuotation.cs" />
+    <Compile Include="ClassImpl\clsServiceRFQ.cs" />
+    <Compile Include="ClassImpl\clsServiceRfqGridDetails.cs" />
+    <Compile Include="ClassImpl\clsServices.cs" />
+    <Compile Include="ClassImpl\clsSkill Matrix.cs" />
+    <Compile Include="ClassImpl\clsSpecialPermission.cs" />
+    <Compile Include="ClassImpl\clssSkillType.cs" />
+    <Compile Include="ClassDomain\frmscn.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="ClassDomain\frmscn.Designer.cs">
+      <DependentUpon>frmscn.cs</DependentUpon>
+    </Compile>
+    <Compile Include="ClassImpl\clsAlterUser.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsAssignItems.cs" />
+    <Compile Include="ClassImpl\clsAttendance.cs" />
+    <Compile Include="ClassImpl\clsBank.cs" />
+    <Compile Include="ClassImpl\clsBankTrans.cs" />
+    <Compile Include="ClassImpl\clsBOM.cs" />
+    <Compile Include="ClassImpl\clsCformDetails.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsCformPending.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsCodeSetup.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsCommunicationMode.cs" />
+    <Compile Include="ClassImpl\clsConsiderationReview.cs" />
+    <Compile Include="ClassImpl\clsConsumable.cs" />
+    <Compile Include="ClassImpl\clsContractReview.cs" />
+    <Compile Include="ClassImpl\clsCustomer.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsCustomerEOU.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsDbCrnote.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsDBPath.cs" />
+    <Compile Include="ClassImpl\clsDC.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsDCIncoming.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsDcInvoice.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsDcInwardsLGrn.cs" />
+    <Compile Include="ClassImpl\clsDcInwardsLGRNGridDetails.cs" />
+    <Compile Include="ClassImpl\clsDcInwardsLGRN_ItemDesc.cs" />
+    <Compile Include="ClassImpl\clsDCInwardsLSCN.cs" />
+    <Compile Include="ClassImpl\clsDcInwardsLSCNGridDetails.cs" />
+    <Compile Include="ClassImpl\clsDCOutgoing.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsDCSubConIn.cs" />
+    <Compile Include="ClassImpl\clsDCSubConInGridDetails.cs" />
+    <Compile Include="ClassImpl\clsDCSubConOut.cs" />
+    <Compile Include="ClassImpl\clsDCSubConOutgridDetails.cs" />
+    <Compile Include="ClassImpl\clsEnquiryItem.cs" />
+    <Compile Include="ClassImpl\clsExpense.cs" />
+    <Compile Include="ClassImpl\clsForm39.cs" />
+    <Compile Include="ClassImpl\clsInstrumentCalibration.cs" />
+    <Compile Include="ClassImpl\clsInstrumentType.cs" />
+    <Compile Include="ClassImpl\clsInterviewQuestions.cs" />
+    <Compile Include="ClassImpl\ClsInvoiceScGridDeatils.cs" />
+    <Compile Include="ClassImpl\clsInwardInspection.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsInwardInspectionParams.cs" />
+    <Compile Include="ClassImpl\clsLabourDeliveryChallenOutGridDetails.cs" />
+    <Compile Include="ClassImpl\clsLabourPoGridDetails.cs" />
+    <Compile Include="ClassImpl\clsMachine.cs" />
+    <Compile Include="ClassImpl\clsMfgPO.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsMfgPOGridDetails.cs" />
+    <Compile Include="ClassImpl\clsPurcahseRfqEnquiryMoreDeatils.cs" />
+    <Compile Include="ClassImpl\clsPurchaseInvoiceGridDetails.cs" />
+    <Compile Include="ClassImpl\clsPurchasePOGridDetails.cs" />
+    <Compile Include="ClassImpl\clsIncome.cs" />
+    <Compile Include="ClassImpl\clsInvoice.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsInvoiceL.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsInvoiceSC.cs" />
+    <Compile Include="ClassImpl\clsItem.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsItemAssign.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsLabourPO.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsLeave.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsMisc.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsMiscellenious.cs" />
+    <Compile Include="ClassImpl\clsMiscelleniousItems.cs" />
+    <Compile Include="ClassImpl\clsMiscMore.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsPayments.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsPrintInfo.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsPTDetails.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsPurchaseInvoice.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsPurchaseQouteGridDetails.cs" />
+    <Compile Include="ClassImpl\clsPurchaseQuotation.cs" />
+    <Compile Include="ClassImpl\clsPurchaseSCN.cs" />
+    <Compile Include="ClassImpl\clsPurchaseSCNGridDetails.cs" />
+    <Compile Include="ClassImpl\clsPurchPO.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsQuatationGridDetails1.cs" />
+    <Compile Include="ClassImpl\clsQuotation.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsReceipts.cs" />
+    <Compile Include="ClassImpl\clsRejection.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsResumeManagement.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsRFQGridDetails1.cs" />
+    <Compile Include="ClassImpl\clsRootCardGeneration.cs" />
+    <Compile Include="ClassImpl\clsRootCardGenerationGridDetails.cs" />
+    <Compile Include="ClassImpl\clsRootCardPlanning.cs" />
+    <Compile Include="ClassImpl\clsRootCardPlanningGridDetails.cs" />
+    <Compile Include="ClassImpl\clsRouteCardTemplateGridDetails.cs" />
+    <Compile Include="ClassImpl\clsSalary.cs" />
+    <Compile Include="ClassImpl\clsSalesEnquiry.cs" />
+    <Compile Include="ClassImpl\clsSalesEnquiryGridDetails.cs" />
+    <Compile Include="ClassImpl\clsSalesEnquiryGridMoreDdetails.cs" />
+    <Compile Include="ClassImpl\clsSalesEnquiryMachiningGridDetails.cs" />
+    <Compile Include="ClassImpl\clsSalesEnquirySpecialProcessGridDetails.cs" />
+    <Compile Include="ClassImpl\clsServiceBills.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsSpecialProcess.cs" />
+    <Compile Include="ClassImpl\clsStaff.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsStandard.cs" />
+    <Compile Include="ClassImpl\clsSTN.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsStockEntry.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsStockIssue.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsStores.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsSubConInwardInspection.cs" />
+    <Compile Include="ClassImpl\clsSubConPO.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsSubConPogridDetails.cs" />
+    <Compile Include="ClassImpl\clsSubConQouteGridDetails.cs" />
+    <Compile Include="ClassImpl\clsSubConQuotation.cs" />
+    <Compile Include="ClassImpl\clsSubConRfq.cs" />
+    <Compile Include="ClassImpl\clsSubConRfqGridDetails.cs" />
+    <Compile Include="ClassImpl\clsSupplier.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\ClsTaxMaster.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsUserEntry.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsVendor.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsVendorEOU.cs">
+      <SubType>Code</SubType>
+    </Compile>
+    <Compile Include="ClassImpl\clsInvoiceProforma.cs" />
+    <Compile Include="CompanyLogo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="CompanyLogo.designer.cs">
+      <DependentUpon>CompanyLogo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="CustomControl1.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="CustomControl1.Designer.cs">
+      <DependentUpon>CustomControl1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Form1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Form1.Designer.cs">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmAdvanceLicense.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmAdvanceLicense.designer.cs">
+      <DependentUpon>frmAdvanceLicense.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmAdvanceLicenseGridDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmAdvanceLicenseGridDetails.designer.cs">
+      <DependentUpon>frmAdvanceLicenseGridDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmAlternativeMachineDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmAlternativeMachineDetails.designer.cs">
+      <DependentUpon>frmAlternativeMachineDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmAssignItems.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmAssignItems.designer.cs">
+      <DependentUpon>FrmAssignItems.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmAssignVendors.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmAssignVendors.Designer.cs">
+      <DependentUpon>FrmAssignVendors.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmBanks.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmBanks.Designer.cs">
+      <DependentUpon>FrmBanks.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmBankTrans.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmBankTrans.Designer.cs">
+      <DependentUpon>FrmBankTrans.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmBillOfFixtureElements.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmBillOfFixtureElements.designer.cs">
+      <DependentUpon>FrmBillOfFixtureElements.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmBOM.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmBOM.designer.cs">
+      <DependentUpon>FrmBOM.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmCommunicationMode.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmCommunicationMode.designer.cs">
+      <DependentUpon>frmCommunicationMode.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmConsiderationView.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmConsiderationView.Designer.cs">
+      <DependentUpon>frmConsiderationView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmConsumable.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmConsumable.Designer.cs">
+      <DependentUpon>frmConsumable.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmContractReview.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmContractReview.Designer.cs">
+      <DependentUpon>frmContractReview.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmCurrencyConversion.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmCurrencyConversion.Designer.cs">
+      <DependentUpon>FrmCurrencyConversion.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmCurrencyType.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmCurrencyType.Designer.cs">
+      <DependentUpon>FrmCurrencyType.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmDBPath.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmDBPath.designer.cs">
+      <DependentUpon>frmDBPath.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmDcInvoice.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmDcInvoice.designer.cs">
+      <DependentUpon>FrmDcInvoice.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmDCInwardsLGRN.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmDCInwardsLGRN.Designer.cs">
+      <DependentUpon>FrmDCInwardsLGRN.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmDcInwardsLGRNGridDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmDcInwardsLGRNGridDetails.Designer.cs">
+      <DependentUpon>frmDcInwardsLGRNGridDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmDcInwardsLGRN_ItemDesc.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmDcInwardsLGRN_ItemDesc.Designer.cs">
+      <DependentUpon>frmDcInwardsLGRN_ItemDesc.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmDCOutgoing.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmDCOutgoing.designer.cs">
+      <DependentUpon>FrmDCOutgoing.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmDCSubConInGridDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmDCSubConInGridDetails.Designer.cs">
+      <DependentUpon>frmDCSubConInGridDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmDCSubConOutGridDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmDCSubConOutGridDetails.Designer.cs">
+      <DependentUpon>frmDCSubConOutGridDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmDepartment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmDepartment.designer.cs">
+      <DependentUpon>frmDepartment.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmEDC.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmEDC.designer.cs">
+      <DependentUpon>frmEDC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmEnquiryFeasibility.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmEnquiryFeasibility.Designer.cs">
+      <DependentUpon>frmEnquiryFeasibility.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmEnquiryItem.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmEnquiryItem.designer.cs">
+      <DependentUpon>FrmEnquiryItem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmExpense.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmExpense.designer.cs">
+      <DependentUpon>FrmExpense.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmFileUpload.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmFileUpload.designer.cs">
+      <DependentUpon>frmFileUpload.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmFixtureDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmFixtureDetails.designer.cs">
+      <DependentUpon>frmFixtureDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmFixtureElementDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmFixtureElementDetails.designer.cs">
+      <DependentUpon>frmFixtureElementDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmFixtureItemDetials.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmFixtureItemDetials.designer.cs">
+      <DependentUpon>frmFixtureItemDetials.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmGridRemarks.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmGridRemarks.Designer.cs">
+      <DependentUpon>frmGridRemarks.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmHiringCriteria.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmHiringCriteria.designer.cs">
+      <DependentUpon>frmHiringCriteria.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmHSN_Number.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmHSN_Number.Designer.cs">
+      <DependentUpon>frmHSN_Number.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmIIPGridDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmIIPGridDetails.designer.cs">
+      <DependentUpon>frmIIPGridDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmIIPSPGridDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmIIPSPGridDetails.Designer.cs">
+      <DependentUpon>frmIIPSPGridDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmIncome.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmIncome.designer.cs">
+      <DependentUpon>FrmIncome.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmInstrumentCalibration.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmInstrumentCalibration.designer.cs">
+      <DependentUpon>frmInstrumentCalibration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmInstrumentDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmInstrumentDetails.designer.cs">
+      <DependentUpon>frmInstrumentDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmInstrumentType.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmInstrumentType.designer.cs">
+      <DependentUpon>frmInstrumentType.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmInterviewQuestions.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmInterviewQuestions.Designer.cs">
+      <DependentUpon>frmInterviewQuestions.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmInvoiceProforma.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmInvoiceProforma.designer.cs">
+      <DependentUpon>FrmInvoiceProforma.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmAttendance.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmAttendance.designer.cs">
+      <DependentUpon>FrmAttendance.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmCformDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmCformDetails.designer.cs">
+      <DependentUpon>FrmCformDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmDbCrNote.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmDbCrNote.designer.cs">
+      <DependentUpon>FrmDbCrNote.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmDC.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmDC.designer.cs">
+      <DependentUpon>FrmDC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmDCIncoming.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmDCIncoming.designer.cs">
+      <DependentUpon>FrmDCIncoming.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmDCSubConIn.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmDCSubConIn.designer.cs">
+      <DependentUpon>frmDCSubConIn.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmDCSubConOut.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmDCSubConOut.designer.cs">
+      <DependentUpon>FrmDCSubConOut.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmeSugam.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmeSugam.Designer.cs">
+      <DependentUpon>FrmeSugam.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmExcise.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmExcise.designer.cs">
+      <DependentUpon>FrmExcise.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmForm39.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmForm39.designer.cs">
+      <DependentUpon>FrmForm39.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmInvoice.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmInvoice.designer.cs">
+      <DependentUpon>FrmInvoice.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmInvoiceL.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmInvoiceL.designer.cs">
+      <DependentUpon>FrmInvoiceL.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmInvoiceSC.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmInvoiceSC.designer.cs">
+      <DependentUpon>FrmInvoiceSC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmInvoiceScGridDetailscs.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmInvoiceScGridDetailscs.Designer.cs">
+      <DependentUpon>FrmInvoiceScGridDetailscs.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmInwardInspection.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmInwardInspection.designer.cs">
+      <DependentUpon>FrmInwardInspection.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmInwardInspectionParams.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmInwardInspectionParams.designer.cs">
+      <DependentUpon>FrmInwardInspectionParams.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmIn_ProcessInspection .cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmIn_ProcessInspection .designer.cs">
+      <DependentUpon>FrmIn_ProcessInspection .cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmIssueOfMaterials.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmIssueOfMaterials.designer.cs">
+      <DependentUpon>frmIssueOfMaterials.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmIssueOfMaterialsGridDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmIssueOfMaterialsGridDetails.designer.cs">
+      <DependentUpon>frmIssueOfMaterialsGridDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmIssueOfMaterialsOPGridDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmIssueOfMaterialsOPGridDetails.designer.cs">
+      <DependentUpon>frmIssueOfMaterialsOPGridDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmItem.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmItem.designer.cs">
+      <DependentUpon>FrmItem.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmItemDescriptionforAnnexure.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmItemDescriptionforAnnexure.Designer.cs">
+      <DependentUpon>frmItemDescriptionforAnnexure.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmItemMachineDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmItemMachineDetails.designer.cs">
+      <DependentUpon>frmItemMachineDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmLabourDeliveryChallenOutGridDetails .cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmLabourDeliveryChallenOutGridDetails .Designer.cs">
+      <DependentUpon>frmLabourDeliveryChallenOutGridDetails .cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmLabourPO.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmLabourPO.designer.cs">
+      <DependentUpon>FrmLabourPO.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmLabourPoGridDetails1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmLabourPoGridDetails1.Designer.cs">
+      <DependentUpon>frmLabourPoGridDetails1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmLeave.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmLeave.Designer.cs">
+      <DependentUpon>FrmLeave.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmAlterUser.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmAlterUser.designer.cs">
+      <DependentUpon>FrmAlterUser.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmItemAssign.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmItemAssign.designer.cs">
+      <DependentUpon>FrmItemAssign.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmCodeSetup.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmCodeSetup.designer.cs">
+      <DependentUpon>FrmCodeSetup.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmLeaveForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmLeaveForm.designer.cs">
+      <DependentUpon>frmLeaveForm.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmLeaveType.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmLeaveType.Designer.cs">
+      <DependentUpon>frmLeaveType.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmMachine .cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmMachine .designer.cs">
+      <DependentUpon>frmMachine .cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmMailApproval.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmMailApproval.designer.cs">
+      <DependentUpon>FrmMailApproval.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmMainProcess.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmMainProcess.designer.cs">
+      <DependentUpon>frmMainProcess.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmMasterforRawMaterials.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmMasterforRawMaterials.designer.cs">
+      <DependentUpon>frmMasterforRawMaterials.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmMBQRates.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmMBQRates.designer.cs">
+      <DependentUpon>FrmMBQRates.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmMfgPO.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmMfgPO.designer.cs">
+      <DependentUpon>FrmMfgPO.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmMfgPOGridDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmMfgPOGridDetails.Designer.cs">
+      <DependentUpon>frmMfgPOGridDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmMisc.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmMisc.designer.cs">
+      <DependentUpon>FrmMisc.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmMiscellenious.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmMiscellenious.Designer.cs">
+      <DependentUpon>FrmMiscellenious.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmMiscelleniousItems.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmMiscelleniousItems.designer.cs">
+      <DependentUpon>FrmMiscelleniousItems.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmMultiRMQtySpec.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmMultiRMQtySpec.designer.cs">
+      <DependentUpon>frmMultiRMQtySpec.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmOPInstructionList.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmOPInstructionList.Designer.cs">
+      <DependentUpon>frmOPInstructionList.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmOPInstructions.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmOPInstructions.designer.cs">
+      <DependentUpon>frmOPInstructions.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmOutsourcingIndent.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmOutsourcingIndent.designer.cs">
+      <DependentUpon>frmOutsourcingIndent.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmOutsourcingIndentGridDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmOutsourcingIndentGridDetails.designer.cs">
+      <DependentUpon>frmOutsourcingIndentGridDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmPartShape.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmPartShape.Designer.cs">
+      <DependentUpon>frmPartShape.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmPartType.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmPartType.Designer.cs">
+      <DependentUpon>frmPartType.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmPayments.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmPayments.designer.cs">
+      <DependentUpon>FrmPayments.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmPODetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmPODetails.Designer.cs">
+      <DependentUpon>FrmPODetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmPPCconfiguration.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmPPCconfiguration.Designer.cs">
+      <DependentUpon>FrmPPCconfiguration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmProjectItemDetials.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmProjectItemDetials.designer.cs">
+      <DependentUpon>frmProjectItemDetials.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmProjects.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmProjects.Designer.cs">
+      <DependentUpon>FrmProjects.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmPurchaseDGRNGridDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmPurchaseDGRNGridDetails.designer.cs">
+      <DependentUpon>FrmPurchaseDGRNGridDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmPurchaseGRN.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmPurchaseGRN.Designer.cs">
+      <DependentUpon>frmPurchaseGRN.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmPurchaseGRNGridDetails  .cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmPurchaseGRNGridDetails  .Designer.cs">
+      <DependentUpon>frmPurchaseGRNGridDetails  .cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmPurchaseIndent.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmPurchaseIndent.designer.cs">
+      <DependentUpon>frmPurchaseIndent.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmPurchaseIndentGridDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmPurchaseIndentGridDetails.designer.cs">
+      <DependentUpon>frmPurchaseIndentGridDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmPurchaseIndentGridQty.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmPurchaseIndentGridQty.designer.cs">
+      <DependentUpon>FrmPurchaseIndentGridQty.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmPurchaseInvoice.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmPurchaseInvoice.designer.cs">
+      <DependentUpon>frmPurchaseInvoice.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmPurchaseInvoiceGridDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmPurchaseInvoiceGridDetails.Designer.cs">
+      <DependentUpon>frmPurchaseInvoiceGridDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmPurchasePO.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmPurchasePO.designer.cs">
+      <DependentUpon>FrmPurchasePO.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmPurchasePOGriDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmPurchasePOGriDetails.Designer.cs">
+      <DependentUpon>frmPurchasePOGriDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmPurchaseQuotation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmPurchaseQuotation.Designer.cs">
+      <DependentUpon>frmPurchaseQuotation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmPurchaseQuoteGridDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmPurchaseQuoteGridDetails.Designer.cs">
+      <DependentUpon>frmPurchaseQuoteGridDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmPurchaseRFQ.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmPurchaseRFQ.Designer.cs">
+      <DependentUpon>frmPurchaseRFQ.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmPurchaseRfqEnqiry...Specialproces.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmPurchaseRfqEnqiry...Specialproces.Designer.cs">
+      <DependentUpon>frmPurchaseRfqEnqiry...Specialproces.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmPurchaseRfqEnquiryMoreDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmPurchaseRfqEnquiryMoreDetails.Designer.cs">
+      <DependentUpon>frmPurchaseRfqEnquiryMoreDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmPurchaseSCN.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmPurchaseSCN.Designer.cs">
+      <DependentUpon>frmPurchaseSCN.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmPurchaseSCNGridDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmPurchaseSCNGridDetails.Designer.cs">
+      <DependentUpon>FrmPurchaseSCNGridDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmPurchRfqGridDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmPurchRfqGridDetails.Designer.cs">
+      <DependentUpon>frmPurchRfqGridDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmQuatationGridDetails1.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmQuatationGridDetails1.Designer.cs">
+      <DependentUpon>frmQuatationGridDetails1.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmQuotationBOMDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmQuotationBOMDetails.designer.cs">
+      <DependentUpon>frmQuotationBOMDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmQuotationDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmQuotationDetails.Designer.cs">
+      <DependentUpon>frmQuotationDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmRCDepartment.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmRCDepartment.designer.cs">
+      <DependentUpon>frmRCDepartment.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmReceipts.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmReceipts.Designer.cs">
+      <DependentUpon>FrmReceipts.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmRejection.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmRejection.designer.cs">
+      <DependentUpon>FrmRejection.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmResourceAllocation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmResourceAllocation.Designer.cs">
+      <DependentUpon>frmResourceAllocation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmResumeManagement.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmResumeManagement.Designer.cs">
+      <DependentUpon>frmResumeManagement.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmRMDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmRMDetails.designer.cs">
+      <DependentUpon>frmRMDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmRootCardGeneration.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmRootCardGeneration.Designer.cs">
+      <DependentUpon>frmRootCardGeneration.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmRootCardGenerationGridDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmRootCardGenerationGridDetails.Designer.cs">
+      <DependentUpon>frmRootCardGenerationGridDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmRootCardView.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmRootCardView.Designer.cs">
+      <DependentUpon>frmRootCardView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmRouteCardPlanning.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmRouteCardPlanning.Designer.cs">
+      <DependentUpon>frmRouteCardPlanning.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmRouteCardPlanningGridDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmRouteCardPlanningGridDetails.Designer.cs">
+      <DependentUpon>frmRouteCardPlanningGridDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmRouteCardTemplate.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmRouteCardTemplate.Designer.cs">
+      <DependentUpon>frmRouteCardTemplate.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmRouteCardTemplateGridDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmRouteCardTemplateGridDetails.Designer.cs">
+      <DependentUpon>frmRouteCardTemplateGridDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmRouteCardTemplateReviseDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmRouteCardTemplateReviseDetails.designer.cs">
+      <DependentUpon>frmRouteCardTemplateReviseDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmSalary.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmSalary.designer.cs">
+      <DependentUpon>FrmSalary.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmSalesEnquiry.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmSalesEnquiry.Designer.cs">
+      <DependentUpon>frmSalesEnquiry.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmSalesEnquiryBOMDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmSalesEnquiryBOMDetails.designer.cs">
+      <DependentUpon>frmSalesEnquiryBOMDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmSalesEnquiryGridDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmSalesEnquiryGridDetails.designer.cs">
+      <DependentUpon>frmSalesEnquiryGridDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmSalesEnquiryGridMoreDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmSalesEnquiryGridMoreDetails.Designer.cs">
+      <DependentUpon>frmSalesEnquiryGridMoreDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmSalesEnquiryImportExportCost.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmSalesEnquiryImportExportCost.designer.cs">
+      <DependentUpon>frmSalesEnquiryImportExportCost.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmSalesEnquiryMachiningAccurateHoles.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmSalesEnquiryMachiningAccurateHoles.designer.cs">
+      <DependentUpon>frmSalesEnquiryMachiningAccurateHoles.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmSalesEnquiryMachiningDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmSalesEnquiryMachiningDetails.Designer.cs">
+      <DependentUpon>frmSalesEnquiryMachiningDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmSalesEnquiryMachiningGridDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmSalesEnquiryMachiningGridDetails.Designer.cs">
+      <DependentUpon>frmSalesEnquiryMachiningGridDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmSalesEnquiryMoreDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmSalesEnquiryMoreDetails.Designer.cs">
+      <DependentUpon>frmSalesEnquiryMoreDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmMfgPOContractReview.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmMfgPOContractReview.Designer.cs">
+      <DependentUpon>frmMfgPOContractReview.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmSalesEnquirySpecialProcess.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmSalesEnquirySpecialProcess.Designer.cs">
+      <DependentUpon>frmSalesEnquirySpecialProcess.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmSalesEnquirySpecialProcessGridDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmSalesEnquirySpecialProcessGridDetails.Designer.cs">
+      <DependentUpon>frmSalesEnquirySpecialProcessGridDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmSCNforFinishedMaterials.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmSCNforFinishedMaterials.designer.cs">
+      <DependentUpon>frmSCNforFinishedMaterials.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmServiceBills.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmServiceBills.Designer.cs">
+      <DependentUpon>FrmServiceBills.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmDcInwardsLSCNGridDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmDcInwardsLSCNGridDetails.Designer.cs">
+      <DependentUpon>frmDcInwardsLSCNGridDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmDcInwardsLSCN.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmDcInwardsLSCN.Designer.cs">
+      <DependentUpon>frmDcInwardsLSCN.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmServiceGRN.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmServiceGRN.Designer.cs">
+      <DependentUpon>frmServiceGRN.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmServiceGRNGridDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmServiceGRNGridDetails.Designer.cs">
+      <DependentUpon>frmServiceGRNGridDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmServiceIndent.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmServiceIndent.designer.cs">
+      <DependentUpon>frmServiceIndent.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmServiceIndentGridDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmServiceIndentGridDetails.designer.cs">
+      <DependentUpon>frmServiceIndentGridDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmServicePO.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmServicePO.designer.cs">
+      <DependentUpon>FrmServicePO.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmServicePOGriDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmServicePOGriDetails.designer.cs">
+      <DependentUpon>frmServicePOGriDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmServiceQuotation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmServiceQuotation.designer.cs">
+      <DependentUpon>frmServiceQuotation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmServiceQuoteGridDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmServiceQuoteGridDetails.designer.cs">
+      <DependentUpon>frmServiceQuoteGridDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmServiceRFQ.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmServiceRFQ.Designer.cs">
+      <DependentUpon>frmServiceRFQ.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmServiceRfqGridDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmServiceRfqGridDetails.Designer.cs">
+      <DependentUpon>frmServiceRfqGridDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmServices.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmServices.designer.cs">
+      <DependentUpon>frmServices.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmShiftAllocation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmShiftAllocation.designer.cs">
+      <DependentUpon>frmShiftAllocation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmSidePanel.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmSidePanel.Designer.cs">
+      <DependentUpon>frmSidePanel.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmSidePanelForIndents.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmSidePanelForIndents.designer.cs">
+      <DependentUpon>frmSidePanelForIndents.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmSidePanelForPurchGRN.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmSidePanelForPurchGRN.Designer.cs">
+      <DependentUpon>frmSidePanelForPurchGRN.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmSimilarTemplate.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmSimilarTemplate.Designer.cs">
+      <DependentUpon>frmSimilarTemplate.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmSkillMatrix.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmSkillMatrix.designer.cs">
+      <DependentUpon>frmSkillMatrix.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmSkillMatrixGridDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmSkillMatrixGridDetails.Designer.cs">
+      <DependentUpon>frmSkillMatrixGridDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmSkillType.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmSkillType.Designer.cs">
+      <DependentUpon>frmSkillType.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmSpecialProcess.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmSpecialProcess.Designer.cs">
+      <DependentUpon>frmSpecialProcess.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmSpecialProcessDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmSpecialProcessDetails.designer.cs">
+      <DependentUpon>frmSpecialProcessDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmStaff.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmStaff.Designer.cs">
+      <DependentUpon>FrmStaff.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmStandard.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmStandard.Designer.cs">
+      <DependentUpon>frmStandard.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmSTN.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmSTN.Designer.cs">
+      <DependentUpon>FrmSTN.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmStock.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmStock.Designer.cs">
+      <DependentUpon>FrmStock.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmStockIssue.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmStockIssue.designer.cs">
+      <DependentUpon>FrmStockIssue.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmStores.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmStores.Designer.cs">
+      <DependentUpon>frmStores.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmSubConIIPGridDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmSubConIIPGridDetails.Designer.cs">
+      <DependentUpon>frmSubConIIPGridDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmSubConInwardInspection.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmSubConInwardInspection.designer.cs">
+      <DependentUpon>FrmSubConInwardInspection.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmSubConPO.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmSubConPO.designer.cs">
+      <DependentUpon>FrmSubConPO.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmSubConPOGridDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmSubConPOGridDetails.Designer.cs">
+      <DependentUpon>frmSubConPOGridDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmSubConQuotation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmSubConQuotation.Designer.cs">
+      <DependentUpon>frmSubConQuotation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmSubConQuoteGridDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmSubConQuoteGridDetails.Designer.cs">
+      <DependentUpon>frmSubConQuoteGridDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmSubConRFQ.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmSubConRFQ.Designer.cs">
+      <DependentUpon>frmSubConRFQ.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmSubConRfqGridDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmSubConRfqGridDetails.Designer.cs">
+      <DependentUpon>frmSubConRfqGridDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmSupplier.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmSupplier.designer.cs">
+      <DependentUpon>FrmSupplier.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmTermsAndConditions.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmTermsAndConditions.designer.cs">
+      <DependentUpon>FrmTermsAndConditions.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmUpdateOPStatusGridDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmUpdateOPStatusGridDetails.designer.cs">
+      <DependentUpon>frmUpdateOPStatusGridDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmUserEntry.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmUserEntry.designer.cs">
+      <DependentUpon>FrmUserEntry.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmCustomerEOU.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmCustomerEOU.designer.cs">
+      <DependentUpon>FrmCustomerEOU.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmCustomer.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmCustomer.designer.cs">
+      <DependentUpon>FrmCustomer.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmMiscMore.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmMiscMore.designer.cs">
+      <DependentUpon>FrmMiscMore.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmPrintInfo.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmPrintInfo.designer.cs">
+      <DependentUpon>FrmPrintInfo.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmPTDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmPTDetails.designer.cs">
+      <DependentUpon>FrmPTDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmQuotation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmQuotation.designer.cs">
+      <DependentUpon>FrmQuotation.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmUserRights.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmUserRights.Designer.cs">
+      <DependentUpon>FrmUserRights.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmVendorEOU.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmVendorEOU.designer.cs">
+      <DependentUpon>FrmVendorEOU.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmVendor.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmVendor.designer.cs">
+      <DependentUpon>FrmVendor.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmViewAllDCINV_OUT.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmViewAllDCINV_OUT.Designer.cs">
+      <DependentUpon>FrmViewAllDCINV_OUT.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmViewBalLabSubConDC.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmViewBalLabSubConDC.designer.cs">
+      <DependentUpon>FrmViewBalLabSubConDC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\QuotationsDeatisl.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\QuotationsDeatisl.Designer.cs">
+      <DependentUpon>QuotationsDeatisl.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmDBBackUp.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmDBBackUp.designer.cs">
+      <DependentUpon>FrmDBBackUp.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmLicense.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmLicense.designer.cs">
+      <DependentUpon>FrmLicense.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmLogin.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmLogin.designer.cs">
+      <DependentUpon>FrmLogin.cs</DependentUpon>
+    </Compile>
+    <Compile Include="FrmView.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="FrmView.designer.cs">
+      <DependentUpon>FrmView.cs</DependentUpon>
+    </Compile>
+    <Compile Include="HomePage.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="HomePage.designer.cs">
+      <DependentUpon>HomePage.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Modules\ClassValidation.cs" />
+    <Compile Include="Modules\clsExcelPrint.cs" />
+    <Compile Include="Modules\General.cs" />
+    <Compile Include="Modules\ModConnection.cs" />
+    <Compile Include="Modules\Num2Wrd.cs" />
+    <Compile Include="Controls\ToolTipDropdown.cs">
+      <SubType>Component</SubType>
+    </Compile>
+    <Compile Include="Modules\Variabl.cs" />
+    <Compile Include="Modules\week.cs" />
+    <Compile Include="Program.cs" />
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Reports\FrmCformPending.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\FrmCformPending.Designer.cs">
+      <DependentUpon>FrmCformPending.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\FrmCnfrmAcc.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\FrmCnfrmAcc.Designer.cs">
+      <DependentUpon>FrmCnfrmAcc.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\FrmInstrumentList.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\FrmInstrumentList.designer.cs">
+      <DependentUpon>FrmInstrumentList.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\FrmMachinesReports.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\FrmMachinesReports.Designer.cs">
+      <DependentUpon>FrmMachinesReports.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\FrmMailApprovalRequest.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\FrmMailApprovalRequest.Designer.cs">
+      <DependentUpon>FrmMailApprovalRequest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\FrmOnlineUsers.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\FrmOnlineUsers.designer.cs">
+      <DependentUpon>FrmOnlineUsers.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\FrmRptOpeningBal.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\FrmRptOpeningBal.Designer.cs">
+      <DependentUpon>FrmRptOpeningBal.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\FrmRptTaxDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\FrmRptTaxDetails.Designer.cs">
+      <DependentUpon>FrmRptTaxDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\FrmRptViewPending.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\FrmRptViewPending.Designer.cs">
+      <DependentUpon>FrmRptViewPending.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\FrmSkillMatrixList.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\FrmSkillMatrixList.designer.cs">
+      <DependentUpon>FrmSkillMatrixList.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\FrmSpecialPermission.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\FrmSpecialPermission.designer.cs">
+      <DependentUpon>FrmSpecialPermission.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\FrmViewPOPendg.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\FrmViewPOPendg.Designer.cs">
+      <DependentUpon>FrmViewPOPendg.cs</DependentUpon>
+    </Compile>
+    <EmbeddedResource Include="BoMDetials.resx">
+      <DependentUpon>BoMDetials.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="ClassDomain\frmscn.resx">
+      <DependentUpon>frmscn.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="CompanyLogo.resx">
+      <DependentUpon>CompanyLogo.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Form1.resx">
+      <DependentUpon>Form1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmAdvanceLicense.resx">
+      <DependentUpon>frmAdvanceLicense.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmAdvanceLicenseGridDetails.resx">
+      <DependentUpon>frmAdvanceLicenseGridDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmAlternativeMachineDetails.resx">
+      <DependentUpon>frmAlternativeMachineDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmAssignItems.resx">
+      <DependentUpon>FrmAssignItems.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmAssignVendors.resx">
+      <DependentUpon>FrmAssignVendors.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmBanks.resx">
+      <DependentUpon>FrmBanks.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmBankTrans.resx">
+      <DependentUpon>FrmBankTrans.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmBillOfFixtureElements.resx">
+      <DependentUpon>FrmBillOfFixtureElements.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmBOM.resx">
+      <DependentUpon>FrmBOM.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmCommunicationMode.resx">
+      <DependentUpon>frmCommunicationMode.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmConsiderationView.resx">
+      <DependentUpon>frmConsiderationView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmConsumable.resx">
+      <DependentUpon>frmConsumable.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmContractReview.resx">
+      <DependentUpon>frmContractReview.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmCurrencyConversion.resx">
+      <DependentUpon>FrmCurrencyConversion.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmCurrencyType.resx">
+      <DependentUpon>FrmCurrencyType.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmDBPath.resx">
+      <DependentUpon>frmDBPath.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmDcInvoice.resx">
+      <DependentUpon>FrmDcInvoice.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmDCInwardsLGRN.resx">
+      <DependentUpon>FrmDCInwardsLGRN.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmDcInwardsLGRNGridDetails.resx">
+      <DependentUpon>frmDcInwardsLGRNGridDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmDcInwardsLGRN_ItemDesc.resx">
+      <DependentUpon>frmDcInwardsLGRN_ItemDesc.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmDCOutgoing.resx">
+      <DependentUpon>FrmDCOutgoing.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmDCSubConInGridDetails.resx">
+      <DependentUpon>frmDCSubConInGridDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmDCSubConOutGridDetails.resx">
+      <DependentUpon>frmDCSubConOutGridDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmDepartment.resx">
+      <DependentUpon>frmDepartment.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmEDC.resx">
+      <DependentUpon>frmEDC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmEnquiryFeasibility.resx">
+      <DependentUpon>frmEnquiryFeasibility.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmEnquiryItem.resx">
+      <DependentUpon>FrmEnquiryItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmExpense.resx">
+      <DependentUpon>FrmExpense.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmFileUpload.resx">
+      <DependentUpon>frmFileUpload.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmFixtureDetails.resx">
+      <DependentUpon>frmFixtureDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmFixtureElementDetails.resx">
+      <DependentUpon>frmFixtureElementDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmFixtureItemDetials.resx">
+      <DependentUpon>frmFixtureItemDetials.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmGridRemarks.resx">
+      <DependentUpon>frmGridRemarks.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmHiringCriteria.resx">
+      <DependentUpon>frmHiringCriteria.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmHSN_Number.resx">
+      <DependentUpon>frmHSN_Number.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmIIPGridDetails.resx">
+      <DependentUpon>frmIIPGridDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmIIPSPGridDetails.resx">
+      <DependentUpon>frmIIPSPGridDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmIncome.resx">
+      <DependentUpon>FrmIncome.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmInstrumentCalibration.resx">
+      <DependentUpon>frmInstrumentCalibration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmInstrumentDetails.resx">
+      <DependentUpon>frmInstrumentDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmInstrumentType.resx">
+      <DependentUpon>frmInstrumentType.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmInterviewQuestions.resx">
+      <DependentUpon>frmInterviewQuestions.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmInvoiceProforma.resx">
+      <DependentUpon>FrmInvoiceProforma.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmAttendance.resx">
+      <DependentUpon>FrmAttendance.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmCformDetails.resx">
+      <DependentUpon>FrmCformDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmDbCrNote.resx">
+      <DependentUpon>FrmDbCrNote.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmDC.resx">
+      <DependentUpon>FrmDC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmDCIncoming.resx">
+      <DependentUpon>FrmDCIncoming.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmDCSubConIn.resx">
+      <DependentUpon>frmDCSubConIn.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmDCSubConOut.resx">
+      <DependentUpon>FrmDCSubConOut.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmeSugam.resx">
+      <DependentUpon>FrmeSugam.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmExcise.resx">
+      <DependentUpon>FrmExcise.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmForm39.resx">
+      <DependentUpon>FrmForm39.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmInvoice.resx">
+      <DependentUpon>FrmInvoice.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmInvoiceL.resx">
+      <DependentUpon>FrmInvoiceL.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmInvoiceSC.resx">
+      <DependentUpon>FrmInvoiceSC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmInvoiceScGridDetailscs.resx">
+      <DependentUpon>FrmInvoiceScGridDetailscs.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmInwardInspection.resx">
+      <DependentUpon>FrmInwardInspection.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmInwardInspectionParams.resx">
+      <DependentUpon>FrmInwardInspectionParams.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmIn_ProcessInspection .resx">
+      <DependentUpon>FrmIn_ProcessInspection .cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmIssueOfMaterials.resx">
+      <DependentUpon>frmIssueOfMaterials.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmIssueOfMaterialsGridDetails.resx">
+      <DependentUpon>frmIssueOfMaterialsGridDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmIssueOfMaterialsOPGridDetails.resx">
+      <DependentUpon>frmIssueOfMaterialsOPGridDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmItem.resx">
+      <DependentUpon>FrmItem.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmItemDescriptionforAnnexure.resx">
+      <DependentUpon>frmItemDescriptionforAnnexure.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmItemMachineDetails.resx">
+      <DependentUpon>frmItemMachineDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmLabourDeliveryChallenOutGridDetails .resx">
+      <DependentUpon>frmLabourDeliveryChallenOutGridDetails .cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmLabourPO.resx">
+      <DependentUpon>FrmLabourPO.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmLabourPoGridDetails1.resx">
+      <DependentUpon>frmLabourPoGridDetails1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmLeave.resx">
+      <DependentUpon>FrmLeave.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmAlterUser.resx">
+      <DependentUpon>FrmAlterUser.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmItemAssign.resx">
+      <DependentUpon>FrmItemAssign.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmCodeSetup.resx">
+      <DependentUpon>FrmCodeSetup.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmLeaveForm.resx">
+      <DependentUpon>frmLeaveForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmLeaveType.resx">
+      <DependentUpon>frmLeaveType.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmMachine .resx">
+      <DependentUpon>frmMachine .cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmMailApproval.resx">
+      <DependentUpon>FrmMailApproval.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmMainProcess.resx">
+      <DependentUpon>frmMainProcess.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmMasterforRawMaterials.resx">
+      <DependentUpon>frmMasterforRawMaterials.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmMBQRates.resx">
+      <DependentUpon>FrmMBQRates.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmMfgPO.resx">
+      <DependentUpon>FrmMfgPO.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmMfgPOGridDetails.resx">
+      <DependentUpon>frmMfgPOGridDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmMisc.resx">
+      <DependentUpon>FrmMisc.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmMiscellenious.resx">
+      <DependentUpon>FrmMiscellenious.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmMiscelleniousItems.resx">
+      <DependentUpon>FrmMiscelleniousItems.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmMultiRMQtySpec.resx">
+      <DependentUpon>frmMultiRMQtySpec.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmOPInstructionList.resx">
+      <DependentUpon>frmOPInstructionList.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmOPInstructions.resx">
+      <DependentUpon>frmOPInstructions.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmOutsourcingIndent.resx">
+      <DependentUpon>frmOutsourcingIndent.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmOutsourcingIndentGridDetails.resx">
+      <DependentUpon>frmOutsourcingIndentGridDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmPartShape.resx">
+      <DependentUpon>frmPartShape.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmPartType.resx">
+      <DependentUpon>frmPartType.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmPayments.resx">
+      <DependentUpon>FrmPayments.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmPODetails.resx">
+      <DependentUpon>FrmPODetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmPPCconfiguration.resx">
+      <DependentUpon>FrmPPCconfiguration.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmProjectItemDetials.resx">
+      <DependentUpon>frmProjectItemDetials.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmProjects.resx">
+      <DependentUpon>FrmProjects.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmPurchaseDGRNGridDetails.resx">
+      <DependentUpon>FrmPurchaseDGRNGridDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmPurchaseGRN.resx">
+      <DependentUpon>frmPurchaseGRN.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmPurchaseGRNGridDetails  .resx">
+      <DependentUpon>frmPurchaseGRNGridDetails  .cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmPurchaseIndent.resx">
+      <DependentUpon>frmPurchaseIndent.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmPurchaseIndentGridDetails.resx">
+      <DependentUpon>frmPurchaseIndentGridDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmPurchaseIndentGridQty.resx">
+      <DependentUpon>FrmPurchaseIndentGridQty.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmPurchaseInvoice.resx">
+      <DependentUpon>frmPurchaseInvoice.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmPurchaseInvoiceGridDetails.resx">
+      <DependentUpon>frmPurchaseInvoiceGridDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmPurchasePO.resx">
+      <DependentUpon>FrmPurchasePO.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmPurchasePOGriDetails.resx">
+      <DependentUpon>frmPurchasePOGriDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmPurchaseQuotation.resx">
+      <DependentUpon>frmPurchaseQuotation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmPurchaseQuoteGridDetails.resx">
+      <DependentUpon>frmPurchaseQuoteGridDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmPurchaseRFQ.resx">
+      <DependentUpon>frmPurchaseRFQ.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmPurchaseRfqEnqiry...Specialproces.resx">
+      <DependentUpon>frmPurchaseRfqEnqiry...Specialproces.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmPurchaseRfqEnquiryMoreDetails.resx">
+      <DependentUpon>frmPurchaseRfqEnquiryMoreDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmPurchaseSCN.resx">
+      <DependentUpon>frmPurchaseSCN.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmPurchaseSCNGridDetails.resx">
+      <DependentUpon>FrmPurchaseSCNGridDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmPurchRfqGridDetails.resx">
+      <DependentUpon>frmPurchRfqGridDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmQuatationGridDetails1.resx">
+      <DependentUpon>frmQuatationGridDetails1.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmQuotationBOMDetails.resx">
+      <DependentUpon>frmQuotationBOMDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmQuotationDetails.resx">
+      <DependentUpon>frmQuotationDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmRCDepartment.resx">
+      <DependentUpon>frmRCDepartment.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmReceipts.resx">
+      <DependentUpon>FrmReceipts.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmRejection.resx">
+      <DependentUpon>FrmRejection.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmResourceAllocation.resx">
+      <DependentUpon>frmResourceAllocation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmResumeManagement.resx">
+      <DependentUpon>frmResumeManagement.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmRMDetails.resx">
+      <DependentUpon>frmRMDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmRootCardGeneration.resx">
+      <DependentUpon>frmRootCardGeneration.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmRootCardGenerationGridDetails.resx">
+      <DependentUpon>frmRootCardGenerationGridDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmRootCardView.resx">
+      <DependentUpon>frmRootCardView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmRouteCardPlanning.resx">
+      <DependentUpon>frmRouteCardPlanning.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmRouteCardPlanningGridDetails.resx">
+      <DependentUpon>frmRouteCardPlanningGridDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmRouteCardTemplate.resx">
+      <DependentUpon>frmRouteCardTemplate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmRouteCardTemplateGridDetails.resx">
+      <DependentUpon>frmRouteCardTemplateGridDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmRouteCardTemplateReviseDetails.resx">
+      <DependentUpon>frmRouteCardTemplateReviseDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmSalary.resx">
+      <DependentUpon>FrmSalary.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmSalesEnquiry.resx">
+      <DependentUpon>frmSalesEnquiry.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmSalesEnquiryBOMDetails.resx">
+      <DependentUpon>frmSalesEnquiryBOMDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmSalesEnquiryGridDetails.resx">
+      <DependentUpon>frmSalesEnquiryGridDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmSalesEnquiryGridMoreDetails.resx">
+      <DependentUpon>frmSalesEnquiryGridMoreDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmSalesEnquiryImportExportCost.resx">
+      <DependentUpon>frmSalesEnquiryImportExportCost.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmSalesEnquiryMachiningAccurateHoles.resx">
+      <DependentUpon>frmSalesEnquiryMachiningAccurateHoles.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmSalesEnquiryMachiningDetails.resx">
+      <DependentUpon>frmSalesEnquiryMachiningDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmSalesEnquiryMachiningGridDetails.resx">
+      <DependentUpon>frmSalesEnquiryMachiningGridDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmSalesEnquiryMoreDetails.resx">
+      <DependentUpon>frmSalesEnquiryMoreDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmMfgPOContractReview.resx">
+      <DependentUpon>frmMfgPOContractReview.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmSalesEnquirySpecialProcess.resx">
+      <DependentUpon>frmSalesEnquirySpecialProcess.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmSalesEnquirySpecialProcessGridDetails.resx">
+      <DependentUpon>frmSalesEnquirySpecialProcessGridDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmSCNforFinishedMaterials.resx">
+      <DependentUpon>frmSCNforFinishedMaterials.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmServiceBills.resx">
+      <DependentUpon>FrmServiceBills.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmDcInwardsLSCNGridDetails.resx">
+      <DependentUpon>frmDcInwardsLSCNGridDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmDcInwardsLSCN.resx">
+      <DependentUpon>frmDcInwardsLSCN.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmServiceGRN.resx">
+      <DependentUpon>frmServiceGRN.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmServiceGRNGridDetails.resx">
+      <DependentUpon>frmServiceGRNGridDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmServiceIndent.resx">
+      <DependentUpon>frmServiceIndent.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmServiceIndentGridDetails.resx">
+      <DependentUpon>frmServiceIndentGridDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmServicePO.resx">
+      <DependentUpon>FrmServicePO.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmServicePOGriDetails.resx">
+      <DependentUpon>frmServicePOGriDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmServiceQuotation.resx">
+      <DependentUpon>frmServiceQuotation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmServiceQuoteGridDetails.resx">
+      <DependentUpon>frmServiceQuoteGridDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmServiceRFQ.resx">
+      <DependentUpon>frmServiceRFQ.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmServiceRfqGridDetails.resx">
+      <DependentUpon>frmServiceRfqGridDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmServices.resx">
+      <DependentUpon>frmServices.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmShiftAllocation.resx">
+      <DependentUpon>frmShiftAllocation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmSidePanel.resx">
+      <DependentUpon>frmSidePanel.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmSidePanelForIndents.resx">
+      <DependentUpon>frmSidePanelForIndents.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmSidePanelForPurchGRN.resx">
+      <DependentUpon>frmSidePanelForPurchGRN.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmSimilarTemplate.resx">
+      <DependentUpon>frmSimilarTemplate.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmSkillMatrix.resx">
+      <DependentUpon>frmSkillMatrix.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmSkillMatrixGridDetails.resx">
+      <DependentUpon>frmSkillMatrixGridDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmSkillType.resx">
+      <DependentUpon>frmSkillType.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmSpecialProcess.resx">
+      <DependentUpon>frmSpecialProcess.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmSpecialProcessDetails.resx">
+      <DependentUpon>frmSpecialProcessDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmStaff.resx">
+      <DependentUpon>FrmStaff.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmStandard.resx">
+      <DependentUpon>frmStandard.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmSTN.resx">
+      <DependentUpon>FrmSTN.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmStock.resx">
+      <DependentUpon>FrmStock.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmStockIssue.resx">
+      <DependentUpon>FrmStockIssue.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmStores.resx">
+      <DependentUpon>frmStores.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmSubConIIPGridDetails.resx">
+      <DependentUpon>frmSubConIIPGridDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmSubConInwardInspection.resx">
+      <DependentUpon>FrmSubConInwardInspection.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmSubConPO.resx">
+      <DependentUpon>FrmSubConPO.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmSubConPOGridDetails.resx">
+      <DependentUpon>frmSubConPOGridDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmSubConQuotation.resx">
+      <DependentUpon>frmSubConQuotation.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmSubConQuoteGridDetails.resx">
+      <DependentUpon>frmSubConQuoteGridDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmSubConRFQ.resx">
+      <DependentUpon>frmSubConRFQ.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmSubConRfqGridDetails.resx">
+      <DependentUpon>frmSubConRfqGridDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmSupplier.resx">
+      <DependentUpon>FrmSupplier.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmTermsAndConditions.resx">
+      <DependentUpon>FrmTermsAndConditions.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmUpdateOPStatusGridDetails.resx">
+      <DependentUpon>frmUpdateOPStatusGridDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmUserEntry.resx">
+      <DependentUpon>FrmUserEntry.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmCustomerEOU.resx">
+      <DependentUpon>FrmCustomerEOU.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmCustomer.resx">
+      <DependentUpon>FrmCustomer.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmMiscMore.resx">
+      <DependentUpon>FrmMiscMore.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmPrintInfo.resx">
+      <DependentUpon>FrmPrintInfo.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmPTDetails.resx">
+      <DependentUpon>FrmPTDetails.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmQuotation.resx">
+      <DependentUpon>FrmQuotation.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmUserRights.resx">
+      <DependentUpon>FrmUserRights.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmVendorEOU.resx">
+      <DependentUpon>FrmVendorEOU.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmVendor.resx">
+      <DependentUpon>FrmVendor.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmViewAllDCINV_OUT.resx">
+      <DependentUpon>FrmViewAllDCINV_OUT.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmViewBalLabSubConDC.resx">
+      <DependentUpon>FrmViewBalLabSubConDC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\QuotationsDeatisl.resx">
+      <DependentUpon>QuotationsDeatisl.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmDBBackUp.resx">
+      <DependentUpon>FrmDBBackUp.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmLicense.resx">
+      <DependentUpon>FrmLicense.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmLogin.resx">
+      <DependentUpon>FrmLogin.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="FrmView.resx">
+      <DependentUpon>FrmView.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="HomePage.resx">
+      <DependentUpon>HomePage.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Properties\Resources.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>Resources.Designer.cs</LastGenOutput>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <Compile Include="Properties\Resources.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Resources.resx</DependentUpon>
+      <DesignTime>True</DesignTime>
+    </Compile>
+    <EmbeddedResource Include="Reports\FrmCformPending.resx">
+      <DependentUpon>FrmCformPending.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\FrmCnfrmAcc.resx">
+      <DependentUpon>FrmCnfrmAcc.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\FrmInstrumentList.resx">
+      <DependentUpon>FrmInstrumentList.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\FrmMachinesReports.resx">
+      <DependentUpon>FrmMachinesReports.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\FrmMailApprovalRequest.resx">
+      <DependentUpon>FrmMailApprovalRequest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\FrmOnlineUsers.resx">
+      <DependentUpon>FrmOnlineUsers.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\FrmRptOpeningBal.resx">
+      <DependentUpon>FrmRptOpeningBal.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\FrmRptTaxDetails.resx">
+      <DependentUpon>FrmRptTaxDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\FrmRptViewPending.resx">
+      <DependentUpon>FrmRptViewPending.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\FrmSkillMatrixList.resx">
+      <DependentUpon>FrmSkillMatrixList.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\FrmSpecialPermission.resx">
+      <DependentUpon>FrmSpecialPermission.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\FrmViewPOPendg.resx">
+      <DependentUpon>FrmViewPOPendg.cs</DependentUpon>
+    </EmbeddedResource>
+    <None Include="app.config" />
+    <None Include="Modules\App.config" />
+    <None Include="Properties\Settings.settings">
+      <Generator>SettingsSingleFileGenerator</Generator>
+      <LastGenOutput>Settings.Designer.cs</LastGenOutput>
+    </None>
+    <Compile Include="Properties\Settings.Designer.cs">
+      <AutoGen>True</AutoGen>
+      <DependentUpon>Settings.settings</DependentUpon>
+      <DesignTimeSharedInput>True</DesignTimeSharedInput>
+    </Compile>
+  </ItemGroup>
+  <ItemGroup>
+    <Content Include="icon.ico" />
+    <Content Include="Images\ImgAdd.gif" />
+    <Content Include="Images\ImgClose.gif" />
+    <Content Include="Images\ImgDatabase.gif" />
+    <Content Include="Images\ImgDelete.gif" />
+    <Content Include="Images\ImgEdit.png" />
+    <Content Include="Images\ImgExit.png" />
+    <Content Include="Images\ImgOk.gif" />
+    <Content Include="Images\ImgPrint.png" />
+    <Content Include="Images\ImgRefresh.JPG" />
+    <Content Include="Images\ImgReset.jpg" />
+    <Content Include="Images\ImgView.gif" />
+    <Content Include="Images\LoGo.JPG" />
+    <Content Include="Images\SBC.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <BootstrapperPackage Include="Microsoft.Net.Client.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1 Client Profile</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.2.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 2.0 %28x86%29</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.0">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.0 %28x86%29</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Net.Framework.3.5.SP1">
+      <Visible>False</Visible>
+      <ProductName>.NET Framework 3.5 SP1</ProductName>
+      <Install>false</Install>
+    </BootstrapperPackage>
+    <BootstrapperPackage Include="Microsoft.Windows.Installer.3.1">
+      <Visible>False</Visible>
+      <ProductName>Windows Installer 3.1</ProductName>
+      <Install>true</Install>
+    </BootstrapperPackage>
+  </ItemGroup>
+  <ItemGroup>
+    <Service Include="{967B4E0D-AD0C-4609-AB67-0FA40C0206D8}" />
+    <Service Include="{C0C07587-41A7-46C8-8FBD-3F9C8EBE2DDC}" />
+  </ItemGroup>
+  <ItemGroup>
+    <COMReference Include="Microsoft.Office.Core">
+      <Guid>{2DF8D04C-5BFA-101B-BDE5-00AA0044DE52}</Guid>
+      <VersionMajor>2</VersionMajor>
+      <VersionMinor>4</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="Microsoft.Office.Interop.Word">
+      <Guid>{00020905-0000-0000-C000-000000000046}</Guid>
+      <VersionMajor>8</VersionMajor>
+      <VersionMinor>4</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="MSHTML">
+      <Guid>{3050F1C5-98B5-11CF-BB82-00AA00BDCE0B}</Guid>
+      <VersionMajor>4</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>primary</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="stdole">
+      <Guid>{00020430-0000-0000-C000-000000000046}</Guid>
+      <VersionMajor>2</VersionMajor>
+      <VersionMinor>0</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>primary</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+    <COMReference Include="VBIDE">
+      <Guid>{0002E157-0000-0000-C000-000000000046}</Guid>
+      <VersionMajor>5</VersionMajor>
+      <VersionMinor>3</VersionMinor>
+      <Lcid>0</Lcid>
+      <WrapperTool>tlbimp</WrapperTool>
+      <Isolated>False</Isolated>
+      <EmbedInteropTypes>True</EmbedInteropTypes>
+    </COMReference>
+  </ItemGroup>
+  <ItemGroup>
+    <WCFMetadata Include="Service References\" />
+  </ItemGroup>
+  <ItemGroup>
+    <Folder Include="bin\Debug\" />
+    <Folder Include="bin\Print\" />
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
+  <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 
+       Other similar extension points exist, see Microsoft.Common.targets.
+  <Target Name="BeforeBuild">
+  </Target>
+  <Target Name="AfterBuild">
+  </Target>
+  -->
+</Project>

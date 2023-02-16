@@ -1,0 +1,62 @@
+OP upto OP5 has to be mandatorily ended by the user  for proceeding to next OP. (Before start of any machining operation, previous inspection and document checking OPs should have ended).
+
+Material to be issued only to authorized persons.
+(to be done in user - RM receipt)
+
+Material issue initiates the route card. Route card has to be blink in Inspection dept login.
+
+
+RC template making
+
+Load fixtures in machining OPs
+Part Specific Fixture / Jig
+General Fixtures
+
+Loading Condition :
+All Machining OP's should have mandatory loading condition selection.
+
+Load is permitted only when previous is "unload" or "Load & Unload" except for first machining OP
+
+Mid OP can be selected only when previous is load or mid.
+
+Unload OP can be selected only when previous is load or mid
+
+Load & Unload is permitted only when previous is Unload except first machining OP.
+
+Mc drop down :
+Load all equivalent machines upon part selection. 
+
+Only Load all machines will load all machines.
+
+OP numbering conditions :
+
+Upto OP5 no machining OP is permitted.
+
+After OP10 all main OP's (Machining etc) have to only have number divisible by 10.
+Inspection OP's (only for stage inspection or in process inspection in the middle of machining) can have OP numbers divisible by 5. No other OP numbers are permitted after OP10.
+
+OP10 - Machining
+OP15 -Inspection (only stage or in process and also only before machining completion) 
+OP20 Machining
+
+
+OPerator and inspector column not needed in route card template. It is needed only in issued route card.
+
+
+Label and sticker generation :
+FTEPL - WORKPIECE TAG-App 
+
+Single / Bunch
+Special process Traceability (Yes / No)
+
+Take already generated samples for all types (total 4 types)
+Depending on number of OP's we have different templates. 
+
+
+
+
+
+
+
+
+

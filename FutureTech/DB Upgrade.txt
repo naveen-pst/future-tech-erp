@@ -1,0 +1,34 @@
+CREATE TABLE `Fixture_type` (
+  `Id` int(11) NOT NULL,
+  `Description` varchar(200) NOT NULL,
+  PRIMARY KEY (`Id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8;
+
+
+
+CREATE TABLE `future_tech_erp`.`fixture_details` (
+  `Id` INT NOT NULL AUTO_INCREMENT COMMENT '',
+  `ItemId` INT(6) NOT NULL DEFAULT 0 COMMENT '',
+  `MakeModel` VARCHAR(500) NULL COMMENT '',
+  `FixtureTypeId` INT(3) NULL DEFAULT 0 COMMENT '',
+  `RefPartItemidId` INT(6) NULL DEFAULT 0 COMMENT '',
+  `FixtureCrib` VARCHAR(100) NULL COMMENT '',
+  `RackNo` VARCHAR(100) NULL COMMENT '',
+  `SubLocation` VARCHAR(100) NULL COMMENT '',
+  `Remarks` VARCHAR(500) NULL COMMENT '',
+  PRIMARY KEY (`Id`)  COMMENT '')
+ENGINE = MyISAM
+DEFAULT CHARACTER SET = utf8;
+
+
+
+
+ALTER TABLE `future_tech_erp`.`fixture_details` 
+ADD COLUMN `ValidationFrom` DATETIME NULL COMMENT '' AFTER `Remarks`,
+ADD COLUMN `ValidationTo` DATETIME NULL COMMENT '' AFTER `ValidationFrom`;
+
+
+
+
+
+

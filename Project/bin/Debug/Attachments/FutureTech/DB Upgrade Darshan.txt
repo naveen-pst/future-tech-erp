@@ -1,0 +1,75 @@
+CREATE TABLE `future_tech_erp`.`resumemanagement` (
+  `RMId` INT NOT NULL DEFAULT '0' COMMENT '',
+  `FirstName` VARCHAR(45) NULL DEFAULT NULL COMMENT '',
+  `LastName` VARCHAR(45) NULL DEFAULT NULL COMMENT '',
+  `DOBDate` DATETIME NULL DEFAULT NULL COMMENT '',
+  `Education` VARCHAR(45) NULL DEFAULT NULL COMMENT '',
+  `YearofExp` INT NULL DEFAULT '0' COMMENT '',
+  `PhoneNo` DOUBLE NULL DEFAULT '0' COMMENT '',
+  `Address` VARCHAR(45) NULL DEFAULT NULL COMMENT '',
+  PRIMARY KEY (`RMId`)  COMMENT '');
+
+
+ALTER TABLE `future_tech_erp`.`resumemanagement` 
+ADD COLUMN `CompanyId` INT NULL DEFAULT '1' COMMENT '' AFTER `Address`;
+
+
+ALTER TABLE `future_tech_erp`.`userrights` 
+ADD COLUMN `mnuResumeManagement` INT NULL DEFAULT 0 COMMENT '' AFTER `mnuInstrumentType`;
+
+
+UPDATE `future_tech_erp`.`UserRights` SET `mnuResumeManagement`='12' WHERE `UserId`='1';
+
+
+INSERT INTO `future_tech_erp`.`ViewRights` (`SlNo`, `Topic`, `SubTopic`, `CtrlKey`, `frmName`) VALUES ('79', 'Human Resource', 'Resume Management', 'mnuResumeManagement', 'frmResumeManagement');
+
+
+ALTER TABLE `future_tech_erp`.`purchaseindent` 
+CHANGE COLUMN `IndentId` `IndentId` INT(5) NOT NULL AUTO_INCREMENT COMMENT '' ;
+
+ALTER TABLE `future_tech_erp`.`purchaserfq` 
+CHANGE COLUMN `RfqId` `RfqId` INT(11) NOT NULL AUTO_INCREMENT COMMENT '' ;
+
+ALTER TABLE `future_tech_erp`.`purchasequote` 
+CHANGE COLUMN `QuoteId` `QuoteId` INT(11) NOT NULL AUTO_INCREMENT COMMENT '' ;
+
+ALTER TABLE `future_tech_erp`.`purchpo` 
+CHANGE COLUMN `POId` `POId` INT(11) NOT NULL AUTO_INCREMENT COMMENT '' ;
+
+
+ALTER TABLE `future_tech_erp`.`purchase` 
+CHANGE COLUMN `InvId` `InvId` INT(11) NOT NULL AUTO_INCREMENT COMMENT '' ;
+
+ALTER TABLE `future_tech_erp`.`customer` 
+CHANGE COLUMN `CustId` `CustId` INT(11) NULL AUTO_INCREMENT COMMENT '' ;
+
+
+ALTER TABLE `future_tech_erp`.`resumemanagement` 
+ADD COLUMN `Refrence` VARCHAR(45) NULL DEFAULT NULL COMMENT '' AFTER `CompanyId`,
+ADD COLUMN `Position` VARCHAR(45) NULL DEFAULT NULL COMMENT '' AFTER `Refrence`,
+ADD COLUMN `Gender` VARCHAR(45) NULL DEFAULT NULL COMMENT '' AFTER `Position`,
+ADD COLUMN `Marital Status:` VARCHAR(45) NULL DEFAULT NULL COMMENT '' AFTER `Gender`,
+ADD COLUMN `Physically Challenged` VARCHAR(45) NULL DEFAULT NULL COMMENT '' AFTER `Marital Status:`;
+
+ALTER TABLE `future_tech_erp`.`resumemanagement` 
+CHANGE COLUMN `Marital Status` `MaritalStatus` VARCHAR(45) NULL DEFAULT NULL COMMENT '' ,
+CHANGE COLUMN `Physically Challenged` `PhysicallyChallenged` VARCHAR(45) NULL DEFAULT NULL COMMENT '' ;
+
+CREATE TABLE `future_tech_erp`.`interviewquestions` (
+  `IntervieQuestionsId` INT NOT NULL DEFAULT '0' COMMENT '',
+  `Department` VARCHAR(45) NULL DEFAULT NULL COMMENT '',
+  `Questions` VARCHAR(45) NULL DEFAULT NULL COMMENT '',
+  PRIMARY KEY (`IntervieQuestionsId`)  COMMENT '');
+ALTER TABLE `future_tech_erp`.`interviewquestions` 
+ADD COLUMN `CompanyId` VARCHAR(45) NULL DEFAULT '1' COMMENT '' AFTER `Questions`;
+
+INSERT INTO `future_tech_erp`.`ViewRights` (`SlNo`, `Topic`, `SubTopic`, `CtrlKey`, `frmName`) VALUES ('80', 'MASTER- HR', 'Intervie Questions', 'mnuIntervieQuestions', 'frmInterviewQuestions');
+ALTER TABLE `future_tech_erp`.`userrights` 
+ADD COLUMN `mnuInterviewQuestions` INT(11) NULL DEFAULT '0' COMMENT '' AFTER `mnuResumeManagement`;
+UPDATE `future_tech_erp`.`UserRights` SET `mnuInterviewQuestions`='12' WHERE `UserId`='1';
+
+ALTER TABLE `future_tech_erp`.`interviewquestions` 
+CHANGE COLUMN `IntervieQuestionsId` `InterviewQuestionsId` INT(11) NOT NULL DEFAULT '0' COMMENT '' ;
+
+
+

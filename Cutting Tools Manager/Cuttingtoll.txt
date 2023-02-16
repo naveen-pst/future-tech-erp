@@ -1,0 +1,4 @@
+Add EnquiryOrItemMaster in tools_master_list
+Select EnquiryOrItemMaster from Temp_SpecialTools
+Update tools_master_list Set EnquiryItemId =" & ItemId + ",EnquiryOrItemMaster=" + False
+

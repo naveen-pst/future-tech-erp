@@ -1,0 +1,113 @@
+10/11/2022
+Purchase - Indent: fetch department based on user login - Done
+Indet Grid Details- Assign Raw Material message - Done
+shor close check box enable in edit mode only
+Forward to purchase message at save time, enable in save mode
+Move short close to grid form
+Check what is generate RFQ and Generate PO
+What is forwarded to purchase
+
+Sales Enquiry 
+ Hide Enable offline editing - Done
+ Order Existin Comp, New Comp, Existing Assy, New Assy - Done 
+ Add Project in Enquiry main form adding new comp to project, for existing filter comp
+ After selecting comp code everything should fetch automatically
+ Standard part should be filtered according to master
+ For new Comp Drop down should not have any list items
+ Unit of measurement - Unit of Sale - Done
+ Feasibility Study enable in editing mode - 
+ Item Creation message if user responds no form should be retained - done
+ What is RM vendor list
+If users clicks Quit- confirmation message - Done
+
+01/12/20222
+1.  Revision No for All POs
+2.  GRN without PO or any Reference Documents
+3.  RM-MOQ and lead time
+
+245 - for $ and openpo
+234
+
+
+
+
+
+10/01/2023
+Primary Machine Details- List along with Alternative Machines
+Sub Process - Add Time Units
+
+in Process  :
+
+Milling
+3X MILLING / 4X MILLING / 5X MILLING / MULTI X MILLING / 
+
+Turning : 
+TURNING / MILL TURN / TURN MILL / 
+
+GRINDING :
+SURFACE GRINDING
+CYLINDRICAL GRINDING
+JIG GRINDING
+
+
+25/01/2023
+Tool Holder Labels :
+
+Manufacturers Code
+Project Code (not mandatory)
+Holder Nut Dia
+Gauge Length
+Spindle Taper
+Taper Node / Straight Nose (radio)
+If Taper Nose > Taper End Dia
+Make
+
+Extention for Tool Holder :
+Manufacturers Code (STRING)
+Project Code (not mandatory)
+Holder Nut Dia
+Gauge Length
+Holding Dia
+Spindle Taper
+Taper Node / Straight Nose (radio)
+If Taper Nose > Taper End Dia
+Make
+
+Collet for Tool Holder :
+Tool Holder (Drop down where tool holder types needs to be populated)
+Tool Type > Collet Type
+Manufacturers Code
+Project Code (not mandatory)
+Collet Holding Dia
+Make
+
+Nut for Tool Holder :
+Tool Holder (Drop down where tool holder types needs to be populated)
+Manufacturers Code
+Project Code (not mandatory)
+Nut OD
+Make
+
+Spares for Tool Holders :
+Tool Holder (Drop down where tool holder types needs to be populated)
+Manufacturers Code
+Project Code (not mandatory)
+SPARE TYPE (STRING)
+Make
+
+Spanner for Tool Holders :  (category to be created in DB)
+Tool Holder (Drop down where tool holder types needs to be populated)
+Manufacturers Code
+Project Code (not mandatory)
+Make
+
+in table settings_tool_holder_master add 'Generic Tool Holder' at top
+
+
+
+Eg:
+ER8 + (Max Dia - Range) " to " Max Dia
+ER8  
+
+
+

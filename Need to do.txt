@@ -1,0 +1,9 @@
+1. Edit row without saving in Routecard Template
+2. After editing OP OP no getting changed
+3. While editing OP fixtures not displaying
+4. Display general fixture along with associated fixtures
+5. Special process instructions not updating
+6. Fixtures - Associate multiple parts
+7. 
+
+AnyDesk password for Chethan System - erpaccess@123

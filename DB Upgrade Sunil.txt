@@ -1,0 +1,67 @@
+ALTER TABLE `future_tech_erp`.`item` 
+ADD COLUMN `Rm_Desc_For_AdvLisc` INT(5) NULL DEFAULT '0' COMMENT '' AFTER `CurrencyRate`;
+
+
+ALTER TABLE `future_tech_erp`.`userrights` 
+ADD COLUMN `mnuAdvanceLicense` INT(11) NULL DEFAULT '0' COMMENT '' AFTER `mnuServiceGRN`;
+
+
+insert into viewrights (SlNo,Topic,SubTopic,CtrlKey,frmName) values(101,'Advancelicense','Advancelicense','mnuAdvanceLicense','frmAdvanceLicense');
+UPDATE `future_tech_erp`.`userrights` SET `mnuAdvanceLicense`='12' WHERE `UserId`='1';
+
+
+
+ALTER TABLE `future_tech_erp`.`advance_license` 
+ADD COLUMN `JobWorkorManuFact` INT(5) NULL DEFAULT '0' COMMENT '' AFTER `ImportRate`;
+
+
+ALTER TABLE `future_tech_erp`.`advance_license_sub` 
+ADD COLUMN `SlNo` INT(11) NULL DEFAULT '0' COMMENT '' AFTER `SellingPrice`;
+
+
+ALTER TABLE `future_tech_erp`.`advance_license_sub` 
+CHANGE COLUMN `SlNo` `SlNo` INT(11) NULL DEFAULT '0' COMMENT '' AFTER `Id`;
+
+
+ALTER TABLE `future_tech_erp`.`advance_license_sub` 
+ADD COLUMN `RMNestQty` DOUBLE NULL DEFAULT '0' COMMENT '' AFTER `SellingPrice`,
+ADD COLUMN `ExportQty` DOUBLE NULL DEFAULT '0' COMMENT '' AFTER `RMNestQty`,
+ADD COLUMN `NtWtAfterTurningProc` DOUBLE NULL DEFAULT '0' COMMENT '' AFTER `ExportQty`,
+ADD COLUMN `NtWtinkgsAfterMillingProc` DOUBLE NULL DEFAULT '0' COMMENT '' AFTER `NtWtAfterTurningProc`,
+ADD COLUMN `NtWtinkgsAfterDeburringProc` DOUBLE NULL DEFAULT '0' COMMENT '' AFTER `NtWtinkgsAfterMillingProc`,
+ADD COLUMN `NtWtinkgsAfterPolishingProc` DOUBLE NULL DEFAULT '0' COMMENT '' AFTER `NtWtinkgsAfterDeburringProc`,
+ADD COLUMN `NtWtinKgsAfterSurfaceTrmntProc` DOUBLE NULL DEFAULT '0' COMMENT '' AFTER `NtWtinkgsAfterPolishingProc`,
+ADD COLUMN `NtWtinkgsAfterFinalInspProc` DOUBLE NULL DEFAULT '0' COMMENT '' AFTER `NtWtinKgsAfterSurfaceTrmntProc`,
+ADD COLUMN `WastageInkgs` DOUBLE NULL DEFAULT '0' COMMENT '' AFTER `NtWtinkgsAfterFinalInspProc`,
+ADD COLUMN `NtWtinkgsoftheEndProduct` DOUBLE NULL DEFAULT '0' COMMENT '' AFTER `WastageInkgs`,
+ADD COLUMN `TotalGrossRmWtReq` DOUBLE NULL DEFAULT '0' COMMENT '' AFTER `NtWtinkgsoftheEndProduct`,
+ADD COLUMN `TotalNtWtoftheEndProduct` DOUBLE NULL DEFAULT '0' COMMENT '' AFTER `TotalGrossRmWtReq`,
+ADD COLUMN `TotalWastageInkgs` DOUBLE NULL DEFAULT '0' COMMENT '' AFTER `TotalNtWtoftheEndProduct`,
+ADD COLUMN `TotalExportVal` DOUBLE NULL DEFAULT '0' COMMENT '' AFTER `TotalWastageInkgs`;
+
+
+
+ALTER TABLE `future_tech_erp`.`advance_license_sub` 
+CHANGE COLUMN `RMNestQty` `NestingQuantity` DOUBLE NULL DEFAULT '0' COMMENT '' ,
+CHANGE COLUMN `ExportQty` `ComponentQty` DOUBLE NULL DEFAULT '0' COMMENT '' ,
+CHANGE COLUMN `NtWtAfterTurningProc` `NtWtAfterTurningProcess` DOUBLE NULL DEFAULT '0' COMMENT '' ,
+CHANGE COLUMN `NtWtinkgsAfterMillingProc` `NtWtInkgsAfterMillingProcess` DOUBLE NULL DEFAULT '0' COMMENT '' ,
+CHANGE COLUMN `NtWtinkgsAfterDeburringProc` `NtWtInkgsAfterDeburringProcess` DOUBLE NULL DEFAULT '0' COMMENT '' ,
+CHANGE COLUMN `NtWtinkgsAfterPolishingProc` `NtWtInkgsAfterPolishingProcess` DOUBLE NULL DEFAULT '0' COMMENT '' ,
+CHANGE COLUMN `NtWtinKgsAfterSurfaceTrmntProc` `NtWtInkgsAfterSurfaceTmntProcess` DOUBLE NULL DEFAULT '0' COMMENT '' ,
+CHANGE COLUMN `NtWtinkgsAfterFinalInspProc` `NtWtInkgsAfterFinalInspectionProcess` DOUBLE NULL DEFAULT '0' COMMENT '' ,
+CHANGE COLUMN `TotalWastageInkgs` `ToatlWastage` DOUBLE NULL DEFAULT '0' COMMENT '' ;
+
+
+ALTER TABLE `future_tech_erp`.`advance_license_sub` 
+CHANGE COLUMN `ScrapPer` `PerOfScrap` DOUBLE NULL DEFAULT '0' COMMENT '%age of Scrap' ,
+CHANGE COLUMN `RMPrice` `RMPiecePrice` DOUBLE NULL DEFAULT '0' COMMENT '' ,
+CHANGE COLUMN `SellingPrice` `SellingPiecePrice` DOUBLE NULL DEFAULT '0' COMMENT '' ;
+
+
+ALTER TABLE `future_tech_erp`.`advance_license_sub` 
+CHANGE COLUMN `ToatlWastage` `TotalWastage` DOUBLE NULL DEFAULT '0' COMMENT '' ;
+
+
+ALTER TABLE `future_tech_erp`.`advance_license_sub` 
+ADD COLUMN `AdvanceliscDate` DATETIME NULL DEFAULT NULL COMMENT '' AFTER `CompId`;

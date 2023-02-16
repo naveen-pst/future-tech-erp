@@ -1,0 +1,70 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Windows.Forms;
+using System.Data;
+using MySql.Data.MySqlClient;
+using eTrans.Modules;
+using eTrans.ClassImpl;
+using eTrans.ClassDomain;
+namespace eTrans.ClassImpl
+{
+    class ClsInvoiceScGridDeatils
+    {
+
+        public void LoadComboDefaults(ComboBox cmbMaterialSpecification, ComboBox cmbPartNo, ComboBox cmbUOM)
+        {
+
+
+
+            ////General.Load_Combo(cmbPartNo,"select ItemId,ItemCode from Item order by ItemCode");
+            //General.Load_ComboBox_DispNValue("select * from Measurement order by MeasureName", cmbUOM, "MeasureName", "MeasureCode");
+            //General.Load_ComboBox_DispNValue("select * from Item order by ItemName", cmbMaterialSpecification, "ItemName", "ItemId");
+            //General.Load_ComboBox_DispNValue("select * from Item order by ItemCode", cmbPartNo, "ItemCode", "ItemId");
+
+            if (General.Chk_Rec_Exist("Select DcId from dcsubconincoming where DcId=" + Variabl.gDcSubconInComeId + " and SuppId=" + Variabl.gSupplierId + " ") == true)
+            {
+
+                General.Load_Combo(cmbPartNo, "select * from Item WHERE  ItemId in (select ItemId from dcsubconincomingSub where  DcId=" + Variabl.gDcSubconInComeId + ")");
+
+
+                //Boolean Ex = false ;
+                // Ex = false;
+                //if (Variabl.gDcInvId != "") 
+                // {
+                //       Ex = Convert.ToBoolean(General.Retrieve_Name("Select IsOpenPO from Purchpo where POId=" + Variabl.gPOId + ""));
+                // }
+                //if (Ex == true)
+                //{
+
+                //    General.Load_Combo(cmbPartNo, "select * from Item WHERE  ItemId in (select ItemId from PurchPOsub where  POId= " + Variabl.gPOId + " ) Order by ItemCode");
+
+                //}
+                //else
+                //{
+                //    //If cmdSave.Enabled = True Then
+                //    General.Load_Combo(cmbPartName, "select * from Item WHERE  ItemId in (select ItemId from purchPOsub where  POId= " + Variabl.gPOId + " and QtyToReci>0) Order by ItemCode");
+                //    //Else
+                //    //    Call clsobj.load_list(lstItem, "select * from Item WHERE  ItemId in (select ItemId from purchPOsub where  Poid=(select poid from purchPO where pono='" & Replace(CmbPoNo.Text, "'", "''") & "'))   and Hide=0 Order by ItemCode")
+                //    //End If
+                //}
+            }
+
+            else
+            {
+
+                if (General.Chk_Rec_Exist("select  NameId from ItemSub where NameId = " + Variabl.gSupplierId + "") == true)
+                {
+                    General.Load_Combo(cmbPartNo, "select * from Item where itemid in (select ItemId from Itemsub where NameId= " + Variabl.gSupplierId + ") and  classId=3");
+                }
+                else
+                {
+                    General.Load_Combo(cmbPartNo, "select * from Item  where Hide=0 order by ItemCode");
+                }
+
+
+            }
+
+        }
+    }
+}
