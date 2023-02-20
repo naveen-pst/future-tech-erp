@@ -1,0 +1,12 @@
+F:\Projects\future-tech-erp\Cutting Tools Manager\Cutting Tools Manager\bin\Release\Cutting Tools Manager.exe.config
+F:\Projects\future-tech-erp\Cutting Tools Manager\Cutting Tools Manager\obj\Release\CNC Shop Tools Manager.vbprojResolveAssemblyReference.cache
+F:\Projects\future-tech-erp\Cutting Tools Manager\Cutting Tools Manager\obj\Release\Cutting_Tools_Manager.ComboBoxEx.resources
+F:\Projects\future-tech-erp\Cutting Tools Manager\Cutting Tools Manager\obj\Release\Cutting_Tools_Manager.Form1.resources
+F:\Projects\future-tech-erp\Cutting Tools Manager\Cutting Tools Manager\obj\Release\Cutting_Tools_Manager.Login.resources
+F:\Projects\future-tech-erp\Cutting Tools Manager\Cutting Tools Manager\obj\Release\Cutting_Tools_Manager.MainForm.resources
+F:\Projects\future-tech-erp\Cutting Tools Manager\Cutting Tools Manager\obj\Release\Cutting_Tools_Manager.New_Tool_Form.resources
+F:\Projects\future-tech-erp\Cutting Tools Manager\Cutting Tools Manager\obj\Release\Cutting_Tools_Manager.Resources.resources
+F:\Projects\future-tech-erp\Cutting Tools Manager\Cutting Tools Manager\obj\Release\Cutting_Tools_Manager.Tools_Issue.resources
+F:\Projects\future-tech-erp\Cutting Tools Manager\Cutting Tools Manager\obj\Release\Cutting_Tools_Manager.Tools_Return.resources
+F:\Projects\future-tech-erp\Cutting Tools Manager\Cutting Tools Manager\obj\Release\CNC Shop Tools Manager.vbproj.GenerateResource.Cache
+F:\Projects\future-tech-erp\Cutting Tools Manager\Cutting Tools Manager\obj\Release\Cutting Tools Manager.exe.licenses

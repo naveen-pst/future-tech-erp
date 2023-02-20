@@ -55,10 +55,10 @@ Tool Holder Labels :
 
 Manufacturers Code
 Project Code (not mandatory)
-Holder Nut Dia
+Nose Dia
 Gauge Length
-Spindle Taper
-Taper Node / Straight Nose (radio)
+Spindle Taper (dropdown from settings_tool_holder_taper_type)
+Taper Nose / Straight Nose (radio)
 If Taper Nose > Taper End Dia
 Make
 
@@ -68,9 +68,6 @@ Project Code (not mandatory)
 Holder Nut Dia
 Gauge Length
 Holding Dia
-Spindle Taper
-Taper Node / Straight Nose (radio)
-If Taper Nose > Taper End Dia
 Make
 
 Collet for Tool Holder :
@@ -107,7 +104,10 @@ in table settings_tool_holder_master add 'Generic Tool Holder' at top
 
 Eg:
 ER8 + (Max Dia - Range) " to " Max Dia
-ER8  
+ER8 
 
+ER8 - Max Dia  ((Max Dia - Range) " to " Max Dia) 
+ER8 - Max Dia(6)  ((6 - 0.5) " - " 6) 
+ER8-6 (5.5 - 6)
 
 

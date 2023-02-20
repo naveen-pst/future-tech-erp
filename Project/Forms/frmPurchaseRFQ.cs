@@ -1224,7 +1224,7 @@ namespace eTrans.Forms
                         ToolDescription = FirstWord + Tbl.Rows[0]["Cutting_Dia"].ToString() + " mm/Corner Radii R " + Tbl.Rows[0]["CorRad"].ToString() +
                             "/Shank ø " + Tbl.Rows[0]["Shank_Dia"].ToString() + " h6/FluteLength " + Tbl.Rows[0]["Flute_Len"].ToString() + " mm/" + Tbl.Rows[0]["NoOf_Flutes"].ToString() +
                             " Flutes/Helix " + Tbl.Rows[0]["Helix_Angle_ThreadSpec"].ToString() + " Degrees/OAL " + Tbl.Rows[0]["Total_Length"].ToString() +
-                            " mm/ " + Tbl.Rows[0]["Coating"].ToString() + " / " + Tbl.Rows[0]["Make"].ToString(); 
+                            " mm/ " + Tbl.Rows[0]["Coating"].ToString() + " / " + Tbl.Rows[0]["Make"].ToString();
                     }
                     else if ((Tbl.Rows[0]["AID"].ToString().Substring(0, 2) == "MT") |
                              (Tbl.Rows[0]["AID"].ToString().Substring(0, 2) == "HT"))
@@ -1232,7 +1232,7 @@ namespace eTrans.Forms
                         FirstWord = "";
                         ToolDescription = FirstWord + Tbl.Rows[0]["Mfg_Code"].ToString() + " /Thread Type " + Tbl.Rows[0]["CorRad"].ToString() +
                             " /FluteLength " + Tbl.Rows[0]["Flute_Len"].ToString() + " /" + Tbl.Rows[0]["NoOf_Flutes"].ToString() +
-                            " Flutes " + "/ Shank ø " + Tbl.Rows[0]["Shank_Dia"].ToString()  + "/ OAL " + Tbl.Rows[0]["Total_Length"].ToString() +
+                            " Flutes " + "/ Shank ø " + Tbl.Rows[0]["Shank_Dia"].ToString() + "/ OAL " + Tbl.Rows[0]["Total_Length"].ToString() +
                             "/ Thread Tolerance " + Tbl.Rows[0]["Tool_Spec_Tolerance"].ToString() + "/ Make " + Tbl.Rows[0]["Make"].ToString() +
                             "/ Coating " + Tbl.Rows[0]["Coating"].ToString();
                     }
@@ -1243,7 +1243,7 @@ namespace eTrans.Forms
                         ToolDescription = FirstWord + Tbl.Rows[0]["Cutting_Dia"].ToString() + " mm/Corner Radii R " + Tbl.Rows[0]["CorRad"].ToString() +
                             "/Shank ø " + Tbl.Rows[0]["Shank_Dia"].ToString() + " h6/FluteLength " + Tbl.Rows[0]["Flute_Len"].ToString() + " mm/" + Tbl.Rows[0]["NoOf_Flutes"].ToString() +
                             " Flutes/Helix " + Tbl.Rows[0]["Helix_Angle_ThreadSpec"].ToString() + " Degrees/OAL " + Tbl.Rows[0]["Total_Length"].ToString() +
-                            " mm/ " + Tbl.Rows[0]["Coating"].ToString() + " / " + Tbl.Rows[0]["Make"].ToString(); 
+                            " mm/ " + Tbl.Rows[0]["Coating"].ToString() + " / " + Tbl.Rows[0]["Make"].ToString();
                     }
                     else if ((Tbl.Rows[0]["AID"].ToString().Substring(0, 2) == "TM"))
                     {
@@ -1254,14 +1254,14 @@ namespace eTrans.Forms
                             "/ Thread Spec " + Tbl.Rows[0]["Helix_Angle_ThreadSpec"].ToString() + "/ Make " + Tbl.Rows[0]["Make"].ToString() +
                             "/ Coating " + Tbl.Rows[0]["Coating"].ToString();
                     }
-                    
+
                     else if ((Tbl.Rows[0]["AID"].ToString().Substring(0, 2) == "FR"))
                     {
                         FirstWord = "Form Tool:Cutting ø ";
                         ToolDescription = FirstWord + Tbl.Rows[0]["Cutting_Dia"].ToString() + " mm/Corner Radii R " + Tbl.Rows[0]["CorRad"].ToString() +
                             "/Shank ø " + Tbl.Rows[0]["Shank_Dia"].ToString() + " h6/FluteLength " + Tbl.Rows[0]["Flute_Len"].ToString() + " mm/" + Tbl.Rows[0]["NoOf_Flutes"].ToString() +
                             " Flutes/Helix " + Tbl.Rows[0]["Helix_Angle_ThreadSpec"].ToString() + " Degrees/OAL " + Tbl.Rows[0]["Total_Length"].ToString() +
-                            " mm/ " + Tbl.Rows[0]["Coating"].ToString() + " / " + Tbl.Rows[0]["Make"].ToString(); 
+                            " mm/ " + Tbl.Rows[0]["Coating"].ToString() + " / " + Tbl.Rows[0]["Make"].ToString();
                     }
 
                     else if ((Tbl.Rows[0]["AID"].ToString().Substring(0, 2) == "CT"))
@@ -1270,7 +1270,7 @@ namespace eTrans.Forms
                         ToolDescription = "Cutting ø " + Tbl.Rows[0]["Cutting_Dia"].ToString() + "/ Chamfer Angle " + Tbl.Rows[0]["Helix_Angle_ThreadSpec"].ToString() +
                             "/ " + Tbl.Rows[0]["NoOf_Flutes"].ToString() + " Flutes" + "/ Shank ø " + Tbl.Rows[0]["Shank_Dia"].ToString() +
                             "/ OAL " + Tbl.Rows[0]["Total_Length"].ToString() + "/ Helix Angle " + Tbl.Rows[0]["Helix_Angle_ThreadSpec"].ToString() +
-                            "/ Make " + Tbl.Rows[0]["Make"].ToString() + "/ Coating " + Tbl.Rows[0]["Coating"].ToString(); 
+                            "/ Make " + Tbl.Rows[0]["Make"].ToString() + "/ Coating " + Tbl.Rows[0]["Coating"].ToString();
                     }
                     else if ((Tbl.Rows[0]["AID"].ToString().Substring(0, 2) == "DR"))
                     {
@@ -1278,7 +1278,7 @@ namespace eTrans.Forms
                         ToolDescription = "Cutting ø " + Tbl.Rows[0]["Cutting_Dia"].ToString() + "/ Lip Angle " + Tbl.Rows[0]["CorRad"].ToString() +
                             "/Shank ø " + Tbl.Rows[0]["Shank_Dia"].ToString() + " h6/FluteLength " + Tbl.Rows[0]["Flute_Len"].ToString() + " mm/" + Tbl.Rows[0]["NoOf_Flutes"].ToString() +
                             " Flutes/Helix " + Tbl.Rows[0]["Helix_Angle_ThreadSpec"].ToString() + " Degrees/OAL " + Tbl.Rows[0]["Total_Length"].ToString() +
-                            " mm/ " + Tbl.Rows[0]["Coating"].ToString() + " / " + Tbl.Rows[0]["Make"].ToString(); 
+                            " mm/ " + Tbl.Rows[0]["Coating"].ToString() + " / " + Tbl.Rows[0]["Make"].ToString();
                     }
                 }
                 else if (Tbl.Rows[0]["Category_Code"].ToString() == "I")
@@ -1287,9 +1287,9 @@ namespace eTrans.Forms
                     {
                         FirstWord = "Cutting ø ";
                         ToolDescription = FirstWord + Tbl.Rows[0]["Cutting_Dia"].ToString() + "/ Corndr Radii R " + Tbl.Rows[0]["CorRad"].ToString() +
-                            "/Shank ø " + Tbl.Rows[0]["Shank_Dia"].ToString()  + "/ No. of insert " + Tbl.Rows[0]["NoOf_Flutes"].ToString() +
-                            "/ OAL " + Tbl.Rows[0]["Total_Length"].ToString() + " /Make " + Tbl.Rows[0]["Make"].ToString(); 
-                             
+                            "/Shank ø " + Tbl.Rows[0]["Shank_Dia"].ToString() + "/ No. of insert " + Tbl.Rows[0]["NoOf_Flutes"].ToString() +
+                            "/ OAL " + Tbl.Rows[0]["Total_Length"].ToString() + " /Make " + Tbl.Rows[0]["Make"].ToString();
+
                     }
 
                     else if ((Tbl.Rows[0]["AID"].ToString().Substring(0, 2) == "IS"))
@@ -1297,27 +1297,55 @@ namespace eTrans.Forms
                         FirstWord = "Cutting ø ";
                         ToolDescription = FirstWord + Tbl.Rows[0]["Cutting_Dia"].ToString() + "/ Corndr Radii R " + Tbl.Rows[0]["CorRad"].ToString() +
                             "/ No. of insert " + Tbl.Rows[0]["NoOf_Flutes"].ToString() + "/ Locating bore ø " + Tbl.Rows[0]["Shank_Dia"].ToString() +
-                            "/ Cutter Length " + Tbl.Rows[0]["Total_Length"].ToString() + " /Make " + Tbl.Rows[0]["Make"].ToString(); 
+                            "/ Cutter Length " + Tbl.Rows[0]["Total_Length"].ToString() + " /Make " + Tbl.Rows[0]["Make"].ToString();
                     }
 
                     else if ((Tbl.Rows[0]["AID"].ToString().Substring(0, 2) == "SS"))
                     {
                         FirstWord = "Insert Type Shell Mill:MF Code ";
-                        ToolDescription = Tbl.Rows[0]["Mfg_Code"].ToString() +  " /Make " + Tbl.Rows[0]["Make"].ToString();
-                    }
-
-                    else if ((Tbl.Rows[0]["AID"].ToString().Substring(0, 2) == "II"))
-                    {
-                        FirstWord = "Insert Thickness  ";
-                        ToolDescription = FirstWord + Tbl.Rows[0]["Cutting_Dia"].ToString() + "/ Corndr Radii R " + Tbl.Rows[0]["CorRad"].ToString() +
-                            " /Cutting Length " + Tbl.Rows[0]["Flute_Len"].ToString() +
-                            "/ No. of indexing " + Tbl.Rows[0]["NoOf_Flutes"].ToString() +  "/ Make " + Tbl.Rows[0]["Make"].ToString() +
-                            "/ Coating " + Tbl.Rows[0]["Coating"].ToString();
+                        ToolDescription = Tbl.Rows[0]["Mfg_Code"].ToString() + " /Make " + Tbl.Rows[0]["Make"].ToString();
                     }
                 }
 
-                
-            }
+                else if ((Tbl.Rows[0]["AID"].ToString().Substring(0, 2) == "II"))
+                {
+                    FirstWord = "Insert Thickness  ";
+                    ToolDescription = FirstWord + Tbl.Rows[0]["Cutting_Dia"].ToString() + "/ Corndr Radii R " + Tbl.Rows[0]["CorRad"].ToString() +
+                        " /Cutting Length " + Tbl.Rows[0]["Flute_Len"].ToString() +
+                        "/ No. of indexing " + Tbl.Rows[0]["NoOf_Flutes"].ToString() + "/ Make " + Tbl.Rows[0]["Make"].ToString() +
+                        "/ Coating " + Tbl.Rows[0]["Coating"].ToString();
+                }
+                else if (Tbl.Rows[0]["Category_Code"].ToString() == "HL")
+                {
+                    FirstWord = "Tool Holder :";
+                    ToolDescription = FirstWord + Tbl.Rows[0]["Mfg_Code"].ToString();
+                }
+                else if (Tbl.Rows[0]["Category_Code"].ToString() == "HE")
+                {
+                    FirstWord = "Extension for Tool Holder :";
+                    ToolDescription = FirstWord + Tbl.Rows[0]["Mfg_Code"].ToString();
+                }
+                else if (Tbl.Rows[0]["Category_Code"].ToString() == "HC")
+                {
+                    FirstWord = "Collet for Tool Holder :";
+                    ToolDescription = FirstWord + Tbl.Rows[0]["Mfg_Code"].ToString();
+                }
+                else if (Tbl.Rows[0]["Category_Code"].ToString() == "HN")
+                {
+                    FirstWord = "Nut for Tool Holder :";
+                    ToolDescription = FirstWord + Tbl.Rows[0]["Mfg_Code"].ToString();
+                }
+                else if (Tbl.Rows[0]["Category_Code"].ToString() == "HS")
+                {
+                    FirstWord = "Spares for Tool Holder :";
+                    ToolDescription = FirstWord + Tbl.Rows[0]["Mfg_Code"].ToString();
+                }
+                else if (Tbl.Rows[0]["Category_Code"].ToString() == "HP")
+                {
+                    FirstWord = "Spanner for Tool Holder :";
+                    ToolDescription = FirstWord + Tbl.Rows[0]["Mfg_Code"].ToString();
+                }
+                }
 
 
 
