@@ -599,6 +599,7 @@ namespace eTrans.Modules
         public static int gProjectIdforRoutCardPlanning = 0;
         public static int gProjectQPA = 0;
         public static  int gAsm_PrifixorSlNo ;
+        public static string gEDCMachineId;
 
 
         //End of Variables for frmRouteCardPlanning and frmEDC forms

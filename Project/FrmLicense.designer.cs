@@ -56,16 +56,16 @@
             this.label1.Location = new System.Drawing.Point(13, 457);
             this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(178, 14);
+            this.label1.Size = new System.Drawing.Size(154, 18);
             this.label1.TabIndex = 1;
-            this.label1.Text = " Product: SMART Software";
+            this.label1.Text = " Product: Software";
             // 
             // rdDecline
             // 
             this.rdDecline.AutoSize = true;
             this.rdDecline.Location = new System.Drawing.Point(116, 474);
             this.rdDecline.Name = "rdDecline";
-            this.rdDecline.Size = new System.Drawing.Size(75, 18);
+            this.rdDecline.Size = new System.Drawing.Size(87, 22);
             this.rdDecline.TabIndex = 101;
             this.rdDecline.TabStop = true;
             this.rdDecline.Text = "Decline";
@@ -76,7 +76,7 @@
             this.rdAccept.AutoSize = true;
             this.rdAccept.Location = new System.Drawing.Point(21, 474);
             this.rdAccept.Name = "rdAccept";
-            this.rdAccept.Size = new System.Drawing.Size(69, 18);
+            this.rdAccept.Size = new System.Drawing.Size(83, 22);
             this.rdAccept.TabIndex = 100;
             this.rdAccept.TabStop = true;
             this.rdAccept.Text = "Accept";
@@ -87,7 +87,7 @@
             this.lblCompany.AutoSize = true;
             this.lblCompany.Location = new System.Drawing.Point(295, 480);
             this.lblCompany.Name = "lblCompany";
-            this.lblCompany.Size = new System.Drawing.Size(110, 14);
+            this.lblCompany.Size = new System.Drawing.Size(134, 18);
             this.lblCompany.TabIndex = 102;
             this.lblCompany.Text = "Company Name:";
             // 
@@ -95,7 +95,7 @@
             // 
             this.txtCompany.Location = new System.Drawing.Point(404, 476);
             this.txtCompany.Name = "txtCompany";
-            this.txtCompany.Size = new System.Drawing.Size(275, 22);
+            this.txtCompany.Size = new System.Drawing.Size(275, 25);
             this.txtCompany.TabIndex = 103;
             this.txtCompany.Text = "Prayukti Software Technologies";
             // 
@@ -104,7 +104,7 @@
             this.label3.AutoSize = true;
             this.label3.Location = new System.Drawing.Point(18, 515);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(99, 14);
+            this.label3.Size = new System.Drawing.Size(118, 18);
             this.label3.TabIndex = 104;
             this.label3.Text = "No of License:";
             // 
@@ -113,7 +113,7 @@
             this.lblLicense.AutoSize = true;
             this.lblLicense.Location = new System.Drawing.Point(118, 516);
             this.lblLicense.Name = "lblLicense";
-            this.lblLicense.Size = new System.Drawing.Size(11, 14);
+            this.lblLicense.Size = new System.Drawing.Size(13, 18);
             this.lblLicense.TabIndex = 105;
             this.lblLicense.Text = ".";
             // 
@@ -122,13 +122,13 @@
             this.lblVersion.AutoSize = true;
             this.lblVersion.Location = new System.Drawing.Point(187, 458);
             this.lblVersion.Name = "lblVersion";
-            this.lblVersion.Size = new System.Drawing.Size(86, 14);
+            this.lblVersion.Size = new System.Drawing.Size(102, 18);
             this.lblVersion.TabIndex = 106;
             this.lblVersion.Text = "Version: 1.0";
             // 
             // FrmLicense
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 14F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 18F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.Gainsboro;
             this.ClientSize = new System.Drawing.Size(691, 536);
@@ -149,8 +149,8 @@
             this.StartPosition = System.Windows.Forms.FormStartPosition.CenterScreen;
             this.Text = "License";
             this.TopMost = true;
-            this.Load += new System.EventHandler(this.FrmLicense_Load);
             this.FormClosing += new System.Windows.Forms.FormClosingEventHandler(this.FrmLicense_FormClosing);
+            this.Load += new System.EventHandler(this.FrmLicense_Load);
             this.ResumeLayout(false);
             this.PerformLayout();
 

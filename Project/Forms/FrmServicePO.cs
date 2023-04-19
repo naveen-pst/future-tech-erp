@@ -3434,6 +3434,18 @@ namespace eTrans.Forms
                 txtDeliveryTerms.ReadOnly = true;
             }
         }
+
+        private void chkDeliveryTerms_CheckedChanged(object sender, EventArgs e)
+        {
+            if (chkDeliveryTerms.Checked == true)
+            {
+                txtDeliveryTerms.ReadOnly = false;
+            }
+            else
+            {
+                txtDeliveryTerms.ReadOnly = true;
+            }
+        }
     }
 }
 

@@ -769,9 +769,12 @@ namespace eTrans.Forms
                     if (Variabl.gGridAddOrUpdate == true)
                     {
                         Adding_RouteCardTemp_OPs();
-                        dGridForResource.Rows[0].Cells["ResourceAllocation"].Selected = true;
-                        RouteCardTemp_OPs_Resourcecalculations();
-                        McStartdate();
+                        if (dGridForResource.Rows.Count > 0)
+                        {
+                            dGridForResource.Rows[0].Cells["ResourceAllocation"].Selected = true;
+                            RouteCardTemp_OPs_Resourcecalculations();
+                            McStartdate();
+                        }
                     }
                     
                    
@@ -1722,22 +1725,24 @@ namespace eTrans.Forms
                                     }
                                     else
                                     {
-
-                                        string Value = (Convert.ToDouble(dGridForResource.Rows[i].Cells["TotEstTime"].Value) / a).ToString();
-                                        if (Value.Contains(".") == true)
+                                        if (General.Val(dGridForResource.Rows[i].Cells["TotEstTime"].Value.ToString()) > 0 & a>0)
                                         {
-                                            Splitvalue = Value.Split('.');
-                                            deciValue = Convert.ToDouble(Value) - Convert.ToDouble(Splitvalue[0]);
-                                            Value = Splitvalue[0];
-                                            dGridForResource.Rows[i].Cells["BookedTill"].Value = Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value).AddDays(Convert.ToDouble(Value));
-                                            dGridForResource.Rows[i].Cells["BookedTill"].Value = Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value).AddHours(deciValue * a);
-                                            dGridForResource.Rows[i].Cells["NoEmpBooked"].Value = (Convert.ToDouble(Value) * Convert.ToDouble(dGridForResource.Rows[i].Cells["ResourceAllocation"].Value)) + Convert.ToDouble(dGridForResource.Rows[i].Cells["ResourceAllocation"].Value);
+                                            string Value = (Convert.ToDouble(dGridForResource.Rows[i].Cells["TotEstTime"].Value) / a).ToString();
+                                            if (Value.Contains(".") == true)
+                                            {
+                                                Splitvalue = Value.Split('.');
+                                                deciValue = Convert.ToDouble(Value) - Convert.ToDouble(Splitvalue[0]);
+                                                Value = Splitvalue[0];
+                                                dGridForResource.Rows[i].Cells["BookedTill"].Value = Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value).AddDays(Convert.ToDouble(Value));
+                                                dGridForResource.Rows[i].Cells["BookedTill"].Value = Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value).AddHours(deciValue * a);
+                                                dGridForResource.Rows[i].Cells["NoEmpBooked"].Value = (Convert.ToDouble(Value) * Convert.ToDouble(dGridForResource.Rows[i].Cells["ResourceAllocation"].Value)) + Convert.ToDouble(dGridForResource.Rows[i].Cells["ResourceAllocation"].Value);
 
-                                        }
-                                        else
-                                        {
-                                            dGridForResource.Rows[i].Cells["BookedTill"].Value = Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value).AddDays(Convert.ToDouble(Value));
-                                            dGridForResource.Rows[i].Cells["NoEmpBooked"].Value = (Convert.ToDouble(Value) * Convert.ToDouble(dGridForResource.Rows[i].Cells["ResourceAllocation"].Value));
+                                            }
+                                            else
+                                            {
+                                                dGridForResource.Rows[i].Cells["BookedTill"].Value = Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value).AddDays(Convert.ToDouble(Value));
+                                                dGridForResource.Rows[i].Cells["NoEmpBooked"].Value = (Convert.ToDouble(Value) * Convert.ToDouble(dGridForResource.Rows[i].Cells["ResourceAllocation"].Value));
+                                            }
                                         }
 
                                     }
@@ -1776,10 +1781,15 @@ namespace eTrans.Forms
                         dGridForResource.Rows[i].Cells["NoEmpBooked"].Value = 0;
 
                     }
-                    dGridForResource.Rows[i].Cells["BookedTill"].Value = Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value).AddDays(NoOfSundays(Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value), Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value)));
-                    if (Convert.ToDouble(dGridForResource.Rows[i].Cells["TotEstTime"].Value) >= a)
+
+                    if (dGridForResource.Rows[i].Cells["BookedTill"].Value != null & dGridForResource.Rows[i].Cells["BookedFrom"].Value != null & dGridForResource.Rows[i].Cells["BookedTill"].Value.ToString() != "" & dGridForResource.Rows[i].Cells["BookedFrom"].Value.ToString() != "")
                     {
-                        dGridForResource.Rows[i].Cells["OperationDays"].Value = (Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value) - Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value)).Days;
+                        dGridForResource.Rows[i].Cells["BookedTill"].Value = Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value).AddDays(NoOfSundays(Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value), Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value)));
+
+                        if (Convert.ToDouble(dGridForResource.Rows[i].Cells["TotEstTime"].Value) >= a)
+                        {
+                            dGridForResource.Rows[i].Cells["OperationDays"].Value = (Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value) - Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value)).Days;
+                        }
                     }
 
                     //dGridForResource.Rows[i].Cells["OperationDays"].Value = (Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value) - Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value)).Days;
@@ -1793,17 +1803,25 @@ namespace eTrans.Forms
         private void Adding_RouteCardTemp_OPs()
         {
             DataTable OPTable = General.Get_DBRec_Details("select RefDepartment,OP_Num,RefMachineId,Operation from rc_op_ref where RefRCSummaryId = " + Variabl.gRoutecardTempid + "");
+            if(OPTable.Rows.Count==0)
+            {
+                MessageBox.Show(Form.ActiveForm, "Route Card Template does not exists for this part. Please create and try again!", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                return;
+            }
             Variabl.PartsQty = General.Val(txtPartsQty.Text);
             DataTable GridOPtable = General.Grid_to_Table(dGridForResource);
             for(int i = 0; i < OPTable.Rows.Count; i++)
             {
+                
                 DataRow dRow = GridOPtable.NewRow();
                 dRow["OP_Num"] = "OP-" + OPTable.Rows[i]["OP_Num"];
                 dRow["Department"] = General.Retrieve_Name("Select Department from rcdepartment where Id = "+ OPTable.Rows[i]["RefDepartment"] +" ") ;
                 dRow["Operation"] = OPTable.Rows[i]["Operation"];
                 dRow["DepartmentId"] = OPTable.Rows[i]["RefDepartment"];
-                dRow["MachineId"] = OPTable.Rows[i]["RefMachineId"];
-                dRow["MachineName"] = General.Retrieve_Name("Select MachineSerialNumber from Machine where MachId = "+ OPTable.Rows[i]["RefMachineId"]+"");
+                string NC_Summary_MachineId = General.Retrieve_Name("Select Mc_Num from NC_Summary_Header Where OP_Num_Start=" + OPTable.Rows[i]["OP_Num"]);
+                string MachineName = NC_Summary_MachineId.Replace("V", "").Replace("_", "-");
+                dRow["MachineId"] = General.Retrieve_Id("Select MachId from Machine Where MachineSerialNumber='" + MachineName + "'");   //OPTable.Rows[i]["RefMachineId"];
+                dRow["MachineName"] = MachineName; // General.Retrieve_Name("Select MachineSerialNumber from Machine where MachId = "+ OPTable.Rows[i]["RefMachineId"]+"");
 
                 double Tot_DP_Time_in_Mins;
                 double Tot_Time_in_Hrs;
@@ -2414,13 +2432,11 @@ namespace eTrans.Forms
             //Min = (Convert.ToDateTime(dGridForResource.CurrentRow.Cells["BookedTill"].Value).Subtract(chfrmResourceAllocation.maxMachineTime));
             dGridForResource.CurrentRow.Cells["MachineId"].Value = chfrmResourceAllocation.Machineid;
             dGridForResource.CurrentRow.Cells["MachineName"].Value = chfrmResourceAllocation.MachineName;
-             Min = Convert.ToDateTime(dGridForResource.CurrentRow.Cells["BookedTill"].Value).Subtract(Convert.ToDateTime(dGridForResource.CurrentRow.Cells["BookedFrom"].Value));
+            Min = Convert.ToDateTime(dGridForResource.CurrentRow.Cells["BookedTill"].Value).Subtract(Convert.ToDateTime(dGridForResource.CurrentRow.Cells["BookedFrom"].Value));
             dGridForResource.CurrentRow.Cells["OperationDays"].Value = Min.TotalDays;
 
-             for (int i = dGridForResource.CurrentRow.Index + 1; i< dGridForResource.RowCount; i++)
+            for (int i = dGridForResource.CurrentRow.Index + 1; i< dGridForResource.RowCount; i++)
             {
-
-
                 int Sunday = NoOfSundays(Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value), Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value));
                 Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value).AddDays(Sunday == 0?0:(-Sunday));
 
@@ -2823,6 +2839,14 @@ namespace eTrans.Forms
             if (dGridForResource.CurrentCell != dGridForResource.CurrentRow.Cells["BookedFrom"])
             {
                 dtp3.Visible = false ;
+            }
+
+            if (dGridForResource.CurrentCell == dGridForResource.CurrentRow.Cells["SelectMachine"])
+            {
+                Variabl.gEDCMachineId = dGridForResource.CurrentRow.Cells["MachineId"].Value.ToString();
+
+                frmMachineDetailsForEDC chFrmMachineDetialsForEDC = new frmMachineDetailsForEDC();
+                chFrmMachineDetialsForEDC.ShowDialog();
             }
 
         }

@@ -667,7 +667,7 @@ namespace eTrans.Forms
                                 int RFQType = General.Retrieve_Id("Select RFQType from PurchaseRFQ Where RfqId = " + cmbVendorRFQNo.SelectedValue);
 
 
-                                if (RFQType == 1 | RFQType == 0 | RFQType == 4 | RFQType == 5)
+                                if (RFQType == 1 | RFQType == 0 | RFQType == 4 | RFQType == 5 | RFQType == 6)
                                 {
                                     RMTableName = "Item";
                                 }
@@ -686,6 +686,7 @@ namespace eTrans.Forms
                             if (dGridDetails.Rows[i].Cells["ForPartId"].Value.ToString() == "0")
                             {
                                 dGridDetails.Rows[i].Cells["ForPartNo"].Value = General.Retrieve_Name("Select ItemCode from Item Where ItemId = (Select RawMaterialId from EnquiryItem Where ItemId =  " + dGridDetails.Rows[i].Cells["ItemId"].Value + ")");
+                                dGridDetails.Rows[i].Cells["FTCode"].Value = "FT-I-" + General.Retrieve_Id("Select FTCode from Item Where ItemId = " + tItemId).ToString("000000");
                                 //dGridDetails.Rows[i].Cells["RefEnquiryItemId"].Value = General.Retrieve_Name("Select ItemId from EnquiryItem Where ItemId = " + dGridDetails.Rows[i].Cells["RefEnquiryItemId"].Value);
                             }
                             else
@@ -1484,7 +1485,8 @@ namespace eTrans.Forms
 
                     if (dGridDetails.Rows[i].Cells["ForPartId"].Value.ToString() == "0" & (General.Retrieve_Id("Select RFQType from PurchaseRFQ Where RFQId=" + cmbVendorRFQNo.SelectedValue) != 1) 
                         & (General.Retrieve_Id("Select RFQType from PurchaseRFQ Where RFQId=" + cmbVendorRFQNo.SelectedValue) != 4) 
-                        & (General.Retrieve_Id("Select RFQType from PurchaseRFQ Where RFQId=" + cmbVendorRFQNo.SelectedValue) != 5))
+                        & (General.Retrieve_Id("Select RFQType from PurchaseRFQ Where RFQId=" + cmbVendorRFQNo.SelectedValue) != 5)
+                        & (General.Retrieve_Id("Select RFQType from PurchaseRFQ Where RFQId=" + cmbVendorRFQNo.SelectedValue) != 6))
                     {
                         dGridDetails.Rows[i].Cells["ForPartNo"].Value = General.Retrieve_Name("Select ItemCode from EnquiryItem Where ItemId = " + dGridDetails.Rows[i].Cells["RefEnquiryItemId"].Value);
                         dGridDetails.Rows[i].Cells["ItemCode"].Value = General.Retrieve_Name("Select ItemCode from EnquiryItem Where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value);

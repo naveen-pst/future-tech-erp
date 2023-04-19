@@ -2018,3 +2018,4 @@ F:\Projects\future-tech-erp\Project\obj\Debug\eTrans.csproj.GenerateResource.Cac
 F:\Projects\future-tech-erp\Project\bin\Debug\eTrans.exe
 F:\Projects\future-tech-erp\Project\bin\Debug\eTrans.pdb
 F:\Projects\future-tech-erp\Project\bin\Debug\Microsoft.QualityTools.Testing.Fakes.dll
+F:\Projects\future-tech-erp\Project\obj\Debug\eTrans.Forms.frmMachineDetailsForEDC.resources

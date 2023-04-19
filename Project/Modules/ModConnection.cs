@@ -21,9 +21,9 @@ namespace eTrans.Modules
                 //DBStartoCon = new MySqlConnection(DBStartConnectionString);
                 //DBStartoCon.Open();
 
-                string connectionString = "server=localhost;database=future_tech_db_start;UID=root;password=sms;integrated security=true"; //Prayukti Jagannath laptop
+                //string connectionString = "server=localhost;database=future_tech_db_start;UID=root;password=sms;integrated security=true"; //Prayukti Jagannath laptop
                 //string connectionString = "server=192.168.1.85;database=future_tech_db_start;UID=root;password=root;integrated security=true";  //Future Tech ERP System
-                //string connectionString = "server=localhost;database=future_tech_db_start;UID=root;password=root;integrated security=true";
+                string connectionString = "server=localhost;database=future_tech_db_start;UID=root;password=root;integrated security=true";
 
                 ModConnection.DBStartoCon = new MySqlConnection(connectionString);
                 ModConnection.DBStartoCon.Open();
@@ -47,8 +47,8 @@ namespace eTrans.Modules
             //GeneraloCon.Open();
 
             //string connectionString = "server=localhost;database=future_tech_erp;UID=root;password=sms;integrated security=true;Convert Zero Datetime=True;ConnectionReset=True"; //Prayukti Jagannath Laptop
-            string connectionString = "server=192.168.1.85;database=future_tech_erp;UID=root;password=root;integrated security=true;Convert Zero Datetime=True"; //Future Tech Harish System
-            //string connectionString = "server=localhost;database=future_tech_erp;UID=root;password=root;integrated security=true;Convert Zero Datetime=True";
+            //string connectionString = "server=192.168.1.85;database=future_tech_erp;UID=root;password=root;integrated security=true;Convert Zero Datetime=True"; //Future Tech Harish System
+            string connectionString = "server=localhost;database=future_tech_erp;UID=root;password=root;integrated security=true;Convert Zero Datetime=True";
             //string connectionString = "server=192.168.1.85;database=future_tech_erp_testing;UID=root;password=root;integrated security=true;Convert Zero Datetime=True"; //Future Tech Harish System Testing DB
 
             ModConnection.GeneraloCon = new MySqlConnection(connectionString);

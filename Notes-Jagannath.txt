@@ -110,4 +110,36 @@ ER8 - Max Dia  ((Max Dia - Range) " to " Max Dia)
 ER8 - Max Dia(6)  ((6 - 0.5) " - " 6) 
 ER8-6 (5.5 - 6)
 
+9742758551
+
+06/03/2023
+PPC: 
+EDC Qty as EDC Issue Qty
+Resourse Booking: MC Shop Allocate Machines where as employees are allocated for other departments
+
+Operation wise define in route card (additional col)
+Mc-Shop (Milling / Turning / Grinding) > Mc (automatic)
+QC > CMM > Mc (Automatic)
+
+
+PPC:
+Project is automatically selected after selecting Part No.
+
+
+Item - Machine Details 
+Not able to delete records
+
+
+
+Assembly Num Logic:
+Assembly number prefix is provided by customer which is a constant until changed by user. Prefix is not mandatory.
+The number after prefix is incremented after QPA per asm is met. Eg. if the prefix is 11 then 11-1 is cur Asm Numbe.
+QPA = Qty per Asm
+If QPA is more than 1 then avl RM is divided as per QPA and also considering the prev allotment for same Asm num. If prev allotment had pending Qty for the cur Asm Num then the pending Qty is first assigned to cur num and then the num is incremented.
+In teh event of QPA already met in previous assigment, Asm num is diretly incremented.
+
+QPA / Qty per Shipset
+
+
+
 

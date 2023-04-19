@@ -462,7 +462,7 @@ namespace eTrans.ClassImpl
         public DataTable GetGridRootCardPlanDays(string tRCPId)
         {
             string tQuery = "";
-            tQuery = "select DaysRCPID,DaysSlNo,concat('OP-',OP_Num) as OP_Num,DepartmentId,NoEmpBooked,BookedFrom,BookedTill,OperationDays,TotEstTime,TotalResource,ResourceAllocation,MachineId from ppcdaysdetails where DaysRCPID = " + tRCPId + " order by DaysRCPID";
+            tQuery = "select DaysRCPID,concat('OP-',OP_Num) as OP_Num,DepartmentId,NoEmpBooked,BookedFrom,BookedTill,OperationDays,TotEstTime,TotalResource,ResourceAllocation,MachineId from ppcdaysdetails where DaysRCPID = " + tRCPId + " order by DaysRCPID";
             MySqlDataAdapter adapter = new MySqlDataAdapter(tQuery, ModConnection.GeneraloCon);
             DataTable table = new DataTable();
             adapter.Fill(table);

@@ -281,18 +281,28 @@ namespace eTrans.Forms
                     }
                     else
                     {
+                        DialogResult res = MessageBox.Show(Form.ActiveForm, "There is Raw material created with same description previously. Do you want to use same RM? ", "e-Trans", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
 
-                                    General.Insert_Update_Delete("UPDATE Item SET ItemCode= '" + objVItem.ItemCode.Replace("'", "''") + "',CategoryCode=" + objVItem.Category +
-                            ",ItemName='" + objVItem.ItemName.Replace("'", "''") + "',MeasureUnit='" + objVItem.Unit + 
-                            "', Rate= " + objVItem.UnitRate + ",ROL=" + objVItem.OrderLevel + 
+                        if (res == DialogResult.Yes)
+                        {
+                            objVItem.RawMaterialId = General.Retrieve_Id("Select ItemId from  Item where ItemCode='" + txtCode.Text + "'");
+                            General.Insert_Update_Delete("UPDATE Item SET ItemCode= '" + objVItem.ItemCode.Replace("'", "''") + "',CategoryCode=" + objVItem.Category +
+                            ",ItemName='" + objVItem.ItemName.Replace("'", "''") + "',MeasureUnit='" + objVItem.Unit +
+                            "', Rate= " + objVItem.UnitRate + ",ROL=" + objVItem.OrderLevel +
                             ",DrawingUnit = '" + objVItem.DrawingUnit + "',ModifiedBy=" + Variabl.gUserId + ",ModifiedOn='" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") +
                             "',PartTypeId = " + objVItem.PartTypeId + ",PartFormId=" + objVItem.PartShapeId + ",RMWeight = " + objVItem.RmWeight +
                             ",RawMaterialSize_L = " + objVItem.RMLength + ",RawMaterialSize_W = " + objVItem.RMWidth + ",RawMaterialSize_T = " + objVItem.RMThickness +
                             ",RawMaterialId=" + objVItem.RawMaterialId + ",RMNesting=" + objVItem.Nesting + ",RMMBQ=" + objVItem.MBQ + ",PartQtyFromRM=" + objVItem.PartQtyFromRM +
-                            ",CheckValue ='" + objVItem.GrainCheckvalue + "',FTCode = "+objVItem.FTCode+ ",RefRawMaterialSpecId = "+ objVItem.RawmaterialSpecId + 
-                            ",Density = "+ objVItem.Density + ", CurrencyId =" + objVItem.CurrencyId + ", CurrencyRate =" + objVItem.CurrencyRate + 
-                            ",Rm_Desc_For_AdvLisc =" + objVItem.Rm_Desc_For_AdvLisc + ",DrawingNo='" + objVItem.DrawingNo + "',RMLeadTime=" + objVItem.RMLeadTime + 
-                            ",RMDescription='" + objVItem.RMDescription + "' where ItemId=" + objVItem.ItemId + " ");
+                            ",CheckValue ='" + objVItem.GrainCheckvalue + "',FTCode = " + objVItem.FTCode + ",RefRawMaterialSpecId = " + objVItem.RawmaterialSpecId +
+                            ",Density = " + objVItem.Density + ", CurrencyId =" + objVItem.CurrencyId + ", CurrencyRate =" + objVItem.CurrencyRate +
+                            ",Rm_Desc_For_AdvLisc =" + objVItem.Rm_Desc_For_AdvLisc + ",DrawingNo='" + objVItem.DrawingNo + "',RMLeadTime=" + objVItem.RMLeadTime +
+                            ",RMDescription='" + objVItem.RMDescription + "' where ItemId=" + objVItem.RawMaterialId + " ");
+                        }
+                        else
+                        {
+                            MessageBox.Show(Form.ActiveForm, "Description can not be repeated. Please create RM with different description and try again ", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                            return;
+                        }
                     }
                     {
 

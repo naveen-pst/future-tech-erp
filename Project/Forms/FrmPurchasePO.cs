@@ -803,6 +803,12 @@ namespace eTrans.Forms
             //=============New for OPEN PO============
             //to avoid the user to change the isOpenPO status after some transaction is made
 
+            int CurrentYear1 = 0;
+            int CurrentYear2 = 0;
+
+            CurrentYear1 = General.get_FinYear(dtpPODate.Value);
+            CurrentYear2 = CurrentYear1 + 1;
+
             if (new_flag == false)
             {
                 if (General.Chk_Rec_Exist("select * from Purchase where PONo='" + (txtPONo.Text).Replace("'", "''") + "' and VendId = " + cmbVendor.SelectedValue + " ")  == true)
@@ -826,7 +832,7 @@ namespace eTrans.Forms
                 txtPONo.Focus();
                 return false;
             }
-            if(new_flag == true && General.Chk_Rec_Exist("Select * from PurchPO Where PONo='" + (txtPONo.Text).Replace("'", "''") + "' and RevisionNo = " + txtRevNo.Text) == true)
+            if(new_flag == true && General.Chk_Rec_Exist("Select * from PurchPO Where PONo='" + (txtPONo.Text).Replace("'", "''") + "' and RevisionNo = " + txtRevNo.Text  + " and POdate between '4/1/" + CurrentYear1.ToString() + "' and '3/31/" + CurrentYear2.ToString() + " 23:59'" ) == true)
             {
                 MessageBox.Show(Form.ActiveForm, "PO No already exists!", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                 txtPONo.Focus();
@@ -981,11 +987,6 @@ namespace eTrans.Forms
                     {
                         return false;
                     }
-
-
-
-
-
 
                 }
                 return true;
@@ -2555,21 +2556,23 @@ namespace eTrans.Forms
                         worksheet.Cells[rc + a, 1] = dGridDetails.Rows[X].Cells["SlNo"].Value.ToString();
                         worksheet.Cells[rc + a, 2] = dGridDetails.Rows[X].Cells["FTCode"].Value.ToString();
 
-                        //Size Concat new req 15-10-2022
-
-                        string RMSize = "";
-                        if (chkMultiForPartNoQty.Checked == true)
-                        {
-                            RMSize = Variabl.gMultiRMSize.ToString();
-                        }
-                        else
-                        {
-                            RMSize = dGridDetails.Rows[X].Cells["RMSize"].Value.ToString();
-                        }
+                        
                         //Ends here 
                         CategoryCode = General.Retrieve_Id("Select CategoryCode from Category Where CategoryName= 'RAW MATERIAL'");
                         if (General.Retrieve_Id("Select CategoryCode from Item Where ItemId=" + dGridDetails.Rows[0].Cells["ItemId"].Value.ToString()) == CategoryCode)
                         {
+                            //Size Concat new req 15-10-2022
+
+                            string RMSize = "";
+                            if (chkMultiForPartNoQty.Checked == true)
+                            {
+                                RMSize = Variabl.gMultiRMSize.ToString();
+                            }
+                            else
+                            {
+                                RMSize = dGridDetails.Rows[X].Cells["RMSize"].Value.ToString();
+                            }
+
                             if (General.Retrieve_Name("select ItemNameForAnnexure from item where ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value + "  ").ToString() != "")
                             {
                                 worksheet.Cells[rc + a, 4] = General.Retrieve_Name("Select concat(RS.Description,' ',RS.Specification) from  rawmaterialspec RS,Item I where RS.Id = I.RefRawMaterialSpecId and I.ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value.ToString() + " ") + " / " + RMSize + " ";
@@ -3043,6 +3046,8 @@ namespace eTrans.Forms
                     //worksheet.Cells[87, 1] = "Delivery Terms : " + (txtDeliveryTerms.Text == "" ? dtpDeliveryDate.Value.ToString("dd-MMM-yyyy") : txtDeliveryTerms.Text);
                     if (txtRem.Text.Length > 0)
                         worksheet.Cells[88, 1] = "Remark : " + txtRem.Text.Trim();
+                    else
+                        worksheet.Range[worksheet.Cells[88, 1], worksheet.Cells[88, 14]].EntireRow.Hidden=true;
 
 
                     if (txtNote.Text.Trim() != "")
@@ -3101,13 +3106,12 @@ namespace eTrans.Forms
                             //{
                             //    NoofNewLines = line.Length / 180;
                             //}
-                            
                         }
                          worksheet.Range[worksheet.Cells[89, 1], worksheet.Cells[89, 14]].EntireRow.RowHeight = 14 * NoOfLines;
-                        
-                        
 
-                        
+                        //worksheet.Range[worksheet.Cells[88, 1], worksheet.Cells[89, 14]].EntireRow.Hide = true;
+
+
                         //worksheet.Cells[89, 1] = "Note :" + Environment.NewLine + TermAndCondition;
                         //End of Print Terms and Conditions
 
@@ -3552,7 +3556,6 @@ namespace eTrans.Forms
         private void dGridDetails_RowStateChanged(object sender, DataGridViewRowStateChangedEventArgs e)
         {
             dGridAddSlno();
-
         }
 
         private void txtSGST_KeyPress(object sender, KeyPressEventArgs e)
@@ -3868,31 +3871,31 @@ namespace eTrans.Forms
 
 
 
-                    int getforpartid = Convert.ToInt32( dGridDetails.Rows[i].Cells["ForPartId"].Value);
-                            if (getforpartid == 0)
-                        {
-                            int CatgoryIdForRM = General.Retrieve_Id("Select CategoryCode from Category Where CategoryName = 'RAW MATERIAL'");
-                            if (General.Retrieve_Id("Select CategoryCode from Item Where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value) == CatgoryIdForRM)
-                            {
-                                //dGridDetails.Columns["Length"].Visible = true;
-                                //dGridDetails.Columns["Width"].Visible = true;
-                                //dGridDetails.Columns["Thickness"].Visible = true;
-                                //dGridDetails.Rows[i].Cells["Length"].Value = General.Retrieve_Double("Select RawMaterialSize_L from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ItemId"].Value).ToString();
-                                //dGridDetails.Rows[i].Cells["Width"].Value = General.Retrieve_Double("Select RawMaterialSize_W from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ItemId"].Value).ToString();
-                                //dGridDetails.Rows[i].Cells["Thickness"].Value = General.Retrieve_Double("Select RawMaterialSize_T from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ItemId"].Value).ToString();
-                            }
-                            else
-                            {
-                                //dGridDetails.Columns["Length"].Visible = false;
-                                //dGridDetails.Columns["Width"].Visible = false;
-                                //dGridDetails.Columns["Thickness"].Visible = false;
-                                //dGridDetails.Rows[i].Cells["Length"].Value = "0";
-                                //dGridDetails.Rows[i].Cells["Width"].Value = "0";
-                                //dGridDetails.Rows[i].Cells["Thickness"].Value = "0";
-                            }
-                        }
-                        else
-                        {
+                    //int getforpartid = Convert.ToInt32( dGridDetails.Rows[i].Cells["ForPartId"].Value);
+                    //        if (getforpartid == 0)
+                    //    {
+                    //        int CatgoryIdForRM = General.Retrieve_Id("Select CategoryCode from Category Where CategoryName = 'RAW MATERIAL'");
+                    //        if (General.Retrieve_Id("Select CategoryCode from Item Where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value) == CatgoryIdForRM)
+                    //        {
+                    //            //dGridDetails.Columns["Length"].Visible = true;
+                    //            //dGridDetails.Columns["Width"].Visible = true;
+                    //            //dGridDetails.Columns["Thickness"].Visible = true;
+                    //            //dGridDetails.Rows[i].Cells["Length"].Value = General.Retrieve_Double("Select RawMaterialSize_L from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ItemId"].Value).ToString();
+                    //            //dGridDetails.Rows[i].Cells["Width"].Value = General.Retrieve_Double("Select RawMaterialSize_W from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ItemId"].Value).ToString();
+                    //            //dGridDetails.Rows[i].Cells["Thickness"].Value = General.Retrieve_Double("Select RawMaterialSize_T from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ItemId"].Value).ToString();
+                    //        }
+                    //        else
+                    //        {
+                    //            //dGridDetails.Columns["Length"].Visible = false;
+                    //            //dGridDetails.Columns["Width"].Visible = false;
+                    //            //dGridDetails.Columns["Thickness"].Visible = false;
+                    //            //dGridDetails.Rows[i].Cells["Length"].Value = "0";
+                    //            //dGridDetails.Rows[i].Cells["Width"].Value = "0";
+                    //            //dGridDetails.Rows[i].Cells["Thickness"].Value = "0";
+                    //        }
+                    //    }
+                    //    else
+                    //    {
                             int CatgoryIdForRM = General.Retrieve_Id("Select CategoryCode from Category Where CategoryName = 'RAW MATERIAL'");
                             if (General.Retrieve_Id("Select CategoryCode from Item Where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value) == CatgoryIdForRM)
                             {
@@ -3960,7 +3963,7 @@ namespace eTrans.Forms
                                
                             }
 
-                        }
+                        //}
                     
                 }
                 calc_row_amt();

@@ -971,6 +971,12 @@
     <Compile Include="Forms\frmMachine .designer.cs">
       <DependentUpon>frmMachine .cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\frmMachineDetailsForEDC.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmMachineDetailsForEDC.Designer.cs">
+      <DependentUpon>frmMachineDetailsForEDC.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\FrmMailApproval.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -2073,6 +2079,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\frmMachine .resx">
       <DependentUpon>frmMachine .cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmMachineDetailsForEDC.resx">
+      <DependentUpon>frmMachineDetailsForEDC.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\FrmMailApproval.resx">
       <DependentUpon>FrmMailApproval.cs</DependentUpon>
