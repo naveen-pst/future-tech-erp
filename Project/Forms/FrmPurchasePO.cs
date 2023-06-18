@@ -423,7 +423,7 @@ namespace eTrans.Forms
                 }
                 else if(General.Retrieve_Boolean(" select MarketPurchase from vendor where VendId =  "+ cmbVendor.SelectedValue + "") == true)
                 {
-                    General.Load_Combo(cmbIndentNo, "select Distinct PI.IndentId,PI.IndentNo from PurchaseIndent PI,PurchaseIndentSub PIS Where PIS.IndentId=PI.IndentId and PIS.POBalQty>0 and PI.MarketPurchase = true and PIS.ItemCancelled=false and ShortClose = false Order by PI.IndentNo");
+                    General.Load_Combo(cmbIndentNo, "select Distinct PI.IndentId,PI.IndentNo from PurchaseIndent PI,PurchaseIndentSub PIS Where PIS.IndentId=PI.IndentId and PIS.POBalQty>0  and PIS.ItemCancelled=false and ShortClose = false Order by PI.IndentNo");
 
                 }
                 else
@@ -1705,7 +1705,7 @@ namespace eTrans.Forms
                                 {
                                     string s1 = General.Retrieve_Name("Select substring_index(ItemCode, '/',1) from Item Where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value);
 
-                                    string s2 = General.Retrieve_Name("Select substring_index(ItemCode, '/',-1) from Item Where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value);
+                                    string s2 = General.Retrieve_Name("Select substring_index(ItemCode, '/',-2) from Item Where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value);
 
                                     dGridDetails.Rows[i].Cells["ItemName"].Value = s2 + System.Environment.NewLine + s1 + "/" + General.Retrieve_Name("Select ItemName from Item Where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value);
                                 }
@@ -3116,6 +3116,10 @@ namespace eTrans.Forms
                         //End of Print Terms and Conditions
 
 
+                    }
+                    else    //txtNote has nothing hence hide column
+                    {
+                        worksheet.Range[worksheet.Cells[89, 1], worksheet.Cells[89, 14]].EntireRow.Hidden = true;
                     }
 
                     worksheet.Cells[92, 1] = "Prepared By : " + lblCreatedBy.Text.Substring(lblCreatedBy.Text.IndexOf(":") + 1)  + "       \\       " + "Reviewed By : " + cmbReviewedBy.Text.Substring(cmbReviewedBy.Text.IndexOf(":") + 1) + "      \\       " + "Approved By : " + cmbApprovedBy.Text.Substring(cmbApprovedBy.Text.IndexOf(":") + 1) ;   //General.Retrieve_Name("select UserName from user where UserId=" + objVPurchPO.CreatedBy + " ");

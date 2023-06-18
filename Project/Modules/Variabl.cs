@@ -635,6 +635,7 @@ namespace eTrans.Modules
 
         public static DataTable EMP_ResourseDatatable;
         public static DataTable gDaysDetailes;
+        public static DataTable gEDCDetails;
         public static bool Add_update_row;
         public static int gRoutecardTempid;
         public static int gMachineId;

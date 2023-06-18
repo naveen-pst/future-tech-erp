@@ -156,6 +156,7 @@
             this.btnEditRow = new System.Windows.Forms.Button();
             this.btnDeleteRow = new System.Windows.Forms.Button();
             this.dGridDetails = new System.Windows.Forms.DataGridView();
+            this.Selected = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.SlNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.DCId = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.RCPId = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -316,7 +317,7 @@
             this.chIsActive.AutoSize = true;
             this.chIsActive.Location = new System.Drawing.Point(555, 266);
             this.chIsActive.Name = "chIsActive";
-            this.chIsActive.Size = new System.Drawing.Size(109, 17);
+            this.chIsActive.Size = new System.Drawing.Size(136, 21);
             this.chIsActive.TabIndex = 437;
             this.chIsActive.Text = "FA Route Card";
             this.chIsActive.UseVisualStyleBackColor = true;
@@ -340,7 +341,7 @@
             this.rdbDaysDetails.AutoSize = true;
             this.rdbDaysDetails.Location = new System.Drawing.Point(393, 16);
             this.rdbDaysDetails.Name = "rdbDaysDetails";
-            this.rdbDaysDetails.Size = new System.Drawing.Size(96, 17);
+            this.rdbDaysDetails.Size = new System.Drawing.Size(120, 21);
             this.rdbDaysDetails.TabIndex = 349;
             this.rdbDaysDetails.TabStop = true;
             this.rdbDaysDetails.Text = "Days Details";
@@ -352,7 +353,7 @@
             this.rdbAddOnMCDetails.AutoSize = true;
             this.rdbAddOnMCDetails.Location = new System.Drawing.Point(254, 16);
             this.rdbAddOnMCDetails.Name = "rdbAddOnMCDetails";
-            this.rdbAddOnMCDetails.Size = new System.Drawing.Size(128, 17);
+            this.rdbAddOnMCDetails.Size = new System.Drawing.Size(160, 21);
             this.rdbAddOnMCDetails.TabIndex = 348;
             this.rdbAddOnMCDetails.TabStop = true;
             this.rdbAddOnMCDetails.Text = "AddOn MC Details";
@@ -364,7 +365,7 @@
             this.rdbEDCDetails.AutoSize = true;
             this.rdbEDCDetails.Location = new System.Drawing.Point(12, 19);
             this.rdbEDCDetails.Name = "rdbEDCDetails";
-            this.rdbEDCDetails.Size = new System.Drawing.Size(93, 17);
+            this.rdbEDCDetails.Size = new System.Drawing.Size(115, 21);
             this.rdbEDCDetails.TabIndex = 346;
             this.rdbEDCDetails.TabStop = true;
             this.rdbEDCDetails.Text = "EDC Details";
@@ -376,7 +377,7 @@
             this.rdbPrimaryMCDetails.AutoSize = true;
             this.rdbPrimaryMCDetails.Location = new System.Drawing.Point(113, 17);
             this.rdbPrimaryMCDetails.Name = "rdbPrimaryMCDetails";
-            this.rdbPrimaryMCDetails.Size = new System.Drawing.Size(131, 17);
+            this.rdbPrimaryMCDetails.Size = new System.Drawing.Size(166, 21);
             this.rdbPrimaryMCDetails.TabIndex = 347;
             this.rdbPrimaryMCDetails.TabStop = true;
             this.rdbPrimaryMCDetails.Text = "Primary MC Details";
@@ -418,7 +419,7 @@
             this.label19.ForeColor = System.Drawing.Color.IndianRed;
             this.label19.Location = new System.Drawing.Point(10, 207);
             this.label19.Name = "label19";
-            this.label19.Size = new System.Drawing.Size(151, 13);
+            this.label19.Size = new System.Drawing.Size(192, 17);
             this.label19.TabIndex = 297;
             this.label19.Text = "Route Card Template No:";
             // 
@@ -428,7 +429,7 @@
             this.txtRouteCardTemNo.Location = new System.Drawing.Point(167, 204);
             this.txtRouteCardTemNo.Name = "txtRouteCardTemNo";
             this.txtRouteCardTemNo.ReadOnly = true;
-            this.txtRouteCardTemNo.Size = new System.Drawing.Size(84, 20);
+            this.txtRouteCardTemNo.Size = new System.Drawing.Size(84, 23);
             this.txtRouteCardTemNo.TabIndex = 295;
             // 
             // lblForSlno_Asm
@@ -438,7 +439,7 @@
             this.lblForSlno_Asm.ForeColor = System.Drawing.Color.RoyalBlue;
             this.lblForSlno_Asm.Location = new System.Drawing.Point(243, 160);
             this.lblForSlno_Asm.Name = "lblForSlno_Asm";
-            this.lblForSlno_Asm.Size = new System.Drawing.Size(14, 13);
+            this.lblForSlno_Asm.Size = new System.Drawing.Size(17, 17);
             this.lblForSlno_Asm.TabIndex = 294;
             this.lblForSlno_Asm.Text = "0";
             this.lblForSlno_Asm.Visible = false;
@@ -450,7 +451,7 @@
             this.label17.ForeColor = System.Drawing.Color.IndianRed;
             this.label17.Location = new System.Drawing.Point(243, 159);
             this.label17.Name = "label17";
-            this.label17.Size = new System.Drawing.Size(0, 13);
+            this.label17.Size = new System.Drawing.Size(0, 17);
             this.label17.TabIndex = 293;
             this.label17.Visible = false;
             // 
@@ -459,7 +460,7 @@
             this.txtAsm.Location = new System.Drawing.Point(56, 179);
             this.txtAsm.Name = "txtAsm";
             this.txtAsm.ReadOnly = true;
-            this.txtAsm.Size = new System.Drawing.Size(278, 20);
+            this.txtAsm.Size = new System.Drawing.Size(278, 23);
             this.txtAsm.TabIndex = 292;
             // 
             // dtpCustReqdate
@@ -469,7 +470,7 @@
             this.dtpCustReqdate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpCustReqdate.Location = new System.Drawing.Point(146, 63);
             this.dtpCustReqdate.Name = "dtpCustReqdate";
-            this.dtpCustReqdate.Size = new System.Drawing.Size(95, 20);
+            this.dtpCustReqdate.Size = new System.Drawing.Size(95, 23);
             this.dtpCustReqdate.TabIndex = 291;
             // 
             // dtpEDCDate
@@ -479,7 +480,7 @@
             this.dtpEDCDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpEDCDate.Location = new System.Drawing.Point(146, 38);
             this.dtpEDCDate.Name = "dtpEDCDate";
-            this.dtpEDCDate.Size = new System.Drawing.Size(95, 20);
+            this.dtpEDCDate.Size = new System.Drawing.Size(95, 23);
             this.dtpEDCDate.TabIndex = 290;
             // 
             // label15
@@ -489,7 +490,7 @@
             this.label15.ForeColor = System.Drawing.Color.IndianRed;
             this.label15.Location = new System.Drawing.Point(24, 136);
             this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(118, 13);
+            this.label15.Size = new System.Drawing.Size(151, 17);
             this.label15.TabIndex = 289;
             this.label15.Text = "Total Lot Parts Qty:";
             // 
@@ -500,7 +501,7 @@
             this.label7.ForeColor = System.Drawing.Color.RoyalBlue;
             this.label7.Location = new System.Drawing.Point(29, 88);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(112, 13);
+            this.label7.Size = new System.Drawing.Size(143, 17);
             this.label7.TabIndex = 280;
             this.label7.Text = "Assy Ship Set Qty:";
             // 
@@ -510,7 +511,7 @@
             this.txtLotPartQTy.Location = new System.Drawing.Point(147, 133);
             this.txtLotPartQTy.Name = "txtLotPartQTy";
             this.txtLotPartQTy.ReadOnly = true;
-            this.txtLotPartQTy.Size = new System.Drawing.Size(84, 20);
+            this.txtLotPartQTy.Size = new System.Drawing.Size(84, 23);
             this.txtLotPartQTy.TabIndex = 288;
             // 
             // txtAssyShipsetQty
@@ -519,7 +520,7 @@
             this.txtAssyShipsetQty.Location = new System.Drawing.Point(145, 86);
             this.txtAssyShipsetQty.Name = "txtAssyShipsetQty";
             this.txtAssyShipsetQty.ReadOnly = true;
-            this.txtAssyShipsetQty.Size = new System.Drawing.Size(84, 20);
+            this.txtAssyShipsetQty.Size = new System.Drawing.Size(84, 23);
             this.txtAssyShipsetQty.TabIndex = 279;
             // 
             // label11
@@ -529,7 +530,7 @@
             this.label11.ForeColor = System.Drawing.Color.IndianRed;
             this.label11.Location = new System.Drawing.Point(33, 112);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(108, 13);
+            this.label11.Size = new System.Drawing.Size(136, 17);
             this.label11.TabIndex = 287;
             this.label11.Text = "Total Lot RM Qty:";
             // 
@@ -538,7 +539,7 @@
             this.textBox1.Location = new System.Drawing.Point(415, 115);
             this.textBox1.Name = "textBox1";
             this.textBox1.ReadOnly = true;
-            this.textBox1.Size = new System.Drawing.Size(67, 20);
+            this.textBox1.Size = new System.Drawing.Size(67, 23);
             this.textBox1.TabIndex = 286;
             // 
             // txtAssyCustNo
@@ -546,7 +547,7 @@
             this.txtAssyCustNo.Location = new System.Drawing.Point(170, 156);
             this.txtAssyCustNo.Name = "txtAssyCustNo";
             this.txtAssyCustNo.ReadOnly = true;
-            this.txtAssyCustNo.Size = new System.Drawing.Size(67, 20);
+            this.txtAssyCustNo.Size = new System.Drawing.Size(67, 23);
             this.txtAssyCustNo.TabIndex = 286;
             // 
             // txtLotNo
@@ -554,7 +555,7 @@
             this.txtLotNo.Location = new System.Drawing.Point(145, 14);
             this.txtLotNo.Name = "txtLotNo";
             this.txtLotNo.ReadOnly = true;
-            this.txtLotNo.Size = new System.Drawing.Size(192, 20);
+            this.txtLotNo.Size = new System.Drawing.Size(192, 23);
             this.txtLotNo.TabIndex = 283;
             // 
             // txtLotRMQty
@@ -563,7 +564,7 @@
             this.txtLotRMQty.Location = new System.Drawing.Point(146, 110);
             this.txtLotRMQty.Name = "txtLotRMQty";
             this.txtLotRMQty.ReadOnly = true;
-            this.txtLotRMQty.Size = new System.Drawing.Size(84, 20);
+            this.txtLotRMQty.Size = new System.Drawing.Size(84, 23);
             this.txtLotRMQty.TabIndex = 279;
             // 
             // label10
@@ -572,7 +573,7 @@
             this.label10.ForeColor = System.Drawing.Color.IndianRed;
             this.label10.Location = new System.Drawing.Point(6, 184);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(46, 13);
+            this.label10.Size = new System.Drawing.Size(57, 17);
             this.label10.TabIndex = 0;
             this.label10.Text = "Asm #:";
             // 
@@ -583,7 +584,7 @@
             this.label12.ForeColor = System.Drawing.Color.IndianRed;
             this.label12.Location = new System.Drawing.Point(1, 158);
             this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(169, 13);
+            this.label12.Size = new System.Drawing.Size(213, 17);
             this.label12.TabIndex = 278;
             this.label12.Text = "Customer Assy Set No/SlNo:";
             // 
@@ -594,7 +595,7 @@
             this.label13.ForeColor = System.Drawing.Color.IndianRed;
             this.label13.Location = new System.Drawing.Point(12, 68);
             this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(129, 13);
+            this.label13.Size = new System.Drawing.Size(163, 17);
             this.label13.TabIndex = 276;
             this.label13.Text = "Cust. Reqested Date:";
             // 
@@ -605,7 +606,7 @@
             this.label14.ForeColor = System.Drawing.Color.IndianRed;
             this.label14.Location = new System.Drawing.Point(74, 42);
             this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(67, 13);
+            this.label14.Size = new System.Drawing.Size(83, 17);
             this.label14.TabIndex = 274;
             this.label14.Text = "EDC Date:";
             // 
@@ -616,7 +617,7 @@
             this.label16.ForeColor = System.Drawing.Color.IndianRed;
             this.label16.Location = new System.Drawing.Point(92, 17);
             this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(49, 13);
+            this.label16.Size = new System.Drawing.Size(61, 17);
             this.label16.TabIndex = 250;
             this.label16.Text = "Lot No:";
             // 
@@ -641,7 +642,7 @@
             this.btnEDC.ForeColor = System.Drawing.Color.Purple;
             this.btnEDC.Location = new System.Drawing.Point(860, 40);
             this.btnEDC.Name = "btnEDC";
-            this.btnEDC.Size = new System.Drawing.Size(98, 13);
+            this.btnEDC.Size = new System.Drawing.Size(123, 17);
             this.btnEDC.TabIndex = 377;
             this.btnEDC.Text = "Machine Details";
             this.btnEDC.Click += new System.EventHandler(this.lblMachineDetials_Click);
@@ -652,7 +653,7 @@
             this.label3.ForeColor = System.Drawing.Color.RoyalBlue;
             this.label3.Location = new System.Drawing.Point(765, 78);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(60, 13);
+            this.label3.Size = new System.Drawing.Size(76, 17);
             this.label3.TabIndex = 248;
             this.label3.Text = "Remarks:";
             this.label3.Visible = false;
@@ -674,7 +675,7 @@
             this.lblPurchaseId.ForeColor = System.Drawing.Color.IndianRed;
             this.lblPurchaseId.Location = new System.Drawing.Point(304, 3);
             this.lblPurchaseId.Name = "lblPurchaseId";
-            this.lblPurchaseId.Size = new System.Drawing.Size(50, 13);
+            this.lblPurchaseId.Size = new System.Drawing.Size(61, 17);
             this.lblPurchaseId.TabIndex = 99;
             this.lblPurchaseId.Text = "PPC Id:";
             this.lblPurchaseId.Visible = false;
@@ -685,7 +686,7 @@
             this.txtVendorId.Location = new System.Drawing.Point(233, 0);
             this.txtVendorId.Name = "txtVendorId";
             this.txtVendorId.ReadOnly = true;
-            this.txtVendorId.Size = new System.Drawing.Size(61, 20);
+            this.txtVendorId.Size = new System.Drawing.Size(61, 23);
             this.txtVendorId.TabIndex = 98;
             this.txtVendorId.Visible = false;
             // 
@@ -696,7 +697,7 @@
             this.txtRCPlanId.MaxLength = 250;
             this.txtRCPlanId.Name = "txtRCPlanId";
             this.txtRCPlanId.ReadOnly = true;
-            this.txtRCPlanId.Size = new System.Drawing.Size(52, 20);
+            this.txtRCPlanId.Size = new System.Drawing.Size(52, 23);
             this.txtRCPlanId.TabIndex = 97;
             this.txtRCPlanId.Text = "<New>";
             this.txtRCPlanId.Visible = false;
@@ -731,7 +732,7 @@
             this.txtDrawingNo.Location = new System.Drawing.Point(135, 145);
             this.txtDrawingNo.Name = "txtDrawingNo";
             this.txtDrawingNo.ReadOnly = true;
-            this.txtDrawingNo.Size = new System.Drawing.Size(246, 20);
+            this.txtDrawingNo.Size = new System.Drawing.Size(246, 23);
             this.txtDrawingNo.TabIndex = 287;
             // 
             // cmbProjects
@@ -739,7 +740,7 @@
             this.cmbProjects.FormattingEnabled = true;
             this.cmbProjects.Location = new System.Drawing.Point(135, 193);
             this.cmbProjects.Name = "cmbProjects";
-            this.cmbProjects.Size = new System.Drawing.Size(246, 21);
+            this.cmbProjects.Size = new System.Drawing.Size(246, 25);
             this.cmbProjects.TabIndex = 283;
             this.cmbProjects.SelectionChangeCommitted += new System.EventHandler(this.cmbProjects_SelectionChangeCommitted);
             // 
@@ -750,7 +751,7 @@
             this.label9.ForeColor = System.Drawing.Color.RoyalBlue;
             this.label9.Location = new System.Drawing.Point(77, 196);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(51, 13);
+            this.label9.Size = new System.Drawing.Size(64, 17);
             this.label9.TabIndex = 282;
             this.label9.Text = "Project:";
             // 
@@ -772,7 +773,7 @@
             this.rdbLabourWork.ForeColor = System.Drawing.Color.IndianRed;
             this.rdbLabourWork.Location = new System.Drawing.Point(135, 15);
             this.rdbLabourWork.Name = "rdbLabourWork";
-            this.rdbLabourWork.Size = new System.Drawing.Size(98, 17);
+            this.rdbLabourWork.Size = new System.Drawing.Size(122, 21);
             this.rdbLabourWork.TabIndex = 11;
             this.rdbLabourWork.TabStop = true;
             this.rdbLabourWork.Text = "Labour Work";
@@ -786,7 +787,7 @@
             this.rdbManufacturing.ForeColor = System.Drawing.Color.IndianRed;
             this.rdbManufacturing.Location = new System.Drawing.Point(19, 14);
             this.rdbManufacturing.Name = "rdbManufacturing";
-            this.rdbManufacturing.Size = new System.Drawing.Size(106, 17);
+            this.rdbManufacturing.Size = new System.Drawing.Size(132, 21);
             this.rdbManufacturing.TabIndex = 10;
             this.rdbManufacturing.TabStop = true;
             this.rdbManufacturing.Text = "Manufacturing";
@@ -801,7 +802,7 @@
             this.label6.ForeColor = System.Drawing.Color.IndianRed;
             this.label6.Location = new System.Drawing.Point(46, 150);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(82, 13);
+            this.label6.Size = new System.Drawing.Size(102, 17);
             this.label6.TabIndex = 278;
             this.label6.Text = "*Drawing No:";
             // 
@@ -812,7 +813,7 @@
             this.label4.ForeColor = System.Drawing.Color.IndianRed;
             this.label4.Location = new System.Drawing.Point(37, 126);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(91, 13);
+            this.label4.Size = new System.Drawing.Size(115, 17);
             this.label4.TabIndex = 276;
             this.label4.Text = "*FT Part Code:";
             // 
@@ -821,7 +822,7 @@
             this.cmbCompRefCode.FormattingEnabled = true;
             this.cmbCompRefCode.Location = new System.Drawing.Point(135, 120);
             this.cmbCompRefCode.Name = "cmbCompRefCode";
-            this.cmbCompRefCode.Size = new System.Drawing.Size(246, 21);
+            this.cmbCompRefCode.Size = new System.Drawing.Size(246, 25);
             this.cmbCompRefCode.TabIndex = 275;
             this.cmbCompRefCode.SelectionChangeCommitted += new System.EventHandler(this.cmbCompRefCode_SelectionChangeCommitted);
             // 
@@ -832,7 +833,7 @@
             this.label2.ForeColor = System.Drawing.Color.IndianRed;
             this.label2.Location = new System.Drawing.Point(71, 98);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(59, 13);
+            this.label2.Size = new System.Drawing.Size(74, 17);
             this.label2.TabIndex = 274;
             this.label2.Text = "*Part No:";
             // 
@@ -843,7 +844,7 @@
             this.label8.ForeColor = System.Drawing.Color.RoyalBlue;
             this.label8.Location = new System.Drawing.Point(58, 170);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(70, 13);
+            this.label8.Size = new System.Drawing.Size(89, 17);
             this.label8.TabIndex = 273;
             this.label8.Text = "Part Name:";
             // 
@@ -852,7 +853,7 @@
             this.txtPartName.Enabled = false;
             this.txtPartName.Location = new System.Drawing.Point(135, 168);
             this.txtPartName.Name = "txtPartName";
-            this.txtPartName.Size = new System.Drawing.Size(246, 20);
+            this.txtPartName.Size = new System.Drawing.Size(246, 23);
             this.txtPartName.TabIndex = 272;
             // 
             // label1
@@ -862,7 +863,7 @@
             this.label1.ForeColor = System.Drawing.Color.IndianRed;
             this.label1.Location = new System.Drawing.Point(62, 73);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(68, 13);
+            this.label1.Size = new System.Drawing.Size(87, 17);
             this.label1.TabIndex = 250;
             this.label1.Text = "*Customer:";
             // 
@@ -871,7 +872,7 @@
             this.cmbPartNo.FormattingEnabled = true;
             this.cmbPartNo.Location = new System.Drawing.Point(135, 95);
             this.cmbPartNo.Name = "cmbPartNo";
-            this.cmbPartNo.Size = new System.Drawing.Size(246, 21);
+            this.cmbPartNo.Size = new System.Drawing.Size(246, 25);
             this.cmbPartNo.TabIndex = 272;
             this.cmbPartNo.SelectionChangeCommitted += new System.EventHandler(this.cmbPartNo_SelectionChangeCommitted);
             // 
@@ -882,7 +883,7 @@
             this.cmbCustomer.FormattingEnabled = true;
             this.cmbCustomer.Location = new System.Drawing.Point(135, 70);
             this.cmbCustomer.Name = "cmbCustomer";
-            this.cmbCustomer.Size = new System.Drawing.Size(246, 21);
+            this.cmbCustomer.Size = new System.Drawing.Size(246, 25);
             this.cmbCustomer.TabIndex = 249;
             this.cmbCustomer.SelectedIndexChanged += new System.EventHandler(this.cmbCustomer_SelectedIndexChanged);
             this.cmbCustomer.SelectionChangeCommitted += new System.EventHandler(this.cmbCustomer_SelectionChangeCommitted);
@@ -895,7 +896,7 @@
             this.dtpRCPlanDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpRCPlanDate.Location = new System.Drawing.Point(284, 48);
             this.dtpRCPlanDate.Name = "dtpRCPlanDate";
-            this.dtpRCPlanDate.Size = new System.Drawing.Size(95, 20);
+            this.dtpRCPlanDate.Size = new System.Drawing.Size(95, 23);
             this.dtpRCPlanDate.TabIndex = 7;
             // 
             // txtRCPlanNo
@@ -903,7 +904,7 @@
             this.txtRCPlanNo.Location = new System.Drawing.Point(133, 48);
             this.txtRCPlanNo.Name = "txtRCPlanNo";
             this.txtRCPlanNo.ReadOnly = true;
-            this.txtRCPlanNo.Size = new System.Drawing.Size(146, 20);
+            this.txtRCPlanNo.Size = new System.Drawing.Size(146, 23);
             this.txtRCPlanNo.TabIndex = 6;
             // 
             // label5
@@ -912,7 +913,7 @@
             this.label5.ForeColor = System.Drawing.Color.IndianRed;
             this.label5.Location = new System.Drawing.Point(68, 51);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(60, 13);
+            this.label5.Size = new System.Drawing.Size(74, 17);
             this.label5.TabIndex = 0;
             this.label5.Text = "*PPC No:";
             // 
@@ -922,7 +923,7 @@
             this.lblModifiedBy.ForeColor = System.Drawing.SystemColors.ControlDark;
             this.lblModifiedBy.Location = new System.Drawing.Point(491, 722);
             this.lblModifiedBy.Name = "lblModifiedBy";
-            this.lblModifiedBy.Size = new System.Drawing.Size(59, 13);
+            this.lblModifiedBy.Size = new System.Drawing.Size(77, 17);
             this.lblModifiedBy.TabIndex = 271;
             this.lblModifiedBy.Text = "ModifiedBy";
             // 
@@ -932,7 +933,7 @@
             this.lblModifiedOn.ForeColor = System.Drawing.SystemColors.ControlDark;
             this.lblModifiedOn.Location = new System.Drawing.Point(732, 722);
             this.lblModifiedOn.Name = "lblModifiedOn";
-            this.lblModifiedOn.Size = new System.Drawing.Size(61, 13);
+            this.lblModifiedOn.Size = new System.Drawing.Size(80, 17);
             this.lblModifiedOn.TabIndex = 270;
             this.lblModifiedOn.Text = "ModifiedOn";
             // 
@@ -942,7 +943,7 @@
             this.lblCreatedBy.ForeColor = System.Drawing.SystemColors.ControlDark;
             this.lblCreatedBy.Location = new System.Drawing.Point(27, 722);
             this.lblCreatedBy.Name = "lblCreatedBy";
-            this.lblCreatedBy.Size = new System.Drawing.Size(56, 13);
+            this.lblCreatedBy.Size = new System.Drawing.Size(74, 17);
             this.lblCreatedBy.TabIndex = 269;
             this.lblCreatedBy.Text = "CreatedBy";
             // 
@@ -952,7 +953,7 @@
             this.lblCreatedOn.ForeColor = System.Drawing.SystemColors.ControlDark;
             this.lblCreatedOn.Location = new System.Drawing.Point(247, 722);
             this.lblCreatedOn.Name = "lblCreatedOn";
-            this.lblCreatedOn.Size = new System.Drawing.Size(58, 13);
+            this.lblCreatedOn.Size = new System.Drawing.Size(77, 17);
             this.lblCreatedOn.TabIndex = 268;
             this.lblCreatedOn.Text = "CreatedOn";
             // 
@@ -1045,11 +1046,11 @@
             this.dGridDaysDetails.DefaultCellStyle = dataGridViewCellStyle2;
             this.dGridDaysDetails.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dGridDaysDetails.EnableHeadersVisualStyles = false;
-            this.dGridDaysDetails.Location = new System.Drawing.Point(0, 13);
+            this.dGridDaysDetails.Location = new System.Drawing.Point(0, 15);
             this.dGridDaysDetails.MultiSelect = false;
             this.dGridDaysDetails.Name = "dGridDaysDetails";
             this.dGridDaysDetails.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dGridDaysDetails.Size = new System.Drawing.Size(980, 242);
+            this.dGridDaysDetails.Size = new System.Drawing.Size(980, 240);
             this.dGridDaysDetails.TabIndex = 17;
             // 
             // DaysSlNo
@@ -1183,11 +1184,11 @@
             this.dGridMainAddOnMCDetails.DefaultCellStyle = dataGridViewCellStyle6;
             this.dGridMainAddOnMCDetails.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dGridMainAddOnMCDetails.EnableHeadersVisualStyles = false;
-            this.dGridMainAddOnMCDetails.Location = new System.Drawing.Point(0, 13);
+            this.dGridMainAddOnMCDetails.Location = new System.Drawing.Point(0, 15);
             this.dGridMainAddOnMCDetails.MultiSelect = false;
             this.dGridMainAddOnMCDetails.Name = "dGridMainAddOnMCDetails";
             this.dGridMainAddOnMCDetails.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dGridMainAddOnMCDetails.Size = new System.Drawing.Size(965, 269);
+            this.dGridMainAddOnMCDetails.Size = new System.Drawing.Size(965, 267);
             this.dGridMainAddOnMCDetails.TabIndex = 17;
             // 
             // AddOnMcMachineId
@@ -1290,11 +1291,11 @@
             this.dGridMainPrimaryMCDetails.DefaultCellStyle = dataGridViewCellStyle10;
             this.dGridMainPrimaryMCDetails.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dGridMainPrimaryMCDetails.EnableHeadersVisualStyles = false;
-            this.dGridMainPrimaryMCDetails.Location = new System.Drawing.Point(0, 13);
+            this.dGridMainPrimaryMCDetails.Location = new System.Drawing.Point(0, 15);
             this.dGridMainPrimaryMCDetails.MultiSelect = false;
             this.dGridMainPrimaryMCDetails.Name = "dGridMainPrimaryMCDetails";
             this.dGridMainPrimaryMCDetails.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dGridMainPrimaryMCDetails.Size = new System.Drawing.Size(975, 282);
+            this.dGridMainPrimaryMCDetails.Size = new System.Drawing.Size(975, 280);
             this.dGridMainPrimaryMCDetails.TabIndex = 17;
             // 
             // PrimaryMcMachineId
@@ -1420,6 +1421,7 @@
             this.dGridDetails.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle11;
             this.dGridDetails.ColumnHeadersHeight = 30;
             this.dGridDetails.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
+            this.Selected,
             this.SlNo,
             this.DCId,
             this.RCPId,
@@ -1443,14 +1445,24 @@
             this.dGridDetails.DefaultCellStyle = dataGridViewCellStyle15;
             this.dGridDetails.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dGridDetails.EnableHeadersVisualStyles = false;
-            this.dGridDetails.Location = new System.Drawing.Point(3, 16);
+            this.dGridDetails.Location = new System.Drawing.Point(3, 18);
             this.dGridDetails.MultiSelect = false;
             this.dGridDetails.Name = "dGridDetails";
             this.dGridDetails.ReadOnly = true;
             this.dGridDetails.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dGridDetails.Size = new System.Drawing.Size(974, 295);
+            this.dGridDetails.Size = new System.Drawing.Size(974, 293);
             this.dGridDetails.TabIndex = 251;
             this.dGridDetails.Click += new System.EventHandler(this.dGridDetails_Click);
+            // 
+            // Selected
+            // 
+            this.Selected.DataPropertyName = "Selected";
+            this.Selected.HeaderText = "";
+            this.Selected.Name = "Selected";
+            this.Selected.ReadOnly = true;
+            this.Selected.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.Selected.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
+            this.Selected.Width = 30;
             // 
             // SlNo
             // 
@@ -1565,7 +1577,7 @@
             this.RouteCardNo.Name = "RouteCardNo";
             this.RouteCardNo.ReadOnly = true;
             this.RouteCardNo.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
-            this.RouteCardNo.Width = 400;
+            this.RouteCardNo.Width = 150;
             // 
             // GenerateRC
             // 
@@ -1708,19 +1720,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn PrimaryMcLoadsOn;
         private System.Windows.Forms.DataGridViewTextBoxColumn PrimaryMcEndsOn;
         private System.Windows.Forms.DataGridViewTextBoxColumn PrimaryMcDays;
-        private System.Windows.Forms.DataGridViewTextBoxColumn SlNo;
-        private System.Windows.Forms.DataGridViewTextBoxColumn DCId;
-        private System.Windows.Forms.DataGridViewTextBoxColumn RCPId;
-        private System.Windows.Forms.DataGridViewTextBoxColumn WONo;
-        private System.Windows.Forms.DataGridViewTextBoxColumn RMBatchCode;
-        private System.Windows.Forms.DataGridViewTextBoxColumn RMBalQty;
-        private System.Windows.Forms.DataGridViewTextBoxColumn EDCQty;
-        private System.Windows.Forms.DataGridViewTextBoxColumn PartQty;
-        private System.Windows.Forms.DataGridViewTextBoxColumn DCRMGatePassDate;
-        private System.Windows.Forms.DataGridViewTextBoxColumn ComponentSlNo;
-        private System.Windows.Forms.DataGridViewTextBoxColumn CustomerWONo;
-        private System.Windows.Forms.DataGridViewTextBoxColumn RouteCardNo;
-        private System.Windows.Forms.DataGridViewButtonColumn GenerateRC;
         private System.Windows.Forms.Label lblForSlno_Asm;
         private System.Windows.Forms.Label label17;
         private System.Windows.Forms.TextBox textBox1;
@@ -1744,5 +1743,19 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn BookedFrom;
         private System.Windows.Forms.DataGridViewTextBoxColumn BookedTill;
         private System.Windows.Forms.DataGridViewTextBoxColumn OperationDays;
+        private System.Windows.Forms.DataGridViewCheckBoxColumn Selected;
+        private System.Windows.Forms.DataGridViewTextBoxColumn SlNo;
+        private System.Windows.Forms.DataGridViewTextBoxColumn DCId;
+        private System.Windows.Forms.DataGridViewTextBoxColumn RCPId;
+        private System.Windows.Forms.DataGridViewTextBoxColumn WONo;
+        private System.Windows.Forms.DataGridViewTextBoxColumn RMBatchCode;
+        private System.Windows.Forms.DataGridViewTextBoxColumn RMBalQty;
+        private System.Windows.Forms.DataGridViewTextBoxColumn EDCQty;
+        private System.Windows.Forms.DataGridViewTextBoxColumn PartQty;
+        private System.Windows.Forms.DataGridViewTextBoxColumn DCRMGatePassDate;
+        private System.Windows.Forms.DataGridViewTextBoxColumn ComponentSlNo;
+        private System.Windows.Forms.DataGridViewTextBoxColumn CustomerWONo;
+        private System.Windows.Forms.DataGridViewTextBoxColumn RouteCardNo;
+        private System.Windows.Forms.DataGridViewButtonColumn GenerateRC;
     }
 }

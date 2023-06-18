@@ -831,9 +831,9 @@ namespace eTrans.Forms
             else if (btnAdd.Text == "&Save")
             {
 
-                if (General.Chk_Rec_Exist("select * from Vendor where VendName= '" + txtVendorName.Text + "' and VendCode='" + txtVendorCode.Text + "' ") == true)
+                if (General.Chk_Rec_Exist("select * from Vendor where VendName= '" + txtVendorName.Text + "'") == true)
                 {
-                    MessageBox.Show(Form.ActiveForm, "Vendor Already Exist for this Vendor Code......!", "Message", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                    MessageBox.Show(Form.ActiveForm, "Vendor Already Exists!", "Message", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                     return false;
                 }
                 else

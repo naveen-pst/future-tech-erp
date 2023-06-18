@@ -3220,10 +3220,10 @@ namespace eTrans.Forms
            CurrentYear1 = General.get_FinYear(dtpPODate.Value);
            CurrentYear2 = CurrentYear1 + 1;
            //DONE FOR AUTO NO For EVERY YEAR
-           strQuery = "select * from ServicePO where PONo='" + (txtPONo.Text).Replace("'", "''") + "' and POdateT between '4/1/" + CurrentYear1.ToString() + "' and '3/31/" + CurrentYear2.ToString() + " 23:59' and PoId <>" + (txtPOId.Text);
+           strQuery = "select * from ServicePO where PONo='" + (txtPONo.Text).Replace("'", "''") + "' and POdate between '4/1/" + CurrentYear1.ToString() + "' and '3/31/" + CurrentYear2.ToString() + " 23:59' and PoId <>" + (txtPOId.Text);
            
              //DONE FOR CONTINUOUS No. EVERY YEAR
-           strQuery = "select * from ServicePO where PONo='" + (txtPONo.Text).Replace("'", "''") + "' and PoId <>" + (txtPOId.Text);
+           //strQuery = "select * from ServicePO where PONo='" + (txtPONo.Text).Replace("'", "''") + "' and PoId <>" + (txtPOId.Text);
 
            if (General.Chk_Rec_Exist(strQuery) == true)
                return true;

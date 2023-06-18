@@ -1270,7 +1270,8 @@ namespace eTrans.Modules
             DataTable Table = new DataTable();
             foreach (DataGridViewColumn col in dGrid.Columns)
             {
-                Table.Columns.Add(col.Name);
+                if(Table.Columns.Contains(col.Name)==false)
+                    Table.Columns.Add(col.Name);
             }
 
             foreach (DataGridViewRow row in dGrid.Rows)
@@ -1285,6 +1286,10 @@ namespace eTrans.Modules
 
             return Table;
         }
+
+
+     
+
 
         public static string RandomCodeGeneration(int length)
         {

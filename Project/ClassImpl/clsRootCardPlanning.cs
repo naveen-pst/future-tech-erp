@@ -84,9 +84,11 @@ namespace eTrans.ClassImpl
         {
             string tQuery = "";//vvvv
 
-            tQuery = "INSERT INTO ProductionPlanning (PPCNo,EDCDate,RefCustId,Remarks,RefItemId,TypeOfPPC,CreatedBy,CreatedOn,RefProjectId,LotNo,TotalLotRMQty,TotalLotPartQty,CustReqDate,RC_TempletId) VALUES " +
+            tQuery = "INSERT INTO ProductionPlanning (PPCNo,EDCDate,RefCustId,Remarks,RefItemId,TypeOfPPC,CreatedBy,CreatedOn,RefProjectId,LotNo,TotalLotRMQty,TotalLotPartQty,RC_TempletId,CustReqDate) VALUES " +
                     "(" + objVRootCardPlanning.RCPNo + ",'" + objVRootCardPlanning.DtpEDCDate.ToString("yyyy/MM/dd HH:mm:ss") + "', " + objVRootCardPlanning.CustId + ",'" + objVRootCardPlanning.Remarks +
-                    "'," + objVRootCardPlanning.ItemId + "," + objVRootCardPlanning.MfoORLab + "," + Variabl.gUserId + ",'" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss") + "'," + objVRootCardPlanning.ProjectId + ","+ Convert.ToInt32(objVRootCardPlanning.LotNo) + "," + objVRootCardPlanning.LotRMQty + "," + objVRootCardPlanning.LotPartQTY + ",'" + objVRootCardPlanning.DtpCustReqDate.ToString("yyyy/MM/dd HH:mm:ss") + "',"+objVRootCardPlanning.RC_TempletId+")";
+                    "'," + objVRootCardPlanning.ItemId + "," + objVRootCardPlanning.MfoORLab + "," + Variabl.gUserId + ",'" + DateTime.Now.ToString("yyyy/MM/dd HH:mm:ss") + "'," + 
+                    objVRootCardPlanning.ProjectId + ","+ Convert.ToInt32(objVRootCardPlanning.LotNo) + "," + objVRootCardPlanning.LotRMQty + "," + objVRootCardPlanning.LotPartQTY + "," + 
+                    objVRootCardPlanning.RC_TempletId + ",'" + objVRootCardPlanning.DtpCustReqDate.ToString("yyyy/MM/dd HH:mm:ss") + "')";
 
             return (General.Execute_Query(tQuery));
         }
@@ -98,60 +100,68 @@ namespace eTrans.ClassImpl
             string tQuery = "";
             foreach (DataRow dRow in tTable.Rows)
             {
-                
-                
-                double StockEdcQty = 0;
-                if (objVRootCardPlanning.MfoORLab != true)
+
+                if (Convert.IsDBNull(dRow["Selected"]) == false)
                 {
+                    if (Convert.ToBoolean(dRow["Selected"]) == true)
+                    {
+                        double StockEdcQty = 0;
+                        if (objVRootCardPlanning.MfoORLab != true)
+                        {
 
-                    StockEdcQty = General.Retrieve_Double(" select SAS.EDCQty from Storeaddsub SAS,Dcincoming DI,storeadd SA where SAS.BatchNo = '" + dRow["RMBatchCode"] + "' and SAS.WONo = '" + dRow["WONo"] + "' and DI.DcId = " + dRow["DCId"] + " and SA.ID = DI.StoreAddId and SA.ID = SAS.Id  ");
-                    StockEdcQty = StockEdcQty - Convert.ToDouble(dRow["EDCQty"]);
-                    General.Insert_Update_Delete("update Storeaddsub SAS,Dcincoming DI,storeadd SA set SAS.EDCQty = " + StockEdcQty + " where SAS.BatchNo = '" + dRow["RMBatchCode"] + "' and SAS.WONo = '" + dRow["WONo"] + "' and DI.DcId = " + dRow["DCId"] + " and SA.ID = DI.StoreAddId and SA.ID = SAS.Id  ");
-                    //General.Insert_Update_Delete(" INSERT INTO ppc_edcqtytracker(PPCId,SlNo,WoRoNumber,ItemId,AvailbleQty) VALUES ("+ Convert.ToInt32(tIndentId) + "," + dRow["SlNo"] + ",'" + dRow["WONo"] + "'," + objVRootCardPlanning.ItemId + "," + StockEdcQty + ")");
-                }
-                else
-                {
-                    StockEdcQty = General.Retrieve_Double(" select SAS.EDCQty from Storeaddsub SAS,purchase P,storeadd SA where SAS.BatchNo = '" + dRow["RMBatchCode"] + "'  and P.InvId = " + dRow["DCId"] + " and SA.ID = P.StoreAddId and SA.ID = SAS.Id  ");
-                    StockEdcQty = StockEdcQty - Convert.ToDouble(dRow["EDCQty"]);
-                    General.Insert_Update_Delete("update Storeaddsub SAS,purchase P,storeadd SA set SAS.EDCQty = " + StockEdcQty + " and SAS.WONo = '" + dRow["WONo"] + "' where SAS.BatchNo = '" + dRow["RMBatchCode"] + "'  and P.InvId = " + dRow["DCId"] + " and SA.ID = P.StoreAddId and SA.ID = SAS.Id  ");
-                   // General.Insert_Update_Delete(" INSERT INTO ppc_edcqtytracker(PPCId,SlNo,WoRoNumber,ItemId,AvailbleQty) VALUES (" + Convert.ToInt32(tIndentId) + "," + dRow["SlNo"] + ",'" + dRow["WONo"] + "'," + objVRootCardPlanning.ItemId + "," + StockEdcQty + ")");
-                }
+                            StockEdcQty = General.Retrieve_Double(" select SAS.EDCQty from Storeaddsub SAS,Dcincoming DI,storeadd SA where SAS.BatchNo = '" + dRow["RMBatchCode"] + "' and SAS.WONo = '" + dRow["WONo"] + "' and DI.DcId = " + dRow["DCId"] + " and SA.ID = DI.StoreAddId and SA.ID = SAS.Id  ");
+                            StockEdcQty = StockEdcQty - Convert.ToDouble(dRow["EDCQty"]);
+                            General.Insert_Update_Delete("update Storeaddsub SAS,Dcincoming DI,storeadd SA set SAS.EDCQty = " + StockEdcQty + " where SAS.BatchNo = '" + dRow["RMBatchCode"] + "' and SAS.WONo = '" + dRow["WONo"] + "' and DI.DcId = " + dRow["DCId"] + " and SA.ID = DI.StoreAddId and SA.ID = SAS.Id  ");
+                            //General.Insert_Update_Delete(" INSERT INTO ppc_edcqtytracker(PPCId,SlNo,WoRoNumber,ItemId,AvailbleQty) VALUES ("+ Convert.ToInt32(tIndentId) + "," + dRow["SlNo"] + ",'" + dRow["WONo"] + "'," + objVRootCardPlanning.ItemId + "," + StockEdcQty + ")");
+                        }
+                        else
+                        {
+                            StockEdcQty = General.Retrieve_Double(" select SAS.EDCQty from Storeaddsub SAS,purchase P,storeadd SA where SAS.BatchNo = '" + dRow["RMBatchCode"] + "'  and P.InvId = " + dRow["DCId"] + " and SA.ID = P.StoreAddId and SA.ID = SAS.Id  ");
+                            StockEdcQty = StockEdcQty - Convert.ToDouble(dRow["EDCQty"]);
+                            General.Insert_Update_Delete("update Storeaddsub SAS,purchase P,storeadd SA set SAS.EDCQty = " + StockEdcQty + " and SAS.WONo = '" + dRow["WONo"] + "' where SAS.BatchNo = '" + dRow["RMBatchCode"] + "'  and P.InvId = " + dRow["DCId"] + " and SA.ID = P.StoreAddId and SA.ID = SAS.Id  ");
+                            // General.Insert_Update_Delete(" INSERT INTO ppc_edcqtytracker(PPCId,SlNo,WoRoNumber,ItemId,AvailbleQty) VALUES (" + Convert.ToInt32(tIndentId) + "," + dRow["SlNo"] + ",'" + dRow["WONo"] + "'," + objVRootCardPlanning.ItemId + "," + StockEdcQty + ")");
+                        }
 
-                tQuery = "INSERT INTO productionplanningsub (RCPId,SlNo,DCId,RMBalQty,EDCQty,FTWoNo,RMBatchCode,RouteCardNo,CustomerWONo) VALUES " +
-                     "(LAST_INSERT_ID()," + dRow["SlNo"] + "," + dRow["DCId"] + "," + dRow["RMBalQty"] + "," + (dRow["EDCQty"].ToString() == "" ? 0 : dRow["EDCQty"]) + ",'" + dRow["WONo"] + "','" + dRow["RMBatchCode"] + "','" + dRow["RouteCardNo"] + "','" + dRow["CustomerWONo"] + "')";
+                        tQuery = "INSERT INTO productionplanningsub (RCPId,SlNo,DCId,RMBalQty,EDCQty,FTWoNo,RMBatchCode,RouteCardNo,CustomerWONo) VALUES " +
+                             "(LAST_INSERT_ID()," + dRow["SlNo"] + "," + dRow["DCId"] + "," + dRow["RMBalQty"] + "," + (dRow["EDCQty"].ToString() == "" ? 0 : dRow["EDCQty"]) + ",'" + dRow["WONo"] + "','" + dRow["RMBatchCode"] + "','" + dRow["RouteCardNo"] + "','" + dRow["CustomerWONo"] + "')";
 
-                General.Execute_Query(tQuery);
-            }
-
-            foreach (DataRow dRow in tPMCTable.Rows)
-            {
-
-                tQuery = "INSERT INTO ppcprimarymcdetails (PryMCRCPId,PrimaryMcSlNo,PrimaryMcMachineId,PrimaryMcFreeFrom,PrimaryMcLoadsOn,PrimaryMcEndsOn,PrimaryMcDays,PrimaryMcLoad) VALUES " +
-                      "(LAST_INSERT_ID()," + dRow["PrimaryMcSlNo"] + "," + dRow["PrimaryMcMachineId"] + ",'" + (Convert.ToDateTime(dRow["PrimaryMcFreeFrom"])).ToString("yyyy/MM/dd HH:mm:ss") + "','" + 
-                      (Convert.ToDateTime(dRow["PrimaryMcLoadsOn"])).ToString("yyyy/MM/dd HH:mm:ss") + "', '" + (Convert.ToDateTime(dRow["PrimaryMcEndsOn"])).ToString("yyyy/MM/dd HH:mm:ss") + "', " + (dRow["PrimaryMcDays"].ToString() == "" ? 0 : dRow["PrimaryMcDays"]) + "," + (dRow["PrimaryMcLoad"].ToString() == "" ? 0 : dRow["PrimaryMcLoad"]) + ")";
-
-                General.Execute_Query(tQuery);
-            }
-
-            foreach (DataRow dRow in tADDMCTable.Rows)
-            {
-                if (tADDMCTable.Rows.Count > 0)
-                { 
-
-                tQuery = "INSERT INTO ppcaddonmcdetails (AddonMCRCPId,AddOnMcSlNo,AddOnMcMachineId,AddOnMcFreeFrom,AddOnMcLoadsOn,AddOnMcEndsOn,AddOnMcDays,AddOnMcLoad) VALUES " +
-                      "(LAST_INSERT_ID()," + dRow["AddOnMcSlNo"] + "," + dRow["AddOnMcMachineId"] + ",'" + (Convert.ToDateTime(dRow["AddOnMcFreeFrom"])).ToString("yyyy/MM/dd HH:mm:ss") + "','" +
-                      (Convert.ToDateTime(dRow["AddOnMcLoadsOn"])).ToString("yyyy/MM/dd HH:mm:ss") + "', '" + (Convert.ToDateTime(dRow["AddOnMcEndsOn"])).ToString("yyyy/MM/dd HH:mm:ss") + "', " + (dRow["AddOnMcDays"].ToString() == "" ? 0 : dRow["AddOnMcDays"]) + "," + (dRow["AddOnMcLoad"].ToString() == "" ? 0 : dRow["AddOnMcLoad"]) + ")";
-
-                General.Execute_Query(tQuery);
+                        General.Execute_Query(tQuery);
+                    }
                 }
             }
+
+            //foreach (DataRow dRow in tPMCTable.Rows)
+            //{
+
+            //    tQuery = "INSERT INTO ppcprimarymcdetails (PryMCRCPId,PrimaryMcSlNo,PrimaryMcMachineId,PrimaryMcFreeFrom,PrimaryMcLoadsOn,PrimaryMcEndsOn,PrimaryMcDays,PrimaryMcLoad) VALUES " +
+            //          "(LAST_INSERT_ID()," + dRow["PrimaryMcSlNo"] + "," + dRow["PrimaryMcMachineId"] + ",'" + (Convert.ToDateTime(dRow["PrimaryMcFreeFrom"])).ToString("yyyy/MM/dd HH:mm:ss") + "','" + 
+            //          (Convert.ToDateTime(dRow["PrimaryMcLoadsOn"])).ToString("yyyy/MM/dd HH:mm:ss") + "', '" + (Convert.ToDateTime(dRow["PrimaryMcEndsOn"])).ToString("yyyy/MM/dd HH:mm:ss") + "', " + (dRow["PrimaryMcDays"].ToString() == "" ? 0 : dRow["PrimaryMcDays"]) + "," + (dRow["PrimaryMcLoad"].ToString() == "" ? 0 : dRow["PrimaryMcLoad"]) + ")";
+
+            //    General.Execute_Query(tQuery);
+            //}
+
+            //foreach (DataRow dRow in tADDMCTable.Rows)
+            //{
+            //    if (tADDMCTable.Rows.Count > 0)
+            //    { 
+
+            //    tQuery = "INSERT INTO ppcaddonmcdetails (AddonMCRCPId,AddOnMcSlNo,AddOnMcMachineId,AddOnMcFreeFrom,AddOnMcLoadsOn,AddOnMcEndsOn,AddOnMcDays,AddOnMcLoad) VALUES " +
+            //          "(LAST_INSERT_ID()," + dRow["AddOnMcSlNo"] + "," + dRow["AddOnMcMachineId"] + ",'" + (Convert.ToDateTime(dRow["AddOnMcFreeFrom"])).ToString("yyyy/MM/dd HH:mm:ss") + "','" +
+            //          (Convert.ToDateTime(dRow["AddOnMcLoadsOn"])).ToString("yyyy/MM/dd HH:mm:ss") + "', '" + (Convert.ToDateTime(dRow["AddOnMcEndsOn"])).ToString("yyyy/MM/dd HH:mm:ss") + "', " + (dRow["AddOnMcDays"].ToString() == "" ? 0 : dRow["AddOnMcDays"]) + "," + (dRow["AddOnMcLoad"].ToString() == "" ? 0 : dRow["AddOnMcLoad"]) + ")";
+
+            //    General.Execute_Query(tQuery);
+            //    }
+            //}
 
 
             foreach (DataRow dRow in tDaysTable.Rows)
             {
 
                 tQuery = "INSERT INTO ppcdaysdetails (DaysRCPID,DaysSlNo,DepartmentId,NoEmpBooked,BookedFrom,BookedTill,OperationDays,OP_Num,TotEstTime,TotalResource,ResourceAllocation,MachineId) VALUES " +
-                     "(LAST_INSERT_ID()," + dRow["DaysSlNo"] + "," + dRow["DepartmentId"] + "," + dRow["NoEmpBooked"] + ",'" + (Convert.ToDateTime(dRow["BookedFrom"]).ToString("yyyy/MM/dd HH:mm:ss")) + "','" + Convert.ToDateTime(dRow["BookedTill"]).ToString("yyyy/MM/dd HH:mm:ss") + "'," + dRow["OperationDays"] + "," + (dRow["OP_Num"].ToString() == "" ? "0" : dRow["OP_Num"].ToString().Split('-')[1]) + "," + dRow["TotEstTime"] + "," + dRow["TotalResource"] + "," + dRow["ResourceAllocation"] + ",'" + dRow["MachineId"] + "')";
+                     "(LAST_INSERT_ID()," + dRow["DaysSlNo"] + "," + dRow["DepartmentId"] + "," + dRow["NoEmpBooked"] + ",'" + 
+                     (Convert.ToDateTime(dRow["BookedFrom"]).ToString("yyyy/MM/dd HH:mm:ss")) + "','" + Convert.ToDateTime(dRow["BookedTill"]).ToString("yyyy/MM/dd HH:mm:ss") + "'," + 
+                     (dRow["OperationDays"].ToString()==""?0: dRow["OperationDays"]) + "," + (dRow["OP_Num"].ToString() == "" ? "0" : dRow["OP_Num"].ToString().Split('-')[1]) + "," + dRow["TotEstTime"] + "," + 
+                     dRow["TotalResource"] + "," + dRow["ResourceAllocation"] + ",'" + (dRow["MachineId"].ToString()==""?0: dRow["MachineId"]) + "')";
 
 
                 //tQuery = "INSERT INTO ppcdaysdetails (DaysRCPID,DaysSlNo,DepartmentId,NoEmpBooked,BookedFrom,BookedTill,OperationDays) VALUES " +

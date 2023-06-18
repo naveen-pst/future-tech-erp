@@ -463,6 +463,9 @@ namespace eTrans.Forms
                         Variabl.gAsm_PrifixorSlNo = 2;
                     }
                     Variabl.gDaysDetailes = General.Grid_to_Table(dGridForResource);
+                    Variabl.gEDCDetails = General.Grid_to_Table(dGridDetails);
+
+                                      
 
                     //DPResources = Convert.ToInt32(txtDPEmp.Text);
                     //InsponeResources = Convert.ToInt32(txtStOneEmp.Text);
@@ -470,7 +473,7 @@ namespace eTrans.Forms
                     //InspThreeResources = Convert.ToInt32(txtStgThreeEmp.Text);
                     //CMMResources = Convert.ToInt32(txtCMMEmp.Text);
                     //AsmResources = Convert.ToInt32(txtAsmEmp.Text);
-                    
+
                     //DPDate = (EndMcdate).AddDays(Convert.ToDouble(txtDPDays.Text));
                     //int FinSunday = NoOfSundays(Convert.ToDateTime(EndMcdate), DPDate);
                     //DPDate = DPDate.AddDays(FinSunday);
@@ -1803,11 +1806,17 @@ namespace eTrans.Forms
         private void Adding_RouteCardTemp_OPs()
         {
             DataTable OPTable = General.Get_DBRec_Details("select RefDepartment,OP_Num,RefMachineId,Operation from rc_op_ref where RefRCSummaryId = " + Variabl.gRoutecardTempid + "");
-            if(OPTable.Rows.Count==0)
+            if (OPTable.Rows.Count == 0)
             {
                 MessageBox.Show(Form.ActiveForm, "Route Card Template does not exists for this part. Please create and try again!", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                 return;
             }
+
+            while (dGridForResource.Rows.Count > 0)
+            {
+                dGridForResource.Rows.Remove(dGridForResource.Rows[0]);
+            }
+            //dGridForResource.DataSource = null;
             Variabl.PartsQty = General.Val(txtPartsQty.Text);
             DataTable GridOPtable = General.Grid_to_Table(dGridForResource);
             for(int i = 0; i < OPTable.Rows.Count; i++)
@@ -1818,10 +1827,16 @@ namespace eTrans.Forms
                 dRow["Department"] = General.Retrieve_Name("Select Department from rcdepartment where Id = "+ OPTable.Rows[i]["RefDepartment"] +" ") ;
                 dRow["Operation"] = OPTable.Rows[i]["Operation"];
                 dRow["DepartmentId"] = OPTable.Rows[i]["RefDepartment"];
-                string NC_Summary_MachineId = General.Retrieve_Name("Select Mc_Num from NC_Summary_Header Where OP_Num_Start=" + OPTable.Rows[i]["OP_Num"]);
-                string MachineName = NC_Summary_MachineId.Replace("V", "").Replace("_", "-");
-                dRow["MachineId"] = General.Retrieve_Id("Select MachId from Machine Where MachineSerialNumber='" + MachineName + "'");   //OPTable.Rows[i]["RefMachineId"];
-                dRow["MachineName"] = MachineName; // General.Retrieve_Name("Select MachineSerialNumber from Machine where MachId = "+ OPTable.Rows[i]["RefMachineId"]+"");
+                if (dRow["Department"].ToString().Contains("MC - SHOP") == true)
+                {
+                    string NC_Summary_MachineId = General.Retrieve_Name("Select Mc_Num from NC_Summary_Header Where OP_Num_Start=" + OPTable.Rows[i]["OP_Num"]);
+                    string MachineName = NC_Summary_MachineId.Replace("V", "").Replace("_", "-");
+                    if (MachineName.Trim() == "")
+                        dRow["MachineId"] = 0;
+                    else
+                        dRow["MachineId"] = General.Retrieve_Id("Select MachId from Machine Where MachineSerialNumber='" + MachineName + "'");   //OPTable.Rows[i]["RefMachineId"];
+                    dRow["MachineName"] = MachineName; // General.Retrieve_Name("Select MachineSerialNumber from Machine where MachId = "+ OPTable.Rows[i]["RefMachineId"]+"");
+                }
 
                 double Tot_DP_Time_in_Mins;
                 double Tot_Time_in_Hrs;
@@ -1841,7 +1856,7 @@ namespace eTrans.Forms
                 }
                 else if (General.Retrieve_Id("Select Id from rcdepartment where Department Like '%VENDOR%'  ") == Convert.ToInt32(OPTable.Rows[i]["RefDepartment"]))
                 {
-                    double Tot_DP_Time_in_Days = General.Retrieve_Double("Select  EstLeadDays from RC_Op_Ref Where  OP_Num = " + OPTable.Rows[i]["OP_Num"] + " and RefDepartment = " + OPTable.Rows[i]["RefDepartment"] + " and RefRCSummaryId = " + RCTemplateId);
+                    double Tot_DP_Time_in_Days = General.Retrieve_Double("Select EstLeadDays from RC_Op_Ref Where  OP_Num = " + OPTable.Rows[i]["OP_Num"] + " and RefDepartment = " + OPTable.Rows[i]["RefDepartment"] + " and RefRCSummaryId = " + RCTemplateId);
                     Tot_DP_Time_in_Mins = Tot_DP_Time_in_Days * 1440;
                 }
                 else

@@ -517,10 +517,10 @@ namespace eTrans.Forms
                         
                         // getGvDetailsIntoTable();
                         RootCardPlanningGridDetails = General.Grid_to_Table(dGridDetails);
-                        dGridMainPrimaryMCDetails.Columns.Remove("PrimaryMcMachineName");
-                        RCPMainPrimaryMCDetails = General.Grid_to_Table(dGridMainPrimaryMCDetails);
-                        dGridMainAddOnMCDetails.Columns.Remove("AddOnMcMachineName");
-                        RCPMainAddOnMCDetails = General.Grid_to_Table(dGridMainAddOnMCDetails);
+                        //dGridMainPrimaryMCDetails.Columns.Remove("PrimaryMcMachineName");
+                        //RCPMainPrimaryMCDetails = General.Grid_to_Table(dGridMainPrimaryMCDetails);
+                        //dGridMainAddOnMCDetails.Columns.Remove("AddOnMcMachineName");
+                        //RCPMainAddOnMCDetails = General.Grid_to_Table(dGridMainAddOnMCDetails);
                         AddingMachineDetailes();
                         RCPDaysDetails = General.Grid_to_Table(dGridDaysDetails);
                         if(Convert.ToInt32(lblForSlno_Asm.Text) == 0 && txtAssyCustNo.Text != "")
@@ -607,7 +607,7 @@ namespace eTrans.Forms
             //}
             else if (dGridDetails.RowCount == 0)
             {
-                MessageBox.Show(Form.ActiveForm, "Please! Select the Items.", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                MessageBox.Show(Form.ActiveForm, "Please select the Items.", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
 
                 return false;
             }
@@ -739,14 +739,15 @@ namespace eTrans.Forms
 
             for (int i = 0; i< dGridDaysDetails.Rows.Count; i++)
             {
-                if((dGridDaysDetails.Rows[i].Cells["MachineId"].Value).ToString().Contains(',') == false && (dGridDaysDetails.Rows[i].Cells["DepartmentId"].Value).ToString() == General.Retrieve_Id("Select Id from rcdepartment where Department Like '%MC - SHOP%'  ").ToString())
+                if(((dGridDaysDetails.Rows[i].Cells["MachineId"].Value).ToString().Contains(',') == false) && ((dGridDaysDetails.Rows[i].Cells["DepartmentId"].Value).ToString() == General.Retrieve_Id("Select Id from rcdepartment where Department Like '%MC - SHOP%'  ").ToString()))
                 {
-                       DataRow dRow = Variabl.EMP_ResourseDatatable.NewRow();
+                    Variabl.EMP_ResourseDatatable = General.Get_DBRec_Details("Select * from ppcmachinedetailes Where RCPID=0");
+                    DataRow dRow = Variabl.EMP_ResourseDatatable.NewRow();
 
                        TimeSpan HrValue =  Convert.ToDateTime(dGridDaysDetails.Rows[i].Cells["BookedTill"].Value).Subtract(Convert.ToDateTime(dGridDaysDetails.Rows[i].Cells["BookedFrom"].Value));
 
 
-                        dRow["MachineName"] = dGridDaysDetails.Rows[i].Cells["MachineName"].Value;
+                        //dRow["MachineName"] = dGridDaysDetails.Rows[i].Cells["MachineName"].Value;
                         dRow["MachineId"] = dGridDaysDetails.Rows[i].Cells["MachineId"].Value;
                         dRow["BookedFrom"] = dGridDaysDetails.Rows[i].Cells["BookedFrom"].Value;
                         dRow["Qty"] = txtLotPartQTy.Text;
@@ -2667,8 +2668,10 @@ namespace eTrans.Forms
                 txtLotRMQty.Text = chfrmEDC.TOtalRMLotQty.ToString();
                 txtLotPartQTy.Text = chfrmEDC.TOtalPartLotQty.ToString();
 
-                DataTable RCTEDCGridDetails = General.Grid_to_Table(chfrmEDC.dGridDetails);
-                dGridDetails.DataSource = RCTEDCGridDetails;
+                //DataTable RCTEDCGridDetails = General.Grid_to_Table(chfrmEDC.dGridDetails);
+                //dGridDetails.DataSource = RCTEDCGridDetails;
+
+                dGridDetails.DataSource = Variabl.gEDCDetails;
 
                 int x = dGridDetails.RowCount;
 
@@ -2676,7 +2679,7 @@ namespace eTrans.Forms
                 {
 
                     dGridDetails.Rows[i].Cells["RCPId"].Value = txtRCPlanId.Text;
-                    foreach (DataRow dRow in RCTEDCGridDetails.Rows)
+                    foreach (DataRow dRow in Variabl.gEDCDetails.Rows)
                     {
                         //txtCustWo.Text = (dRow["CustomerWONo"]).ToString();
                         TotEDCQty = Convert.ToDouble(dRow["EDCQty"]);
@@ -2914,6 +2917,7 @@ namespace eTrans.Forms
 
                 //ppcresourcestracker.Rows.Add(dro);
                 dGridDaysDetails.DataSource = Variabl.gDaysDetailes;
+                
 
                 for (int i = 0; i <= dGridDaysDetails.RowCount - 1; i++)
                 {

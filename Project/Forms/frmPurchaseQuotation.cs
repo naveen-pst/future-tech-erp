@@ -383,10 +383,10 @@ namespace eTrans.Forms
 
 
 
-            strQuery = "select * PurchaseQuote where QuoteNo='" + (txtPurchaseQuoteNo.Text).Replace("'", "''") + "' and QuoteDate between '4/1/" + CurrentYear1.ToString() + "' and '3/31/" + CurrentYear2.ToString() + " 23:59' and QuoteId <>" + (txtQuoteId.Text);
+            strQuery = "select * from PurchaseQuote where QuoteNo='" + (txtPurchaseQuoteNo.Text).Replace("'", "''") + "' and QuoteDate between '1/4/" + CurrentYear1.ToString() + "' and '3/31/" + CurrentYear2.ToString() + " 23:59' and QuoteId <>" + (txtQuoteId.Text);
 
             //DONE FOR CONTINUOUS No. EVERY YEAR
-            strQuery = "select * from PurchaseQuote where QuoteNo='" + (txtPurchaseQuoteNo.Text).Replace("'", "''") + "' and VendId = " + cmbVendorId.SelectedValue;
+            //strQuery = "select * from PurchaseQuote where QuoteNo='" + (txtPurchaseQuoteNo.Text).Replace("'", "''") + "' and VendId = " + cmbVendorId.SelectedValue;
 
             if (General.Chk_Rec_Exist(strQuery) == true)
                 return true;

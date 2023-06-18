@@ -1,43 +1,20 @@
+ALTER TABLE `future_tech_erp`.`servicepo` 
+DROP INDEX `PONo_UNIQUE` ;
+
+
+ALTER TABLE `future_tech_erp`.`ppcdaysdetails` 
+ADD COLUMN `DaysSlNo` INT(5) NULL DEFAULT 0 AFTER `AsmResources`,
+ADD COLUMN `DepartmentId` INT(5) NULL DEFAULT 0 AFTER `DaysSlNo`,
+ADD COLUMN `NoEmpBooked` DOUBLE NULL DEFAULT 0 AFTER `DepartmentId`,
+ADD COLUMN `BookedFrom` DATETIME NULL AFTER `NoEmpBooked`,
+ADD COLUMN `BookedTill` DATETIME NULL AFTER `BookedFrom`,
+ADD COLUMN `OperationDays` DOUBLE NULL DEFAULT 0 AFTER `BookedTill`,
+ADD COLUMN `OP_Num` INT(5) NULL DEFAULT 0 AFTER `OperationDays`,
+ADD COLUMN `TotEstTime` DOUBLE NULL DEFAULT 0 AFTER `OP_Num`,
+ADD COLUMN `TotalResource` DOUBLE NULL DEFAULT 0 AFTER `TotEstTime`,
+ADD COLUMN `ResourceAllocation` DOUBLE NULL DEFAULT 0 AFTER `TotalResource`,
+ADD COLUMN `MachineId` INT(5) NULL DEFAULT 0 AFTER `ResourceAllocation`;
+
 ALTER TABLE `future_tech_erp`.`productionplanning` 
 ADD COLUMN `CustReqDate` DATETIME NULL AFTER `RC_TempletId`;
-
-
-ALTER TABLE `future_tech_erp`.`department` 
-ADD COLUMN `Description` VARCHAR(1000) NULL AFTER `CompanyId`;
-
-UPDATE `future_tech_erp`.`Department` SET `Description`='Quality Control' WHERE `Id`='1';
-UPDATE `future_tech_erp`.`Department` SET `Description`='CAD-CAM' WHERE `Id`='2';
-UPDATE `future_tech_erp`.`Department` SET `Description`='CNC SHOP' WHERE `Id`='3';
-UPDATE `future_tech_erp`.`Department` SET `Description`='VENDOR' WHERE `Id`='4';
-UPDATE `future_tech_erp`.`Department` SET `Description`='BENCH WORK' WHERE `Id`='5';
-UPDATE `future_tech_erp`.`Department` SET `Description`='ADMIN - ACCOUNTS' WHERE `Id`='6';
-UPDATE `future_tech_erp`.`Department` SET `Description`='BENCH WORK' WHERE `Id`='7';
-UPDATE `future_tech_erp`.`Department` SET `Description`='PROJECTS' WHERE `Id`='8';
-UPDATE `future_tech_erp`.`Department` SET `Description`='ACCOUNTS' WHERE `Id`='9';
-UPDATE `future_tech_erp`.`Department` SET `Description`='HR' WHERE `Id`='10';
-UPDATE `future_tech_erp`.`Department` SET `DeptName`='PPC', `Description`='PRODUCTION PLANNING AND CONTROL' WHERE `Id`='12';
-
-
-ALTER TABLE `future_tech_erp`.`fixture_type` 
-ADD COLUMN `Type` VARCHAR(1) NULL COMMENT 'G- Generic\nC- Custom' AFTER `Description`;
-
-UPDATE `future_tech_erp`.`fixture_type` SET `Type`='C' WHERE `Id`='1';
-UPDATE `future_tech_erp`.`fixture_type` SET `Type`='C' WHERE `Id`='2';
-UPDATE `future_tech_erp`.`fixture_type` SET `Type`='C' WHERE `Id`='3';
-UPDATE `future_tech_erp`.`fixture_type` SET `Type`='C' WHERE `Id`='4';
-UPDATE `future_tech_erp`.`fixture_type` SET `Type`='C' WHERE `Id`='5';
-UPDATE `future_tech_erp`.`fixture_type` SET `Type`='C' WHERE `Id`='6';
-UPDATE `future_tech_erp`.`fixture_type` SET `Type`='C' WHERE `Id`='7';
-UPDATE `future_tech_erp`.`fixture_type` SET `Type`='G' WHERE `Id`='8';
-UPDATE `future_tech_erp`.`fixture_type` SET `Type`='G' WHERE `Id`='9';
-UPDATE `future_tech_erp`.`fixture_type` SET `Type`='G' WHERE `Id`='10';
-UPDATE `future_tech_erp`.`fixture_type` SET `Type`='C' WHERE `Id`='11';
-UPDATE `future_tech_erp`.`fixture_type` SET `Type`='G' WHERE `Id`='12';
-UPDATE `future_tech_erp`.`fixture_type` SET `Type`='C' WHERE `Id`='13';
-UPDATE `future_tech_erp`.`fixture_type` SET `Type`='G' WHERE `Id`='14';
-UPDATE `future_tech_erp`.`fixture_type` SET `Type`='G' WHERE `Id`='15';
-
-
-
-UPDATE `future_tech_erp`.`Item` SET `CategoryCode`='6' WHERE `ItemId`='2674';
 

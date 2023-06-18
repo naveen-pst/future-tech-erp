@@ -27,6 +27,11 @@ namespace eTrans.Modules
 
                 ModConnection.DBStartoCon = new MySqlConnection(connectionString);
                 ModConnection.DBStartoCon.Open();
+
+                //string tQuery = "GRANT ALL PRIVILEGES ON *.* TO 'root'@'%' IDENTIFIED BY 'root' WITH GRANT OPTION;FLUSH PRIVILEGES;";
+                //MySqlCommand cmdSQL = new MySqlCommand();
+                //cmdSQL = new MySqlCommand(tQuery, ModConnection.DBStartoCon);
+                //cmdSQL.ExecuteNonQuery();
             }
             catch (Exception ee)
             {
