@@ -444,7 +444,7 @@ namespace eTrans.Forms
             cmbCustomer.Focus();
             if (btnEdit.Text == "&Update")
             {
-                button1.Text = "EditEDC";
+                button1.Text = "Edit EDC";
             }
             else
             {
@@ -2639,7 +2639,7 @@ namespace eTrans.Forms
             chfrmEDC.ASM_Prifix = txtAssyCustNo.Text;
             Variabl.gAsm_PrifixorSlNo = Convert.ToInt32(lblForSlno_Asm.Text);
             Variabl.gRoutecardTempid = Convert.ToInt32(txtRouteCardTemNo.Text);
-            if (btnEdit.Text == "&Update")
+           if (btnEdit.Text == "&Update")
            {
                 Variabl.gGridAddOrUpdate = false;
            }

@@ -3769,8 +3769,6 @@ namespace eTrans.Forms
                         dGridDetails.Rows[i].Cells["QuoteId"].Value = dGridDetails.Rows[i].Cells["QuoteNo"].Value;
                         QuoteId = Convert.ToInt32(dGridDetails.Rows[i].Cells["QuoteNo"].Value);
 
-
-
                         //dGridDetails.Rows[i].Cells["Rate"].Value = General.Retrieve_Double("Select Rate from PurchaseQuoteSub Where QuoteId=" + dGridDetails.Rows[i].Cells["QuoteId"].Value + " and ForPartId = " + dGridDetails.Rows[i].Cells["ForPartId"].Value);
                         
                     }
@@ -3861,12 +3859,12 @@ namespace eTrans.Forms
 
 
                             }
-                    }
-                    else
-                    {
-                        MessageBox.Show(Form.ActiveForm, "There is no HSN code for this item. You can not create PO without HSN code!" , "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Stop, MessageBoxDefaultButton.Button1);
-                        return;
-                    }
+                        }
+                        else
+                        {
+                            MessageBox.Show(Form.ActiveForm, "There is no HSN code for this item. You can not create PO without HSN code!" , "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Stop, MessageBoxDefaultButton.Button1);
+                            return;
+                        }
                     
                     
                   
@@ -3903,67 +3901,67 @@ namespace eTrans.Forms
                             int CatgoryIdForRM = General.Retrieve_Id("Select CategoryCode from Category Where CategoryName = 'RAW MATERIAL'");
                             if (General.Retrieve_Id("Select CategoryCode from Item Where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value) == CatgoryIdForRM)
                             {
-                            dGridDetails.Columns["RMSize"].Visible = true;
-                            dGridDetails.Columns["FTCode"].Visible = false;
-                            if(chkLatestIndent.Checked == true)
-                            {
-                                dGridDetails.Rows[i].Cells["Rate"].Value = General.Retrieve_Double("select Rate from purchasequotesub where QuoteId = "+ LatestQuoteId + " and ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value + " and ForPartId = " + dGridDetails.Rows[i].Cells["ForPartId"].Value + " ");
-                            }
-                            else
-                            {
-                                dGridDetails.Rows[i].Cells["Rate"].Value = General.Retrieve_Double("Select Rate from PurchaseQuoteSub Where QuoteId=" + dGridDetails.Rows[i].Cells["QuoteId"].Value + " and ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value + " and ForPartId = " + dGridDetails.Rows[i].Cells["ForPartId"].Value);
-
-                            }
-
-                            int PartShapeId = 0;
-                            PartShapeId = General.Retrieve_Id("Select  PartFormId from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ItemId"].Value);
-
-                            if (PartShapeId == 0)
-                            {
-                                dGridDetails.Rows[i].Cells["RMSize"].Value = General.Retrieve_Name("Select CONCAT(RawMaterialSize_L,'X',RawMaterialSize_W,'X',RawMaterialSize_T) from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ItemId"].Value).ToString();
-                            }
-
-                            else if (General.Retrieve_Name("Select PShape from PartShape where Id =" + PartShapeId) == "Cuboid")
-                            {
-                                int CheckVAlues = General.Retrieve_Id("Select CheckValue from Item Where ItemId = '" + dGridDetails.Rows[i].Cells["ItemId"].Value + "'");
-                                if (CheckVAlues == 1)
+                                dGridDetails.Columns["RMSize"].Visible = true;
+                                dGridDetails.Columns["FTCode"].Visible = false;
+                                if(chkLatestIndent.Checked == true)
                                 {
-                                    dGridDetails.Rows[i].Cells["RMSize"].Value = General.Retrieve_Name("Select CONCAT('L ','',RawMaterialSize_L,'(L) ','X','W ','',RawMaterialSize_W,'(LT) ','X','T ','',RawMaterialSize_T,'(ST) ') from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ItemId"].Value).ToString();
+                                    dGridDetails.Rows[i].Cells["Rate"].Value = General.Retrieve_Double("select Rate from purchasequotesub where QuoteId = "+ LatestQuoteId + " and ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value + " and ForPartId = " + dGridDetails.Rows[i].Cells["ForPartId"].Value + " ");
                                 }
                                 else
                                 {
-                                    dGridDetails.Rows[i].Cells["RMSize"].Value = General.Retrieve_Name("Select CONCAT('L ',RawMaterialSize_L,'X','W ',RawMaterialSize_W,'X','T ',RawMaterialSize_T) from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ItemId"].Value).ToString();
+                                    dGridDetails.Rows[i].Cells["Rate"].Value = General.Retrieve_Double("Select Rate from PurchaseQuoteSub Where QuoteId=" + dGridDetails.Rows[i].Cells["QuoteId"].Value + " and ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value + " and ForPartId = " + dGridDetails.Rows[i].Cells["ForPartId"].Value);
+
                                 }
 
-                                //dGridDetails.Rows[i].Cells["Size"].Value = General.Retrieve_Name("Select CONCAT('L ',RawMaterialSize_L,'X','W ',RawMaterialSize_W,'X','T ',RawMaterialSize_T) from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ForPartId"].Value).ToString();
+                                int PartShapeId = 0;
+                                PartShapeId = General.Retrieve_Id("Select  PartFormId from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ItemId"].Value);
+
+                                if (PartShapeId == 0)
+                                {
+                                    dGridDetails.Rows[i].Cells["RMSize"].Value = General.Retrieve_Name("Select CONCAT(RawMaterialSize_L,'X',RawMaterialSize_W,'X',RawMaterialSize_T) from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ItemId"].Value).ToString();
+                                }
+
+                                else if (General.Retrieve_Name("Select PShape from PartShape where Id =" + PartShapeId) == "Cuboid")
+                                {
+                                    int CheckVAlues = General.Retrieve_Id("Select CheckValue from Item Where ItemId = '" + dGridDetails.Rows[i].Cells["ItemId"].Value + "'");
+                                    if (CheckVAlues == 1)
+                                    {
+                                        dGridDetails.Rows[i].Cells["RMSize"].Value = General.Retrieve_Name("Select CONCAT('L ','',RawMaterialSize_L,'(L) ','X','W ','',RawMaterialSize_W,'(LT) ','X','T ','',RawMaterialSize_T,'(ST) ') from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ItemId"].Value).ToString();
+                                    }
+                                    else
+                                    {
+                                        dGridDetails.Rows[i].Cells["RMSize"].Value = General.Retrieve_Name("Select CONCAT('L ',RawMaterialSize_L,'X','W ',RawMaterialSize_W,'X','T ',RawMaterialSize_T) from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ItemId"].Value).ToString();
+                                    }
+
+                                    //dGridDetails.Rows[i].Cells["Size"].Value = General.Retrieve_Name("Select CONCAT('L ',RawMaterialSize_L,'X','W ',RawMaterialSize_W,'X','T ',RawMaterialSize_T) from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ForPartId"].Value).ToString();
+                                }
+                                else if (General.Retrieve_Name("Select PShape from PartShape where Id =" + PartShapeId) == "Cylinder")
+                                {
+                                    dGridDetails.Rows[i].Cells["RMSize"].Value = General.Retrieve_Name("Select CONCAT('OD ',RawMaterialSize_W,'X','L ',RawMaterialSize_L,'X','T ',RawMaterialSize_T) from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ItemId"].Value).ToString();
+                                }
+                                else if (General.Retrieve_Name("Select PShape from PartShape where Id =" + PartShapeId) == "Tube")
+                                {
+                                    dGridDetails.Rows[i].Cells["RMSize"].Value = General.Retrieve_Name("Select CONCAT('OD ',RawMaterialSize_W,'X','ID ',RawMaterialSize_T,'X','L ',RawMaterialSize_L) from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ItemId"].Value).ToString();
+                                }
+                                dGridDetails.Rows[i].Cells["RMSize"].Value = dGridDetails.Rows[i].Cells["RMSize"].Value + Environment.NewLine + "Unit:" +
+                                                General.Retrieve_Name("Select DrawingUnit from Item Where ItemId=" + dGridDetails.Rows[i].Cells["ItemId"].Value);
                             }
-                            else if (General.Retrieve_Name("Select PShape from PartShape where Id =" + PartShapeId) == "Cylinder")
-                            {
-                                dGridDetails.Rows[i].Cells["RMSize"].Value = General.Retrieve_Name("Select CONCAT('OD ',RawMaterialSize_W,'X','L ',RawMaterialSize_L,'X','T ',RawMaterialSize_T) from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ItemId"].Value).ToString();
-                            }
-                            else if (General.Retrieve_Name("Select PShape from PartShape where Id =" + PartShapeId) == "Tube")
-                            {
-                                dGridDetails.Rows[i].Cells["RMSize"].Value = General.Retrieve_Name("Select CONCAT('OD ',RawMaterialSize_W,'X','ID ',RawMaterialSize_T,'X','L ',RawMaterialSize_L) from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ItemId"].Value).ToString();
-                            }
-                            dGridDetails.Rows[i].Cells["RMSize"].Value = dGridDetails.Rows[i].Cells["RMSize"].Value + Environment.NewLine + "Unit:" +
-                                         General.Retrieve_Name("Select DrawingUnit from Item Where ItemId=" + dGridDetails.Rows[i].Cells["ItemId"].Value);
-                        }
                             else
                             {
-                            if(chkLatestIndent.Checked == true)
-                            {
-                                dGridDetails.Rows[i].Cells["Rate"].Value = General.Retrieve_Double("select Rate from purchasequotesub where QuoteId = " + LatestQuoteId + " and ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value + " and ForPartId = " + dGridDetails.Rows[i].Cells["ForPartId"].Value + " ");
+                                if(chkLatestIndent.Checked == true)
+                                {
+                                    dGridDetails.Rows[i].Cells["Rate"].Value = General.Retrieve_Double("select Rate from purchasequotesub where QuoteId = " + LatestQuoteId + " and ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value + " and ForPartId = " + dGridDetails.Rows[i].Cells["ForPartId"].Value + " ");
 
-                            }
-                            else
-                            {
-                                dGridDetails.Rows[i].Cells["Rate"].Value = General.Retrieve_Double(" Select Rate from PurchaseQuoteSub Where QuoteId=" + dGridDetails.Rows[i].Cells["QuoteId"].Value + " and ForPartId = " + dGridDetails.Rows[i].Cells["ForPartId"].Value + " and ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value + " ");
+                                }
+                                else
+                                {
+                                    dGridDetails.Rows[i].Cells["Rate"].Value = General.Retrieve_Double(" Select Rate from PurchaseQuoteSub Where QuoteId=" + dGridDetails.Rows[i].Cells["QuoteId"].Value + " and ForPartId = " + dGridDetails.Rows[i].Cells["ForPartId"].Value + " and ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value + " ");
 
-                            }
-                            dGridDetails.Rows[i].Cells["UOM"].Value = General.Retrieve_Name("Select AltMeasureUnit from Item Where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value);
-                            dGridDetails.Columns["RMSize"].Visible = false;
-                            dGridDetails.Columns["FTCode"].Visible = true;
-                            dGridDetails.Rows[i].Cells["RMSize"].Value = "0";
+                                }
+                                dGridDetails.Rows[i].Cells["UOM"].Value = General.Retrieve_Name("Select AltMeasureUnit from Item Where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value);
+                                dGridDetails.Columns["RMSize"].Visible = false;
+                                dGridDetails.Columns["FTCode"].Visible = true;
+                                dGridDetails.Rows[i].Cells["RMSize"].Value = "0";
                                
                             }
 

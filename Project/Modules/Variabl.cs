@@ -600,6 +600,9 @@ namespace eTrans.Modules
         public static int gProjectQPA = 0;
         public static  int gAsm_PrifixorSlNo ;
         public static string gEDCMachineId;
+        public static bool gUpdateSavedPPCs = false;  //To update subsequent saved schecules
+        public static DateTime gLastBookedFrom;
+        public static DateTime gLastBookedTill;
 
 
         //End of Variables for frmRouteCardPlanning and frmEDC forms

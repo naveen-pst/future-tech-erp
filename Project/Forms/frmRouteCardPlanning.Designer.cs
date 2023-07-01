@@ -160,6 +160,7 @@
             this.SlNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.DCId = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.RCPId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.DCSlNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.WONo = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.RMBatchCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.RMBalQty = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -1425,6 +1426,7 @@
             this.SlNo,
             this.DCId,
             this.RCPId,
+            this.DCSlNo,
             this.WONo,
             this.RMBatchCode,
             this.RMBalQty,
@@ -1493,6 +1495,14 @@
             this.RCPId.ReadOnly = true;
             this.RCPId.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.NotSortable;
             this.RCPId.Visible = false;
+            // 
+            // DCSlNo
+            // 
+            this.DCSlNo.DataPropertyName = "DCSlNo";
+            this.DCSlNo.HeaderText = "DC Sl No";
+            this.DCSlNo.Name = "DCSlNo";
+            this.DCSlNo.ReadOnly = true;
+            this.DCSlNo.Visible = false;
             // 
             // WONo
             // 
@@ -1747,6 +1757,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn SlNo;
         private System.Windows.Forms.DataGridViewTextBoxColumn DCId;
         private System.Windows.Forms.DataGridViewTextBoxColumn RCPId;
+        private System.Windows.Forms.DataGridViewTextBoxColumn DCSlNo;
         private System.Windows.Forms.DataGridViewTextBoxColumn WONo;
         private System.Windows.Forms.DataGridViewTextBoxColumn RMBatchCode;
         private System.Windows.Forms.DataGridViewTextBoxColumn RMBalQty;

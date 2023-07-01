@@ -143,3 +143,16 @@ QPA / Qty per Shipset
 
 
 
+20/06/2023
+For priority change in PPC
+For Machines, Option to be available only in OP's which are Loading OR Load / Unload. Mid OP's and Only Unload OP's should not have this option.
+
+For Machine assignment for individual OP's, Machine assignment can be done only in Load OP's and Load / Unload OP's. Mid OP's and Only Unload OP's should not have this option. Mid and Unload OP's will get the previous Load OP machine automatically assigned.
+
+Priority change option also happens similar to above logic. EDC will change in cases where next machine (which could be another machine) in subsequent OP has a date which is lesser than previous machine completion date. If the Booked from date is already beyond the completion date of previous priority changed machine then unless the user changed the date, previous date will remain. BUT if the date falls before the completion date of previous priority changed machine, then the date has to get adjusted as per previous OP machine.
+
+
+
+
+
+

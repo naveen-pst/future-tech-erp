@@ -29,19 +29,19 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmEDC));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle14 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle15 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle16 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle18 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle17 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle19 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle22 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle20 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle21 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle23 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle26 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle24 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle25 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             this.grpMain = new System.Windows.Forms.GroupBox();
             this.label20 = new System.Windows.Forms.Label();
             this.txtSlno = new System.Windows.Forms.TextBox();
@@ -121,18 +121,6 @@
             this.txtRMQty = new System.Windows.Forms.TextBox();
             this.groupBox5 = new System.Windows.Forms.GroupBox();
             this.dGridDetails = new System.Windows.Forms.DataGridView();
-            this.Selected = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.DCId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ItemId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.SlNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.RMBatchCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.WONo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.RMBalQty = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.EDCQty = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.CustomerWONo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ComponentSlNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.DCRMGatePassDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.GenerateWoRo = new System.Windows.Forms.DataGridViewButtonColumn();
             this.label4 = new System.Windows.Forms.Label();
             this.txtFTCode = new System.Windows.Forms.TextBox();
             this.label28 = new System.Windows.Forms.Label();
@@ -168,6 +156,19 @@
             this.chkManualEDC = new System.Windows.Forms.CheckBox();
             this.label8 = new System.Windows.Forms.Label();
             this.dtpCustReqDate = new System.Windows.Forms.DateTimePicker();
+            this.Selected = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.DCId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ItemId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.DCSlNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.SlNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.RMBatchCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.WONo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.RMBalQty = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.EDCQty = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.CustomerWONo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ComponentSlNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.DCRMGatePassDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.GenerateWoRo = new System.Windows.Forms.DataGridViewButtonColumn();
             this.grpMain.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.Re.SuspendLayout();
@@ -353,14 +354,14 @@
             this.dGridForResource.AllowUserToAddRows = false;
             this.dGridForResource.AllowUserToDeleteRows = false;
             this.dGridForResource.BackgroundColor = System.Drawing.Color.White;
-            dataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle14.BackColor = System.Drawing.Color.SteelBlue;
-            dataGridViewCellStyle14.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle14.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle14.SelectionBackColor = System.Drawing.Color.Maroon;
-            dataGridViewCellStyle14.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle14.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dGridForResource.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle14;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.SteelBlue;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.Maroon;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dGridForResource.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dGridForResource.ColumnHeadersHeight = 50;
             this.dGridForResource.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.OP_Num,
@@ -377,14 +378,14 @@
             this.BookedFrom,
             this.BookedTill,
             this.OperationDays});
-            dataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle15.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle15.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle15.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle15.SelectionBackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle15.SelectionForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle15.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dGridForResource.DefaultCellStyle = dataGridViewCellStyle15;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.2F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dGridForResource.DefaultCellStyle = dataGridViewCellStyle2;
             this.dGridForResource.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dGridForResource.EnableHeadersVisualStyles = false;
             this.dGridForResource.Location = new System.Drawing.Point(0, 14);
@@ -1034,19 +1035,20 @@
             this.dGridDetails.AllowUserToAddRows = false;
             this.dGridDetails.AllowUserToDeleteRows = false;
             this.dGridDetails.BackgroundColor = System.Drawing.Color.White;
-            dataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle16.BackColor = System.Drawing.Color.SteelBlue;
-            dataGridViewCellStyle16.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle16.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle16.SelectionBackColor = System.Drawing.Color.Maroon;
-            dataGridViewCellStyle16.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle16.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dGridDetails.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle16;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle3.BackColor = System.Drawing.Color.SteelBlue;
+            dataGridViewCellStyle3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle3.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle3.SelectionBackColor = System.Drawing.Color.Maroon;
+            dataGridViewCellStyle3.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle3.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dGridDetails.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle3;
             this.dGridDetails.ColumnHeadersHeight = 50;
             this.dGridDetails.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.Selected,
             this.DCId,
             this.ItemId,
+            this.DCSlNo,
             this.SlNo,
             this.RMBatchCode,
             this.WONo,
@@ -1056,14 +1058,14 @@
             this.ComponentSlNo,
             this.DCRMGatePassDate,
             this.GenerateWoRo});
-            dataGridViewCellStyle18.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle18.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle18.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle18.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle18.SelectionBackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle18.SelectionForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle18.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dGridDetails.DefaultCellStyle = dataGridViewCellStyle18;
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle5.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle5.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dGridDetails.DefaultCellStyle = dataGridViewCellStyle5;
             this.dGridDetails.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dGridDetails.EnableHeadersVisualStyles = false;
             this.dGridDetails.Location = new System.Drawing.Point(0, 15);
@@ -1075,85 +1077,6 @@
             this.dGridDetails.CellEndEdit += new System.Windows.Forms.DataGridViewCellEventHandler(this.dGridDetails_CellEndEdit);
             this.dGridDetails.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.dGridDetails_CellValueChanged);
             this.dGridDetails.Click += new System.EventHandler(this.dGridDetails_Click);
-            // 
-            // Selected
-            // 
-            this.Selected.HeaderText = "";
-            this.Selected.Name = "Selected";
-            this.Selected.Width = 40;
-            // 
-            // DCId
-            // 
-            this.DCId.DataPropertyName = "DcId";
-            this.DCId.HeaderText = "DCId";
-            this.DCId.Name = "DCId";
-            this.DCId.Visible = false;
-            // 
-            // ItemId
-            // 
-            this.ItemId.DataPropertyName = "ItemId";
-            this.ItemId.HeaderText = "ItemId";
-            this.ItemId.Name = "ItemId";
-            this.ItemId.Visible = false;
-            // 
-            // SlNo
-            // 
-            this.SlNo.HeaderText = "SlNo";
-            this.SlNo.Name = "SlNo";
-            this.SlNo.Width = 40;
-            // 
-            // RMBatchCode
-            // 
-            this.RMBatchCode.DataPropertyName = "RMBatchCode";
-            dataGridViewCellStyle17.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            this.RMBatchCode.DefaultCellStyle = dataGridViewCellStyle17;
-            this.RMBatchCode.HeaderText = "Mtl Batch Code";
-            this.RMBatchCode.Name = "RMBatchCode";
-            // 
-            // WONo
-            // 
-            this.WONo.DataPropertyName = "WONo";
-            this.WONo.FillWeight = 300F;
-            this.WONo.HeaderText = "FT WorkOrder #";
-            this.WONo.Name = "WONo";
-            // 
-            // RMBalQty
-            // 
-            this.RMBalQty.DataPropertyName = "RMBalQty";
-            this.RMBalQty.HeaderText = "RM Qty In Stock";
-            this.RMBalQty.Name = "RMBalQty";
-            // 
-            // EDCQty
-            // 
-            this.EDCQty.DataPropertyName = "EDCQty";
-            this.EDCQty.HeaderText = "EDC Issue Qty";
-            this.EDCQty.Name = "EDCQty";
-            // 
-            // CustomerWONo
-            // 
-            this.CustomerWONo.DataPropertyName = "CustomerWONo";
-            this.CustomerWONo.HeaderText = "Customer WO";
-            this.CustomerWONo.Name = "CustomerWONo";
-            // 
-            // ComponentSlNo
-            // 
-            this.ComponentSlNo.DataPropertyName = "ComponentSlNo";
-            this.ComponentSlNo.HeaderText = "Customer SlNo";
-            this.ComponentSlNo.Name = "ComponentSlNo";
-            // 
-            // DCRMGatePassDate
-            // 
-            this.DCRMGatePassDate.DataPropertyName = "DCRMGatePassDate";
-            this.DCRMGatePassDate.HeaderText = "DC/RM Gatepass Date";
-            this.DCRMGatePassDate.Name = "DCRMGatePassDate";
-            // 
-            // GenerateWoRo
-            // 
-            this.GenerateWoRo.HeaderText = "";
-            this.GenerateWoRo.Name = "GenerateWoRo";
-            this.GenerateWoRo.Text = "Generate Work Order";
-            this.GenerateWoRo.UseColumnTextForButtonValue = true;
-            this.GenerateWoRo.Width = 200;
             // 
             // label4
             // 
@@ -1244,14 +1167,14 @@
             this.dGridAddOnMCDetails.AllowUserToAddRows = false;
             this.dGridAddOnMCDetails.AllowUserToDeleteRows = false;
             this.dGridAddOnMCDetails.BackgroundColor = System.Drawing.Color.White;
-            dataGridViewCellStyle19.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle19.BackColor = System.Drawing.Color.SteelBlue;
-            dataGridViewCellStyle19.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle19.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle19.SelectionBackColor = System.Drawing.Color.Maroon;
-            dataGridViewCellStyle19.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle19.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dGridAddOnMCDetails.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle19;
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle6.BackColor = System.Drawing.Color.SteelBlue;
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle6.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.Color.Maroon;
+            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dGridAddOnMCDetails.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle6;
             this.dGridAddOnMCDetails.ColumnHeadersHeight = 20;
             this.dGridAddOnMCDetails.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.AddOnMcSelected,
@@ -1263,14 +1186,14 @@
             this.AddOnMcLoadsOn,
             this.AddOnMcEndsOn,
             this.AddOnMcDays});
-            dataGridViewCellStyle22.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle22.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle22.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle22.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle22.SelectionBackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle22.SelectionForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle22.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dGridAddOnMCDetails.DefaultCellStyle = dataGridViewCellStyle22;
+            dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle9.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle9.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle9.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle9.SelectionBackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle9.SelectionForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle9.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dGridAddOnMCDetails.DefaultCellStyle = dataGridViewCellStyle9;
             this.dGridAddOnMCDetails.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dGridAddOnMCDetails.EnableHeadersVisualStyles = false;
             this.dGridAddOnMCDetails.Location = new System.Drawing.Point(0, 15);
@@ -1304,8 +1227,8 @@
             // AddOnMcMachineName
             // 
             this.AddOnMcMachineName.DataPropertyName = "AddOnMcMachineName";
-            dataGridViewCellStyle20.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.AddOnMcMachineName.DefaultCellStyle = dataGridViewCellStyle20;
+            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.AddOnMcMachineName.DefaultCellStyle = dataGridViewCellStyle7;
             this.AddOnMcMachineName.FillWeight = 21.2467F;
             this.AddOnMcMachineName.HeaderText = "Machine Name";
             this.AddOnMcMachineName.Name = "AddOnMcMachineName";
@@ -1322,8 +1245,8 @@
             // AddOnMcFreeFrom
             // 
             this.AddOnMcFreeFrom.DataPropertyName = "AddOnMcFreeFrom";
-            dataGridViewCellStyle21.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            this.AddOnMcFreeFrom.DefaultCellStyle = dataGridViewCellStyle21;
+            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.AddOnMcFreeFrom.DefaultCellStyle = dataGridViewCellStyle8;
             this.AddOnMcFreeFrom.HeaderText = "Free From";
             this.AddOnMcFreeFrom.Name = "AddOnMcFreeFrom";
             this.AddOnMcFreeFrom.ReadOnly = true;
@@ -1368,14 +1291,14 @@
             this.dGridPrimaryMCDetails.AllowUserToAddRows = false;
             this.dGridPrimaryMCDetails.AllowUserToDeleteRows = false;
             this.dGridPrimaryMCDetails.BackgroundColor = System.Drawing.Color.White;
-            dataGridViewCellStyle23.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle23.BackColor = System.Drawing.Color.SteelBlue;
-            dataGridViewCellStyle23.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle23.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle23.SelectionBackColor = System.Drawing.Color.Maroon;
-            dataGridViewCellStyle23.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle23.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dGridPrimaryMCDetails.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle23;
+            dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle10.BackColor = System.Drawing.Color.SteelBlue;
+            dataGridViewCellStyle10.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle10.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle10.SelectionBackColor = System.Drawing.Color.Maroon;
+            dataGridViewCellStyle10.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle10.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dGridPrimaryMCDetails.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle10;
             this.dGridPrimaryMCDetails.ColumnHeadersHeight = 20;
             this.dGridPrimaryMCDetails.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.MachineSelected,
@@ -1387,14 +1310,14 @@
             this.PrimaryMcLoadsOn,
             this.PrimaryMcEndsOn,
             this.PrimaryMcDays});
-            dataGridViewCellStyle26.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle26.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle26.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle26.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle26.SelectionBackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle26.SelectionForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle26.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
-            this.dGridPrimaryMCDetails.DefaultCellStyle = dataGridViewCellStyle26;
+            dataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle13.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle13.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle13.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle13.SelectionBackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle13.SelectionForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle13.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
+            this.dGridPrimaryMCDetails.DefaultCellStyle = dataGridViewCellStyle13;
             this.dGridPrimaryMCDetails.Dock = System.Windows.Forms.DockStyle.Fill;
             this.dGridPrimaryMCDetails.EnableHeadersVisualStyles = false;
             this.dGridPrimaryMCDetails.Location = new System.Drawing.Point(0, 15);
@@ -1428,8 +1351,8 @@
             // PrimaryMcMachineName
             // 
             this.PrimaryMcMachineName.DataPropertyName = "PrimaryMcMachineName";
-            dataGridViewCellStyle24.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.PrimaryMcMachineName.DefaultCellStyle = dataGridViewCellStyle24;
+            dataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.PrimaryMcMachineName.DefaultCellStyle = dataGridViewCellStyle11;
             this.PrimaryMcMachineName.FillWeight = 21.2467F;
             this.PrimaryMcMachineName.HeaderText = "Machine Name";
             this.PrimaryMcMachineName.Name = "PrimaryMcMachineName";
@@ -1446,8 +1369,8 @@
             // PrimaryMcFreeFrom
             // 
             this.PrimaryMcFreeFrom.DataPropertyName = "PrimaryMcFreeFrom";
-            dataGridViewCellStyle25.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            this.PrimaryMcFreeFrom.DefaultCellStyle = dataGridViewCellStyle25;
+            dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.PrimaryMcFreeFrom.DefaultCellStyle = dataGridViewCellStyle12;
             this.PrimaryMcFreeFrom.HeaderText = "Free From";
             this.PrimaryMcFreeFrom.Name = "PrimaryMcFreeFrom";
             this.PrimaryMcFreeFrom.ReadOnly = true;
@@ -1559,6 +1482,92 @@
             this.dtpCustReqDate.Size = new System.Drawing.Size(95, 23);
             this.dtpCustReqDate.TabIndex = 436;
             // 
+            // Selected
+            // 
+            this.Selected.HeaderText = "";
+            this.Selected.Name = "Selected";
+            this.Selected.Width = 40;
+            // 
+            // DCId
+            // 
+            this.DCId.DataPropertyName = "DcId";
+            this.DCId.HeaderText = "DCId";
+            this.DCId.Name = "DCId";
+            this.DCId.Visible = false;
+            // 
+            // ItemId
+            // 
+            this.ItemId.DataPropertyName = "ItemId";
+            this.ItemId.HeaderText = "ItemId";
+            this.ItemId.Name = "ItemId";
+            this.ItemId.Visible = false;
+            // 
+            // DCSlNo
+            // 
+            this.DCSlNo.DataPropertyName = "DCSlNo";
+            this.DCSlNo.HeaderText = "DC Sl No";
+            this.DCSlNo.Name = "DCSlNo";
+            this.DCSlNo.Visible = false;
+            // 
+            // SlNo
+            // 
+            this.SlNo.HeaderText = "SlNo";
+            this.SlNo.Name = "SlNo";
+            this.SlNo.Width = 40;
+            // 
+            // RMBatchCode
+            // 
+            this.RMBatchCode.DataPropertyName = "RMBatchCode";
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.RMBatchCode.DefaultCellStyle = dataGridViewCellStyle4;
+            this.RMBatchCode.HeaderText = "Mtl Batch Code";
+            this.RMBatchCode.Name = "RMBatchCode";
+            // 
+            // WONo
+            // 
+            this.WONo.DataPropertyName = "WONo";
+            this.WONo.FillWeight = 300F;
+            this.WONo.HeaderText = "FT WorkOrder #";
+            this.WONo.Name = "WONo";
+            // 
+            // RMBalQty
+            // 
+            this.RMBalQty.DataPropertyName = "RMBalQty";
+            this.RMBalQty.HeaderText = "RM Qty In Stock";
+            this.RMBalQty.Name = "RMBalQty";
+            // 
+            // EDCQty
+            // 
+            this.EDCQty.DataPropertyName = "EDCQty";
+            this.EDCQty.HeaderText = "EDC Issue Qty";
+            this.EDCQty.Name = "EDCQty";
+            // 
+            // CustomerWONo
+            // 
+            this.CustomerWONo.DataPropertyName = "CustomerWONo";
+            this.CustomerWONo.HeaderText = "Customer WO";
+            this.CustomerWONo.Name = "CustomerWONo";
+            // 
+            // ComponentSlNo
+            // 
+            this.ComponentSlNo.DataPropertyName = "ComponentSlNo";
+            this.ComponentSlNo.HeaderText = "Customer SlNo";
+            this.ComponentSlNo.Name = "ComponentSlNo";
+            // 
+            // DCRMGatePassDate
+            // 
+            this.DCRMGatePassDate.DataPropertyName = "DCRMGatePassDate";
+            this.DCRMGatePassDate.HeaderText = "DC/RM Gatepass Date";
+            this.DCRMGatePassDate.Name = "DCRMGatePassDate";
+            // 
+            // GenerateWoRo
+            // 
+            this.GenerateWoRo.HeaderText = "";
+            this.GenerateWoRo.Name = "GenerateWoRo";
+            this.GenerateWoRo.Text = "Generate Work Order";
+            this.GenerateWoRo.UseColumnTextForButtonValue = true;
+            this.GenerateWoRo.Width = 200;
+            // 
             // frmEDC
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -1668,18 +1677,6 @@
         internal System.Windows.Forms.Label label7;
         private System.Windows.Forms.GroupBox groupBox5;
         public System.Windows.Forms.DataGridView dGridDetails;
-        private System.Windows.Forms.DataGridViewCheckBoxColumn Selected;
-        private System.Windows.Forms.DataGridViewTextBoxColumn DCId;
-        private System.Windows.Forms.DataGridViewTextBoxColumn ItemId;
-        private System.Windows.Forms.DataGridViewTextBoxColumn SlNo;
-        private System.Windows.Forms.DataGridViewTextBoxColumn RMBatchCode;
-        private System.Windows.Forms.DataGridViewTextBoxColumn WONo;
-        private System.Windows.Forms.DataGridViewTextBoxColumn RMBalQty;
-        private System.Windows.Forms.DataGridViewTextBoxColumn EDCQty;
-        private System.Windows.Forms.DataGridViewTextBoxColumn CustomerWONo;
-        private System.Windows.Forms.DataGridViewTextBoxColumn ComponentSlNo;
-        private System.Windows.Forms.DataGridViewTextBoxColumn DCRMGatePassDate;
-        private System.Windows.Forms.DataGridViewButtonColumn GenerateWoRo;
         private System.Windows.Forms.DataGridViewTextBoxColumn OP_Num;
         private System.Windows.Forms.DataGridViewTextBoxColumn MachineId;
         private System.Windows.Forms.DataGridViewTextBoxColumn MachineName;
@@ -1723,5 +1720,18 @@
         private System.Windows.Forms.CheckBox chkManualEDC;
         internal System.Windows.Forms.Label label8;
         private System.Windows.Forms.DateTimePicker dtpCustReqDate;
+        private System.Windows.Forms.DataGridViewCheckBoxColumn Selected;
+        private System.Windows.Forms.DataGridViewTextBoxColumn DCId;
+        private System.Windows.Forms.DataGridViewTextBoxColumn ItemId;
+        private System.Windows.Forms.DataGridViewTextBoxColumn DCSlNo;
+        private System.Windows.Forms.DataGridViewTextBoxColumn SlNo;
+        private System.Windows.Forms.DataGridViewTextBoxColumn RMBatchCode;
+        private System.Windows.Forms.DataGridViewTextBoxColumn WONo;
+        private System.Windows.Forms.DataGridViewTextBoxColumn RMBalQty;
+        private System.Windows.Forms.DataGridViewTextBoxColumn EDCQty;
+        private System.Windows.Forms.DataGridViewTextBoxColumn CustomerWONo;
+        private System.Windows.Forms.DataGridViewTextBoxColumn ComponentSlNo;
+        private System.Windows.Forms.DataGridViewTextBoxColumn DCRMGatePassDate;
+        private System.Windows.Forms.DataGridViewButtonColumn GenerateWoRo;
     }
 }

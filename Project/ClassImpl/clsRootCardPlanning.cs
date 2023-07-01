@@ -108,17 +108,16 @@ namespace eTrans.ClassImpl
                         double StockEdcQty = 0;
                         if (objVRootCardPlanning.MfoORLab != true)
                         {
-
                             StockEdcQty = General.Retrieve_Double(" select SAS.EDCQty from Storeaddsub SAS,Dcincoming DI,storeadd SA where SAS.BatchNo = '" + dRow["RMBatchCode"] + "' and SAS.WONo = '" + dRow["WONo"] + "' and DI.DcId = " + dRow["DCId"] + " and SA.ID = DI.StoreAddId and SA.ID = SAS.Id  ");
                             StockEdcQty = StockEdcQty - Convert.ToDouble(dRow["EDCQty"]);
-                            General.Insert_Update_Delete("update Storeaddsub SAS,Dcincoming DI,storeadd SA set SAS.EDCQty = " + StockEdcQty + " where SAS.BatchNo = '" + dRow["RMBatchCode"] + "' and SAS.WONo = '" + dRow["WONo"] + "' and DI.DcId = " + dRow["DCId"] + " and SA.ID = DI.StoreAddId and SA.ID = SAS.Id  ");
+                            General.Insert_Update_Delete("update Storeaddsub SAS,Dcincoming DI,storeadd SA set SAS.EDCQty = " + StockEdcQty + " where SAS.BatchNo = '" + dRow["RMBatchCode"] + "' and SAS.WONo = '" + dRow["WONo"] + "' and SAS.SlNo= " + dRow["DCSlNo"] + " and DI.DcId = " + dRow["DCId"] + " and SA.ID = DI.StoreAddId and SA.ID = SAS.Id  ");
                             //General.Insert_Update_Delete(" INSERT INTO ppc_edcqtytracker(PPCId,SlNo,WoRoNumber,ItemId,AvailbleQty) VALUES ("+ Convert.ToInt32(tIndentId) + "," + dRow["SlNo"] + ",'" + dRow["WONo"] + "'," + objVRootCardPlanning.ItemId + "," + StockEdcQty + ")");
                         }
                         else
                         {
                             StockEdcQty = General.Retrieve_Double(" select SAS.EDCQty from Storeaddsub SAS,purchase P,storeadd SA where SAS.BatchNo = '" + dRow["RMBatchCode"] + "'  and P.InvId = " + dRow["DCId"] + " and SA.ID = P.StoreAddId and SA.ID = SAS.Id  ");
                             StockEdcQty = StockEdcQty - Convert.ToDouble(dRow["EDCQty"]);
-                            General.Insert_Update_Delete("update Storeaddsub SAS,purchase P,storeadd SA set SAS.EDCQty = " + StockEdcQty + " and SAS.WONo = '" + dRow["WONo"] + "' where SAS.BatchNo = '" + dRow["RMBatchCode"] + "'  and P.InvId = " + dRow["DCId"] + " and SA.ID = P.StoreAddId and SA.ID = SAS.Id  ");
+                            General.Insert_Update_Delete("update Storeaddsub SAS,purchase P,storeadd SA set SAS.EDCQty = " + StockEdcQty + " and SAS.WONo = '" + dRow["WONo"] + "' where SAS.BatchNo = '" + dRow["RMBatchCode"] + "' and SAS.SlNo= " + dRow["DCSlNo"] + " and P.InvId = " + dRow["DCId"] + " and SA.ID = P.StoreAddId and SA.ID = SAS.Id  ");
                             // General.Insert_Update_Delete(" INSERT INTO ppc_edcqtytracker(PPCId,SlNo,WoRoNumber,ItemId,AvailbleQty) VALUES (" + Convert.ToInt32(tIndentId) + "," + dRow["SlNo"] + ",'" + dRow["WONo"] + "'," + objVRootCardPlanning.ItemId + "," + StockEdcQty + ")");
                         }
 
@@ -126,10 +125,15 @@ namespace eTrans.ClassImpl
                              "(LAST_INSERT_ID()," + dRow["SlNo"] + "," + dRow["DCId"] + "," + dRow["RMBalQty"] + "," + (dRow["EDCQty"].ToString() == "" ? 0 : dRow["EDCQty"]) + ",'" + dRow["WONo"] + "','" + dRow["RMBatchCode"] + "','" + dRow["RouteCardNo"] + "','" + dRow["CustomerWONo"] + "')";
 
                         General.Execute_Query(tQuery);
+                        if(Variabl.gUpdateSavedPPCs==true)
+                        {
+                            UpdateSavedPPCs();
+                        }
                     }
                 }
             }
 
+            
             //foreach (DataRow dRow in tPMCTable.Rows)
             //{
 
@@ -204,10 +208,45 @@ namespace eTrans.ClassImpl
 
                 }
             }
+        }
+
+
+        public void UpdateSavedPPCs()
+        {
+            DateTime FromVal,TillVal,CurrentVal;
+            double OperationDays = 0;
+            TimeSpan Min;
+            int Sunday = General.NoOfSundays(Variabl.gLastBookedFrom, Variabl.gLastBookedTill);
+            Convert.ToDateTime(Variabl.gLastBookedTill).AddDays(Sunday == 0 ? 0 : (-Sunday));
+
+            Min = Convert.ToDateTime(Variabl.gLastBookedTill).Subtract(Convert.ToDateTime(Variabl.gLastBookedFrom));
+            CurrentVal = Variabl.gLastBookedTill;
+            TillVal = Convert.ToDateTime(CurrentVal).Add(Min);
+            TillVal = Convert.ToDateTime(TillVal).AddDays(General.NoOfSundays(Convert.ToDateTime(CurrentVal), Convert.ToDateTime(TillVal)));
+
+            Min = Convert.ToDateTime(TillVal).Subtract(Convert.ToDateTime(CurrentVal));
+            OperationDays = Min.TotalDays;
+
+            DataTable PPCIdsforUpdate = General.Get_DBRec_Details("Select * from ppcdaysdetails Where DaysRCPID>" + Variabl.gRCPId);
+
+            foreach (DataRow dRow in PPCIdsforUpdate.Rows)
+            {
+                Sunday = General.NoOfSundays(Convert.ToDateTime(dRow["BookedFrom"]), Convert.ToDateTime(dRow["BookedTill"]));
+                Convert.ToDateTime(dRow["BookedTill"]).AddDays(Sunday == 0 ? 0 : (-Sunday));
+
+                Min = Convert.ToDateTime(dRow["BookedTill"]).Subtract(Convert.ToDateTime(dRow["BookedFrom"]));
+
+                General.Insert_Update_Delete("Update ppcdaysdetails Set BookedFrom = '" + dRow["BookedTill"] + "' Where DaysSlNo = " + dRow["DaysSlNo"] + " and DaysRCPID= " + Variabl.gRCPId);
+
+                TillVal = Convert.ToDateTime(dRow["BookedFrom"]).Add(Min);
+                TillVal = Convert.ToDateTime(TillVal).AddDays(General.NoOfSundays(Convert.ToDateTime(dRow["BookedFrom"]), Convert.ToDateTime(dRow["BookedTill"])));
+                General.Insert_Update_Delete("Update ppcdaysdetails Set BookedTill = '" + TillVal + "' Where DaysSlNo = " + dRow["DaysSlNo"] + " and DaysRCPID= " + Variabl.gRCPId);
+
+                Min = Convert.ToDateTime(TillVal).Subtract(Convert.ToDateTime(dRow["BookedFrom"]));
+                OperationDays = Min.TotalDays;
+
             }
-
-       
-
+        }
         public void UpdateGridRootCardPlan(DataTable tppcresourcestracker,clsVRootCardPlanning objVRootCardPlanning,DataTable tAsm_series, DataGridView tGTable, DataGridView tGPMCTable, DataGridView tGADDMCTable, DataGridView tGDaysTable, string tRCPId)
         {
 

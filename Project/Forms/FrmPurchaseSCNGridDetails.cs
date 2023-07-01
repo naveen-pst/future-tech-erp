@@ -205,7 +205,7 @@ namespace eTrans.Forms
 					
             else if ((Convert.ToDouble(txtQtyAcc.Text)  + Convert.ToDouble(txtQtyRej.Text) + Convert.ToDouble(txtQtyRew.Text)) > Convert.ToDouble(txtQtyToStock.Text))
             {
-                 MessageBox.Show(Form.ActiveForm, " Sum Of (Accepted Qty + Rejected Qty + Rework Qty) should not be greater than Stock Qty", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                 MessageBox.Show(Form.ActiveForm, " Sum Of (Accepted Qty + Rejected Qty + Rework Qty) should not be greater than Qty To Stock", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                 
                 return false;
             }

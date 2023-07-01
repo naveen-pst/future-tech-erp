@@ -246,7 +246,7 @@ namespace eTrans.Forms
                         }
                         dGridForResource.Rows[i].Cells["MachineName"].Value = MachineNames;
                     }
-                    else
+                    else if (Machineid != "0" & Machineid.Trim() != "")
                     {
                         dGridForResource.Rows[i].Cells["MachineName"].Value = General.Retrieve_Name("Select MachineSerialNumber from machine where MachId = " + Machineid + " ");
 
@@ -363,7 +363,7 @@ namespace eTrans.Forms
                 if (Variabl.gLabRoutecardPlanning == true)
             {
 
-                General.Get_DBRec_BindGrid(dGridDetails, "Select DIS.ForPartId as ItemId,DI.DCId,SS.WONo,DIS.BatchNo as RMBatchCode,DIS.CustomerWONo,DIS.ComponentSlNo as ComponentSlNo,SAS.EDCQty as RMBalQty, 0 as EDCQty," +
+                General.Get_DBRec_BindGrid(dGridDetails, "Select DIS.ForPartId as ItemId,DI.DCId,SS.WONo,DIS.BatchNo as RMBatchCode,DIS.CustomerWONo,DIS.ComponentSlNo as ComponentSlNo,SAS.EDCQty as RMBalQty,SAS.SlNo as DCSlNo, 0 as EDCQty," +
                      " Di.DcDate as DCRMGatePassDate " +
                      " from Scnlabsub SS,Scnlab S,DcInComingSub DIS,DcIncoming DI,StoreAdd SA,StoreAddSub SAS " +
                     "  Where SAS.WONo = SS.WONo and DIS.BatchNo = SAS.BatchNo and SA.ID = DI.StoreAddId and SA.Id = SAS.Id and SAS.BalQty > 0 and SS.AccpQty > 0 and DIS.QtyIN > 0 and SS.SCNLabId = S.SCNLabId and S.DCId = DI.DCId and DI.DCId = DIS.DCId and DIS.ForPartId = SS.ForPartId and DIS.SCNLabId > 0 and  DI.CustId = " + Variabl.gCustIdforRoutCardPlanning + "  and SS.ForPartId = "+ Variabl.gPartIdforRoutCardPlanning + "");
@@ -984,41 +984,51 @@ namespace eTrans.Forms
         }
         private void dtp3_TextChange(object sender, EventArgs e)
         {
-            TimeSpan Min;
-            int Sunday = NoOfSundays(Convert.ToDateTime(dGridForResource.Rows[dGridForResource.CurrentRow.Index].Cells["BookedFrom"].Value), Convert.ToDateTime(dGridForResource.Rows[dGridForResource.CurrentRow.Index].Cells["BookedTill"].Value));
-            Convert.ToDateTime(dGridForResource.Rows[dGridForResource.CurrentRow.Index].Cells["BookedTill"].Value).AddDays(Sunday == 0 ? 0 : (-Sunday));
 
-            Min = Convert.ToDateTime(dGridForResource.Rows[dGridForResource.CurrentRow.Index].Cells["BookedTill"].Value).Subtract(Convert.ToDateTime(dGridForResource.Rows[dGridForResource.CurrentRow.Index].Cells["BookedFrom"].Value));
-            dGridForResource.CurrentCell.Value = dtp3.Text.ToString();
-            dGridForResource.Rows[dGridForResource.CurrentRow.Index].Cells["BookedTill"].Value = Convert.ToDateTime(dGridForResource.CurrentCell.Value).Add(Min);
-            dGridForResource.Rows[dGridForResource.CurrentRow.Index].Cells["BookedTill"].Value = Convert.ToDateTime(dGridForResource.Rows[dGridForResource.CurrentRow.Index].Cells["BookedTill"].Value).AddDays(NoOfSundays(Convert.ToDateTime(dGridForResource.Rows[dGridForResource.CurrentRow.Index].Cells["BookedFrom"].Value), Convert.ToDateTime(dGridForResource.Rows[dGridForResource.CurrentRow.Index].Cells["BookedTill"].Value)));
-
-            Min = Convert.ToDateTime(dGridForResource.Rows[dGridForResource.CurrentRow.Index].Cells["BookedTill"].Value).Subtract(Convert.ToDateTime(dGridForResource.Rows[dGridForResource.CurrentRow.Index].Cells["BookedFrom"].Value));
-            dGridForResource.Rows[dGridForResource.CurrentRow.Index].Cells["OperationDays"].Value = Min.TotalDays;
-
-
-
-            for (int i = dGridForResource.CurrentRow.Index + 1 ; i < dGridForResource.RowCount; i++)
+            DialogResult res = MessageBox.Show(Form.ActiveForm, "This may change other saved schedules. Please check other schedules after saving. ", "e-Trans", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
+            if (res == DialogResult.Yes)
             {
 
+                TimeSpan Min;
+                int Sunday = NoOfSundays(Convert.ToDateTime(dGridForResource.Rows[dGridForResource.CurrentRow.Index].Cells["BookedFrom"].Value), Convert.ToDateTime(dGridForResource.Rows[dGridForResource.CurrentRow.Index].Cells["BookedTill"].Value));
+                Convert.ToDateTime(dGridForResource.Rows[dGridForResource.CurrentRow.Index].Cells["BookedTill"].Value).AddDays(Sunday == 0 ? 0 : (-Sunday));
 
-                Sunday = NoOfSundays(Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value), Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value));
-                Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value).AddDays(Sunday == 0 ? 0 : (-Sunday));
+                Min = Convert.ToDateTime(dGridForResource.Rows[dGridForResource.CurrentRow.Index].Cells["BookedTill"].Value).Subtract(Convert.ToDateTime(dGridForResource.Rows[dGridForResource.CurrentRow.Index].Cells["BookedFrom"].Value));
+                dGridForResource.CurrentCell.Value = dtp3.Text.ToString();
+                dGridForResource.Rows[dGridForResource.CurrentRow.Index].Cells["BookedTill"].Value = Convert.ToDateTime(dGridForResource.CurrentCell.Value).Add(Min);
+                dGridForResource.Rows[dGridForResource.CurrentRow.Index].Cells["BookedTill"].Value = Convert.ToDateTime(dGridForResource.Rows[dGridForResource.CurrentRow.Index].Cells["BookedTill"].Value).AddDays(NoOfSundays(Convert.ToDateTime(dGridForResource.Rows[dGridForResource.CurrentRow.Index].Cells["BookedFrom"].Value), Convert.ToDateTime(dGridForResource.Rows[dGridForResource.CurrentRow.Index].Cells["BookedTill"].Value)));
 
-                Min = Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value).Subtract(Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value));
+                Min = Convert.ToDateTime(dGridForResource.Rows[dGridForResource.CurrentRow.Index].Cells["BookedTill"].Value).Subtract(Convert.ToDateTime(dGridForResource.Rows[dGridForResource.CurrentRow.Index].Cells["BookedFrom"].Value));
+                dGridForResource.Rows[dGridForResource.CurrentRow.Index].Cells["OperationDays"].Value = Min.TotalDays;
 
-                dGridForResource.Rows[i].Cells["BookedFrom"].Value = Convert.ToDateTime(dGridForResource.Rows[i - 1].Cells["BookedTill"].Value);
 
-                dGridForResource.Rows[i].Cells["BookedTill"].Value = Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value).Add(Min);
-                dGridForResource.Rows[i].Cells["BookedTill"].Value = Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value).AddDays(NoOfSundays(Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value), Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value)));
 
-                Min = Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value).Subtract(Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value));
-                dGridForResource.Rows[i].Cells["OperationDays"].Value = Min.TotalDays;
+                for (int i = dGridForResource.CurrentRow.Index + 1; i < dGridForResource.RowCount; i++)
+                {
+                    Sunday = NoOfSundays(Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value), Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value));
+                    Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value).AddDays(Sunday == 0 ? 0 : (-Sunday));
 
+                    Min = Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value).Subtract(Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value));
+
+                    dGridForResource.Rows[i].Cells["BookedFrom"].Value = Convert.ToDateTime(dGridForResource.Rows[i - 1].Cells["BookedTill"].Value);
+
+                    dGridForResource.Rows[i].Cells["BookedTill"].Value = Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value).Add(Min);
+                    dGridForResource.Rows[i].Cells["BookedTill"].Value = Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value).AddDays(NoOfSundays(Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value), Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value)));
+
+                    Min = Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value).Subtract(Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value));
+                    dGridForResource.Rows[i].Cells["OperationDays"].Value = Min.TotalDays;
+
+                }
+
+                if(Variabl.gGridAddOrUpdate == false && General.Chk_Rec_Exist("Select * from RootCardPlanning Where RCPId>" + Variabl.gRCPId)==true)
+                {
+                    Variabl.gUpdateSavedPPCs = true;
+                    Variabl.gLastBookedFrom = Convert.ToDateTime(dGridForResource.Rows[dGridForResource.Rows.Count - 1].Cells["BookedFrom"].Value);
+                    Variabl.gLastBookedTill = Convert.ToDateTime(dGridForResource.Rows[dGridForResource.Rows.Count - 1].Cells["BookedTill"].Value);
+                }
+
+                dtp3.Visible = false;
             }
-
-            
-            dtp3.Visible = false;
         }
 
 

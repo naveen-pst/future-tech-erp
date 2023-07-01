@@ -1307,6 +1307,37 @@ namespace eTrans.Modules
             return finalString;
         }
 
+        public static int NoOfSundays(DateTime StartDate, DateTime EndDate)
+        {
+            int SunCount = 0;
+            if (StartDate < EndDate)
+            {
+                int a = 0;
+                TimeSpan St_End_daysDiff = (EndDate - StartDate);
+                double Tdays = St_End_daysDiff.TotalDays;
+                for (int i = 0; i < Tdays; i++)
+                {
+
+                    DateTime currentDate = StartDate.AddDays(a++);
+                    if (currentDate.DayOfWeek == DayOfWeek.Sunday)
+                    {
+                        SunCount++;
+                    }
+
+                }
+                EndDate = EndDate.AddDays(SunCount);
+                if (EndDate.DayOfWeek == DayOfWeek.Sunday)
+                {
+                    SunCount = SunCount + 1;
+                }
+            }
+            else if (StartDate == EndDate)
+            {
+                SunCount = 0;
+            }
+            return SunCount;
+        }
+
 
 
     }
