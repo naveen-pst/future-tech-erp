@@ -102,9 +102,7 @@ namespace eTrans.Forms
         {
             try
             {
-              
-
-                    if (isvalid() == true)
+                if (isvalid() == true)
                 {
                     clsItem objItem = new clsItem();
                     clsVItem objVItem = new clsVItem();
@@ -196,6 +194,8 @@ namespace eTrans.Forms
                     //    objVItem.OneOff = true;
                     //else
                         objVItem.OneOff = false;
+
+                    objVItem.ItemNameForAnnexure = "";
 
 
                     objVItem.CompanyId = Variabl.gCompanyId;
@@ -346,7 +346,14 @@ namespace eTrans.Forms
                     MessageBox.Show(Form.ActiveForm, "Instrument Already Exist", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                     return false;
                 }
-              
+                else if(General.Chk_Rec_Exist("Select * from  Instrument_Details where LeastCount=" + cmbLeastCount.Text + " and RangeFrom=" + txtRangeFrom.Text + 
+                    " and RangeTo =" + txtRangeTo.Text + " and DisplayTypeId=" + cmbDisplayType.SelectedValue) == true)
+                {
+                    MessageBox.Show(Form.ActiveForm, "Range,Leastcount and Display Type already exists for one of the prevous Instrument. Please try with different parameters!", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                    return false;
+                }
+
+
             }
 
             //else if (General.Chk_Rec_Exist("Select * from subconrfqsub Where RfqId =  " + Variabl.gPRfqId + " and ItemId = " + Variabl.gPGridRowItemId + "") == true && Variabl.gGridAddOrUpdate == true)
@@ -373,13 +380,13 @@ namespace eTrans.Forms
             {
                 InstrumentSlNo = 0;
                 string TypeCode = General.Retrieve_Name("Select Code from Instrument_Type Where Id =" + cmbInstrumentType.SelectedValue);
-                //InstrumentSlNo = General.Retrieve_Id("Select Max(SlNo) from Instrument_Details Where InstrumentTypeId=" + cmbInstrumentType.SelectedValue);
-                //if (InstrumentSlNo == 0)
-                //    InstrumentSlNo = 1;
-                //else
-                //    InstrumentSlNo = InstrumentSlNo + 1;
+                InstrumentSlNo = General.Retrieve_Id("Select Max(SlNo) from Instrument_Details Where InstrumentTypeId=" + cmbInstrumentType.SelectedValue);
+                if (InstrumentSlNo == 0)
+                    InstrumentSlNo = 1;
+                else
+                    InstrumentSlNo = InstrumentSlNo + 1;
 
-                txtInstrumentCode.Text = TypeCode;
+                txtInstrumentCode.Text = TypeCode + "(" + InstrumentSlNo + ")";
                     //+ "-" +  InstrumentSlNo.ToString("000") ;
                 lblSlNo.Text = InstrumentSlNo.ToString();
                 

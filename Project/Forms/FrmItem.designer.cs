@@ -30,6 +30,7 @@ namespace eTrans.Forms
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmItem));
             this.grpItem = new System.Windows.Forms.GroupBox();
+            this.lblMoreDetails = new System.Windows.Forms.Label();
             this.chkAltqty = new System.Windows.Forms.CheckBox();
             this.label42 = new System.Windows.Forms.Label();
             this.txtNameChar = new System.Windows.Forms.TextBox();
@@ -171,6 +172,7 @@ namespace eTrans.Forms
             // 
             // grpItem
             // 
+            this.grpItem.Controls.Add(this.lblMoreDetails);
             this.grpItem.Controls.Add(this.chkAltqty);
             this.grpItem.Controls.Add(this.label42);
             this.grpItem.Controls.Add(this.txtNameChar);
@@ -282,6 +284,21 @@ namespace eTrans.Forms
             this.grpItem.TabStop = false;
             this.grpItem.Text = "Master - Inventory - Item";
             this.grpItem.Enter += new System.EventHandler(this.grpItem_Enter);
+            // 
+            // lblMoreDetails
+            // 
+            this.lblMoreDetails.AutoSize = true;
+            this.lblMoreDetails.BackColor = System.Drawing.SystemColors.ButtonShadow;
+            this.lblMoreDetails.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
+            this.lblMoreDetails.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblMoreDetails.ForeColor = System.Drawing.Color.Purple;
+            this.lblMoreDetails.Location = new System.Drawing.Point(1080, 144);
+            this.lblMoreDetails.Name = "lblMoreDetails";
+            this.lblMoreDetails.Size = new System.Drawing.Size(116, 19);
+            this.lblMoreDetails.TabIndex = 433;
+            this.lblMoreDetails.Text = "More Details...";
+            this.lblMoreDetails.Visible = false;
+            this.lblMoreDetails.Click += new System.EventHandler(this.label44_Click);
             // 
             // chkAltqty
             // 
@@ -410,11 +427,11 @@ namespace eTrans.Forms
             this.lblRMFixterDetailes.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
             this.lblRMFixterDetailes.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblRMFixterDetailes.ForeColor = System.Drawing.Color.Purple;
-            this.lblRMFixterDetailes.Location = new System.Drawing.Point(986, 144);
+            this.lblRMFixterDetailes.Location = new System.Drawing.Point(982, 144);
             this.lblRMFixterDetailes.Name = "lblRMFixterDetailes";
-            this.lblRMFixterDetailes.Size = new System.Drawing.Size(88, 19);
+            this.lblRMFixterDetailes.Size = new System.Drawing.Size(94, 19);
             this.lblRMFixterDetailes.TabIndex = 422;
-            this.lblRMFixterDetailes.Text = "RM Details";
+            this.lblRMFixterDetailes.Text = "Assign RMs";
             this.lblRMFixterDetailes.Visible = false;
             this.lblRMFixterDetailes.Click += new System.EventHandler(this.lblRMFixterDetailes_Click);
             // 
@@ -1886,7 +1903,7 @@ namespace eTrans.Forms
             this.chIsBOM.AutoSize = true;
             this.chIsBOM.Location = new System.Drawing.Point(35, 35);
             this.chIsBOM.Name = "chIsBOM";
-            this.chIsBOM.Size = new System.Drawing.Size(79, 19);
+            this.chIsBOM.Size = new System.Drawing.Size(87, 21);
             this.chIsBOM.TabIndex = 46;
             this.chIsBOM.Text = " Is BOM?";
             this.chIsBOM.UseVisualStyleBackColor = true;
@@ -1897,7 +1914,7 @@ namespace eTrans.Forms
             this.lblModifiedBy.ForeColor = System.Drawing.SystemColors.ControlDark;
             this.lblModifiedBy.Location = new System.Drawing.Point(750, 727);
             this.lblModifiedBy.Name = "lblModifiedBy";
-            this.lblModifiedBy.Size = new System.Drawing.Size(68, 15);
+            this.lblModifiedBy.Size = new System.Drawing.Size(77, 17);
             this.lblModifiedBy.TabIndex = 275;
             this.lblModifiedBy.Text = "ModifiedBy";
             // 
@@ -1907,7 +1924,7 @@ namespace eTrans.Forms
             this.lblModifiedOn.ForeColor = System.Drawing.SystemColors.ControlDark;
             this.lblModifiedOn.Location = new System.Drawing.Point(963, 727);
             this.lblModifiedOn.Name = "lblModifiedOn";
-            this.lblModifiedOn.Size = new System.Drawing.Size(71, 15);
+            this.lblModifiedOn.Size = new System.Drawing.Size(80, 17);
             this.lblModifiedOn.TabIndex = 274;
             this.lblModifiedOn.Text = "ModifiedOn";
             this.lblModifiedOn.Click += new System.EventHandler(this.lblModifiedOn_Click);
@@ -1918,7 +1935,7 @@ namespace eTrans.Forms
             this.lblCreatedBy.ForeColor = System.Drawing.SystemColors.ControlDark;
             this.lblCreatedBy.Location = new System.Drawing.Point(392, 727);
             this.lblCreatedBy.Name = "lblCreatedBy";
-            this.lblCreatedBy.Size = new System.Drawing.Size(63, 15);
+            this.lblCreatedBy.Size = new System.Drawing.Size(74, 17);
             this.lblCreatedBy.TabIndex = 273;
             this.lblCreatedBy.Text = "CreatedBy";
             // 
@@ -1928,7 +1945,7 @@ namespace eTrans.Forms
             this.lblCreatedOn.ForeColor = System.Drawing.SystemColors.ControlDark;
             this.lblCreatedOn.Location = new System.Drawing.Point(566, 727);
             this.lblCreatedOn.Name = "lblCreatedOn";
-            this.lblCreatedOn.Size = new System.Drawing.Size(66, 15);
+            this.lblCreatedOn.Size = new System.Drawing.Size(77, 17);
             this.lblCreatedOn.TabIndex = 272;
             this.lblCreatedOn.Text = "CreatedOn";
             // 
@@ -2105,5 +2122,6 @@ namespace eTrans.Forms
         internal System.Windows.Forms.Label label42;
         private System.Windows.Forms.TextBox txtNameChar;
         private System.Windows.Forms.CheckBox chkAltqty;
+        internal System.Windows.Forms.Label lblMoreDetails;
     }
 }

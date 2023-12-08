@@ -124,7 +124,7 @@
             this.label3.AutoSize = true;
             this.label3.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label3.ForeColor = System.Drawing.Color.IndianRed;
-            this.label3.Location = new System.Drawing.Point(18, 76);
+            this.label3.Location = new System.Drawing.Point(36, 76);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(103, 17);
             this.label3.TabIndex = 284;
@@ -146,7 +146,7 @@
             this.cmbPartNo.FormattingEnabled = true;
             this.cmbPartNo.Location = new System.Drawing.Point(140, 133);
             this.cmbPartNo.Name = "cmbPartNo";
-            this.cmbPartNo.Size = new System.Drawing.Size(332, 21);
+            this.cmbPartNo.Size = new System.Drawing.Size(332, 24);
             this.cmbPartNo.TabIndex = 282;
             this.cmbPartNo.SelectionChangeCommitted += new System.EventHandler(this.cmbPartNo_SelectionChangeCommitted_1);
             // 
@@ -193,7 +193,7 @@
             this.cmbForPart.FormattingEnabled = true;
             this.cmbForPart.Location = new System.Drawing.Point(140, 50);
             this.cmbForPart.Name = "cmbForPart";
-            this.cmbForPart.Size = new System.Drawing.Size(332, 21);
+            this.cmbForPart.Size = new System.Drawing.Size(332, 24);
             this.cmbForPart.TabIndex = 254;
             this.cmbForPart.SelectionChangeCommitted += new System.EventHandler(this.cmbForPart_SelectionChangeCommitted);
             // 
@@ -238,7 +238,7 @@
             this.cmbFTCodeWithToolTip.FormattingEnabled = true;
             this.cmbFTCodeWithToolTip.Location = new System.Drawing.Point(218, 159);
             this.cmbFTCodeWithToolTip.Name = "cmbFTCodeWithToolTip";
-            this.cmbFTCodeWithToolTip.Size = new System.Drawing.Size(114, 21);
+            this.cmbFTCodeWithToolTip.Size = new System.Drawing.Size(114, 24);
             this.cmbFTCodeWithToolTip.TabIndex = 275;
             this.cmbFTCodeWithToolTip.DropdownItemSelected += new MyComboBox.DropdownItemSelectedEventHandler(this.cmbFTCodeWithToolTip_DropdownItemSelected);
             this.cmbFTCodeWithToolTip.SelectionChangeCommitted += new System.EventHandler(this.cmbFTCodeWithToolTip_SelectionChangeCommitted);
@@ -353,7 +353,7 @@
             this.cmbCategory.FormattingEnabled = true;
             this.cmbCategory.Location = new System.Drawing.Point(140, 105);
             this.cmbCategory.Name = "cmbCategory";
-            this.cmbCategory.Size = new System.Drawing.Size(192, 21);
+            this.cmbCategory.Size = new System.Drawing.Size(192, 24);
             this.cmbCategory.TabIndex = 262;
             this.cmbCategory.SelectionChangeCommitted += new System.EventHandler(this.cmbCategory_SelectionChangeCommitted);
             // 
@@ -374,7 +374,7 @@
             this.chkTools.ForeColor = System.Drawing.Color.RoyalBlue;
             this.chkTools.Location = new System.Drawing.Point(227, 19);
             this.chkTools.Name = "chkTools";
-            this.chkTools.Size = new System.Drawing.Size(100, 19);
+            this.chkTools.Size = new System.Drawing.Size(113, 21);
             this.chkTools.TabIndex = 261;
             this.chkTools.Text = "Adding Tools";
             this.chkTools.UseVisualStyleBackColor = true;

@@ -403,7 +403,7 @@
             this.cmbCustomer.FormattingEnabled = true;
             this.cmbCustomer.Location = new System.Drawing.Point(119, 64);
             this.cmbCustomer.Name = "cmbCustomer";
-            this.cmbCustomer.Size = new System.Drawing.Size(339, 21);
+            this.cmbCustomer.Size = new System.Drawing.Size(339, 24);
             this.cmbCustomer.TabIndex = 458;
             this.cmbCustomer.SelectionChangeCommitted += new System.EventHandler(this.cmbCustomer_SelectionChangeCommitted);
             // 
@@ -414,9 +414,9 @@
             this.chkCommanFixture.ForeColor = System.Drawing.Color.RoyalBlue;
             this.chkCommanFixture.Location = new System.Drawing.Point(571, 458);
             this.chkCommanFixture.Name = "chkCommanFixture";
-            this.chkCommanFixture.Size = new System.Drawing.Size(140, 21);
+            this.chkCommanFixture.Size = new System.Drawing.Size(145, 21);
             this.chkCommanFixture.TabIndex = 418;
-            this.chkCommanFixture.Text = "CommanFixture";
+            this.chkCommanFixture.Text = "Common Fixture";
             this.chkCommanFixture.UseVisualStyleBackColor = true;
             this.chkCommanFixture.CheckedChanged += new System.EventHandler(this.chkCommanFixture_CheckedChanged);
             // 
@@ -626,7 +626,7 @@
             "36"});
             this.cmbPartCode.Location = new System.Drawing.Point(760, 612);
             this.cmbPartCode.Name = "cmbPartCode";
-            this.cmbPartCode.Size = new System.Drawing.Size(97, 21);
+            this.cmbPartCode.Size = new System.Drawing.Size(97, 24);
             this.cmbPartCode.TabIndex = 425;
             this.cmbPartCode.Visible = false;
             // 
@@ -721,7 +721,7 @@
             this.cmbFixtureType.FormattingEnabled = true;
             this.cmbFixtureType.Location = new System.Drawing.Point(119, 39);
             this.cmbFixtureType.Name = "cmbFixtureType";
-            this.cmbFixtureType.Size = new System.Drawing.Size(339, 21);
+            this.cmbFixtureType.Size = new System.Drawing.Size(339, 24);
             this.cmbFixtureType.TabIndex = 401;
             // 
             // label18
@@ -754,7 +754,7 @@
             "36"});
             this.cmbUOM.Location = new System.Drawing.Point(571, 375);
             this.cmbUOM.Name = "cmbUOM";
-            this.cmbUOM.Size = new System.Drawing.Size(123, 21);
+            this.cmbUOM.Size = new System.Drawing.Size(123, 24);
             this.cmbUOM.TabIndex = 389;
             // 
             // btnQuit

@@ -329,7 +329,7 @@ namespace eTrans
 
         public void Get_Values()
         {
-            txtMsg.Text = "S08-25-030000-04-00300-25; Future Tech Engg LLP. (e-Trans 1.0)"; // For Licensed
+            txtMsg.Text = "S08-50-030000-04-00300-50; Future Tech Engg LLP. (e-Trans 1.0)"; // For Licensed
             if (txtMsg.Text != "")
             {                
                 MsgText = txtMsg.Text.Split(';')[1].Trim();

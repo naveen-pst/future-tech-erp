@@ -25,7 +25,18 @@ namespace eTrans.ClassImpl
             adapter.Fill(table);           
             return table;
         }
-         
+
+        public DataTable ClearDaysGrid()
+        {
+            string tQuery = "";
+            tQuery = "select * from PPCDaysDetails where DaysRCPID =0";
+            MySqlDataAdapter adapter = new MySqlDataAdapter(tQuery, ModConnection.GeneraloCon);
+            DataTable table = new DataTable();
+            adapter.Fill(table);
+            return table;
+        }
+        
+
         public void LoadQuotationDefaults(ComboBox cmbVendorId)
         {
             string tQuery = "";
@@ -82,7 +93,7 @@ namespace eTrans.ClassImpl
 
         public bool SaveRootCardPlanning(clsVRootCardPlanning objVRootCardPlanning, int NoOfItems)
         {
-            string tQuery = "";//vvvv
+            string tQuery = "";
 
             tQuery = "INSERT INTO ProductionPlanning (PPCNo,EDCDate,RefCustId,Remarks,RefItemId,TypeOfPPC,CreatedBy,CreatedOn,RefProjectId,LotNo,TotalLotRMQty,TotalLotPartQty,RC_TempletId,CustReqDate) VALUES " +
                     "(" + objVRootCardPlanning.RCPNo + ",'" + objVRootCardPlanning.DtpEDCDate.ToString("yyyy/MM/dd HH:mm:ss") + "', " + objVRootCardPlanning.CustId + ",'" + objVRootCardPlanning.Remarks +
@@ -122,7 +133,8 @@ namespace eTrans.ClassImpl
                         }
 
                         tQuery = "INSERT INTO productionplanningsub (RCPId,SlNo,DCId,RMBalQty,EDCQty,FTWoNo,RMBatchCode,RouteCardNo,CustomerWONo) VALUES " +
-                             "(LAST_INSERT_ID()," + dRow["SlNo"] + "," + dRow["DCId"] + "," + dRow["RMBalQty"] + "," + (dRow["EDCQty"].ToString() == "" ? 0 : dRow["EDCQty"]) + ",'" + dRow["WONo"] + "','" + dRow["RMBatchCode"] + "','" + dRow["RouteCardNo"] + "','" + dRow["CustomerWONo"] + "')";
+                             "(LAST_INSERT_ID()," + dRow["SlNo"] + "," + dRow["DCId"] + "," + dRow["RMBalQty"] + "," + (dRow["EDCQty"].ToString() == "" ? 0 : dRow["EDCQty"]) + 
+                             ",'" + dRow["WONo"] + "','" + dRow["RMBatchCode"] + "','" + dRow["RouteCardNo"] + "','" + dRow["CustomerWONo"] + "')";
 
                         General.Execute_Query(tQuery);
                         if(Variabl.gUpdateSavedPPCs==true)
@@ -161,11 +173,11 @@ namespace eTrans.ClassImpl
             foreach (DataRow dRow in tDaysTable.Rows)
             {
 
-                tQuery = "INSERT INTO ppcdaysdetails (DaysRCPID,DaysSlNo,DepartmentId,NoEmpBooked,BookedFrom,BookedTill,OperationDays,OP_Num,TotEstTime,TotalResource,ResourceAllocation,MachineId) VALUES " +
+                tQuery = "INSERT INTO ppcdaysdetails (DaysRCPID,DaysSlNo,DepartmentId,NoEmpBooked,BookedFrom,BookedTill,OperationDays,OP_Num,TotEstTime,TotalResource,ResourceAllocation,MachineId,BalanceHrs) VALUES " +
                      "(LAST_INSERT_ID()," + dRow["DaysSlNo"] + "," + dRow["DepartmentId"] + "," + dRow["NoEmpBooked"] + ",'" + 
                      (Convert.ToDateTime(dRow["BookedFrom"]).ToString("yyyy/MM/dd HH:mm:ss")) + "','" + Convert.ToDateTime(dRow["BookedTill"]).ToString("yyyy/MM/dd HH:mm:ss") + "'," + 
                      (dRow["OperationDays"].ToString()==""?0: dRow["OperationDays"]) + "," + (dRow["OP_Num"].ToString() == "" ? "0" : dRow["OP_Num"].ToString().Split('-')[1]) + "," + dRow["TotEstTime"] + "," + 
-                     dRow["TotalResource"] + "," + dRow["ResourceAllocation"] + ",'" + (dRow["MachineId"].ToString()==""?0: dRow["MachineId"]) + "')";
+                     dRow["TotalResource"] + "," + dRow["ResourceAllocation"] + ",'" + (dRow["MachineId"].ToString()==""?0: dRow["MachineId"]) + "'," + dRow["BalanceHrs"]  + ")";
 
 
                 //tQuery = "INSERT INTO ppcdaysdetails (DaysRCPID,DaysSlNo,DepartmentId,NoEmpBooked,BookedFrom,BookedTill,OperationDays) VALUES " +
@@ -216,8 +228,12 @@ namespace eTrans.ClassImpl
             DateTime FromVal,TillVal,CurrentVal;
             double OperationDays = 0;
             TimeSpan Min;
+            int RowIndex = 0;
+
+
             int Sunday = General.NoOfSundays(Variabl.gLastBookedFrom, Variabl.gLastBookedTill);
             Convert.ToDateTime(Variabl.gLastBookedTill).AddDays(Sunday == 0 ? 0 : (-Sunday));
+
 
             Min = Convert.ToDateTime(Variabl.gLastBookedTill).Subtract(Convert.ToDateTime(Variabl.gLastBookedFrom));
             CurrentVal = Variabl.gLastBookedTill;
@@ -232,18 +248,41 @@ namespace eTrans.ClassImpl
             foreach (DataRow dRow in PPCIdsforUpdate.Rows)
             {
                 Sunday = General.NoOfSundays(Convert.ToDateTime(dRow["BookedFrom"]), Convert.ToDateTime(dRow["BookedTill"]));
+
+                if (General.Retrieve_Id("Select Id from rcdepartment where Department Like '%MC - SHOP%'  ") != Convert.ToInt32(dRow["DepartmentId"]) &
+                            (dRow["MachineId"].ToString().Trim() != "" & dRow["MachineId"].ToString() != "0"))
+                {
+                    dRow["BookedFrom"] = General.Retrieve_Date("Select Max(BookedTill) from PPCMachineDetailes Where MachineId=" + dRow["MachineId"]).ToString();
+                }
+                else if (Convert.ToDouble(dRow["BalanceHrs"]) >= Convert.ToDouble(dRow["TotEstStime"]))
+                {
+                    if (RowIndex == 0)
+                        dRow["BookedFrom"] = DateTime.Now;
+                    else
+                        dRow["BookedFrom"] = dRow["BookedTill"];
+
+                    dRow["BalanceHrs"] = Convert.ToDouble(dRow["BalanceHrs"]) - Convert.ToDouble(dRow["TotEstTime"]);
+                }
+                else
+                {
+                    dRow["BookedFrom"] = General.Retrieve_Date("Select Max(BookedTill) from PPCMachineDetailes Where DepartmentId=" + dRow["DepartmentId"]).ToString();
+                }
+
                 Convert.ToDateTime(dRow["BookedTill"]).AddDays(Sunday == 0 ? 0 : (-Sunday));
 
                 Min = Convert.ToDateTime(dRow["BookedTill"]).Subtract(Convert.ToDateTime(dRow["BookedFrom"]));
 
-                General.Insert_Update_Delete("Update ppcdaysdetails Set BookedFrom = '" + dRow["BookedTill"] + "' Where DaysSlNo = " + dRow["DaysSlNo"] + " and DaysRCPID= " + Variabl.gRCPId);
+
+                General.Insert_Update_Delete("Update ppcdaysdetails Set BookedFrom = '" + dRow["BookedFrom"] + "' Where DaysSlNo = " + dRow["DaysSlNo"] + " and DaysRCPID= " + Variabl.gRCPId);
 
                 TillVal = Convert.ToDateTime(dRow["BookedFrom"]).Add(Min);
                 TillVal = Convert.ToDateTime(TillVal).AddDays(General.NoOfSundays(Convert.ToDateTime(dRow["BookedFrom"]), Convert.ToDateTime(dRow["BookedTill"])));
                 General.Insert_Update_Delete("Update ppcdaysdetails Set BookedTill = '" + TillVal + "' Where DaysSlNo = " + dRow["DaysSlNo"] + " and DaysRCPID= " + Variabl.gRCPId);
+                General.Insert_Update_Delete("Update ppcdaysdetails Set BalanceHrs = '" + dRow["BookedFrom"] + "' Where DaysSlNo = " + dRow["DaysSlNo"] + " and DaysRCPID= " + Variabl.gRCPId);
 
                 Min = Convert.ToDateTime(TillVal).Subtract(Convert.ToDateTime(dRow["BookedFrom"]));
                 OperationDays = Min.TotalDays;
+                RowIndex = RowIndex + 1;
 
             }
         }
@@ -290,7 +329,8 @@ namespace eTrans.ClassImpl
                 }
 
                 tQuery = "INSERT INTO productionplanningsub (RCPId,SlNo,DCId,RMBalQty,EDCQty,FTWoNo,RMBatchCode,RouteCardNo,CustomerWONo) VALUES " +
-                      "(" + dRow["RCPId"] + "," + dRow["SlNo"] + "," + dRow["DCId"] + "," + dRow["RMBalQty"] + "," + (dRow["EDCQty"].ToString() == "" ? 0 : dRow["EDCQty"]) + ",'" + dRow["WONo"] + "','" + dRow["RMBatchCode"] + "','" + dRow["RouteCardNo"] + "','" + dRow["CustomerWONo"] + "')";
+                      "(" + dRow["RCPId"] + "," + dRow["SlNo"] + "," + dRow["DCId"] + "," + dRow["RMBalQty"] + "," + (dRow["EDCQty"].ToString() == "" ? 0 : dRow["EDCQty"]) + ",'" + 
+                      dRow["WONo"] + "','" + dRow["RMBatchCode"] + "','" + dRow["RouteCardNo"] + "','" + dRow["CustomerWONo"] + "')";
 
                 General.Execute_Query(tQuery);
             }
@@ -322,8 +362,11 @@ namespace eTrans.ClassImpl
             foreach (DataRow dRow in tDaysTable.Rows)
             {
 
-                tQuery = "INSERT INTO ppcdaysdetails (DaysRCPID,DaysSlNo,DepartmentId,NoEmpBooked,BookedFrom,BookedTill,OperationDays,OP_Num,TotEstTime,TotalResource,ResourceAllocation,MachineId) VALUES " +
-                    "(" + tRCPId + "," + dRow["DaysSlNo"] + "," + dRow["DepartmentId"] + "," + dRow["NoEmpBooked"] + ",'" + (Convert.ToDateTime(dRow["BookedFrom"]).ToString("yyyy/MM/dd HH:mm:ss")) + "','" + Convert.ToDateTime(dRow["BookedTill"]).ToString("yyyy/MM/dd HH:mm:ss") + "'," + dRow["OperationDays"] + "," + (dRow["OP_Num"].ToString() == "" ? "0" : dRow["OP_Num"].ToString().Split('-')[1]) + "," + dRow["TotEstTime"] + "," + dRow["TotalResource"] + "," + dRow["ResourceAllocation"] + ",'" + dRow["MachineId"] + "')";
+                tQuery = "INSERT INTO ppcdaysdetails (DaysRCPID,DaysSlNo,DepartmentId,NoEmpBooked,BookedFrom,BookedTill,OperationDays,OP_Num,TotEstTime,TotalResource,ResourceAllocation,MachineId,BalanceHrs) VALUES " +
+                    "(" + tRCPId + "," + dRow["DaysSlNo"] + "," + dRow["DepartmentId"] + "," + dRow["NoEmpBooked"] + ",'" + 
+                    (Convert.ToDateTime(dRow["BookedFrom"]).ToString("yyyy/MM/dd HH:mm:ss")) + "','" + Convert.ToDateTime(dRow["BookedTill"]).ToString("yyyy/MM/dd HH:mm:ss") + 
+                    "'," + dRow["OperationDays"] + "," + (dRow["OP_Num"].ToString() == "" ? "0" : dRow["OP_Num"].ToString().Split('-')[1]) + "," + dRow["TotEstTime"] + 
+                    "," + dRow["TotalResource"] + "," + dRow["ResourceAllocation"] + ",'" + dRow["MachineId"] + "'," + dRow["BalanceHrs"] + ")";
                 General.Execute_Query(tQuery);
             }
             foreach (DataRow dRow in Variabl.EMP_ResourseDatatable.Rows)
@@ -334,6 +377,21 @@ namespace eTrans.ClassImpl
                         Convert.ToDateTime(dRow["BookedFrom"]).ToString("yyyy/MM/dd HH:mm:ss") + "'," + dRow["Qty"] + "," + dRow["OperationTime"] + ",'" + Convert.ToDateTime(dRow["BookedTill"]).ToString("yyyy/MM/dd HH:mm:ss") + "')";
 
                 General.Execute_Query(tQuery);
+            }
+
+            foreach (DataTable Tbl in Variabl.gEDC_OP_Details)
+            {
+                foreach (DataRow dRow in Tbl.Rows)
+                {
+
+                    tQuery = "INSERT INTO ppc_op_details (RCPID,OPNum,DepartmentId,MachineId,BookedFrom,Qty,OperationTime,BookedTill,TotEstTime,EstimatedTimeInMins,TotalResource,ResourceAllocation,OperationDays) VALUES " +
+                       "(" + dRow["RCPId"] + ",'" + dRow["OPNum"] + "'," + dRow["DepartmentId"] + "," + dRow["MachineId"] + ",'" +
+                        Convert.ToDateTime(dRow["BookedFrom"]).ToString("yyyy/MM/dd HH:mm:ss") + "'," + dRow["Qty"] + "," + dRow["OperationTime"] + ",'" + 
+                        Convert.ToDateTime(dRow["BookedTill"]).ToString("yyyy/MM/dd HH:mm:ss") + "'," + dRow["TotEstTime"] + "," + dRow["EstimatedTimeInMins"] + "," + 
+                        dRow["TotalResource"]  + "," + dRow["ResourceAllocation"] + "," + dRow["OperationDays"] + ")";
+
+                    General.Execute_Query(tQuery);
+                }
             }
 
             if (objVRootCardPlanning.AsmPrifix != "" && objVRootCardPlanning.AsmPrifix != null)

@@ -39,7 +39,7 @@ namespace eTrans
         {
 
 
-            String val = "", wholeNo = numb, points = "", andStr = "", pointStr = "";
+            String val = "", wholeNo = numb, points = " ", andStr = " ", pointStr = " ";
             String endStr = (isCurrency) ? (" Only") : ("");
 
 
@@ -581,7 +581,7 @@ namespace eTrans
             words = NumberToWordsDollar(intPortion);
             if (decPortion > 0)
             {
-                words += " and " + subcurrency;
+                words += " and " + subcurrency + " ";
                 words += NumberToWordsDollar(decPortion);
             }
             return words + " Only";

@@ -20,7 +20,7 @@ namespace eTrans.ClassDomain
         public string RevisionNotes;
         public string RevisionSheetNo;
         public string PartCode;
-        public string MatSpec;
+        public int RMId;
         public string MatSize;
         public string PartNo;
         public string PartName;

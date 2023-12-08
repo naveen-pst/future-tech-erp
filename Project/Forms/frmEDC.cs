@@ -24,15 +24,15 @@ namespace eTrans.Forms
 
         DateTimePicker dtp2 = new DateTimePicker();
         DateTimePicker dtp3 = new DateTimePicker();
-       
+
         public DateTime CustReqDate { get; set; }
         public DateTime EDCDate { get; set; }
 
-        public double StartDays { get; set; } 
+        public double StartDays { get; set; }
 
-        public double MCDays { get; set; }  
+        public double MCDays { get; set; }
 
-        public double SPDays { get; set; }  
+        public double SPDays { get; set; }
 
         public double DPDays { get; set; }
 
@@ -105,8 +105,8 @@ namespace eTrans.Forms
             dtp3.TextChanged += new EventHandler(dtp3_TextChange);
 
         }
-       
-      
+
+
         private void frmEDC_Load(object sender, EventArgs e)
         {
             if (Variabl.gGridAddOrUpdate == true)
@@ -134,7 +134,7 @@ namespace eTrans.Forms
                     dGridDetails.Columns["ComponentSlNo"].Visible = false;
                     dGridDetails.Columns["GenerateWoRo"].Visible = true;
                 }
-                    //DataTable RCTEDCGridDetails = General.Get_DBRec_Details("select * from productionplanningsub where RCPId = " + Variabl.gRCPId + " ");
+                //DataTable RCTEDCGridDetails = General.Get_DBRec_Details("select * from productionplanningsub where RCPId = " + Variabl.gRCPId + " ");
                 General.Load_ComboBox_DispNValue("Select * from Item Where CategoryCode = (Select CategoryCode from Category Where CategoryName like '%Raw Material%')", cmbRawMaterial, "ItemCode", "ItemId");
 
                 cmbRawMaterial.SelectedValue = General.Retrieve_Id("Select RawMaterialId from Item Where ItemId=" + Variabl.gPartIdforRoutCardPlanning);
@@ -144,20 +144,40 @@ namespace eTrans.Forms
                 {
                     if (dGridDetails.Columns.Contains(ComponentSlNo) == false)
                     {
-                        dGridDetails.Columns.Add(ComponentSlNo);
-
+                        //dGridDetails.Columns.Add(ComponentSlNo);
+                        DataGridViewColumn column = new DataGridViewTextBoxColumn();
+                        column.DataPropertyName = "ComponentSlNo";
+                        column.Name = "ComponentSlNo";
+                        dGridDetails.Columns.Add(column);
                     }
                     if (dGridDetails.Columns.Contains(DCRMGatePassDate) == false)
                     {
-                        dGridDetails.Columns.Add(DCRMGatePassDate);
-
+                        //dGridDetails.Columns.Add(DCRMGatePassDate);
+                        DataGridViewColumn column = new DataGridViewTextBoxColumn();
+                        column.DataPropertyName = "DCRMGatePassDate";
+                        column.Name = "DCRMGatePassDate";
+                        dGridDetails.Columns.Add(column);
                     }
+                    //if (dGridDetails.Columns.Contains(SelectMachine) == false)
+                    //{
+                    //    //dGridDetails.Columns.Add(SelectMachine);
+                    //    DataGridViewColumn column = new DataGridViewTextBoxColumn();
+                    //    column.DataPropertyName = "SelectMachine";
+                    //    column.Name = "SelectMachine";
+                    //    dGridForResource.Columns.Add(column);
+                    //}
+                    //if (dGridDetails.Columns.Contains(BalanceHrs) == false)
+                    //{
+                    //    DataGridViewColumn column = new DataGridViewTextBoxColumn();
+                    //    column.DataPropertyName = "BalanceHrs";
+                    //    column.Name = "BalanceHrs";
+                    //    dGridForResource.Columns.Add(column);
+                    //    //dGridDetails.Columns.Add(BalanceHrs);
+                    //}
                     if (Variabl.gLabRoutecardPlanning == true)
                     {
-                       
                         dGridDetails.Rows[i].Cells["ComponentSlNo"].Value = General.Retrieve_Name("select ComponentSlNo from DcInComingSub where DCId = " + dGridDetails.Rows[i].Cells["DCId"].Value + " and ForPartId = " + Variabl.gPartIdforRoutCardPlanning + " and WONo = '" + dGridDetails.Rows[i].Cells["WONo"].Value + "'and QtyIN > 0 ");
-                        dGridDetails.Rows[i].Cells["DCRMGatePassDate"].Value = General.Retrieve_Date(" select DcDate from DcIncoming where DCId = " + dGridDetails.Rows[i].Cells["DCId"].Value + " ");
-
+                        dGridDetails.Rows[i].Cells["DCRMGatePassDate"].Value = General.Retrieve_Date("select DcDate from DcIncoming where DCId = " + dGridDetails.Rows[i].Cells["DCId"].Value + " ");
                     }
                     else
                     {
@@ -169,9 +189,9 @@ namespace eTrans.Forms
 
                     }
 
-                   
+
                 }
-              
+
                 if (ASM_Prifix != "" && ASM_Prifix != null)
                 {
                     if (Variabl.gAsm_PrifixorSlNo == 0)
@@ -188,8 +208,8 @@ namespace eTrans.Forms
 
 
 
-                General.Get_DBRec_BindGrid(dGridPrimaryMCDetails, "select PrimaryMcMachineId as PrimaryMcMachineId,PrimaryMcFreeFrom as PrimaryMcFreeFrom,PrimaryMcLoadsOn as PrimaryMcLoadsOn,PrimaryMcEndsOn as PrimaryMcEndsOn,PrimaryMcLoad as PrimaryMcLoad,PrimaryMcDays as PrimaryMcDays from ppcprimarymcdetails where PryMCRCPId = "+ Variabl.gRCPId + " ");
-                if(dGridPrimaryMCDetails.Columns.Contains(PrimaryMcMachineName)== false)
+                General.Get_DBRec_BindGrid(dGridPrimaryMCDetails, "select PrimaryMcMachineId as PrimaryMcMachineId,PrimaryMcFreeFrom as PrimaryMcFreeFrom,PrimaryMcLoadsOn as PrimaryMcLoadsOn,PrimaryMcEndsOn as PrimaryMcEndsOn,PrimaryMcLoad as PrimaryMcLoad,PrimaryMcDays as PrimaryMcDays from ppcprimarymcdetails where PryMCRCPId = " + Variabl.gRCPId + " ");
+                if (dGridPrimaryMCDetails.Columns.Contains(PrimaryMcMachineName) == false)
                 {
                     dGridPrimaryMCDetails.Columns.Add(PrimaryMcMachineName);
                 }
@@ -199,7 +219,7 @@ namespace eTrans.Forms
 
 
                 }
-                
+
                 General.Get_DBRec_BindGrid(dGridAddOnMCDetails, "select AddOnMcMachineId as AddOnMcMachineId,AddOnMcFreeFrom as AddOnMcFreeFrom,AddOnMcLoadsOn as AddOnMcLoadsOn,AddOnMcEndsOn as AddOnMcEndsOn,AddOnMcLoad as AddOnMcLoad,AddOnMcDays as AddOnMcDays from ppcaddonmcdetails where AddonMCRCPId = " + Variabl.gRCPId + " ");
                 if (dGridAddOnMCDetails.Columns.Contains(AddOnMcMachineName) == false)
                 {
@@ -218,7 +238,7 @@ namespace eTrans.Forms
 
 
 
-                dGridForResource.DataSource = General.Get_DBRec_Details("select DaysSlNo,concat('OP-',OP_Num) as OP_Num,DepartmentId,NoEmpBooked,BookedFrom,BookedTill,OperationDays,TotEstTime,TotalResource,ResourceAllocation,MachineId  from ppcdaysdetails where DaysRCPID = " + Variabl.gRCPId + " ");
+                dGridForResource.DataSource = General.Get_DBRec_Details("select DaysSlNo,concat('OP-',OP_Num) as OP_Num,DepartmentId,NoEmpBooked,BookedFrom,BookedTill,OperationDays,TotEstTime,TotalResource,ResourceAllocation,MachineId,BalanceHrs  from ppcdaysdetails where DaysRCPID = " + Variabl.gRCPId + " ");
                 for (int i = 0; i < dGridForResource.Rows.Count; i++)
                 {
                     if (dGridForResource.Columns.Contains(Department) == false)
@@ -229,6 +249,26 @@ namespace eTrans.Forms
                     {
                         dGridForResource.Columns.Add(Operation);
                     }
+                    if (dGridForResource.Columns.Contains(MachineName) == false)
+                    {
+                        dGridForResource.Columns.Add(MachineName);
+                    }
+                    //if (dGridDetails.Columns.Contains(SelectMachine) == false)
+                    //{
+                    //    //dGridDetails.Columns.Add(SelectMachine);
+                    //    DataGridViewColumn column = new DataGridViewTextBoxColumn();
+                    //    column.DataPropertyName = "SelectMachine";
+                    //    column.Name = "SelectMachine";
+                    //    dGridForResource.Columns.Add(column);
+                    //}
+                    //if (dGridDetails.Columns.Contains(BalanceHrs) == false)
+                    //{
+                    //    DataGridViewColumn column = new DataGridViewTextBoxColumn();
+                    //    column.DataPropertyName = "BalanceHrs";
+                    //    column.Name = "BalanceHrs";
+                    //    dGridForResource.Columns.Add(column);
+                    //    //dGridDetails.Columns.Add(BalanceHrs);
+                    //}
 
                     dGridForResource.Rows[i].Cells["Operation"].Value = General.Retrieve_Name("select Operation from rc_op_ref where RefRCSummaryId = " + Convert.ToInt32(Variabl.gRoutecardTempid) + " and OP_Num = " + (dGridForResource.Rows[i].Cells["OP_Num"].Value).ToString().Split('-')[1] + " ");
 
@@ -293,7 +333,7 @@ namespace eTrans.Forms
                 //}
                 //PONo = General.Retrieve_Name("select PoNo from DcIncoming where DcId = " + dGridDetails.CurrentRow.Cells["DcId"].Value + "  ");
                 //dtpCustReqDate.Value = General.Retrieve_Date("Select LS.DueDate from labposub LS,labpo L where LS.ItemId = " + Variabl.gPartIdforRoutCardPlanning + " and L.CustId = " + Variabl.gCustIdforRoutCardPlanning + " and L.PONo =  '" + PONo + "' and L.POId = LS.PoId ");
-                dtpEDCDate.Value = General.Retrieve_Date("select EDCDate from productionplanning where RCPId = " + Variabl.gRCPId+"");
+                dtpEDCDate.Value = General.Retrieve_Date("select EDCDate from productionplanning where RCPId = " + Variabl.gRCPId + "");
                 //txtRMQty.Text = General.Retrieve_Double("select TotalLotRMQty from productionplanning where RCPId = " + Variabl.gRCPId + "").ToString();
                 //txtRMQty_TextChanged(sender, e);
                 cmbWeekDay.Text = (Convert.ToDateTime(dtpEDCDate.Value).DayOfWeek).ToString();
@@ -320,10 +360,10 @@ namespace eTrans.Forms
 
 
             }
-           
+
 
         }
-       
+
         public void ClearFields()
         {
             try
@@ -357,20 +397,20 @@ namespace eTrans.Forms
                 txtSlno.Enabled = true;
                 //txtSlno.ReadOnly = true;
             }
-                //General.Load_Combo(cmbWeekDay,"Select ");
+            //General.Load_Combo(cmbWeekDay,"Select ");
 
 
-                if (Variabl.gLabRoutecardPlanning == true)
+            if (Variabl.gLabRoutecardPlanning == true)
             {
 
                 General.Get_DBRec_BindGrid(dGridDetails, "Select DIS.ForPartId as ItemId,DI.DCId,SS.WONo,DIS.BatchNo as RMBatchCode,DIS.CustomerWONo,DIS.ComponentSlNo as ComponentSlNo,SAS.EDCQty as RMBalQty,SAS.SlNo as DCSlNo, 0 as EDCQty," +
                      " Di.DcDate as DCRMGatePassDate " +
                      " from Scnlabsub SS,Scnlab S,DcInComingSub DIS,DcIncoming DI,StoreAdd SA,StoreAddSub SAS " +
-                    "  Where SAS.WONo = SS.WONo and DIS.BatchNo = SAS.BatchNo and SA.ID = DI.StoreAddId and SA.Id = SAS.Id and SAS.BalQty > 0 and SS.AccpQty > 0 and DIS.QtyIN > 0 and SS.SCNLabId = S.SCNLabId and S.DCId = DI.DCId and DI.DCId = DIS.DCId and DIS.ForPartId = SS.ForPartId and DIS.SCNLabId > 0 and  DI.CustId = " + Variabl.gCustIdforRoutCardPlanning + "  and SS.ForPartId = "+ Variabl.gPartIdforRoutCardPlanning + "");
+                    "  Where SAS.WONo = SS.WONo and DIS.BatchNo = SAS.BatchNo and SA.ID = DI.StoreAddId and SA.Id = SAS.Id and SAS.BalQty > 0 and SS.AccpQty > 0 and DIS.QtyIN > 0 and SS.SCNLabId = S.SCNLabId and S.DCId = DI.DCId and DI.DCId = DIS.DCId and DIS.ForPartId = SS.ForPartId and DIS.SCNLabId > 0 and  DI.CustId = " + Variabl.gCustIdforRoutCardPlanning + "  and SS.ForPartId = " + Variabl.gPartIdforRoutCardPlanning + "");
                 dGridDetails.Columns["CustomerWONo"].Visible = true;
                 dGridDetails.Columns["ComponentSlNo"].Visible = true;
                 dGridDetails.Columns["GenerateWoRo"].Visible = false;
-                
+
                 //General.Get_DBRec_BindGrid(dGridDetails, "Select DIS.ForPartId as ItemId,DI.DCId,DIS.WONo,DIS.BatchNo as RMBatchCode,DIS.CustomerWONo,SAS.BalQty, 0 as EDCQty," +
                 //    " Di.DcDate as DCRMGatePassDate" +
                 //    " from DcInComingSub DIS,DcIncoming DI,StoreAdd SA,StoreAddSub SAS " +
@@ -384,23 +424,29 @@ namespace eTrans.Forms
                 //    " from purchasescnsub PSCNS,purchasescn PSCN,PurchaseSub PS,Purchase P,StoreAdd SA,StoreAddSub SAS " +
                 //    " Where SA.ID = P.StoreAddId and SA.Id=SAS.Id and SAS.BalQty>0 and PS.AccQty>0 and P.InvId=PS.InvId and P.VendId=" + Variabl.gCustIdforRoutCardPlanning +
                 //    " and PS.ItemId = SAS.ItemId  and PSCNS.SCNPurchaseId = PSCN.SCNPurchaseId and PS.ForPartId = PSCNS.ForPartId and P.InvId = PSCN.InvId and PSCNS.SCNPurchaseId = PSCN.SCNPurchaseId  and PS.BatchNo = SAS.BatchNo and PS.ForPartId = " + Variabl.gPartIdforRoutCardPlanning + " and  PS.SCNPurchaseId>0 Order By P.SCNPurchaseDate");
-                
-                General.Get_DBRec_BindGrid(dGridDetails, "select PS.ForPartId as ItemId, P.InvId as DCId, '' as WONo, PS.BatchNo as RMBatchCode, SAS.EDCQty as RMBalQty, 0 as EDCQty, P.GRNDate as DCRMGatePassDate,'' as CustomerWONo,'' as ComponentSlNo from purchasescnsub PSCNS, purchasescn PSCN, Purchase P, PurchaseSub PS, StoreAdd SA, StoreAddSub SAS where SA.Id = P.StoreAddId and SA.Id = SAS.Id and SAS.ItemId = PS.ItemId and SAS.BatchNo = PS.BatchNo and PS.SCNPurchaseId = PSCNS.SCNPurchaseId and PSCNS.SCNPurchaseId = PSCN.SCNPurchaseId and PS.ForPartId = PSCNS.ForPartId and PS.BatchNo = PSCNS.BatchNo and P.InvId = PS.InvId and PS.SCNPurchaseId > 0 and SAS.BalQty > 0  and P.ForCustId = " + Variabl.gCustIdforRoutCardPlanning + "  and PS.ForPartId = " + Variabl.gPartIdforRoutCardPlanning + "  Order By P.SCNPurchaseDate   ");
-                 
-        {
-            int x = dGridDetails.RowCount;
 
-            for (int i = 1; i <= x; i++)
-            {
-                dGridDetails.Rows[i - 1].Cells["SlNo"].Value = i.ToString();
-            }
-        }
+                General.Get_DBRec_BindGrid(dGridDetails, "select PS.ForPartId as ItemId, P.InvId as DCId, '' as WONo, PS.BatchNo as RMBatchCode, SAS.EDCQty as RMBalQty, 0 as EDCQty, P.GRNDate as DCRMGatePassDate,'' as CustomerWONo,'' as ComponentSlNo from purchasescnsub PSCNS, purchasescn PSCN, Purchase P, PurchaseSub PS, StoreAdd SA, StoreAddSub SAS where SA.Id = P.StoreAddId and SA.Id = SAS.Id and SAS.ItemId = PS.ItemId and SAS.BatchNo = PS.BatchNo and PS.SCNPurchaseId = PSCNS.SCNPurchaseId and PSCNS.SCNPurchaseId = PSCN.SCNPurchaseId and PS.ForPartId = PSCNS.ForPartId and PS.BatchNo = PSCNS.BatchNo and P.InvId = PS.InvId and PS.SCNPurchaseId > 0 and SAS.BalQty > 0  and P.ForCustId = " + Variabl.gCustIdforRoutCardPlanning + "  and PS.ForPartId = " + Variabl.gPartIdforRoutCardPlanning + "  Order By P.SCNPurchaseDate   ");
+
+                {
+                    int x = dGridDetails.RowCount;
+
+                    for (int i = 1; i <= x; i++)
+                    {
+                        dGridDetails.Rows[i - 1].Cells["SlNo"].Value = i.ToString();
+                    }
+                }
 
                 dGridDetails.Columns["CustomerWONo"].Visible = false;
                 dGridDetails.Columns["ComponentSlNo"].Visible = false;
                 dGridDetails.Columns["GenerateWoRo"].Visible = true;
             }
-
+            if(Variabl.gGridAddOrUpdate==true)
+            {
+                DataTable GridOPTable = new DataTable();
+                GridOPTable = General.Get_DBRec_Details("select * from PPCDaysDetails where DaysRCPID =0");
+                dGridForResource.AutoGenerateColumns = false;
+                dGridForResource.DataSource= GridOPTable;
+            }
             //lblDp.Text = General.Retrieve_Double("select (select AvailableResources from ppcconfiguration where Department =' BENCH WORK') - Coalesce(sum(NoEmpBooked),0) from ppcresourcestracker where Department ='BENCH WORK' and BookedTill <= '" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") + "' ").ToString();
             //lblSt1.Text = General.Retrieve_Double("select (select AvailableResources from ppcconfiguration where Department =' QC') - Coalesce(sum(NoEmpBooked),0) from ppcresourcestracker where Department ='QC' and BookedTill <= '" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") + "' ").ToString();
             //lblCmm.Text = General.Retrieve_Double("select (select AvailableResources from ppcconfiguration where Department =' CMM') - Coalesce(sum(NoEmpBooked),0) from ppcresourcestracker where Department = 'CMM' and BookedTill <= '" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") + "' ").ToString();
@@ -422,7 +468,7 @@ namespace eTrans.Forms
                 {
                     clsVItem objVItem = new clsVItem();
 
-                    if (General.Retrieve_Id("Select FTCode from Item Where ItemId=" + cmbRawMaterial.SelectedValue)==0)
+                    if (General.Retrieve_Id("Select FTCode from Item Where ItemId=" + cmbRawMaterial.SelectedValue) == 0)
                     {
                         txtFTCode.Text = "FT-I-" + (General.Retrieve_Id("Select FTCode from Item Where ItemId = (select Max(ItemId) from Item Where FTCode<>0)") + 1).ToString("000000");
                     }
@@ -452,7 +498,7 @@ namespace eTrans.Forms
                         }
                         else if (txtSlno.Text == "")
                         {
-                            
+
                             ASM_Prifix = txtProjectAssemblyNo.Text;
                             Variabl.gAsm_PrifixorSlNo = 1;
 
@@ -465,7 +511,7 @@ namespace eTrans.Forms
                     Variabl.gDaysDetailes = General.Grid_to_Table(dGridForResource);
                     Variabl.gEDCDetails = General.Grid_to_Table(dGridDetails);
 
-                                      
+
 
                     //DPResources = Convert.ToInt32(txtDPEmp.Text);
                     //InsponeResources = Convert.ToInt32(txtStOneEmp.Text);
@@ -504,7 +550,7 @@ namespace eTrans.Forms
                     Variabl.gExit = false;
 
                     MessageBox.Show(Form.ActiveForm, "Information Updated Successfully", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
-                    
+
                     this.Close();
                 }
             }
@@ -565,7 +611,7 @@ namespace eTrans.Forms
             //    dGridDetails.Rows.RemoveAt(item.Index);
             //}
             //DataTable table = General.Grid_to_Table(dGridDetails);
-            for (int i = dGridDetails.Rows.Count-1; i>= 0; i--)
+            for (int i = dGridDetails.Rows.Count - 1; i >= 0; i--)
             {
                 bool a = Convert.ToBoolean(dGridDetails.Rows[i].Cells["Selected"].Value);
 
@@ -576,7 +622,7 @@ namespace eTrans.Forms
                 }
             }
 
-            for (int i = dGridPrimaryMCDetails.Rows.Count-1; i >= 0; i-- )
+            for (int i = dGridPrimaryMCDetails.Rows.Count - 1; i >= 0; i--)
             {
                 bool a = Convert.ToBoolean(dGridPrimaryMCDetails.Rows[i].Cells["MachineSelected"].Value);
 
@@ -584,10 +630,10 @@ namespace eTrans.Forms
                 {
                     int rowindex = dGridPrimaryMCDetails.Rows[i].Index;
                     dGridPrimaryMCDetails.Rows.RemoveAt(rowindex);
-                    
+
                 }
             }
-            for (int i = dGridAddOnMCDetails.Rows.Count-1; i >= 0; i--)
+            for (int i = dGridAddOnMCDetails.Rows.Count - 1; i >= 0; i--)
             {
                 bool a = Convert.ToBoolean(dGridAddOnMCDetails.Rows[i].Cells["AddOnMcSelected"].Value);
 
@@ -595,16 +641,16 @@ namespace eTrans.Forms
                 {
                     int rowindex = dGridAddOnMCDetails.Rows[i].Index;
                     dGridAddOnMCDetails.Rows.RemoveAt(rowindex);
-                  
+
                 }
             }
         }
 
         public bool isvalid()
         {
-           
-           
-            if(DepartmentValidation()== false)
+
+
+            if (DepartmentValidation() == false)
             {
 
                 return false;
@@ -615,7 +661,7 @@ namespace eTrans.Forms
             }
 
 
-            
+
 
             //if (string.IsNullOrEmpty(cmbPartNo.Text))
             //{
@@ -629,7 +675,7 @@ namespace eTrans.Forms
             //else if (string.IsNullOrEmpty(txtQty.Text))
             //{
             //    MessageBox.Show(Form.ActiveForm, "Please Enter Qty .....", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
-                
+
             //    return false;
             //}
             //else if (string.IsNullOrEmpty(cmbUOM.Text))
@@ -648,7 +694,7 @@ namespace eTrans.Forms
             ////}
             //else
             //{
-                
+
             //}
 
 
@@ -673,7 +719,7 @@ namespace eTrans.Forms
 
                     if (_data.Contains("OP-" + table.Rows[i]["OP_Num"].ToString()) == false)
                     {
-                        
+
                         MessageBox.Show(Form.ActiveForm, "Please add " + General.Retrieve_Name("Select Department from rcdepartment where Id = " + Convert.ToInt32(table.Rows[i]["RefDepartment"]) + "") + "Department .....", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                         return false;
                     }
@@ -683,11 +729,11 @@ namespace eTrans.Forms
             else
             {
                 MessageBox.Show(Form.ActiveForm, "Please add department to days detailes  .....", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
-                
+
                 return false;
 
             }
-           
+
 
         }
 
@@ -707,14 +753,14 @@ namespace eTrans.Forms
             }
         }
 
-        
-
-        
 
 
-        
 
-        
+
+
+
+
+
         private void cmbRawMaterial_SelectionChangeCommitted(object sender, EventArgs e)
         {
             //if (Convert.ToInt32(cmbRawMaterial.SelectedValue) > 0)
@@ -726,7 +772,7 @@ namespace eTrans.Forms
 
         private void dGridDetails_CellValueChanged(object sender, DataGridViewCellEventArgs e)
         {
-            if(dGridDetails.CurrentCell!=null)
+            if (dGridDetails.CurrentCell != null)
                 if (dGridDetails.CurrentCell == dGridDetails.CurrentRow.Cells["Selected"])
                 {
                     if (Convert.IsDBNull(dGridDetails.CurrentRow.Cells["Selected"].Value) == false)
@@ -738,7 +784,7 @@ namespace eTrans.Forms
                     }
                 }
         }
-        
+
         private void dGridDetails_CellEndEdit(object sender, DataGridViewCellEventArgs e)
         {
             if (dGridDetails.CurrentCell == dGridDetails.CurrentRow.Cells["EDCQty"])
@@ -779,8 +825,8 @@ namespace eTrans.Forms
                             McStartdate();
                         }
                     }
-                    
-                   
+
+
                 }
             }
         }
@@ -788,9 +834,9 @@ namespace eTrans.Forms
 
         private void load_days_details()
         {
-            
-            int RCTemplateId=0;
-            double NestingQty= General.Val(txtNestingQty.Text);
+
+            int RCTemplateId = 0;
+            double NestingQty = General.Val(txtNestingQty.Text);
             double PartsQty = General.Val(txtPartsQty.Text);
             RCTemplateId = General.Retrieve_Id("Select Id from RC_Summary Where ItemId = " + Variabl.gPartIdforRoutCardPlanning);
             //.Retrieve_Id("Select Id from RC_Summary Where ItemId = " + Variabl.gPartIdforRoutCardPlanning);
@@ -808,7 +854,7 @@ namespace eTrans.Forms
             DeptWorkingHrs = General.Retrieve_Double("Select DeptWorkingHrs from rcdepartment where Department Like '%MC - SHOP%'  ");
             Factor = General.Retrieve_Double("Select Factor from rcdepartment where Department Like '%MC - SHOP%'  ");
             Tot_Mc_Time_in_Mins = General.Retrieve_Double("Select Sum(TotEstTime) from RC_Op_Ref Where RefDepartment = 3 and RefRCSummaryId =" + RCTemplateId);
-            Tot_Time_in_Days = Convert.ToDouble((((((Tot_Mc_Time_in_Mins/60) / NestingQty) * PartsQty))) / (DeptWorkingHrs));
+            Tot_Time_in_Days = Convert.ToDouble((((((Tot_Mc_Time_in_Mins / 60) / NestingQty) * PartsQty))) / (DeptWorkingHrs));
             Time_for_MC_EndDate_Calc = (Tot_Time_in_Days + (Tot_Time_in_Days * Factor));
 
             //Tot_Time_in_Days = Convert.ToDouble(((((Tot_Mc_Time_in_Mins / NestingQty) * PartsQty)) / 1440) / (DeptWorkingHrs));
@@ -829,7 +875,7 @@ namespace eTrans.Forms
 
             double Tot_SP_Time_in_Mins = 0;
             Tot_SP_Time_in_Mins = General.Retrieve_Double("Select Sum(EstLeadDays) from RC_Op_Ref Where RefDepartment = 4 and RefRCSummaryId =" + RCTemplateId);
-            txtSPDays.Text = ((Tot_SP_Time_in_Mins ) ).ToString("0.00");
+            txtSPDays.Text = ((Tot_SP_Time_in_Mins)).ToString("0.00");
 
             double Tot_CMM_Time_in_Mins = 0;
             if (Convert.ToInt32(txtCMMEmp.Text) > 0)
@@ -907,18 +953,18 @@ namespace eTrans.Forms
             int Sdays;
             int i = 0;
             //dGridPrimaryMCDetails.CurrentCell.Value = dtp1.Text.ToString();
-           
-            
+
+
             if (dGridPrimaryMCDetails.CurrentCell == dGridPrimaryMCDetails.CurrentRow.Cells["PrimaryMcLoadsOn"] && chkManualEDC.Checked == true)
             {
                 dGridPrimaryMCDetails.CurrentCell.Value = dtp1.Text.ToString();
 
                 i = dGridPrimaryMCDetails.CurrentCell.RowIndex;
-                LoadPer =  Convert.ToDouble(dGridPrimaryMCDetails.CurrentRow.Cells["PrimaryMcLoad"].Value);
+                LoadPer = Convert.ToDouble(dGridPrimaryMCDetails.CurrentRow.Cells["PrimaryMcLoad"].Value);
                 //dGridPrimaryMCDetails.CurrentRow.Cells["PrimaryMcLoadsOn"].Value = dGridPrimaryMCDetails.CurrentCell.Value.ToString();
-                EndMcTime = Math.Ceiling( ((Time_for_MC_EndDate_Calc) * Convert.ToDouble( LoadPer / 100)));
+                EndMcTime = Math.Ceiling(((Time_for_MC_EndDate_Calc) * Convert.ToDouble(LoadPer / 100)));
                 McLoadOn = Convert.ToDateTime(dGridPrimaryMCDetails.CurrentRow.Cells["PrimaryMcLoadsOn"].Value);
-                 
+
                 McEndsOn = McLoadOn.AddHours(EndMcTime);
                 Sdays = NoOfSundays(McLoadOn, McEndsOn);
                 dGridPrimaryMCDetails.CurrentRow.Cells["PrimaryMcEndsOn"].Value = McEndsOn.AddDays(Sdays);
@@ -977,8 +1023,8 @@ namespace eTrans.Forms
                 }
 
             }
-          
-             McDays();
+
+            McDays();
             dtp1.Visible = false;
 
         }
@@ -1010,7 +1056,26 @@ namespace eTrans.Forms
 
                     Min = Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value).Subtract(Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value));
 
-                    dGridForResource.Rows[i].Cells["BookedFrom"].Value = Convert.ToDateTime(dGridForResource.Rows[i - 1].Cells["BookedTill"].Value);
+                    //dGridForResource.Rows[i].Cells["BookedFrom"].Value = Convert.ToDateTime(dGridForResource.Rows[i - 1].Cells["BookedTill"].Value);
+
+                    if (General.Retrieve_Id("Select Id from rcdepartment where Department Like '%MC - SHOP%'  ") != Convert.ToInt32(dGridForResource.Rows[i].Cells["DepartmentId"].Value) &
+                            (dGridForResource.Rows[i].Cells["MachineId"].Value.ToString().Trim() != "" & dGridForResource.Rows[i].Cells["MachineId"].Value.ToString() != "0"))
+                    {
+                        dGridForResource.Rows[i].Cells["BookedFrom"].Value = General.Retrieve_Date("Select Max(BookedTill) from PPCMachineDetailes Where MachineId=" + dGridForResource.Rows[i].Cells["MachineId"].Value).ToString();
+                    }
+                    else if (Convert.ToDouble(dGridForResource.Rows[i].Cells["BalanceHrs"].Value) >= Convert.ToDouble(dGridForResource.Rows[i].Cells["TotEstTime"].Value))
+                    {
+                        if (i == 0)
+                            dGridForResource.Rows[i].Cells["BookedFrom"].Value = DateTime.Now;
+                        else
+                            dGridForResource.Rows[i].Cells["BookedFrom"].Value = dGridForResource.Rows[i - 1].Cells["BookedTill"].Value;
+
+                        dGridForResource.Rows[i].Cells["BalanceHrs"].Value = Convert.ToDouble(dGridForResource.Rows[i].Cells["BalanceHrs"].Value) - Convert.ToDouble(dGridForResource.Rows[i].Cells["TotEstTime"].Value);
+                    }
+                    else
+                    {
+                        dGridForResource.Rows[i].Cells["BookedFrom"].Value = General.Retrieve_Date("Select Max(BookedTill) from PPCMachineDetailes Where DepartmentId=" + dGridForResource.Rows[i].Cells["DepartmentId"].Value).ToString();
+                    }
 
                     dGridForResource.Rows[i].Cells["BookedTill"].Value = Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value).Add(Min);
                     dGridForResource.Rows[i].Cells["BookedTill"].Value = Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value).AddDays(NoOfSundays(Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value), Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value)));
@@ -1020,7 +1085,7 @@ namespace eTrans.Forms
 
                 }
 
-                if(Variabl.gGridAddOrUpdate == false && General.Chk_Rec_Exist("Select * from RootCardPlanning Where RCPId>" + Variabl.gRCPId)==true)
+                if (Variabl.gGridAddOrUpdate == false && General.Chk_Rec_Exist("Select * from RootCardPlanning Where RCPId>" + Variabl.gRCPId) == true)
                 {
                     Variabl.gUpdateSavedPPCs = true;
                     Variabl.gLastBookedFrom = Convert.ToDateTime(dGridForResource.Rows[dGridForResource.Rows.Count - 1].Cells["BookedFrom"].Value);
@@ -1083,10 +1148,10 @@ namespace eTrans.Forms
 
         private void dGridPrimaryMCDetails_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            
+
             if (dGridPrimaryMCDetails.CurrentCell == dGridPrimaryMCDetails.CurrentRow.Cells["PrimaryMcFreeFrom"] && chkManualEDC.Checked == true)
             {
-              
+
                 displaycalander = dGridPrimaryMCDetails.GetCellDisplayRectangle(e.ColumnIndex, e.RowIndex, true);
                 dtp1.Size = new Size(displaycalander.Width, displaycalander.Height);
                 dtp1.Location = new Point(displaycalander.X, displaycalander.Y);
@@ -1094,7 +1159,7 @@ namespace eTrans.Forms
             }
             if (dGridPrimaryMCDetails.CurrentCell == dGridPrimaryMCDetails.CurrentRow.Cells["PrimaryMcLoadsOn"] && chkManualEDC.Checked == true)
             {
-               
+
                 displaycalander = dGridPrimaryMCDetails.GetCellDisplayRectangle(e.ColumnIndex, e.RowIndex, true);
                 dtp1.Size = new Size(displaycalander.Width, displaycalander.Height);
                 dtp1.Location = new Point(displaycalander.X, displaycalander.Y);
@@ -1113,9 +1178,9 @@ namespace eTrans.Forms
                 DateTime PrimaryMcEndsOn = Convert.ToDateTime(dGridPrimaryMCDetails.CurrentRow.Cells["PrimaryMcEndsOn"].Value);
 
                 DateTime PrimaryMcLoadsOn = Convert.ToDateTime(dGridPrimaryMCDetails.CurrentRow.Cells["PrimaryMcLoadsOn"].Value);
-                
+
                 int PrimaryMcDays = Convert.ToInt32((PrimaryMcEndsOn.Date - PrimaryMcLoadsOn.Date).Days);
-               
+
                 if (PrimaryMcEndsOn.Date != PrimaryMcLoadsOn.Date)
                 {
                     dGridPrimaryMCDetails.CurrentRow.Cells["PrimaryMcDays"].Value = (PrimaryMcDays).ToString();
@@ -1128,7 +1193,7 @@ namespace eTrans.Forms
 
 
             }
-           
+
 
 
         }
@@ -1137,7 +1202,7 @@ namespace eTrans.Forms
         {
             if (dGridAddOnMCDetails.CurrentCell == dGridAddOnMCDetails.CurrentRow.Cells["AddOnMcFreeFrom"] && chkManualEDC.Checked == true)
             {
-                 displaycalander = dGridAddOnMCDetails.GetCellDisplayRectangle(e.ColumnIndex, e.RowIndex, true);
+                displaycalander = dGridAddOnMCDetails.GetCellDisplayRectangle(e.ColumnIndex, e.RowIndex, true);
                 dtp2.Size = new Size(displaycalander.Width, displaycalander.Height);
                 dtp2.Location = new Point(displaycalander.X, displaycalander.Y);
                 dtp2.Visible = true;
@@ -1145,8 +1210,8 @@ namespace eTrans.Forms
             }
             if (dGridAddOnMCDetails.CurrentCell == dGridAddOnMCDetails.CurrentRow.Cells["AddOnMcLoadsOn"] && chkManualEDC.Checked == true)
             {
-                
-                 displaycalander = dGridAddOnMCDetails.GetCellDisplayRectangle(e.ColumnIndex, e.RowIndex, true);
+
+                displaycalander = dGridAddOnMCDetails.GetCellDisplayRectangle(e.ColumnIndex, e.RowIndex, true);
                 dtp2.Size = new Size(displaycalander.Width, displaycalander.Height);
                 dtp2.Location = new Point(displaycalander.X, displaycalander.Y);
                 dtp2.Visible = true;
@@ -1154,8 +1219,8 @@ namespace eTrans.Forms
             }
             if (dGridAddOnMCDetails.CurrentCell == dGridAddOnMCDetails.CurrentRow.Cells["AddOnMcEndsOn"] && chkManualEDC.Checked == true)
             {
-                
-                 displaycalander = dGridAddOnMCDetails.GetCellDisplayRectangle(e.ColumnIndex, e.RowIndex, true);
+
+                displaycalander = dGridAddOnMCDetails.GetCellDisplayRectangle(e.ColumnIndex, e.RowIndex, true);
                 dtp2.Size = new Size(displaycalander.Width, displaycalander.Height);
                 dtp2.Location = new Point(displaycalander.X, displaycalander.Y);
                 dtp2.Visible = true;
@@ -1203,7 +1268,7 @@ namespace eTrans.Forms
             txtCustomerAssemblyNo.Text = "";
             int i = 1;
             System.Text.StringBuilder CustomerAssemblyNo = new System.Text.StringBuilder();
-            if (AsmPrefix != "" && AsmPrefix != null && AsmPrefix != "0" )
+            if (AsmPrefix != "" && AsmPrefix != null && AsmPrefix != "0")
             {
 
                 int IdForAsmTracker = General.Retrieve_Id("select max(Id) from ppcasmtraker where ItemId = " + Variabl.gPartIdforRoutCardPlanning + " and AsmPrefixNo = '" + AsmPrefix + "' and RefProjectId = " + Variabl.gProjectIdforRoutCardPlanning + "");
@@ -1321,7 +1386,7 @@ namespace eTrans.Forms
 
         private void cmbWeekDay_SelectionChangeCommitted(object sender, EventArgs e)
         {
-            btnCalcEDC_Click(null,null);
+            btnCalcEDC_Click(null, null);
             if (cmbWeekDay.Text != "ALL")
             {
 
@@ -1332,8 +1397,8 @@ namespace eTrans.Forms
 
                 DateTime EDCDate = dtpEDCDate.Value;
                 DayOfWeek EDCDay = EDCDate.DayOfWeek;
-               
-                 if (strDay != EDCDay)
+
+                if (strDay != EDCDay)
                 {
 
                     int Nextday = (strDay - EDCDay + 7) % 7;
@@ -1346,13 +1411,13 @@ namespace eTrans.Forms
 
         }
 
-        private void dGridPrimaryMCDetails_CellEndEdit(object sender,DataGridViewCellEventArgs e)
+        private void dGridPrimaryMCDetails_CellEndEdit(object sender, DataGridViewCellEventArgs e)
         {
             if (dGridPrimaryMCDetails.CurrentCell == dGridPrimaryMCDetails.CurrentRow.Cells["PrimaryMcFreeFrom"] && dGridPrimaryMCDetails.CurrentRow.Cells["PrimaryMcFreeFrom"].Value != null)
             {
                 dGridPrimaryMCDetails.CurrentRow.Cells["PrimaryMcLoadsOn"].Value = dGridPrimaryMCDetails.CurrentCell.Value.ToString();
             }
- 
+
         }
 
         private void dGridAddOnMCDetails_CellEndEdit(object sender, DataGridViewCellEventArgs e)
@@ -1374,7 +1439,7 @@ namespace eTrans.Forms
             txtTotalDays.Text = actualdays.ToString();
             //actualdays = Convert.ToInt32(Convert.ToDouble(txtTotalDays.Text) - Convert.ToDouble(txtMCDays.Text));
             DateTime EDCDate = Convert.ToDateTime(EndMcdate);
-          
+
             EDCDate = EDCDate.AddDays(actualdays);
             actualdays = NoOfSundays(Convert.ToDateTime(EndMcdate), EDCDate);
             EDCDate = EDCDate.AddDays(actualdays);
@@ -1400,11 +1465,11 @@ namespace eTrans.Forms
             DateTime addonMcdate = Convert.ToDateTime(DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss"));
             int i;
 
-            for (i=0; i< dGridForResource.Rows.Count;i++)
+            for (i = 0; i < dGridForResource.Rows.Count; i++)
             {
                 if (General.Retrieve_Id("Select Id from rcdepartment where Department Like '%MC - SHOP%'  ") == Convert.ToInt32(dGridForResource.Rows[i].Cells["DepartmentId"].Value))
                 {
-                    McLoadOn  = Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value);
+                    McLoadOn = Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value);
                     i = dGridForResource.Rows.Count;
 
                 }
@@ -1433,7 +1498,7 @@ namespace eTrans.Forms
                 }
                 LoadPer = Convert.ToDouble(dGridPrimaryMCDetails.Rows[i].Cells["PrimaryMcLoad"].Value);
                 EndMcTime = Math.Ceiling(((Time_for_MC_EndDate_Calc) * Convert.ToDouble(LoadPer / 100)));
-                if(McLoadOn >= Convert.ToDateTime(dGridPrimaryMCDetails.Rows[i].Cells["PrimaryMcFreeFrom"].Value))
+                if (McLoadOn >= Convert.ToDateTime(dGridPrimaryMCDetails.Rows[i].Cells["PrimaryMcFreeFrom"].Value))
                 {
                     dGridPrimaryMCDetails.Rows[i].Cells["PrimaryMcLoadsOn"].Value = McLoadOn;
                 }
@@ -1485,7 +1550,7 @@ namespace eTrans.Forms
 
 
 
-                         //addonMcdate = General.Retrieve_Date("select max(AddOnMcEndsOn) from ppcaddonmcdetails ");
+                        //addonMcdate = General.Retrieve_Date("select max(AddOnMcEndsOn) from ppcaddonmcdetails ");
 
                         if (Convert.ToDateTime(dGridPrimaryMCDetails.Rows[i].Cells["PrimaryMcEndsOn"].Value) >= addonMcdate)
                         {
@@ -1570,7 +1635,7 @@ namespace eTrans.Forms
                 McLoadOn = Convert.ToDateTime(dGridPrimaryMCDetails.Rows[0].Cells["PrimaryMcLoadsOn"].Value);
 
                 McEndsOn = McLoadOn.AddDays(EndMcTime);
-                Sdays = NoOfSundays(McLoadOn,McEndsOn);
+                Sdays = NoOfSundays(McLoadOn, McEndsOn);
                 dGridPrimaryMCDetails.Rows[0].Cells["PrimaryMcEndsOn"].Value = McEndsOn.AddDays(Sdays);
                 McEndsOn = McEndsOn.AddDays(Sdays);
                 if (McEndsOn.Date != McLoadOn.Date)
@@ -1628,7 +1693,7 @@ namespace eTrans.Forms
                     if (General.Retrieve_Id("Select Id from rcdepartment where Department Like '%MC - SHOP%'  ") == Convert.ToInt32(dGridForResource.Rows[i].Cells["DepartmentId"].Value))
                     {
                         dGridForResource.Rows[i].Cells["ResourceAllocation"].Value = 1;
-                        for(int j = 0; j< dGridForResource.RowCount;j++)
+                        for (int j = 0; j < dGridForResource.RowCount; j++)
                         {
 
                             BookedFrom = Convert.ToDateTime(dGridForResource.Rows[j].Cells["BookedFrom"].Value);
@@ -1677,30 +1742,34 @@ namespace eTrans.Forms
 
                 double Resourcealloted = Convert.ToDouble(dGridForResource.CurrentRow.Cells["ResourceAllocation"].Value);
                 string[] Splitvalue;
-                double deciValue;
+                double deciValue, BookedHrs;
                 double DeptWorkingHrs;
-                double a;
+                double RequiredTimeforCompletion;
 
 
-                if (dGridForResource.CurrentRow.Index == 0)
-                {
-                    dGridForResource.CurrentRow.Cells["BookedFrom"].Value = DateTime.Now;
-                }
-                else
-                {
-                        dGridForResource.CurrentRow.Cells["BookedFrom"].Value = dGridForResource.Rows[dGridForResource.CurrentRow.Index - 1].Cells["BookedTill"].Value;
-                }
 
-                for (int i = dGridForResource.CurrentRow.Index; i <= dGridForResource.RowCount - 1; i++)
+                //if (dGridForResource.CurrentRow.Index == 0)
+                //{
+                //    dGridForResource.CurrentRow.Cells["BookedFrom"].Value = DateTime.Now;
+                //}
+                //else
+                //{
+                //    dGridForResource.CurrentRow.Cells["BookedFrom"].Value = dGridForResource.Rows[dGridForResource.CurrentRow.Index - 1].Cells["BookedTill"].Value;
+                //}
+
+                for (int i = 0; i <= dGridForResource.RowCount - 1; i++)
                 {
 
                     DeptWorkingHrs = General.Retrieve_Double("Select DeptWorkingHrs from rcdepartment where Id = " + dGridForResource.Rows[i].Cells["DepartmentId"].Value + "  ");
-                    a = DeptWorkingHrs * Resourcealloted;
+                    RequiredTimeforCompletion = DeptWorkingHrs * Resourcealloted;
 
-                    if (i != 0)
-                    {
-                        dGridForResource.Rows[i].Cells["BookedFrom"].Value = dGridForResource.Rows[i - 1].Cells["BookedTill"].Value;
-                    }
+                    //if (i != 0)
+                    //{
+                    //    dGridForResource.Rows[i].Cells["BookedFrom"].Value = dGridForResource.Rows[i - 1].Cells["BookedTill"].Value;
+                    //}
+
+
+                    //dGridForResource.Rows[i].Cells["BalanceHrs"].Value = General.Retrieve_Double("Select Sum(BalanceHrs) from PPCDaysDetails Where DepartmentId=" + dGridForResource.Rows[i].Cells["DepartmentId"].Value;
 
                     if ((dGridForResource.Rows[i].Cells["ResourceAllocation"].Value).ToString() == "")
                     {
@@ -1709,45 +1778,75 @@ namespace eTrans.Forms
 
                     if (General.Retrieve_Id("Select Id from rcdepartment where Department Like '%MC - SHOP%'  ") == Convert.ToInt32(dGridForResource.Rows[i].Cells["DepartmentId"].Value))
                     {
-
                         dGridForResource.Rows[i].Cells["ResourceAllocation"].Value = 1;
-
                     }
 
 
+
+
+                    //if (General.Chk_Rec_Exist("Select * from PPCDaysDetails Where DepartmentId=" + dGridForResource.Rows[i].Cells["DepartmentId"].Value) == true)
+                    //{
+                    if (General.Retrieve_Id("Select Id from rcdepartment where Department Like '%MC - SHOP%'  ") == Convert.ToInt32(dGridForResource.Rows[i].Cells["DepartmentId"].Value) &
+                        (dGridForResource.Rows[i].Cells["MachineId"].Value.ToString().Trim() != "" & dGridForResource.Rows[i].Cells["MachineId"].Value.ToString() != "0"))
+                    {
+                        dGridForResource.Rows[i].Cells["BookedFrom"].Value = General.Retrieve_Date("Select Max(BookedTill) from PPCMachineDetailes Where MachineId=" + dGridForResource.Rows[i].Cells["MachineId"].Value).ToString();
+                    }
+                    else if (Convert.ToDouble(dGridForResource.Rows[i].Cells["BalanceHrs"].Value) >= RequiredTimeforCompletion)
+                    {
+                        if (i == 0)
+                            dGridForResource.Rows[i].Cells["BookedFrom"].Value = DateTime.Now;
+                        else
+                            dGridForResource.Rows[i].Cells["BookedFrom"].Value = dGridForResource.Rows[i - 1].Cells["BookedTill"].Value;
+
+                        //dGridForResource.Rows[i].Cells["BalanceHrs"].Value = Convert.ToDouble(dGridForResource.Rows[i].Cells["BalanceHrs"].Value) - Convert.ToDouble(dGridForResource.Rows[i].Cells["TotEstTime"].Value);
+                    }
+                    else
+                    {
+                        dGridForResource.Rows[i].Cells["BookedFrom"].Value = General.Retrieve_Date("Select Max(BookedTill) from PPCMachineDetailes Where DepartmentId=" + dGridForResource.Rows[i].Cells["DepartmentId"].Value).ToString();
+                    }
+                    //}
+
+
+                    DateTime DeptWorkFrom, DeptWorkTill;
+                    DeptWorkFrom = General.Retrieve_Date("Select DepartmentWorkFrom From RCDepartment Where Id=" + dGridForResource.Rows[i].Cells["DepartmentId"].Value);
+                    DeptWorkTill = General.Retrieve_Date("Select DepartmentWorkTill From RCDepartment Where Id=" + dGridForResource.Rows[i].Cells["DepartmentId"].Value);
+
+
+                    if ((Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value).TimeOfDay > DeptWorkFrom.TimeOfDay) & (Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value).TimeOfDay > DeptWorkTill.TimeOfDay))
+                    {
+                        dGridForResource.Rows[i].Cells["BookedFrom"].Value = Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value).AddDays(1);
+                        dGridForResource.Rows[i].Cells["BookedFrom"].Value = DateTime.Now.Date.Add(new TimeSpan(09, 00, 00));
+                    }
 
                     if ((dGridForResource.Rows[i].Cells["TotEstTime"].Value).ToString() != "0" && (dGridForResource.Rows[i].Cells["TotEstTime"].Value).ToString() != " ")
                     {
                         if (General.Retrieve_Id("Select Id from rcdepartment where Department Like '%VENDOR%'  ") != Convert.ToInt32(dGridForResource.Rows[i].Cells["DepartmentId"].Value))
                         {
-
-
-
                             if ((dGridForResource.Rows[i].Cells["TotalResource"].Value).ToString() != "0" && (dGridForResource.Rows[i].Cells["TotalResource"].Value).ToString() != " ")
                             {
-                                if (a <= Convert.ToDouble(dGridForResource.Rows[i].Cells["TotalResource"].Value))
+                                if (RequiredTimeforCompletion <= Convert.ToDouble(dGridForResource.Rows[i].Cells["TotalResource"].Value))
                                 {
 
-                                    if (Convert.ToDouble(dGridForResource.Rows[i].Cells["TotEstTime"].Value) <= a)
+                                    if (Convert.ToDouble(dGridForResource.Rows[i].Cells["TotEstTime"].Value) <= RequiredTimeforCompletion)
                                     {
 
                                         dGridForResource.Rows[i].Cells["BookedTill"].Value = Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value).AddHours(Convert.ToDouble(dGridForResource.Rows[i].Cells["TotEstTime"].Value) / Convert.ToDouble(dGridForResource.Rows[i].Cells["ResourceAllocation"].Value));
                                         dGridForResource.Rows[i].Cells["NoEmpBooked"].Value = dGridForResource.Rows[i].Cells["ResourceAllocation"].Value;
-                                        dGridForResource.Rows[i].Cells["OperationDays"].Value = Convert.ToDouble(dGridForResource.Rows[i].Cells["TotEstTime"].Value) / 24;
+                                        //dGridForResource.Rows[i].Cells["OperationDays"].Value = Convert.ToDouble(dGridForResource.Rows[i].Cells["TotEstTime"].Value) / 24;
 
                                     }
                                     else
                                     {
-                                        if (General.Val(dGridForResource.Rows[i].Cells["TotEstTime"].Value.ToString()) > 0 & a>0)
+                                        if (General.Val(dGridForResource.Rows[i].Cells["TotEstTime"].Value.ToString()) > 0 & RequiredTimeforCompletion > 0)
                                         {
-                                            string Value = (Convert.ToDouble(dGridForResource.Rows[i].Cells["TotEstTime"].Value) / a).ToString();
+                                            string Value = (Convert.ToDouble(dGridForResource.Rows[i].Cells["TotEstTime"].Value) / RequiredTimeforCompletion).ToString();
                                             if (Value.Contains(".") == true)
                                             {
                                                 Splitvalue = Value.Split('.');
                                                 deciValue = Convert.ToDouble(Value) - Convert.ToDouble(Splitvalue[0]);
                                                 Value = Splitvalue[0];
                                                 dGridForResource.Rows[i].Cells["BookedTill"].Value = Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value).AddDays(Convert.ToDouble(Value));
-                                                dGridForResource.Rows[i].Cells["BookedTill"].Value = Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value).AddHours(deciValue * a);
+                                                dGridForResource.Rows[i].Cells["BookedTill"].Value = Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value).AddHours(deciValue * RequiredTimeforCompletion);
                                                 dGridForResource.Rows[i].Cells["NoEmpBooked"].Value = (Convert.ToDouble(Value) * Convert.ToDouble(dGridForResource.Rows[i].Cells["ResourceAllocation"].Value)) + Convert.ToDouble(dGridForResource.Rows[i].Cells["ResourceAllocation"].Value);
 
                                             }
@@ -1799,13 +1898,13 @@ namespace eTrans.Forms
                     {
                         dGridForResource.Rows[i].Cells["BookedTill"].Value = Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value).AddDays(NoOfSundays(Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value), Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value)));
 
-                        if (Convert.ToDouble(dGridForResource.Rows[i].Cells["TotEstTime"].Value) >= a)
-                        {
-                            dGridForResource.Rows[i].Cells["OperationDays"].Value = (Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value) - Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value)).Days;
-                        }
+                        //if (Convert.ToDouble(dGridForResource.Rows[i].Cells["TotEstTime"].Value) >= a)
+                        //{
+                        //    dGridForResource.Rows[i].Cells["OperationDays"].Value = (Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value) - Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value)).Days;
+                        //}
                     }
 
-                    //dGridForResource.Rows[i].Cells["OperationDays"].Value = (Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value) - Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value)).Days;
+                    dGridForResource.Rows[i].Cells["OperationDays"].Value = (Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value) - Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value)).TotalHours / 24;
 
                 }
             }
@@ -1829,14 +1928,15 @@ namespace eTrans.Forms
             //dGridForResource.DataSource = null;
             Variabl.PartsQty = General.Val(txtPartsQty.Text);
             DataTable GridOPtable = General.Grid_to_Table(dGridForResource);
-            for(int i = 0; i < OPTable.Rows.Count; i++)
+            for (int i = 0; i < OPTable.Rows.Count; i++)
             {
-                
+
                 DataRow dRow = GridOPtable.NewRow();
                 dRow["OP_Num"] = "OP-" + OPTable.Rows[i]["OP_Num"];
-                dRow["Department"] = General.Retrieve_Name("Select Department from rcdepartment where Id = "+ OPTable.Rows[i]["RefDepartment"] +" ") ;
+                dRow["Department"] = General.Retrieve_Name("Select Department from rcdepartment where Id = " + OPTable.Rows[i]["RefDepartment"] + " ");
                 dRow["Operation"] = OPTable.Rows[i]["Operation"];
                 dRow["DepartmentId"] = OPTable.Rows[i]["RefDepartment"];
+
                 if (dRow["Department"].ToString().Contains("MC - SHOP") == true)
                 {
                     string NC_Summary_MachineId = General.Retrieve_Name("Select Mc_Num from NC_Summary_Header Where OP_Num_Start=" + OPTable.Rows[i]["OP_Num"]);
@@ -1861,8 +1961,7 @@ namespace eTrans.Forms
 
                 if (General.Retrieve_Id("Select Id from rcdepartment where Department Like '%CMM%'  ") == Convert.ToInt32(OPTable.Rows[i]["RefDepartment"]))
                 {
-                    Tot_DP_Time_in_Mins = General.Retrieve_Double("Select (TotEstTime/CMMNestingQTY)  from RC_Op_Ref Where OP_Num = "+ OPTable.Rows[i]["OP_Num"]+" and  RefDepartment = " + OPTable.Rows[i]["RefDepartment"] + " and RefRCSummaryId = " + RCTemplateId);
-
+                    Tot_DP_Time_in_Mins = General.Retrieve_Double("Select (TotEstTime/CMMNestingQTY)  from RC_Op_Ref Where OP_Num = " + OPTable.Rows[i]["OP_Num"] + " and  RefDepartment = " + OPTable.Rows[i]["RefDepartment"] + " and RefRCSummaryId = " + RCTemplateId);
                 }
                 else if (General.Retrieve_Id("Select Id from rcdepartment where Department Like '%VENDOR%'  ") == Convert.ToInt32(OPTable.Rows[i]["RefDepartment"]))
                 {
@@ -1872,24 +1971,50 @@ namespace eTrans.Forms
                 else
                 {
                     Tot_DP_Time_in_Mins = General.Retrieve_Double("Select TotEstTime from RC_Op_Ref Where OP_Num = " + OPTable.Rows[i]["OP_Num"] + " and  RefDepartment = " + OPTable.Rows[i]["RefDepartment"] + " and RefRCSummaryId = " + RCTemplateId);
-
                 }
                 if (General.Retrieve_Id("Select Id from rcdepartment where Department Like '%VENDOR%'  ") == Convert.ToInt32(OPTable.Rows[i]["RefDepartment"]))
                 {
                     Tot_Time_in_Hrs = Convert.ToDouble((Tot_DP_Time_in_Mins) / 60);
-                    TOT_FilnalTime_in_Hrs = Math.Ceiling(Tot_Time_in_Hrs + (Tot_Time_in_Hrs * Factor));
+                    //TOT_FilnalTime_in_Hrs = Math.Ceiling(Tot_Time_in_Hrs + (Tot_Time_in_Hrs * Factor));
+                    TOT_FilnalTime_in_Hrs = Tot_Time_in_Hrs + (Tot_Time_in_Hrs * Factor);
                     DeptWorkingHrs = TOT_FilnalTime_in_Hrs;
 
                 }
                 else
                 {
                     Tot_Time_in_Hrs = Convert.ToDouble((Tot_DP_Time_in_Mins * Variabl.PartsQty) / 60);
-                    TOT_FilnalTime_in_Hrs = Math.Ceiling(Tot_Time_in_Hrs + (Tot_Time_in_Hrs * Factor));
+                    //TOT_FilnalTime_in_Hrs = Math.Ceiling(Tot_Time_in_Hrs + (Tot_Time_in_Hrs * Factor));
+                    TOT_FilnalTime_in_Hrs = Tot_Time_in_Hrs + (Tot_Time_in_Hrs * Factor);
 
                 }
+                dRow["EstimatedTimeInMins"] = Tot_DP_Time_in_Mins;
                 dRow["TotEstTime"] = TOT_FilnalTime_in_Hrs;
                 dRow["TotalResource"] = DeptWorkingHrs;
                 dRow["ResourceAllocation"] = 1;
+
+                if (i > 0)
+                {
+                    var LastBalanceHrs = (from row in GridOPtable.AsEnumerable()
+                                          where row.Field<string>("DepartmentId") == Convert.ToString(dRow["DepartmentId"])
+                                          select row.Field<string>("BalanceHrs")).Min();
+                    if (string.IsNullOrEmpty(LastBalanceHrs))
+                    {
+                        if (General.Chk_Rec_Exist("Select BalanceHrs from PPCDaysDetails Where DepartmentId=" + dRow["DepartmentId"]) == true)
+                            dRow["BalanceHrs"] = General.Retrieve_Double("Select Min(BalanceHrs) from PPCDaysDetails Where DepartmentId=" + dRow["DepartmentId"]);
+                        else
+                            dRow["BalanceHrs"] = DeptWorkingHrs;
+                    }
+                    else
+                        dRow["BalanceHrs"] = General.Val(LastBalanceHrs) - Convert.ToDouble(dRow["TotEstTime"]);
+                }
+                else if (i == 0)
+                {
+                    if (General.Chk_Rec_Exist("Select BalanceHrs from PPCDaysDetails Where DepartmentId=" + dRow["DepartmentId"]) == true)
+                        dRow["BalanceHrs"] = General.Retrieve_Double("Select Min(BalanceHrs) from PPCDaysDetails Where DepartmentId=" + dRow["DepartmentId"]);
+                    else
+                        dRow["BalanceHrs"] = DeptWorkingHrs;
+                }
+
 
                 GridOPtable.Rows.Add(dRow);
             }
@@ -2553,7 +2678,7 @@ namespace eTrans.Forms
                     string[] Splitvalue;
                     double deciValue;
                     double DeptWorkingHrs;
-                    double a;
+                    double ReqdTimeToFinish;
 
                    
                     if (dGridForResource.CurrentRow.Index == 0)
@@ -2570,12 +2695,37 @@ namespace eTrans.Forms
                     {
 
                         DeptWorkingHrs = General.Retrieve_Double("Select DeptWorkingHrs from rcdepartment where Id = " + dGridForResource.Rows[i].Cells["DepartmentId"].Value + "  ");
-                        a = DeptWorkingHrs * Resourcealloted;
+                        ReqdTimeToFinish = DeptWorkingHrs * Resourcealloted;
 
-                        if (i != 0)
+                        if (General.Retrieve_Id("Select Id from rcdepartment where Department Like '%MC - SHOP%'  ") != Convert.ToInt32(dGridForResource.Rows[i].Cells["DepartmentId"].Value) &
+                            (dGridForResource.Rows[i].Cells["MachineId"].Value.ToString().Trim() != "" & dGridForResource.Rows[i].Cells["MachineId"].Value.ToString() != "0"))
                         {
-                            dGridForResource.Rows[i].Cells["BookedFrom"].Value = dGridForResource.Rows[i - 1].Cells["BookedTill"].Value;
+                            dGridForResource.Rows[i].Cells["BookedFrom"].Value = General.Retrieve_Date("Select Max(BookedTill) from PPCMachineDetailes Where MachineId=" + dGridForResource.Rows[i].Cells["MachineId"].Value).ToString();
                         }
+                        else if (Convert.ToDouble(dGridForResource.Rows[i].Cells["BalanceHrs"].Value) >= Convert.ToDouble(dGridForResource.Rows[i].Cells["TotEstTime"].Value))
+                        {
+                            if (i == 0)
+                                dGridForResource.Rows[i].Cells["BookedFrom"].Value = DateTime.Now;
+                            else
+                                dGridForResource.Rows[i].Cells["BookedFrom"].Value = dGridForResource.Rows[i - 1].Cells["BookedTill"].Value;
+
+                            dGridForResource.Rows[i].Cells["BalanceHrs"].Value = Convert.ToDouble(dGridForResource.Rows[i].Cells["BalanceHrs"].Value) - Convert.ToDouble(dGridForResource.Rows[i].Cells["TotEstTime"].Value);
+                        }
+                        else
+                        {
+                            dGridForResource.Rows[i].Cells["BookedFrom"].Value = General.Retrieve_Date("Select Max(BookedTill) from PPCMachineDetailes Where DepartmentId=" + dGridForResource.Rows[i].Cells["DepartmentId"].Value).ToString();
+                        }
+
+                        DateTime DeptWorkFrom, DeptWorkTill;
+                        DeptWorkFrom = General.Retrieve_Date("Select DepartmentWorkFrom From RCDepartment Where Id=" + dGridForResource.Rows[i].Cells["DepartmentId"].Value);
+                        DeptWorkTill = General.Retrieve_Date("Select DepartmentWorkTill From RCDepartment Where Id=" + dGridForResource.Rows[i].Cells["DepartmentId"].Value);
+
+                        if(default(DateTime).Add(Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value).TimeOfDay) < DeptWorkFrom)
+                            dGridForResource.Rows[i].Cells["BookedFrom"].Value= Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value).AddDays(1);
+                        //if (i != 0)
+                        //{
+                        //    dGridForResource.Rows[i].Cells["BookedFrom"].Value = dGridForResource.Rows[i - 1].Cells["BookedTill"].Value;
+                        //}
 
                         if ((dGridForResource.Rows[i].Cells["ResourceAllocation"].Value).ToString() == "")
                         {
@@ -2600,28 +2750,28 @@ namespace eTrans.Forms
 
                                 if ((dGridForResource.Rows[i].Cells["TotalResource"].Value).ToString() != "0" && (dGridForResource.Rows[i].Cells["TotalResource"].Value).ToString() != " ")
                                 {
-                                    if (a <= Convert.ToDouble(dGridForResource.Rows[i].Cells["TotalResource"].Value))
+                                    if (ReqdTimeToFinish <= Convert.ToDouble(dGridForResource.Rows[i].Cells["TotalResource"].Value))
                                     {
 
-                                        if (Convert.ToDouble(dGridForResource.Rows[i].Cells["TotEstTime"].Value) <= a)
+                                        if (Convert.ToDouble(dGridForResource.Rows[i].Cells["TotEstTime"].Value) <= ReqdTimeToFinish)
                                         {
 
                                             dGridForResource.Rows[i].Cells["BookedTill"].Value = Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value).AddHours(Convert.ToDouble(dGridForResource.Rows[i].Cells["TotEstTime"].Value) / Convert.ToDouble(dGridForResource.Rows[i].Cells["ResourceAllocation"].Value));
                                             dGridForResource.Rows[i].Cells["NoEmpBooked"].Value = dGridForResource.Rows[i].Cells["ResourceAllocation"].Value;
-                                            dGridForResource.Rows[i].Cells["OperationDays"].Value = Convert.ToDouble(dGridForResource.Rows[i].Cells["TotEstTime"].Value) / 24;
+                                            //dGridForResource.Rows[i].Cells["OperationDays"].Value = Convert.ToDouble(dGridForResource.Rows[i].Cells["TotEstTime"].Value) / 24;
 
                                         }
                                         else
                                         {
 
-                                            string Value = (Convert.ToDouble(dGridForResource.Rows[i].Cells["TotEstTime"].Value) / a).ToString();
+                                            string Value = (Convert.ToDouble(dGridForResource.Rows[i].Cells["TotEstTime"].Value) / ReqdTimeToFinish).ToString();
                                             if (Value.Contains(".") == true)
                                             {
                                                 Splitvalue = Value.Split('.');
                                                 deciValue = Convert.ToDouble(Value) - Convert.ToDouble(Splitvalue[0]);
                                                 Value = Splitvalue[0];
                                                 dGridForResource.Rows[i].Cells["BookedTill"].Value = Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value).AddDays(Convert.ToDouble(Value));
-                                                dGridForResource.Rows[i].Cells["BookedTill"].Value = Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value).AddHours(deciValue * a);
+                                                dGridForResource.Rows[i].Cells["BookedTill"].Value = Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value).AddHours(deciValue * ReqdTimeToFinish);
                                                 dGridForResource.Rows[i].Cells["NoEmpBooked"].Value = (Convert.ToDouble(Value) * Convert.ToDouble(dGridForResource.Rows[i].Cells["ResourceAllocation"].Value)) + Convert.ToDouble(dGridForResource.Rows[i].Cells["ResourceAllocation"].Value);
 
                                             }
@@ -2653,7 +2803,7 @@ namespace eTrans.Forms
                             }
                             else
                             {
-                                    dGridForResource.Rows[i].Cells["ResourceAllocation"].Value = 0;
+                                dGridForResource.Rows[i].Cells["ResourceAllocation"].Value = 0;
                                 dGridForResource.Rows[i].Cells["NoEmpBooked"].Value = 0;
                                 dGridForResource.Rows[i].Cells["BookedTill"].Value = (Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value).AddHours(Convert.ToDouble(dGridForResource.Rows[i].Cells["TotEstTime"].Value)));
                                 
@@ -2668,12 +2818,13 @@ namespace eTrans.Forms
 
                         }
                         dGridForResource.Rows[i].Cells["BookedTill"].Value = Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value).AddDays(NoOfSundays(Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value), Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value)));
-                      if( Convert.ToDouble(dGridForResource.Rows[i].Cells["TotEstTime"].Value) >= a)
-                       {
-                            dGridForResource.Rows[i].Cells["OperationDays"].Value = (Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value) - Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value)).Days;
-                       }
 
-                        //dGridForResource.Rows[i].Cells["OperationDays"].Value = (Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value) - Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value)).Days;
+                        //if (Convert.ToDouble(dGridForResource.Rows[i].Cells["TotEstTime"].Value) >= ReqdTimeToFinish)
+                        //{
+                        //    dGridForResource.Rows[i].Cells["OperationDays"].Value = (Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value) - Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value)).Days;
+                        //}
+
+                        dGridForResource.Rows[i].Cells["OperationDays"].Value = (Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedTill"].Value) - Convert.ToDateTime(dGridForResource.Rows[i].Cells["BookedFrom"].Value)).TotalHours/24;
 
                     }
                 }
@@ -2869,9 +3020,24 @@ namespace eTrans.Forms
             if (dGridForResource.CurrentCell == dGridForResource.CurrentRow.Cells["SelectMachine"])
             {
                 Variabl.gEDCMachineId = dGridForResource.CurrentRow.Cells["MachineId"].Value.ToString();
+                Variabl.gEDCOperation = dGridForResource.CurrentRow.Cells["OP_Num"].Value.ToString();
+                Variabl.gEDCEstTimeInMin = Convert.ToDouble(dGridForResource.CurrentRow.Cells["EstimatedTimeInMins"].Value.ToString());
+                Variabl.gOPBookedFrom= Convert.ToDateTime(dGridForResource.CurrentRow.Cells["BookedFrom"].Value.ToString());
+                Variabl.gEDCDepartmentId = Convert.ToInt32(dGridForResource.CurrentRow.Cells["DepartmentId"].Value.ToString());
+                Variabl.gEDCTotQty = Convert.ToInt32(txtRMQty.Text);
+                Variabl.gEDCCurrentRowNo = dGridForResource.CurrentRow.Index;
+                Variabl.gEDCPPCId = Variabl.gRCPId;
+
 
                 frmMachineDetailsForEDC chFrmMachineDetialsForEDC = new frmMachineDetailsForEDC();
                 chFrmMachineDetialsForEDC.ShowDialog();
+
+                if (Variabl.gEDCLastDate != null)
+                {
+                    dGridForResource.CurrentRow.Cells["BookedTill"].Value = Variabl.gEDCLastDate;
+                    dtp3.Value= Variabl.gEDCLastDate;
+                    dtp3_TextChange(sender, e);
+                }
             }
 
         }

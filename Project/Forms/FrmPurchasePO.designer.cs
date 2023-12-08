@@ -30,13 +30,13 @@
         {
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmPurchasePO));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle14 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.chkMarketPurchase = new System.Windows.Forms.CheckBox();
             this.cmbReviewedBy = new System.Windows.Forms.ComboBox();
@@ -207,7 +207,7 @@
             this.chkMarketPurchase.AutoSize = true;
             this.chkMarketPurchase.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chkMarketPurchase.ForeColor = System.Drawing.Color.IndianRed;
-            this.chkMarketPurchase.Location = new System.Drawing.Point(246, 265);
+            this.chkMarketPurchase.Location = new System.Drawing.Point(246, 286);
             this.chkMarketPurchase.Name = "chkMarketPurchase";
             this.chkMarketPurchase.Size = new System.Drawing.Size(152, 21);
             this.chkMarketPurchase.TabIndex = 382;
@@ -307,14 +307,14 @@
             this.dGridDetails.AllowUserToDeleteRows = false;
             this.dGridDetails.BackgroundColor = System.Drawing.Color.White;
             this.dGridDetails.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.BottomCenter;
-            dataGridViewCellStyle1.BackColor = System.Drawing.Color.SteelBlue;
-            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.Maroon;
-            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dGridDetails.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
+            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.BottomCenter;
+            dataGridViewCellStyle8.BackColor = System.Drawing.Color.SteelBlue;
+            dataGridViewCellStyle8.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle8.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle8.SelectionBackColor = System.Drawing.Color.Maroon;
+            dataGridViewCellStyle8.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dGridDetails.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle8;
             this.dGridDetails.ColumnHeadersHeight = 30;
             this.dGridDetails.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.Selected,
@@ -352,14 +352,14 @@
             this.Remarks,
             this.ItmCancl,
             this.ChangeQuote});
-            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle7.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle7.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle7.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle7.SelectionBackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle7.SelectionForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle7.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dGridDetails.DefaultCellStyle = dataGridViewCellStyle7;
+            dataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle14.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle14.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle14.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle14.SelectionBackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle14.SelectionForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle14.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dGridDetails.DefaultCellStyle = dataGridViewCellStyle14;
             this.dGridDetails.EnableHeadersVisualStyles = false;
             this.dGridDetails.Location = new System.Drawing.Point(6, 24);
             this.dGridDetails.MultiSelect = false;
@@ -390,8 +390,8 @@
             // SlNo
             // 
             this.SlNo.DataPropertyName = "SlNo";
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.SlNo.DefaultCellStyle = dataGridViewCellStyle2;
+            dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.SlNo.DefaultCellStyle = dataGridViewCellStyle9;
             this.SlNo.FillWeight = 21.2467F;
             this.SlNo.HeaderText = "SlNo";
             this.SlNo.Name = "SlNo";
@@ -425,8 +425,8 @@
             // QuoteNo
             // 
             this.QuoteNo.DataPropertyName = "QuoteNo";
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            this.QuoteNo.DefaultCellStyle = dataGridViewCellStyle3;
+            dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.QuoteNo.DefaultCellStyle = dataGridViewCellStyle10;
             this.QuoteNo.HeaderText = "QuoteNo";
             this.QuoteNo.Name = "QuoteNo";
             this.QuoteNo.ReadOnly = true;
@@ -467,8 +467,8 @@
             // ItemCode
             // 
             this.ItemCode.DataPropertyName = "ItemCode";
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            this.ItemCode.DefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.ItemCode.DefaultCellStyle = dataGridViewCellStyle11;
             this.ItemCode.FillWeight = 290.6855F;
             this.ItemCode.HeaderText = "Part No";
             this.ItemCode.Name = "ItemCode";
@@ -502,8 +502,8 @@
             // Qty
             // 
             this.Qty.DataPropertyName = "Qty";
-            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.Qty.DefaultCellStyle = dataGridViewCellStyle5;
+            dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.Qty.DefaultCellStyle = dataGridViewCellStyle12;
             this.Qty.FillWeight = 46.01009F;
             this.Qty.HeaderText = "Qty";
             this.Qty.Name = "Qty";
@@ -514,8 +514,8 @@
             // UOM
             // 
             this.UOM.DataPropertyName = "UOM";
-            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.UOM.DefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.UOM.DefaultCellStyle = dataGridViewCellStyle13;
             this.UOM.HeaderText = "UOM";
             this.UOM.Name = "UOM";
             this.UOM.ReadOnly = true;
@@ -682,7 +682,6 @@
             this.groupBox3.Controls.Add(this.txtDeliveryTerms);
             this.groupBox3.Controls.Add(this.cmbPriceTerms);
             this.groupBox3.Controls.Add(this.label20);
-            this.groupBox3.Controls.Add(this.chkImportPO);
             this.groupBox3.Controls.Add(this.label19);
             this.groupBox3.Controls.Add(this.label18);
             this.groupBox3.Controls.Add(this.chkLatestIndent);
@@ -815,7 +814,7 @@
             this.chkImportPO.AutoSize = true;
             this.chkImportPO.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chkImportPO.ForeColor = System.Drawing.Color.IndianRed;
-            this.chkImportPO.Location = new System.Drawing.Point(338, 114);
+            this.chkImportPO.Location = new System.Drawing.Point(295, 13);
             this.chkImportPO.Name = "chkImportPO";
             this.chkImportPO.Size = new System.Drawing.Size(102, 21);
             this.chkImportPO.TabIndex = 384;
@@ -1346,6 +1345,7 @@
             this.groupBox2.Controls.Add(this.cmbVendorType);
             this.groupBox2.Controls.Add(this.label8);
             this.groupBox2.Controls.Add(this.cmbIndentNo);
+            this.groupBox2.Controls.Add(this.chkImportPO);
             this.groupBox2.Controls.Add(this.label3);
             this.groupBox2.Controls.Add(this.label2);
             this.groupBox2.Controls.Add(this.txtRem);
@@ -1354,7 +1354,7 @@
             this.groupBox2.Controls.Add(this.cmbVendor);
             this.groupBox2.Location = new System.Drawing.Point(7, 18);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(412, 282);
+            this.groupBox2.Size = new System.Drawing.Size(412, 294);
             this.groupBox2.TabIndex = 0;
             this.groupBox2.TabStop = false;
             this.groupBox2.Text = "Vendor Details";
@@ -1364,7 +1364,7 @@
             this.chkToChangeQty.AutoSize = true;
             this.chkToChangeQty.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.chkToChangeQty.ForeColor = System.Drawing.Color.IndianRed;
-            this.chkToChangeQty.Location = new System.Drawing.Point(117, 247);
+            this.chkToChangeQty.Location = new System.Drawing.Point(117, 268);
             this.chkToChangeQty.Name = "chkToChangeQty";
             this.chkToChangeQty.Size = new System.Drawing.Size(115, 21);
             this.chkToChangeQty.TabIndex = 381;
@@ -1376,7 +1376,7 @@
             // 
             this.label11.AutoSize = true;
             this.label11.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label11.Location = new System.Drawing.Point(11, 97);
+            this.label11.Location = new System.Drawing.Point(11, 120);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(72, 17);
             this.label11.TabIndex = 256;
@@ -1384,7 +1384,7 @@
             // 
             // txtVenodrAddress
             // 
-            this.txtVenodrAddress.Location = new System.Drawing.Point(70, 90);
+            this.txtVenodrAddress.Location = new System.Drawing.Point(70, 113);
             this.txtVenodrAddress.Multiline = true;
             this.txtVenodrAddress.Name = "txtVenodrAddress";
             this.txtVenodrAddress.ReadOnly = true;
@@ -1396,7 +1396,7 @@
             // 
             this.label10.AutoSize = true;
             this.label10.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label10.Location = new System.Drawing.Point(7, 20);
+            this.label10.Location = new System.Drawing.Point(7, 43);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(101, 17);
             this.label10.TabIndex = 254;
@@ -1408,7 +1408,7 @@
             this.cmbVendorType.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
             this.cmbVendorType.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbVendorType.FormattingEnabled = true;
-            this.cmbVendorType.Location = new System.Drawing.Point(107, 15);
+            this.cmbVendorType.Location = new System.Drawing.Point(107, 38);
             this.cmbVendorType.Name = "cmbVendorType";
             this.cmbVendorType.Size = new System.Drawing.Size(294, 25);
             this.cmbVendorType.TabIndex = 253;
@@ -1419,7 +1419,7 @@
             this.label8.AutoSize = true;
             this.label8.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label8.ForeColor = System.Drawing.Color.IndianRed;
-            this.label8.Location = new System.Drawing.Point(7, 165);
+            this.label8.Location = new System.Drawing.Point(7, 188);
             this.label8.Name = "label8";
             this.label8.Size = new System.Drawing.Size(157, 17);
             this.label8.TabIndex = 252;
@@ -1431,7 +1431,7 @@
             this.cmbIndentNo.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
             this.cmbIndentNo.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbIndentNo.FormattingEnabled = true;
-            this.cmbIndentNo.Location = new System.Drawing.Point(141, 162);
+            this.cmbIndentNo.Location = new System.Drawing.Point(141, 185);
             this.cmbIndentNo.Name = "cmbIndentNo";
             this.cmbIndentNo.Size = new System.Drawing.Size(260, 25);
             this.cmbIndentNo.TabIndex = 4;
@@ -1442,7 +1442,7 @@
             // 
             this.label3.AutoSize = true;
             this.label3.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label3.Location = new System.Drawing.Point(68, 206);
+            this.label3.Location = new System.Drawing.Point(68, 229);
             this.label3.Name = "label3";
             this.label3.Size = new System.Drawing.Size(76, 17);
             this.label3.TabIndex = 248;
@@ -1452,7 +1452,7 @@
             // 
             this.label2.AutoSize = true;
             this.label2.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label2.Location = new System.Drawing.Point(7, 67);
+            this.label2.Location = new System.Drawing.Point(7, 90);
             this.label2.Name = "label2";
             this.label2.Size = new System.Drawing.Size(79, 17);
             this.label2.TabIndex = 246;
@@ -1460,7 +1460,7 @@
             // 
             // txtRem
             // 
-            this.txtRem.Location = new System.Drawing.Point(141, 188);
+            this.txtRem.Location = new System.Drawing.Point(141, 211);
             this.txtRem.Multiline = true;
             this.txtRem.Name = "txtRem";
             this.txtRem.ScrollBars = System.Windows.Forms.ScrollBars.Vertical;
@@ -1473,7 +1473,7 @@
             this.lblSupplierId.AutoSize = true;
             this.lblSupplierId.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblSupplierId.ForeColor = System.Drawing.Color.IndianRed;
-            this.lblSupplierId.Location = new System.Drawing.Point(10, 43);
+            this.lblSupplierId.Location = new System.Drawing.Point(10, 66);
             this.lblSupplierId.Name = "lblSupplierId";
             this.lblSupplierId.Size = new System.Drawing.Size(71, 17);
             this.lblSupplierId.TabIndex = 95;
@@ -1482,7 +1482,7 @@
             // cmbKindAttn
             // 
             this.cmbKindAttn.FormattingEnabled = true;
-            this.cmbKindAttn.Location = new System.Drawing.Point(70, 63);
+            this.cmbKindAttn.Location = new System.Drawing.Point(70, 86);
             this.cmbKindAttn.Name = "cmbKindAttn";
             this.cmbKindAttn.Size = new System.Drawing.Size(332, 25);
             this.cmbKindAttn.TabIndex = 2;
@@ -1493,7 +1493,7 @@
             this.cmbVendor.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
             this.cmbVendor.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbVendor.FormattingEnabled = true;
-            this.cmbVendor.Location = new System.Drawing.Point(70, 39);
+            this.cmbVendor.Location = new System.Drawing.Point(70, 62);
             this.cmbVendor.Name = "cmbVendor";
             this.cmbVendor.Size = new System.Drawing.Size(332, 25);
             this.cmbVendor.TabIndex = 1;

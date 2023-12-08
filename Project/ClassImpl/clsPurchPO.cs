@@ -17,6 +17,7 @@ namespace eTrans.ClassImpl
         public void Load_Vendor(ComboBox cmbVendor, ComboBox cmbCurrency, ComboBox cmbKindAttn)
         {
             //General.Load_Combo(cmbVendor, "select VendId,VendName from Vendor Where Purchase=true Order by VendName");
+            
             General.Load_Combo(cmbVendor, "select Distinct V.VendId,V.VendName from Vendor V,PurchaseQuote PQ Where V.VendId=PQ.VendId  Order by V.VendName");
             General.Load_Combo(cmbCurrency, "select CurrencyId,CurrencyName from Currencytype Order by CurrencyName");
             General.Load_Combo(cmbKindAttn, "select VendId,Contact from Vendor Where Purchase=true Order by VendName");
@@ -145,7 +146,9 @@ namespace eTrans.ClassImpl
                          ",ReviewedBy=" + objVPurchPO.ReviewedBy + ",ApprovedBy=" + objVPurchPO.ApprovedBy + ",PackingCharges=" + objVPurchPO.PackingCharges +
                          ",TransportCharges=" + objVPurchPO.TransportCharges + ",DeliveryDate='" + objVPurchPO.DeliveryDate.ToString("yyyy/MM/dd hh:mm:ss") + 
                          "',Note='" + objVPurchPO.Note + "',MultiRMLength =" + objVPurchPO.MultiRMLength + ",MultiRMWidth= " + objVPurchPO.MultiRMWidth + ",MultiRMThickness = " + objVPurchPO.MultiRMThickness +
-                         ",MultiPartFormId = " + objVPurchPO.MultiPartFormId + ",MultiRMWeigth = " + objVPurchPO.MultiRMWeigth + ",MultiForPartNoQty = " + objVPurchPO.MultiForPartNoQty + ",MultiRMQty = " + objVPurchPO.MultiRMQty + ",POPrefix = '" + objVPurchPO.Prefix + "',VendorTypeId = " + objVPurchPO.VendorTypeId + ",ImportPO = " + objVPurchPO.ImportPO + ",DeliveryTerms = '" + objVPurchPO.DeliveryTerms +
+                         ",MultiPartFormId = " + objVPurchPO.MultiPartFormId + ",MultiRMWeigth = " + objVPurchPO.MultiRMWeigth + ",MultiForPartNoQty = " + objVPurchPO.MultiForPartNoQty + 
+                         ",MultiRMQty = " + objVPurchPO.MultiRMQty + ",POPrefix = '" + objVPurchPO.Prefix + "',VendorTypeId = " + objVPurchPO.VendorTypeId + 
+                         ",ImportPO = " + objVPurchPO.ImportPO + ",DeliveryTerms = '" + objVPurchPO.DeliveryTerms +
                          "',PriceTerms = '" + objVPurchPO.PriceTerms + "',RevisionNo=" + objVPurchPO.RevisionNo + " WHERE POId = " + objVPurchPO.POId + "";
 
             return (General.Execute_Query(tQuery));

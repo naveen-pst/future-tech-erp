@@ -62,6 +62,26 @@
             this.cmbIndenter = new System.Windows.Forms.ComboBox();
             this.GroupBox5 = new System.Windows.Forms.GroupBox();
             this.dGridDetails = new System.Windows.Forms.DataGridView();
+            this.SlNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.IndentId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ForPartNoId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ForPartNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.FTCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.SelectProcess = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.VendId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ItemId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ItemCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ItemName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ProcID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.SProcessId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Process = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.SpecialProcess = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.QtyRequired = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.QtyInStock = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.QtyToBeProcured = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Remarks = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.UOM = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ToolType = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.btnAddRow = new System.Windows.Forms.Button();
             this.btnEditRow = new System.Windows.Forms.Button();
             this.btnDeleteRow = new System.Windows.Forms.Button();
@@ -89,26 +109,6 @@
             this.btnGeneratePO = new System.Windows.Forms.Button();
             this.btnGenerateRFQ = new System.Windows.Forms.Button();
             this.btnApprovalRequest = new System.Windows.Forms.Button();
-            this.SlNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.IndentId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ForPartNoId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ForPartNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.FTCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.SelectProcess = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.VendId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ItemId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ItemCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ItemName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ProcID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.SProcessId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Process = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.SpecialProcess = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.QtyRequired = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.QtyInStock = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.QtyToBeProcured = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Remarks = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.UOM = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ToolType = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.groupBox1.SuspendLayout();
             this.groupBox4.SuspendLayout();
             this.GroupBox5.SuspendLayout();
@@ -512,6 +512,172 @@
             this.dGridDetails.TabIndex = 252;
             this.dGridDetails.RowStateChanged += new System.Windows.Forms.DataGridViewRowStateChangedEventHandler(this.dGridDetails_RowStateChanged);
             // 
+            // SlNo
+            // 
+            this.SlNo.DataPropertyName = "SlNo";
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.SlNo.DefaultCellStyle = dataGridViewCellStyle2;
+            this.SlNo.FillWeight = 21.2467F;
+            this.SlNo.HeaderText = "SlNo";
+            this.SlNo.Name = "SlNo";
+            this.SlNo.ReadOnly = true;
+            this.SlNo.Width = 30;
+            // 
+            // IndentId
+            // 
+            this.IndentId.DataPropertyName = "IndentId";
+            this.IndentId.HeaderText = "IndentId";
+            this.IndentId.Name = "IndentId";
+            this.IndentId.ReadOnly = true;
+            this.IndentId.Visible = false;
+            // 
+            // ForPartNoId
+            // 
+            this.ForPartNoId.DataPropertyName = "ForPartNoId";
+            this.ForPartNoId.HeaderText = "ForPartNoId";
+            this.ForPartNoId.Name = "ForPartNoId";
+            this.ForPartNoId.ReadOnly = true;
+            this.ForPartNoId.Visible = false;
+            // 
+            // ForPartNo
+            // 
+            this.ForPartNo.DataPropertyName = "ForPartNo";
+            this.ForPartNo.HeaderText = "ForPartNo";
+            this.ForPartNo.Name = "ForPartNo";
+            this.ForPartNo.ReadOnly = true;
+            // 
+            // FTCode
+            // 
+            this.FTCode.DataPropertyName = "FTCode";
+            this.FTCode.HeaderText = "FTCode";
+            this.FTCode.Name = "FTCode";
+            this.FTCode.ReadOnly = true;
+            // 
+            // SelectProcess
+            // 
+            this.SelectProcess.HeaderText = "SelectProcess";
+            this.SelectProcess.Name = "SelectProcess";
+            this.SelectProcess.ReadOnly = true;
+            this.SelectProcess.Visible = false;
+            // 
+            // VendId
+            // 
+            this.VendId.DataPropertyName = "VendId";
+            this.VendId.HeaderText = "VendorId";
+            this.VendId.Name = "VendId";
+            this.VendId.ReadOnly = true;
+            this.VendId.Visible = false;
+            // 
+            // ItemId
+            // 
+            this.ItemId.DataPropertyName = "ItemId";
+            this.ItemId.HeaderText = "ItemId";
+            this.ItemId.Name = "ItemId";
+            this.ItemId.ReadOnly = true;
+            this.ItemId.Visible = false;
+            // 
+            // ItemCode
+            // 
+            this.ItemCode.DataPropertyName = "ItemCode";
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.ItemCode.DefaultCellStyle = dataGridViewCellStyle3;
+            this.ItemCode.FillWeight = 290.6855F;
+            this.ItemCode.HeaderText = "Part No/Item Code";
+            this.ItemCode.Name = "ItemCode";
+            this.ItemCode.ReadOnly = true;
+            this.ItemCode.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.ItemCode.Width = 150;
+            // 
+            // ItemName
+            // 
+            this.ItemName.DataPropertyName = "ItemName";
+            this.ItemName.HeaderText = "Description";
+            this.ItemName.Name = "ItemName";
+            this.ItemName.ReadOnly = true;
+            this.ItemName.Width = 250;
+            // 
+            // ProcID
+            // 
+            this.ProcID.DataPropertyName = "ProcID";
+            this.ProcID.HeaderText = "ProcID";
+            this.ProcID.Name = "ProcID";
+            this.ProcID.ReadOnly = true;
+            this.ProcID.Visible = false;
+            // 
+            // SProcessId
+            // 
+            this.SProcessId.DataPropertyName = "SProcessId";
+            this.SProcessId.HeaderText = "SProcessId";
+            this.SProcessId.Name = "SProcessId";
+            this.SProcessId.ReadOnly = true;
+            this.SProcessId.Visible = false;
+            // 
+            // Process
+            // 
+            this.Process.DataPropertyName = "Process";
+            this.Process.HeaderText = "Process";
+            this.Process.Name = "Process";
+            this.Process.ReadOnly = true;
+            // 
+            // SpecialProcess
+            // 
+            this.SpecialProcess.DataPropertyName = "SpecialProcess";
+            this.SpecialProcess.HeaderText = "ProcessSpec";
+            this.SpecialProcess.Name = "SpecialProcess";
+            this.SpecialProcess.ReadOnly = true;
+            // 
+            // QtyRequired
+            // 
+            this.QtyRequired.DataPropertyName = "QtyRequired";
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.QtyRequired.DefaultCellStyle = dataGridViewCellStyle4;
+            this.QtyRequired.FillWeight = 46.01009F;
+            this.QtyRequired.HeaderText = "Qty Required";
+            this.QtyRequired.Name = "QtyRequired";
+            this.QtyRequired.ReadOnly = true;
+            this.QtyRequired.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.QtyRequired.Width = 70;
+            // 
+            // QtyInStock
+            // 
+            this.QtyInStock.DataPropertyName = "QtyInStock";
+            dataGridViewCellStyle5.Format = "N2";
+            dataGridViewCellStyle5.NullValue = "0";
+            this.QtyInStock.DefaultCellStyle = dataGridViewCellStyle5;
+            this.QtyInStock.HeaderText = "Qty In Stock";
+            this.QtyInStock.Name = "QtyInStock";
+            this.QtyInStock.ReadOnly = true;
+            // 
+            // QtyToBeProcured
+            // 
+            this.QtyToBeProcured.DataPropertyName = "QtyToBeProcured";
+            this.QtyToBeProcured.HeaderText = "Qty To Be Procured";
+            this.QtyToBeProcured.Name = "QtyToBeProcured";
+            this.QtyToBeProcured.ReadOnly = true;
+            // 
+            // Remarks
+            // 
+            this.Remarks.DataPropertyName = "Remarks";
+            this.Remarks.HeaderText = "Remarks";
+            this.Remarks.Name = "Remarks";
+            this.Remarks.ReadOnly = true;
+            this.Remarks.Width = 150;
+            // 
+            // UOM
+            // 
+            this.UOM.DataPropertyName = "UOM";
+            this.UOM.HeaderText = "UOM";
+            this.UOM.Name = "UOM";
+            this.UOM.ReadOnly = true;
+            // 
+            // ToolType
+            // 
+            this.ToolType.DataPropertyName = "ToolType";
+            this.ToolType.HeaderText = "ToolType";
+            this.ToolType.Name = "ToolType";
+            this.ToolType.ReadOnly = true;
+            this.ToolType.Visible = false;
+            // 
             // btnAddRow
             // 
             this.btnAddRow.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
@@ -736,7 +902,7 @@
             this.lblModifiedBy.ForeColor = System.Drawing.SystemColors.ControlDark;
             this.lblModifiedBy.Location = new System.Drawing.Point(480, 561);
             this.lblModifiedBy.Name = "lblModifiedBy";
-            this.lblModifiedBy.Size = new System.Drawing.Size(68, 15);
+            this.lblModifiedBy.Size = new System.Drawing.Size(77, 17);
             this.lblModifiedBy.TabIndex = 271;
             this.lblModifiedBy.Text = "ModifiedBy";
             // 
@@ -746,7 +912,7 @@
             this.lblModifiedOn.ForeColor = System.Drawing.SystemColors.ControlDark;
             this.lblModifiedOn.Location = new System.Drawing.Point(721, 561);
             this.lblModifiedOn.Name = "lblModifiedOn";
-            this.lblModifiedOn.Size = new System.Drawing.Size(71, 15);
+            this.lblModifiedOn.Size = new System.Drawing.Size(80, 17);
             this.lblModifiedOn.TabIndex = 270;
             this.lblModifiedOn.Text = "ModifiedOn";
             // 
@@ -756,7 +922,7 @@
             this.lblCreatedBy.ForeColor = System.Drawing.SystemColors.ControlDark;
             this.lblCreatedBy.Location = new System.Drawing.Point(16, 561);
             this.lblCreatedBy.Name = "lblCreatedBy";
-            this.lblCreatedBy.Size = new System.Drawing.Size(63, 15);
+            this.lblCreatedBy.Size = new System.Drawing.Size(74, 17);
             this.lblCreatedBy.TabIndex = 269;
             this.lblCreatedBy.Text = "CreatedBy";
             // 
@@ -766,7 +932,7 @@
             this.lblCreatedOn.ForeColor = System.Drawing.SystemColors.ControlDark;
             this.lblCreatedOn.Location = new System.Drawing.Point(236, 561);
             this.lblCreatedOn.Name = "lblCreatedOn";
-            this.lblCreatedOn.Size = new System.Drawing.Size(66, 15);
+            this.lblCreatedOn.Size = new System.Drawing.Size(77, 17);
             this.lblCreatedOn.TabIndex = 268;
             this.lblCreatedOn.Text = "CreatedOn";
             // 
@@ -812,176 +978,10 @@
             this.btnApprovalRequest.UseVisualStyleBackColor = true;
             this.btnApprovalRequest.Click += new System.EventHandler(this.btnApprovalRequest_Click);
             // 
-            // SlNo
-            // 
-            this.SlNo.DataPropertyName = "SlNo";
-            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.SlNo.DefaultCellStyle = dataGridViewCellStyle2;
-            this.SlNo.FillWeight = 21.2467F;
-            this.SlNo.HeaderText = "SlNo";
-            this.SlNo.Name = "SlNo";
-            this.SlNo.ReadOnly = true;
-            this.SlNo.Width = 30;
-            // 
-            // IndentId
-            // 
-            this.IndentId.DataPropertyName = "IndentId";
-            this.IndentId.HeaderText = "IndentId";
-            this.IndentId.Name = "IndentId";
-            this.IndentId.ReadOnly = true;
-            this.IndentId.Visible = false;
-            // 
-            // ForPartNoId
-            // 
-            this.ForPartNoId.DataPropertyName = "ForPartNoId";
-            this.ForPartNoId.HeaderText = "ForPartNoId";
-            this.ForPartNoId.Name = "ForPartNoId";
-            this.ForPartNoId.ReadOnly = true;
-            this.ForPartNoId.Visible = false;
-            // 
-            // ForPartNo
-            // 
-            this.ForPartNo.DataPropertyName = "ForPartNo";
-            this.ForPartNo.HeaderText = "ForPartNo";
-            this.ForPartNo.Name = "ForPartNo";
-            this.ForPartNo.ReadOnly = true;
-            // 
-            // FTCode
-            // 
-            this.FTCode.DataPropertyName = "FTCode";
-            this.FTCode.HeaderText = "FTCode";
-            this.FTCode.Name = "FTCode";
-            this.FTCode.ReadOnly = true;
-            // 
-            // SelectProcess
-            // 
-            this.SelectProcess.HeaderText = "SelectProcess";
-            this.SelectProcess.Name = "SelectProcess";
-            this.SelectProcess.ReadOnly = true;
-            this.SelectProcess.Visible = false;
-            // 
-            // VendId
-            // 
-            this.VendId.DataPropertyName = "VendId";
-            this.VendId.HeaderText = "VendorId";
-            this.VendId.Name = "VendId";
-            this.VendId.ReadOnly = true;
-            this.VendId.Visible = false;
-            // 
-            // ItemId
-            // 
-            this.ItemId.DataPropertyName = "ItemId";
-            this.ItemId.HeaderText = "ItemId";
-            this.ItemId.Name = "ItemId";
-            this.ItemId.ReadOnly = true;
-            this.ItemId.Visible = false;
-            // 
-            // ItemCode
-            // 
-            this.ItemCode.DataPropertyName = "ItemCode";
-            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            this.ItemCode.DefaultCellStyle = dataGridViewCellStyle3;
-            this.ItemCode.FillWeight = 290.6855F;
-            this.ItemCode.HeaderText = "Part No/Item Code";
-            this.ItemCode.Name = "ItemCode";
-            this.ItemCode.ReadOnly = true;
-            this.ItemCode.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.ItemCode.Width = 150;
-            // 
-            // ItemName
-            // 
-            this.ItemName.DataPropertyName = "ItemName";
-            this.ItemName.HeaderText = "Description";
-            this.ItemName.Name = "ItemName";
-            this.ItemName.ReadOnly = true;
-            this.ItemName.Width = 250;
-            // 
-            // ProcID
-            // 
-            this.ProcID.DataPropertyName = "ProcID";
-            this.ProcID.HeaderText = "ProcID";
-            this.ProcID.Name = "ProcID";
-            this.ProcID.ReadOnly = true;
-            this.ProcID.Visible = false;
-            // 
-            // SProcessId
-            // 
-            this.SProcessId.DataPropertyName = "SProcessId";
-            this.SProcessId.HeaderText = "SProcessId";
-            this.SProcessId.Name = "SProcessId";
-            this.SProcessId.ReadOnly = true;
-            this.SProcessId.Visible = false;
-            // 
-            // Process
-            // 
-            this.Process.DataPropertyName = "Process";
-            this.Process.HeaderText = "Process";
-            this.Process.Name = "Process";
-            this.Process.ReadOnly = true;
-            // 
-            // SpecialProcess
-            // 
-            this.SpecialProcess.DataPropertyName = "SpecialProcess";
-            this.SpecialProcess.HeaderText = "ProcessSpec";
-            this.SpecialProcess.Name = "SpecialProcess";
-            this.SpecialProcess.ReadOnly = true;
-            // 
-            // QtyRequired
-            // 
-            this.QtyRequired.DataPropertyName = "QtyRequired";
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.QtyRequired.DefaultCellStyle = dataGridViewCellStyle4;
-            this.QtyRequired.FillWeight = 46.01009F;
-            this.QtyRequired.HeaderText = "Qty Required";
-            this.QtyRequired.Name = "QtyRequired";
-            this.QtyRequired.ReadOnly = true;
-            this.QtyRequired.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.QtyRequired.Width = 70;
-            // 
-            // QtyInStock
-            // 
-            this.QtyInStock.DataPropertyName = "QtyInStock";
-            dataGridViewCellStyle5.Format = "N2";
-            dataGridViewCellStyle5.NullValue = "0";
-            this.QtyInStock.DefaultCellStyle = dataGridViewCellStyle5;
-            this.QtyInStock.HeaderText = "Qty In Stock";
-            this.QtyInStock.Name = "QtyInStock";
-            this.QtyInStock.ReadOnly = true;
-            // 
-            // QtyToBeProcured
-            // 
-            this.QtyToBeProcured.DataPropertyName = "QtyToBeProcured";
-            this.QtyToBeProcured.HeaderText = "Qty To Be Procured";
-            this.QtyToBeProcured.Name = "QtyToBeProcured";
-            this.QtyToBeProcured.ReadOnly = true;
-            // 
-            // Remarks
-            // 
-            this.Remarks.DataPropertyName = "Remarks";
-            this.Remarks.HeaderText = "Remarks";
-            this.Remarks.Name = "Remarks";
-            this.Remarks.ReadOnly = true;
-            this.Remarks.Width = 150;
-            // 
-            // UOM
-            // 
-            this.UOM.DataPropertyName = "UOM";
-            this.UOM.HeaderText = "UOM";
-            this.UOM.Name = "UOM";
-            this.UOM.ReadOnly = true;
-            // 
-            // ToolType
-            // 
-            this.ToolType.DataPropertyName = "ToolType";
-            this.ToolType.HeaderText = "ToolType";
-            this.ToolType.Name = "ToolType";
-            this.ToolType.ReadOnly = true;
-            this.ToolType.Visible = false;
-            // 
             // frmOutsourcingIndent
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.ClientSize = new System.Drawing.Size(978, 579);
+            this.ClientSize = new System.Drawing.Size(977, 589);
             this.Controls.Add(this.btnApprovalRequest);
             this.Controls.Add(this.btnGenerateRFQ);
             this.Controls.Add(this.lblModifiedBy);

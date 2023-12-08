@@ -37,6 +37,9 @@ namespace eTrans.ClassDomain
 
         public decimal Val;
         public bool ReTrkRej;
+        public bool POTally;
+        public bool POTallyR;
+        public bool Cancl;
 
         public int CompanyId;
 

@@ -501,7 +501,7 @@ namespace eTrans.Modules
         public static List<string> Tabdata;
         public static List<double> OPValidations;
         public static int gIntermediatePartId;
-       
+        public static String gRCTFetchMoreDetails;
 
 
 
@@ -531,7 +531,8 @@ namespace eTrans.Modules
 
        //Variables for frmRMDetails in Item Master
        public static int gItemIdForRMDetails = 0;
-       public static int RawMaterialId = 0;
+        public static int gItemIdForMoreDetails = 0;
+        public static int RawMaterialId = 0;
        public static int gItemIdForInstrumentDetails = 0;
        public static int gFTCodeForInstrumentDetails = 0;
        public static int gItemIdForFixtureDetails = 0;
@@ -539,6 +540,7 @@ namespace eTrans.Modules
        public static int gItemIdForFixtureElementDetails = 0;
        public static int gFTCodeForFixtureElementDetails = 0;
         public static string gItemNameForAnnexure;
+        public static bool gCompOrRM;   //True - Called from Component    False - Called from RM
         //End of Variables for frmRMDetails in Item Master
 
         //Variables for Approval by mail  Jagannath 07/01/2021
@@ -603,9 +605,19 @@ namespace eTrans.Modules
         public static bool gUpdateSavedPPCs = false;  //To update subsequent saved schecules
         public static DateTime gLastBookedFrom;
         public static DateTime gLastBookedTill;
+        public static string gEDCOperation;
+        public static double gEDCEstTimeInMin;
+        public static DateTime gOPBookedFrom;
+        public static int gEDCDepartmentId;
+        public static double gEDCTotQty;
+        public static DateTime gEDCLastDate;
+        public static int gEDCCurrentRowNo;
+        public static int gEDCPPCId;
+        public static DataTable[] gEDC_OP_Details = new DataTable[50];
 
 
         //End of Variables for frmRouteCardPlanning and frmEDC forms
+
 
         //Variable for frmItemMachineDetails
         public static int gItemIdForItemMachineDetails = 0;

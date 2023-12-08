@@ -300,7 +300,7 @@ namespace eTrans.Forms
             cmbKindAttn.Text = objVSubConPO.KindAttn;
             cmbKindAttn.Text = General.Retrieve_Name("Select Contact From vendor where VendId= " + cmbVendor.SelectedValue + " ");
             General.Load_ComboBox_DispNValue("Select * from SubConQuote where VendId=" + cmbVendor.SelectedValue, cmbQuote, "QuoteNo", "QuoteId");
-            btnAddRecord.Enabled = true;
+            //btnAddRecord.Enabled = true;
             txtTerms.Text = General.Retrieve_Name("select Terms from termsandconditions  where PartyId = " + cmbVendor.SelectedValue + " and PartyType=3");
             txtNote.Text = General.Retrieve_Name("select Note from termsandconditions  where PartyId = " + cmbVendor.SelectedValue + " and PartyType=3");
             txtPaymentTerms.Text = General.Retrieve_Id("select PaymentTerms from termsandconditions where PartyId = " + cmbVendor.SelectedValue + " and PartyType=3").ToString();
@@ -417,7 +417,7 @@ namespace eTrans.Forms
                     objVSubPO.ValidFrom = dtpValidFrom.Value;
                     objVSubPO.CurrencyType = Convert.ToInt32(cmbCurrency.SelectedValue);
                     objVSubPO.ValidTo = dtpValidTo.Value;
-                    //objVSubPO.DeliveryDate = dtpDeliveryDate.Value;
+                    objVSubPO.DeliveryDate = dtpDeliveryDate.Value;
 
                     objVSubPO.TermsId = Convert.ToInt32(Cmbdays.SelectedValue);
                     objVSubPO.PaymentTerms = Convert.ToInt32(txtPaymentTerms.Text);
@@ -776,7 +776,7 @@ namespace eTrans.Forms
             {
                 for (int j = i + 1; j < dGridDetails.Rows.Count; j++)
                 {
-                    if ((Convert.ToInt32(dGridDetails.Rows[i].Cells["ItemId"].Value) == Convert.ToInt32(dGridDetails.Rows[j].Cells["ItemId"].Value)) & (dGridDetails.Rows[i].Cells["Process"].Value == dGridDetails.Rows[j].Cells["Process"].Value))
+                    if ((Convert.ToInt32(dGridDetails.Rows[i].Cells["ItemId"].Value) == Convert.ToInt32(dGridDetails.Rows[j].Cells["ItemId"].Value)) & (dGridDetails.Rows[i].Cells["SProcessid"].Value == dGridDetails.Rows[j].Cells["SProcessid"].Value))
                     {
                         MessageBox.Show(Form.ActiveForm, "Duplication of Item Code and Process is not Allowed...!" + Environment.NewLine + "See Rows: " + Convert.ToInt32(i + 1) + " and  " + Convert.ToInt32(j + 1), "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                         return false;
@@ -1179,7 +1179,7 @@ namespace eTrans.Forms
 
         private void btnView_Click(object sender, EventArgs e)
         {
-            btnAddRecord.Enabled = true;
+            //btnAddRecord.Enabled = true;
             LoadDefaults();
             ViewFunction();
 
@@ -1257,13 +1257,13 @@ namespace eTrans.Forms
                         Cmbdays.SelectedValue = objVSubConPO.TermsId;
                         txtTerms.Text = objVSubConPO.termsconditons.ToString();
                         txtNote.Text = objVSubConPO.Note;
-                        //if (objVSubConPO.DeliveryDate == null)
-                        //   dtpDeliveryDate.Checked = false;
-                        //else
-                        //{
-                        //   dtpDeliveryDate.Checked = true;
-                        //   dtpDeliveryDate.Value = Convert.ToDateTime(objVSubConPO.DeliveryDate);
-                        //}
+                        if (objVSubConPO.DeliveryDate == null)
+                            dtpDeliveryDate.Checked = false;
+                        else
+                        {
+                            dtpDeliveryDate.Checked = true;
+                            dtpDeliveryDate.Value = Convert.ToDateTime(objVSubConPO.DeliveryDate);
+                        }
                         if (objVSubConPO.Type == true)
                             rdbManufacturing.Checked = true;
                         else if (objVSubConPO.Type == false)
@@ -1491,7 +1491,7 @@ namespace eTrans.Forms
             try
             {
                 getGvDetailsIntoTable();                                                                                                             //change cmbvendor
-                if (General.Chk_Rec_Exist("select * from DCsubconOutgoing where POno='" + txtPONo.Text.Replace("'", "''") + "' and VendId=" + cmbVendor.SelectedValue) == true)
+                if (General.Chk_Rec_Exist("select * from DCsubconOutgoing where POId=" + Convert.ToInt32(txtPOId.Text) + " and VendId=" + cmbVendor.SelectedValue) == true)
                 {
                     MessageBox.Show(Form.ActiveForm, "You cannot delete this Purchase Order , since some transactions has been made already...", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                     return;
@@ -1669,8 +1669,14 @@ namespace eTrans.Forms
                     if (cmbKindAttn.Text != "")
                         worksheet.Cells[9, 1] = "Attn. Mr. " + cmbKindAttn.Text.Trim();
 
-                    worksheet.Cells[4, 9] = "PO NO.: " + Convert.ToInt32(txtPONo.Text).ToString("000") + "/" + txtPrefix.Text.Trim();
-                    worksheet.Cells[5, 9] = "PO Dt. " + dtpPODate.Value.ToString("dd/MM/yyyy");
+                    worksheet.Cells[4, 13] = "PO NO.: " + Convert.ToInt32(txtPONo.Text).ToString("000") + "/" + txtPrefix.Text.Trim();
+                    worksheet.Cells[5, 13] = "PO Dt. " + dtpPODate.Value.ToString("dd/MM/yyyy");
+
+                    if(chkOpenPO.Checked==true)
+                        worksheet.Cells[6, 13] = "PO Type: Open";
+                    else if(chkScheduledPO.Checked==true)
+                        worksheet.Cells[6, 13] = "PO Type: Scheduled";
+
                     worksheet.Cells[12, 1] = "Ref:Your Quotation No: " + General.Retrieve_Name("Select PQ.QuoteNo from subconquote PQ,subconposub PPS Where PQ.QuoteId=PPS.QuoteId and PPS.PoId = " + txtPOId.Text) +
                         " Dt: " + General.Retrieve_Name("Select PQ.QuoteDate from subconquote PQ,subconposub PPS Where PQ.QuoteId=PPS.QuoteId and PPS.PoId =" + txtPOId.Text);
 
@@ -1680,7 +1686,7 @@ namespace eTrans.Forms
                     //    worksheet.Cells[19, 1] = "KIND ATTN: " + cmbKindAttn.Text.Trim();
 
                     //worksheet.Cells[4, 8] = txtPrefix.Text.Trim() +"/"+ txtPONo.Text;
-                    worksheet.Cells[5, 9] = dtpPODate.Value;
+                    //worksheet.Cells[5, 9] = dtpPODate.Value;
 
                     rc = 0;
                     CurrSheet = 1;
@@ -1729,16 +1735,13 @@ namespace eTrans.Forms
 
                         if (dGridDetails.Columns["SGST"].HeaderText.ToString() == "SGST")
                         {
-                            
                             worksheet.Cells[rc + a, 12] = dGridDetails.Rows[X].Cells["SGST"].Value + "%";
                             //worksheet.Cells[rc + a, 13] = "'" + CurrencySymbol + " " + (Convert.ToDecimal(dGridDetails.Rows[X].Cells["Rate"].Value) * (Convert.ToDecimal(dGridDetails.Rows[X].Cells["SGST"].Value) / 100));
-                            worksheet.Cells[rc + a, 13] = "'" + CurrencySymbol + " " + (Convert.ToDecimal(Convert.ToDouble(dGridDetails.Rows[X].Cells["Rate"].Value) * Convert.ToDouble(dGridDetails.Rows[X].Cells["Qty"].Value))) * (Convert.ToDecimal(dGridDetails.Rows[X].Cells["SGST"].Value) / 100);
+                            worksheet.Cells[rc + a, 13] = "'" + CurrencySymbol + " " + ((Convert.ToDecimal(Convert.ToDouble(dGridDetails.Rows[X].Cells["Rate"].Value) * Convert.ToDouble(dGridDetails.Rows[X].Cells["Qty"].Value))) * (Convert.ToDecimal(dGridDetails.Rows[X].Cells["SGST"].Value) / 100)).ToString("N2");
 
                             worksheet.Cells[rc + a, 14] = dGridDetails.Rows[X].Cells["CGST"].Value + "%";
                             //worksheet.Cells[rc + a, 15] = "'" + CurrencySymbol + " " + (Convert.ToDecimal(dGridDetails.Rows[X].Cells["Rate"].Value) * (Convert.ToDecimal(dGridDetails.Rows[X].Cells["CGST"].Value) / 100));
-                            worksheet.Cells[rc + a, 15] = "'" + CurrencySymbol + " " + (Convert.ToDecimal(Convert.ToDouble(dGridDetails.Rows[X].Cells["Rate"].Value) * Convert.ToDouble(dGridDetails.Rows[X].Cells["Qty"].Value))) * (Convert.ToDecimal(dGridDetails.Rows[X].Cells["CGST"].Value) / 100);
-
-
+                            worksheet.Cells[rc + a, 15] = "'" + CurrencySymbol + " " + ((Convert.ToDecimal(Convert.ToDouble(dGridDetails.Rows[X].Cells["Rate"].Value) * Convert.ToDouble(dGridDetails.Rows[X].Cells["Qty"].Value))) * (Convert.ToDecimal(dGridDetails.Rows[X].Cells["CGST"].Value) / 100)).ToString("N2");
                         }
                         else
                         {
@@ -1747,7 +1750,7 @@ namespace eTrans.Forms
                             worksheet.Cells[16, 15] = "-";
                             worksheet.Cells[rc + a, 12] = dGridDetails.Rows[X].Cells["IGST"].Value + "%";
                             //worksheet.Cells[rc + a, 13] = "'" + CurrencySymbol + " " + (Convert.ToDecimal(dGridDetails.Rows[X].Cells["Rate"].Value) * (Convert.ToDecimal(dGridDetails.Rows[X].Cells["IGST"].Value) / 100));
-                            worksheet.Cells[rc + a, 13] = "'" + CurrencySymbol + " " + (Convert.ToDecimal(Convert.ToDouble(dGridDetails.Rows[X].Cells["Rate"].Value) * Convert.ToDouble(dGridDetails.Rows[X].Cells["Qty"].Value))) * (Convert.ToDecimal(dGridDetails.Rows[X].Cells["IGST"].Value) / 100);
+                            worksheet.Cells[rc + a, 13] = "'" + CurrencySymbol + " " + ((Convert.ToDecimal(Convert.ToDouble(dGridDetails.Rows[X].Cells["Rate"].Value) * Convert.ToDouble(dGridDetails.Rows[X].Cells["Qty"].Value))) * (Convert.ToDecimal(dGridDetails.Rows[X].Cells["IGST"].Value) / 100)).ToString("N2");
                             worksheet.Cells[rc + a, 14] = "-";
                             worksheet.Cells[rc + a, 15] = "-";
 
@@ -1863,9 +1866,9 @@ namespace eTrans.Forms
 
                         tmp = txtTerms.Text;
                         //worksheet.Cells[23, 1] = "Terms & Conditions : ";
-                        worksheet.Cells[85, 1] = General.Str_Split_Using_Separator(tmp, sep, 0);
+                        //worksheet.Cells[85, 1] = General.Str_Split_Using_Separator(tmp, sep, 0);
                         TermAndCondition = "";
-                        for (i = 1; i <= 9; i++)
+                        for (i = 1; i <= 50; i++)  //Assuming max 50 lines
                         {
                             tmp2 = General.Str_Split_Using_Separator(tmp, sep, i);
                             if ((tmp2.Length) > 1)
@@ -1875,10 +1878,12 @@ namespace eTrans.Forms
                             }
                             else
                             {
-                                if (General.Str_Split_Using_Separator(tmp, sep, i + 1).Length < 2)
-                                {
-                                    break;
-                                }
+                                TermAndCondition = tmp;
+                                break;
+                                //if (General.Str_Split_Using_Separator(tmp, sep, i + 1).Length < 2)
+                                //{
+                                //    break;
+                                //}
 
                             }
                         }
@@ -1910,9 +1915,9 @@ namespace eTrans.Forms
 
                         tmp = txtNote.Text;
                         //worksheet.Cells[23, 1] = "Terms & Conditions : ";
-                        worksheet.Cells[89, 1] = General.Str_Split_Using_Separator(tmp, sep, 0);
+                        //worksheet.Cells[89, 1] = General.Str_Split_Using_Separator(tmp, sep, 0);
                         TermAndCondition = "";
-                        for (i = 1; i <= 9; i++)
+                        for (i = 1; i <= 50; i++)  //Assuming max 50 lines
                         {
                             tmp2 = General.Str_Split_Using_Separator(tmp, sep, i);
                             if ((tmp2.Length) > 1)
@@ -1952,7 +1957,7 @@ namespace eTrans.Forms
                     else if (process == 2)
                         JobWorkName = "GeneralProcess";
 
-                    worksheet.Cells[93, 1] = "JOB Work :" + JobWorkName;
+                    //worksheet.Cells[93, 1] = "JOB Work :" + JobWorkName;
                     //double TotVal = Convert.ToDouble(txtVal.Text);
                     PrintToWord();
 
@@ -2033,23 +2038,23 @@ namespace eTrans.Forms
             string rowvalue = "";
             for (int row = 0; row < dGridDetails.Rows.Count; row++)
             {
-                if (valueto.Contains(Convert.ToString(row)) == false)
-                {
+                //if (valueto.Contains(Convert.ToString(row)) == false)
+                //{
 
-                    for (int b = 0; b < dGridDetails.Rows.Count; b++)
-                    {
+                    //for (int b = 0; b < dGridDetails.Rows.Count; b++)
+                    //{
 
-                        if (dGridDetails.Rows[row].Cells["ItemCode"].Value.ToString() == dGridDetails.Rows[b].Cells["ItemCode"].Value.ToString())
-                        {
+                    //    if (dGridDetails.Rows[row].Cells["ItemCode"].Value.ToString() == dGridDetails.Rows[b].Cells["ItemCode"].Value.ToString())
+                    //    {
 
-                            rowvalue = Convert.ToString(value.Append(b + ","));
-                            rowvalue = rowvalue.Remove(rowvalue.Length - 1, 1);
-                            valueto = Convert.ToString(valueb.Append(b + ","));
-                            valueto = valueto.Remove(valueto.Length - 1, 1);
+                    //        rowvalue = Convert.ToString(value.Append(b + ","));
+                    //        rowvalue = rowvalue.Remove(rowvalue.Length - 1, 1);
+                    //        valueto = Convert.ToString(valueb.Append(b + ","));
+                    //        valueto = valueto.Remove(valueto.Length - 1, 1);
 
-                        }
+                    //    }
 
-                    }
+                    //}
                     p1 = doc.Paragraphs.Add(System.Reflection.Missing.Value);
                     p1.Range.Text = dGridDetails.Rows[row].Cells["SlNo"].Value.ToString() + ".     " + "Description for Part No" + "-" + dGridDetails.Rows[row].Cells["ItemCode"].Value.ToString();
                     p1.Range.ParagraphFormat.Alignment = Word.WdParagraphAlignment.wdAlignParagraphLeft;
@@ -2078,49 +2083,49 @@ namespace eTrans.Forms
                     p1 = doc.Paragraphs.Add(System.Reflection.Missing.Value);
 
 
-                    string[] values = rowvalue.Split(',');
-                    foreach (string str in values)
-                    {
-                        int n = Convert.ToInt32(str);
+                    //string[] values = rowvalue.Split(',');
+                    //foreach (string str in values)
+                    //{
+                    //    int n = Convert.ToInt32(str);
                         annexertext = true;
                         p1 = doc.Paragraphs.Add(System.Reflection.Missing.Value);
                         p1.Range.Font.Bold = 0;
                         p1.Range.Font.Size = 11;
 
-                        p1.Range.Text = "              Process  " + "--" + dGridDetails.Rows[row].Cells["Process"].Value.ToString();
+                        p1.Range.Text = "              Process  " + "--" + General.Retrieve_Name("Select ProcName from Process Where ProcId=" + dGridDetails.Rows[row].Cells["ProcId"].Value.ToString());
                         p1.Range.ParagraphFormat.Alignment = Word.WdParagraphAlignment.wdAlignParagraphLeft;
                         p1.Range.InsertParagraphAfter();
                         p1 = doc.Paragraphs.Add(System.Reflection.Missing.Value);
 
-                        p1.Range.Text = "              Process Specification " + "--" + dGridDetails.Rows[row].Cells["Specification"].Value.ToString();
+                        p1.Range.Text = "              Process Specification " + "--" + General.Retrieve_Name("Select ProcessName from SpecialProcess Where SProcessid = " + dGridDetails.Rows[row].Cells["SProcessid"].Value.ToString());
                         p1.Range.ParagraphFormat.Alignment = Word.WdParagraphAlignment.wdAlignParagraphLeft;
                         p1.Range.InsertParagraphAfter();
                         p1 = doc.Paragraphs.Add(System.Reflection.Missing.Value);
 
-                    }
+                    //}
 
-                }
-                else
-                {
-                    if (valueto.Contains(Convert.ToString(row)) == false)
-                    {
-                        annexertext = true;
-                        p1 = doc.Paragraphs.Add(System.Reflection.Missing.Value);
-                        p1.Range.Font.Bold = 0;
-                        p1.Range.Font.Size = 11;
-                        //p1.Range.Text = dGridDetails.Rows[row].Cells["SlNo"].Value.ToString() + ".     " + "Description for Part No" + "-" + dGridDetails.Rows[row].Cells["ItemCode"].Value.ToString();
-                        //p1.Range.ParagraphFormat.Alignment = Word.WdParagraphAlignment.wdAlignParagraphLeft;
-                        //p1.Range.InsertParagraphAfter();
-                        p1 = doc.Paragraphs.Add(System.Reflection.Missing.Value);
-                        p1.Range.Text = "Process " + "--" + dGridDetails.Rows[row].Cells["Process"].Value.ToString();
-                        p1.Range.ParagraphFormat.Alignment = Word.WdParagraphAlignment.wdAlignParagraphLeft;
-                        p1.Range.InsertParagraphAfter();
-                        p1.Range.Text = "Process Specification " + "--" + dGridDetails.Rows[row].Cells["Specification"].Value.ToString();
-                        p1.Range.ParagraphFormat.Alignment = Word.WdParagraphAlignment.wdAlignParagraphLeft;
-                        p1.Range.InsertParagraphAfter();
-                    }
-                    value.Length = 0;
-                }
+                //}
+                //else
+                //{
+                //    if (valueto.Contains(Convert.ToString(row)) == false)
+                //    {
+                //    annexertext = true;
+                //    p1 = doc.Paragraphs.Add(System.Reflection.Missing.Value);
+                //    p1.Range.Font.Bold = 0;
+                //    p1.Range.Font.Size = 11;
+                //    //p1.Range.Text = dGridDetails.Rows[row].Cells["SlNo"].Value.ToString() + ".     " + "Description for Part No" + "-" + dGridDetails.Rows[row].Cells["ItemCode"].Value.ToString();
+                //    //p1.Range.ParagraphFormat.Alignment = Word.WdParagraphAlignment.wdAlignParagraphLeft;
+                //    //p1.Range.InsertParagraphAfter();
+                //    p1 = doc.Paragraphs.Add(System.Reflection.Missing.Value);
+                //    p1.Range.Text = "Process " + "--" + General.Retrieve_Name("Select ProcName from Process Where ProcId=" + dGridDetails.Rows[row].Cells["ProcId"].Value.ToString());
+                //    p1.Range.ParagraphFormat.Alignment = Word.WdParagraphAlignment.wdAlignParagraphLeft;
+                //    p1.Range.InsertParagraphAfter();
+                //    p1.Range.Text = "Process Specification " + "--" + General.Retrieve_Name("Select ProcessName from SpecialProcess Where SProcessid = " + dGridDetails.Rows[row].Cells["SProcessid"].Value.ToString());
+                //    p1.Range.ParagraphFormat.Alignment = Word.WdParagraphAlignment.wdAlignParagraphLeft;
+                //    p1.Range.InsertParagraphAfter();
+                ////}
+                value.Length = 0;
+                //}
             }
 
             if (annexertext == true)
@@ -2165,11 +2170,11 @@ namespace eTrans.Forms
             }
 
 
-            doc.ExportAsFixedFormat(System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location) + "\\Documents\\PurchasePO\\Annexure_for" + txtPONo.Text + "-" + cmbVendor.Text + ".pdf", Word.WdExportFormat.wdExportFormatPDF);
+            doc.ExportAsFixedFormat(System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location) + "\\Documents\\OutPO\\Annexure_for" + txtPONo.Text + "-" + cmbVendor.Text.Replace(" ","_") + ".pdf", Word.WdExportFormat.wdExportFormatPDF);
 
 
             string filename;
-            filename = System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location) + "\\Documents\\PurchasePO\\Annexure_for" + txtPONo.Text + "-" + cmbVendor.Text + ".pdf";
+            filename = System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location) + "\\Documents\\OutPO\\Annexure_for" + txtPONo.Text + "-" + cmbVendor.Text.Replace(" ", "_") + ".pdf";
             if (SendMail == false)
             {
                 System.Diagnostics.Process.Start(filename);
@@ -2213,26 +2218,50 @@ namespace eTrans.Forms
         }
         private void chkOpenPO_CheckedChanged(object sender, EventArgs e)
         {
-            if (chkOpenPO.Checked == true && chkScheduledPO.Checked == true)
-            {
+            if(chkOpenPO.Checked==true)
+                uncheck_Other_POs(chkScheduledPO);
+            //if (chkOpenPO.Checked == true && chkScheduledPO.Checked == true)
+            //{
 
-                MessageBox.Show(Form.ActiveForm, "Generally Scheduled PO cannot be a Open PO. Check the PO Type !!!", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+            //    MessageBox.Show(Form.ActiveForm, "Generally Scheduled PO cannot be a Open PO. Check the PO Type !!!", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
 
-                chkScheduledPO.Checked = false;
-            }
+            //    chkScheduledPO.Checked = false;
+            //}
 
         }
 
         private void chkScheduledPO_CheckedChanged(object sender, EventArgs e)
         {
-            if (chkOpenPO.Checked == true && chkScheduledPO.Checked == true)
-            {
-                MessageBox.Show(Form.ActiveForm, "Generally Open PO cannot be a Scheduled PO.  Check the PO Type !!!", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
-                chkOpenPO.Checked = false;
+            if(chkScheduledPO.Checked==true)
+                uncheck_Other_POs(chkScheduledPO);
+            
+            //if (chkOpenPO.Checked == true && chkScheduledPO.Checked == true)
+            //{
+            //    MessageBox.Show(Form.ActiveForm, "Generally Open PO cannot be a Scheduled PO.  Check the PO Type !!!", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+            //    chkOpenPO.Checked = false;
 
-            }
+            //}
         }
 
+        private void uncheck_Other_POs(CheckBox ThisCheckBox)
+        {
+            ThisCheckBox.Checked = true;
+            if (ThisCheckBox==chkOpenPO)
+            {
+                chkScheduledPO.Checked = false;
+                chkRegularPO.Checked = false;
+            }
+            else if(ThisCheckBox==chkScheduledPO)
+            {
+                chkOpenPO.Checked = false;
+                chkRegularPO.Checked = false;
+            }
+            else if (ThisCheckBox == chkRegularPO)
+            {
+                chkOpenPO.Checked = false;
+                chkScheduledPO.Checked = false;
+            }
+        }
         private void cmbCust_SelectionChangeCommitted(object sender, EventArgs e)
         {
             //clsMfgPO objMfgPO = new clsMfgPO();
@@ -3194,7 +3223,22 @@ namespace eTrans.Forms
         {
 
         }
-        
+
+        private void chkRegularPO_CheckedChanged(object sender, EventArgs e)
+        {
+            if(chkRegularPO.Checked==true)
+            {
+                uncheck_Other_POs(chkRegularPO);
+                label25.Visible = true;
+                cmbOpenPO.Visible = true;
+                General.Load_Combo(cmbOpenPO, "Select POId,PONo from SubConPO Where VendId=" + cmbVendor.SelectedValue);
+            }
+            else if (chkRegularPO.Checked == false)
+            {
+                label25.Visible = false;
+                cmbOpenPO.Visible = false;
+            }
+        }
     }
     
 }

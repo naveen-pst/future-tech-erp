@@ -161,11 +161,12 @@ namespace eTrans.ClassImpl
             //         "'," + objVInspection.RangeFrom + "," + objVInspection.RangeTo + "," + objVInspection.InspectionType + "," + objVInspection.AcceptQty + ",'" + objVInspection.Note + "')";
 
             tQuery = "INSERT INTO InwardInspection (InsNo,InsDate,DcType,DcNo,DcDate,Qty,CustId,ItemId,InsBy,Remarks,AcceptedQty,RejectedQty,CompanyId,CreatedBy,CreatedOn," +
-                     "RangeFrom,RangeTo,InspectionType,AcceptQty,Note,BatchNo,ReWorkQty,CustWoRo) VALUES " +
+                     "RangeFrom,RangeTo,InspectionType,AcceptQty,Note,BatchNo,ReWorkQty,CustWoRo,RMShapeSlNo) VALUES " +
                     "('" + objVInspection.InsNo + "','" + objVInspection.InsDate.ToString("yyyy/MM/dd hh:mm:ss") + "'," + objVInspection.DcType + ",'" +
                     objVInspection.DcNo + "','" + objVInspection.DcDate.ToString("yyyy/MM/dd hh:mm:ss") + "'," + objVInspection.Qty + "," + objVInspection.CustId + "," + objVInspection.ItemId + "," + objVInspection.InsBy + ",'" + objVInspection.Remarks + "'," +
                      objVInspection.AcceptedQty + "," + objVInspection.RejectedQty + "," + Variabl.gCompanyId + "," + Variabl.gUserId + ",'" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") +
-                     "'," + objVInspection.RangeFrom + "," + objVInspection.RangeTo + "," + objVInspection.InspectionType + "," + objVInspection.AcceptQty + ",'" + objVInspection.Note + "','" + objVInspection.BatchNo + "',"+objVInspection.ReWorkQty + ",'" + objVInspection.CustWoRo + "')";
+                     "'," + objVInspection.RangeFrom + "," + objVInspection.RangeTo + "," + objVInspection.InspectionType + "," + objVInspection.AcceptQty + ",'" + objVInspection.Note + 
+                     "','" + objVInspection.BatchNo + "',"+objVInspection.ReWorkQty + ",'" + objVInspection.CustWoRo + "'," + objVInspection.RMShapeSlNo + ")";
 
             return (General.Execute_Query(tQuery));
 
@@ -209,8 +210,10 @@ namespace eTrans.ClassImpl
                
                
                 General.Execute_Query(tQuery);
-                tInspectionId = General.Get_New_Id("InwardInspection", "Id");
-                tInspectionId = (Convert.ToInt32(tInspectionId) - 1).ToString();
+
+                //tInspectionId = General.Get_New_Id("InwardInspection", "Id");
+                //tInspectionId = (Convert.ToInt32(tInspectionId) - 1).ToString();
+
                 //Jagannath 23/11/2020
                 //Update Observed Values
                 for (int i = 12; i <= dGridDetails.Columns.Count-1; i++)
@@ -390,6 +393,7 @@ namespace eTrans.ClassImpl
                 objVInspection.ModifiedBy = Convert.ToInt16(table.Rows[0]["ModifiedBy"].ToString());
                 objVInspection.ModifiedOn = Convert.ToDateTime(table.Rows[0]["ModifiedOn"].ToString());
             }
+            objVInspection.RMShapeSlNo = Convert.ToInt32(table.Rows[0]["RMShapeSlNo"].ToString());
             return objVInspection;
         }
 
@@ -457,7 +461,8 @@ namespace eTrans.ClassImpl
                      ",RejectedQty= " + objVInspection.RejectedQty +
                      ",CompanyId= " + Variabl.gCompanyId + ",ModifiedBy= " + Variabl.gUserId + ",ModifiedOn = '" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") +
                      "',RangeFrom=" + objVInspection.RangeFrom + ",RangeTo=" + objVInspection.RangeTo + ",InspectionType=" + objVInspection.InspectionType +
-                     ",AcceptQty=" + objVInspection.AcceptQty + ",Note='" + objVInspection.Note + "',BatchNo ='" + objVInspection.BatchNo + "',ReWorkQty= " + objVInspection.ReWorkQty + ",CustWoRo = '"+ objVInspection.CustWoRo + "'Where Id = " + objVInspection.Id;
+                     ",AcceptQty=" + objVInspection.AcceptQty + ",Note='" + objVInspection.Note + "',BatchNo ='" + objVInspection.BatchNo + "',ReWorkQty= " + objVInspection.ReWorkQty + 
+                     ",CustWoRo = '"+ objVInspection.CustWoRo + "',RMShapeSlNo = " + objVInspection.RMShapeSlNo + " Where Id = " + objVInspection.Id;
 
             return (General.Execute_Query(tQuery));
         }

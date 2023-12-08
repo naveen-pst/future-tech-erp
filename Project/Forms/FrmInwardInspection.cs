@@ -119,6 +119,7 @@ namespace eTrans.Forms
                     btnReset.Enabled = true;
                     btnPrint.Enabled = false;
                     groupBox1.Enabled = true;
+                    lblApprovalRequest.Enabled = true;
 
                     break;
 
@@ -135,6 +136,7 @@ namespace eTrans.Forms
                     btnReset.Enabled = false;
                     btnPrint.Enabled = true;
                     groupBox1.Enabled = false;
+                    lblApprovalRequest.Enabled = false;
 
                     break;
 
@@ -255,8 +257,6 @@ namespace eTrans.Forms
                 dGridDetails.AutoGenerateColumns = false;
                 dGridDetails.DataSource = InspectionGridDetails;
 
-
-
             }
             catch (Exception ee)
             {
@@ -350,6 +350,12 @@ namespace eTrans.Forms
                     objVInspection.RangeFrom = Convert.ToInt32(txtRangeFrom.Text);
                     objVInspection.RangeTo = Convert.ToInt32(txtRangeTo.Text);
                     objVInspection.BatchNo = cmbBatchNo.Text.ToString();
+
+                    if (cmbRMShape.SelectedIndex > -1)
+                        objVInspection.RMShapeSlNo = Convert.ToInt32(cmbRMShape.SelectedValue);
+                    else
+                        objVInspection.RMShapeSlNo = 0;
+
                     objVInspection.CustWoRo = CmbCustWoro.Text.ToString();
 
                     objVInspection.ReWorkQty = Convert.ToDouble(txtReWork.Text);
@@ -908,10 +914,10 @@ namespace eTrans.Forms
                         cmbPartNo.SelectedValue = objVInspection.ItemId;
                         cmbPartNo_SelectionChangeCommitted(null, null);
                         int PartId = Convert.ToInt32(cmbPartNo.SelectedValue);
-                      
+
 
                         //General.Load_Combo1(cmbBatchNo, "Select BatchNo from DcIncomingSub Where DcId=" + cmbGRNNo.SelectedValue + " and InwardInspectionId = 0 and ItemIdIn=" + cmbPartNo.SelectedValue + " BatchNo = '" + objVInspection.BatchNo + "' ");
-                       
+                        cmbRMShape.SelectedValue = objVInspection.RMShapeSlNo;
                         cmbBatchNo.Text = objVInspection.BatchNo;
                         cmbBatchNo_SelectionChangeCommitted(null, null);
 
@@ -1229,6 +1235,11 @@ namespace eTrans.Forms
                 {
                     dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells[e.ColumnIndex].Value = "REJECTED";
                 }
+                else if (dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells[e.ColumnIndex].Value.ToString() == "d" |
+                         dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells[e.ColumnIndex].Value.ToString() == "D")
+                {
+                    dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells[e.ColumnIndex].Value = "DEVIATION";
+                }
                 else if (dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells[e.ColumnIndex].Value.ToString() == "n" |
                          dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells[e.ColumnIndex].Value.ToString() == "N")
                 {
@@ -1413,7 +1424,8 @@ namespace eTrans.Forms
         {
             try
             {
-                Calculate_AcceptedQty();
+                if(chkAcceptQty.Checked==false)
+                    Calculate_AcceptedQty();
                 if (PageValid() == true)
                 {
                     
@@ -1441,6 +1453,12 @@ namespace eTrans.Forms
                     objVInspection.RangeFrom = Convert.ToInt32(txtRangeFrom.Text);
                     objVInspection.RangeTo = Convert.ToInt32(txtRangeTo.Text);
                     objVInspection.BatchNo = cmbBatchNo.Text.ToString();
+
+                    if (cmbRMShape.SelectedIndex > -1)
+                        objVInspection.RMShapeSlNo = Convert.ToInt32(cmbRMShape.SelectedValue);
+                    else
+                        objVInspection.RMShapeSlNo = 0;
+
                     objVInspection.ReWorkQty = Convert.ToDouble(txtReWork.Text);
                     objVInspection.CustWoRo = CmbCustWoro.Text.ToString();
 
@@ -1466,7 +1484,10 @@ namespace eTrans.Forms
                          //int CategoryCode = General.Retrieve_Id("Select CategoryCode from Item where ItemId = " + cmbPartNo.SelectedValue);
                         if (txtCategory.Text == "COMPONENT" | txtCategory.Text == "RAW MATERIAL")
                         {
-                            dGridDetails.Columns.Remove("Summary");
+                            if (dGridDetails.Columns.Contains("Summary") == true)
+                            {
+                                dGridDetails.Columns.Remove("Summary");
+                            }
                             //dGridDetails.Columns.Remove("InstrumentSlNo");
                             //dGridDetails.Columns.Remove("InstrumentType");
                         }
@@ -2236,6 +2257,15 @@ namespace eTrans.Forms
                         General.Load_Combo1(cmbBatchNo, "Select BatchNo from purchaseSub Where InvId=" + cmbGRNNo.SelectedValue + " and InwardInspectionId= " + Convert.ToInt32(txtInspectionId.Text) + " and ForPartId=" + cmbPartNo.SelectedValue);
                     }
 
+                    if (txtCategory.Text == "COMPONENT")
+                    {
+                        General.Load_Combo(cmbRMShape, "Select I.ItemId, I.ItemCode from Item I, ItemRMDetails IRD Where I.ItemId=IRD.RMId and IRD.RefCompId=" + cmbPartNo.SelectedValue);
+                    }
+                    //else if (txtCategory.Text == "RAW MATERIAL")
+                    //{
+                    //    General.Load_Combo(cmbRMShape, "Select I.ItemId, I.ItemCode from Item I, ItemRMDetails IRD Where I.ItemId=IRD.RMId and IRD.RefCompId=" + cmbPartNo.SelectedValue);
+                    //}
+
                     if (General.Retrieve_Id(" select CategoryCode from category where CategoryName Like '%RAW MATERIAL%'") == General.Retrieve_Id(" select CategoryCode from  item where ItemId = " + cmbPartNo.SelectedValue + " "))
                     {
                         txtGRNQty.Text = General.Retrieve_Name("Select QtyDN from purchaseSub Where InvId=" + cmbGRNNo.SelectedValue + " and ForPartId = " + cmbPartNo.SelectedValue);
@@ -2244,8 +2274,8 @@ namespace eTrans.Forms
                     else
                     {
                         txtGRNQty.Text = General.Retrieve_Name("Select QtyDN from purchaseSub Where   InvId=" + cmbGRNNo.SelectedValue + " and ItemId = " + cmbPartNo.SelectedValue);
-                        txtCompRefCode.Text = General.Retrieve_Name("Select I.CompRefNo from Item I,purchaseSub PS Where I.ItemId = PS.ForPartId and PS.InvId=" + cmbGRNNo.SelectedValue + " and PS.ItemId = " + cmbPartNo.SelectedValue);
-
+                        //txtCompRefCode.Text = General.Retrieve_Name("Select I.CompRefNo from Item I,purchaseSub PS Where I.ItemId = PS.ForPartId and PS.InvId=" + cmbGRNNo.SelectedValue + " and PS.ItemId = " + cmbPartNo.SelectedValue);
+                        txtCompRefCode.Text = General.Retrieve_Name("Select I.CompRefNo from Item I Where I.ItemId = " + cmbPartNo.SelectedValue);
 
                     }
                        
@@ -2266,7 +2296,10 @@ namespace eTrans.Forms
                     else
                         General.Load_Combo1(cmbBatchNo, "Select BatchNo  from DcIncomingSub Where DcId=" + cmbGRNNo.SelectedValue + " and QtyIN > 0 and  InwardInspectionId = " + Convert.ToInt32(txtInspectionId.Text) + " and ForPartId=" + cmbPartNo.SelectedValue);
 
-
+                    if (txtCategory.Text == "COMPONENT")
+                    {
+                        General.Load_Combo(cmbRMShape, "Select I.ItemId, I.ItemCode from Item I, ItemRMDetails IRD Where I.ItemId=IRD.RMId and IRD.RefCompId=" + cmbPartNo.SelectedValue);
+                    }
 
                     txtGRNQty.Text = General.Retrieve_Name("Select sum(QtyIn) from DcIncomingSub Where DcId=" + cmbGRNNo.SelectedValue + " and ForPartId =" + cmbPartNo.SelectedValue);
                     Load_Grid(Convert.ToInt32(cmbPartNo.SelectedValue), PartId);
@@ -2746,7 +2779,7 @@ namespace eTrans.Forms
             if (e.ColumnIndex >= 9 & e.RowIndex == 0)
             {
                 DataGridViewCell cell =dGridDetails.Rows[e.RowIndex].Cells[e.ColumnIndex];
-                cell.ToolTipText = "A-ACCEPTED,R-REJECTED,N-N/A";
+                cell.ToolTipText = "A-ACCEPTED,R-REJECTED,D-DEVIATION,N-N/A";
 
             }
             //if(dGridDetails.Rows[e.RowIndex].Cells["Summary"])
@@ -3138,6 +3171,56 @@ namespace eTrans.Forms
             {
                 //dGridDetails.Rows[0].Cells["Characteristics"].Value = General.Retrieve_Name("Select  concat(RS.Description,' ',RS.Specification) from rawmaterialspec RS,item I,dcincomingsub DC where RS.Id = I.RefRawMaterialSpecId and I.ItemId = DC.RawMaterialId and DC.DcId=" + cmbGRNNo.SelectedValue + " and DC.ForPartId = " + cmbPartNo.SelectedValue + " and DC.BatchNo = '" + cmbBatchNo.Text + "'  and DC.CustomerWONo ='" + CmbCustWoro.Text + "'  ");
             }
+        }
+
+        private void lblApprovalRequest_Click(object sender, EventArgs e)
+        {
+            FrmMailApproval chFrmMailApproval = new FrmMailApproval();
+            if (General.Retrieve_Name("Select Email from Staff S,User U Where S.EmpId=U.EmpId and U.UserId=" + Variabl.gUserId) != "")
+            {
+                
+                if (General.Retrieve_Id("select Id from approvebymail where DocumentType = 5 and DocumentId =  " + Convert.ToInt32(txtInspectionId.Text) + " ") > 0)
+                {
+                    DialogResult res = MessageBox.Show(Form.ActiveForm, "The Mail as been alraedy sent,Do you want to Discard Mail and Resend!", "e-Trans", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
+
+                    if (res == DialogResult.Yes)
+                    {
+                        General.Insert_Update_Delete("Delete from ApproveByMail Where DocumentType=5 and DocumentId=" + txtInspectionId.Text);
+                        Variabl.gDocumentTypeIdForApproval = 5;  //Request for For Inward Inspection Report approval
+                        Variabl.gDocumentIdForApproval = Convert.ToInt32(txtInspectionId.Text);
+                        //SendMail = true;
+                        //btnPrint_Click(sender, e);
+                        //FrmMailApproval chFrmMailApproval = new FrmMailApproval();
+                        chFrmMailApproval.ShowDialog(this);
+                        Cursor.Current = Cursors.Default;
+                        //reset_buttons();
+
+                    }
+                }
+                else
+                {
+
+                    Variabl.gDocumentTypeIdForApproval = 5;  //Request for For Inward Inspection Report approval
+                    Variabl.gDocumentIdForApproval = Convert.ToInt32(txtInspectionId.Text);
+                    //SendMail = true;
+                    //btnPrint_Click(sender, e);
+                    //FrmMailApproval chFrmMailApproval = new FrmMailApproval();
+                    chFrmMailApproval.ShowDialog(this);
+                    Cursor.Current = Cursors.Default;
+                    //reset_buttons();
+                }
+                
+            }
+            else
+            {
+                MessageBox.Show(Form.ActiveForm, "You are not assigned eMail Id. You can not send mail!", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Stop, MessageBoxDefaultButton.Button1);
+                return;
+            }
+        }
+
+        private void cmbPartNo_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 }

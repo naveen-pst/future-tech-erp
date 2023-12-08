@@ -284,6 +284,18 @@ namespace eTrans.Forms
                     txtId.Focus();
                     return false;
                 }
+                else if(General.Chk_Rec_Exist("Select *  from Instrument_Type  where  Description='" + cmbDescription.Text + "'")==true)
+                {
+                    MessageBox.Show(Form.ActiveForm, " Description already exists!", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                    cmbDescription.Focus();
+                    return false;
+                }
+                else if (General.Chk_Rec_Exist("Select *  from Instrument_Type  where  Code='" + txtCode.Text + "'") == true)
+                {
+                    MessageBox.Show(Form.ActiveForm, " Code already exists!", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                    txtCode.Focus();
+                    return false;
+                }
                 else
                 {
                     return true;

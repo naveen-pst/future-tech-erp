@@ -426,10 +426,9 @@ namespace eTrans.Forms
                     if (Convert.ToInt32(cmbCategory.SelectedValue) == 1)
                     {
 
-                        if (General.Retrieve_Id("select RefRawMaterialSpecId from item  where itemid = (select RawMaterialId from item  where itemid = " + cmbForPart.SelectedValue + ") ") <= 0)
+                        if (General.Chk_Rec_Exist("select * from ItemRMDetails  where RefCompId = " + cmbForPart.SelectedValue) == false)
                         {
-
-                            MessageBox.Show(Form.ActiveForm, "  Add RawMaterial to the COMPONENT ", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                            MessageBox.Show(Form.ActiveForm, "  Please assign Raw Material to the Component ", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                             cmbForPart.Text = "";
                             return;
                         }

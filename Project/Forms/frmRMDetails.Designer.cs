@@ -30,6 +30,8 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmRMDetails));
             this.grpMain = new System.Windows.Forms.GroupBox();
+            this.label16 = new System.Windows.Forms.Label();
+            this.txtRMDescription = new System.Windows.Forms.TextBox();
             this.label15 = new System.Windows.Forms.Label();
             this.txtDrawingNo = new System.Windows.Forms.TextBox();
             this.label14 = new System.Windows.Forms.Label();
@@ -91,8 +93,6 @@
             this.txtRMWeight = new System.Windows.Forms.TextBox();
             this.btnQuit = new System.Windows.Forms.Button();
             this.btnAdd = new System.Windows.Forms.Button();
-            this.label16 = new System.Windows.Forms.Label();
-            this.txtRMDescription = new System.Windows.Forms.TextBox();
             this.grpMain.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
@@ -148,9 +148,31 @@
             this.grpMain.Controls.Add(this.txtRMWeight);
             this.grpMain.Location = new System.Drawing.Point(7, 5);
             this.grpMain.Name = "grpMain";
-            this.grpMain.Size = new System.Drawing.Size(1113, 465);
+            this.grpMain.Size = new System.Drawing.Size(1113, 427);
             this.grpMain.TabIndex = 57;
             this.grpMain.TabStop = false;
+            // 
+            // label16
+            // 
+            this.label16.AutoSize = true;
+            this.label16.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label16.ForeColor = System.Drawing.Color.RoyalBlue;
+            this.label16.Location = new System.Drawing.Point(9, 314);
+            this.label16.Name = "label16";
+            this.label16.Size = new System.Drawing.Size(127, 17);
+            this.label16.TabIndex = 434;
+            this.label16.Text = "RM Descriptiion:";
+            // 
+            // txtRMDescription
+            // 
+            this.txtRMDescription.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtRMDescription.Location = new System.Drawing.Point(138, 310);
+            this.txtRMDescription.MaxLength = 250;
+            this.txtRMDescription.Multiline = true;
+            this.txtRMDescription.Name = "txtRMDescription";
+            this.txtRMDescription.ReadOnly = true;
+            this.txtRMDescription.Size = new System.Drawing.Size(300, 65);
+            this.txtRMDescription.TabIndex = 433;
             // 
             // label15
             // 
@@ -872,7 +894,7 @@
             this.btnQuit.ForeColor = System.Drawing.Color.RoyalBlue;
             this.btnQuit.Image = ((System.Drawing.Image)(resources.GetObject("btnQuit.Image")));
             this.btnQuit.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnQuit.Location = new System.Drawing.Point(942, 474);
+            this.btnQuit.Location = new System.Drawing.Point(1057, 447);
             this.btnQuit.Name = "btnQuit";
             this.btnQuit.Size = new System.Drawing.Size(53, 39);
             this.btnQuit.TabIndex = 12;
@@ -887,7 +909,7 @@
             this.btnAdd.ForeColor = System.Drawing.Color.RoyalBlue;
             this.btnAdd.Image = ((System.Drawing.Image)(resources.GetObject("btnAdd.Image")));
             this.btnAdd.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnAdd.Location = new System.Drawing.Point(870, 474);
+            this.btnAdd.Location = new System.Drawing.Point(985, 447);
             this.btnAdd.Name = "btnAdd";
             this.btnAdd.Size = new System.Drawing.Size(68, 37);
             this.btnAdd.TabIndex = 11;
@@ -896,32 +918,10 @@
             this.btnAdd.UseVisualStyleBackColor = true;
             this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
             // 
-            // label16
-            // 
-            this.label16.AutoSize = true;
-            this.label16.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label16.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label16.Location = new System.Drawing.Point(9, 314);
-            this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(127, 17);
-            this.label16.TabIndex = 434;
-            this.label16.Text = "RM Descriptiion:";
-            // 
-            // txtRMDescription
-            // 
-            this.txtRMDescription.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtRMDescription.Location = new System.Drawing.Point(138, 310);
-            this.txtRMDescription.MaxLength = 250;
-            this.txtRMDescription.Multiline = true;
-            this.txtRMDescription.Name = "txtRMDescription";
-            this.txtRMDescription.ReadOnly = true;
-            this.txtRMDescription.Size = new System.Drawing.Size(300, 88);
-            this.txtRMDescription.TabIndex = 433;
-            // 
             // frmRMDetails
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.ClientSize = new System.Drawing.Size(1129, 523);
+            this.ClientSize = new System.Drawing.Size(1129, 491);
             this.Controls.Add(this.grpMain);
             this.Controls.Add(this.btnQuit);
             this.Controls.Add(this.btnAdd);

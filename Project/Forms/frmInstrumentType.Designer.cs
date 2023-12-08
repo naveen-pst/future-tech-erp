@@ -66,6 +66,7 @@
             // 
             // cmbDescription
             // 
+            this.cmbDescription.DropDownStyle = System.Windows.Forms.ComboBoxStyle.Simple;
             this.cmbDescription.FormattingEnabled = true;
             this.cmbDescription.Items.AddRange(new object[] {
             "03",
@@ -94,7 +95,7 @@
             this.txtSlNo.MaxLength = 70;
             this.txtSlNo.Name = "txtSlNo";
             this.txtSlNo.ReadOnly = true;
-            this.txtSlNo.Size = new System.Drawing.Size(203, 22);
+            this.txtSlNo.Size = new System.Drawing.Size(203, 25);
             this.txtSlNo.TabIndex = 313;
             this.txtSlNo.Visible = false;
             // 
@@ -115,7 +116,7 @@
             this.txtCode.Location = new System.Drawing.Point(125, 57);
             this.txtCode.MaxLength = 70;
             this.txtCode.Name = "txtCode";
-            this.txtCode.Size = new System.Drawing.Size(203, 22);
+            this.txtCode.Size = new System.Drawing.Size(203, 25);
             this.txtCode.TabIndex = 311;
             // 
             // label2
@@ -134,7 +135,7 @@
             this.label13.ForeColor = System.Drawing.Color.IndianRed;
             this.label13.Location = new System.Drawing.Point(441, 0);
             this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(112, 13);
+            this.label13.Size = new System.Drawing.Size(143, 17);
             this.label13.TabIndex = 255;
             this.label13.Text = "* Mandatory Fields";
             // 
@@ -156,7 +157,7 @@
             this.txtId.Location = new System.Drawing.Point(169, 0);
             this.txtId.MaxLength = 70;
             this.txtId.Name = "txtId";
-            this.txtId.Size = new System.Drawing.Size(92, 22);
+            this.txtId.Size = new System.Drawing.Size(92, 25);
             this.txtId.TabIndex = 301;
             this.txtId.Visible = false;
             // 

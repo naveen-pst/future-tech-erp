@@ -360,7 +360,7 @@ namespace eTrans.Forms
                     objVRouteCardTemplate.PartCode = cmbCompRefCode.Text;
                     objVRouteCardTemplate.DrawingNo = txtDrawingNo.Text;
                     objVRouteCardTemplate.MatSize = txtRMSize.Text;
-                    objVRouteCardTemplate.MatSpec = txtRMSpec.Text;
+                    objVRouteCardTemplate.RMId = Convert.ToInt32(cmbRMSpec.SelectedValue);
                     objVRouteCardTemplate.DrawingRevNo = txtDrawingRevNo.Text;
                     objVRouteCardTemplate.InspectionPlan = txtIspectionPlanRefNo.Text;
                     objVRouteCardTemplate.MachiningPlan = txtMachiningPlanRefNo.Text;
@@ -731,6 +731,7 @@ public void getGvDetailsIntoTable()
                         cmbCompRefCode.Text = objVRouteCardTemplate.PartCode.ToString();
                         cmbCompRefCode_SelectionChangeCommitted(null, null);
                         txtDrawingNo.Text = objVRouteCardTemplate.DrawingNo;
+                        cmbRMSpec.SelectedValue = objVRouteCardTemplate.RMId;
                         //txtRMSize.Text = objVRouteCardTemplate.MatSize;
                         //txtRMSpec.Text = objVRouteCardTemplate.MatSpec;
                         txtDrawingRevNo.Text = General.Retrieve_Name("Select DrawingRevNo from Item where ItemId=" + objVRouteCardTemplate.ItemId).ToString();
@@ -790,45 +791,45 @@ public void getGvDetailsIntoTable()
                             dGridDetails.Rows[i].Cells["Fixture"].Value = General.Retrieve_Name(" select ItemCode from item where ItemId = " + RouteCardTemplateGridDetails.Rows[i]["refFixtureId"] + " ");
                             dGridDetails.Rows[i].Cells["Machine"].Value = General.Retrieve_Name("Select MachineSerialNumber from Machine Where MachId=" + RouteCardTemplateGridDetails.Rows[i]["RefMachineId"]);
 
-                                string text = RouteCardTemplateGridDetails.Rows[i]["InstructionsIds"].ToString(); //General.Retrieve_Name(" select R.InstructionsIDs from RC_OP_Ref R Where R.OPId = " + RouteCardTemplateGridDetails.Rows[i]["OPId"] + " ");
-                                string s = text;
-                                if (text.Length > 0)
-                                {
-                                    if (text.Contains(",") == true)
-                                    {
-                                        string[] values = s.Split(',');
+                            //    string text = RouteCardTemplateGridDetails.Rows[i]["InstructionsIds"].ToString(); //General.Retrieve_Name(" select R.InstructionsIDs from RC_OP_Ref R Where R.OPId = " + RouteCardTemplateGridDetails.Rows[i]["OPId"] + " ");
+                            //    string s = text;
+                            //    if (text.Length > 0)
+                            //    {
+                            //        if (text.Contains(",") == true)
+                            //        {
+                            //            string[] values = s.Split(',');
 
-                                        for (int x = 0; x < values.Length; x++)
-                                        {
-                                            values[x] = values[x].Trim();
+                            //            for (int x = 0; x < values.Length; x++)
+                            //            {
+                            //                values[x] = values[x].Trim();
                                             
-                                            if (dGridDetails.Rows[i].Cells["Instructions1"].Value.ToString() == "" | dGridDetails.Rows[i].Cells["Instructions1"].Value==null)
-                                                dGridDetails.Rows[i].Cells["Instructions1"].Value = General.Retrieve_Name("Select O.InstructEnglish from opinstructions O Where  O.OPInstructionId = " + values[x]).Replace("PartCode", cmbCompRefCode.Text);
-                                            else
-                                                dGridDetails.Rows[i].Cells["Instructions1"].Value =dGridDetails.Rows[i].Cells["Instructions1"].Value.ToString() + Environment.NewLine +
-                                                    General.Retrieve_Name("Select O.InstructEnglish from opinstructions O Where  O.OPInstructionId = " + values[x]).Replace("PartCode", cmbCompRefCode.Text);
+                            //                if (dGridDetails.Rows[i].Cells["Instructions1"].Value.ToString() == "" | dGridDetails.Rows[i].Cells["Instructions1"].Value==null)
+                            //                    dGridDetails.Rows[i].Cells["Instructions1"].Value = General.Retrieve_Name("Select O.InstructEnglish from opinstructions O Where  O.OPInstructionId = " + values[x]).Replace("PartCode", cmbCompRefCode.Text);
+                            //                else
+                            //                    dGridDetails.Rows[i].Cells["Instructions1"].Value =dGridDetails.Rows[i].Cells["Instructions1"].Value.ToString() + Environment.NewLine +
+                            //                        General.Retrieve_Name("Select O.InstructEnglish from opinstructions O Where  O.OPInstructionId = " + values[x]).Replace("PartCode", cmbCompRefCode.Text);
 
-                                        }
-                                    }
-                                    else
-                                    {
-                                        dGridDetails.Rows[i].Cells["Instructions1"].Value = General.Retrieve_Name("Select O.InstructEnglish from opinstructions O Where  O.OPInstructionId = " + text).Replace("PartCode", cmbCompRefCode.Text);
-                                    }
-                                }
+                            //            }
+                            //        }
+                            //        else
+                            //        {
+                            //            dGridDetails.Rows[i].Cells["Instructions1"].Value = General.Retrieve_Name("Select O.InstructEnglish from opinstructions O Where  O.OPInstructionId = " + text).Replace("PartCode", cmbCompRefCode.Text);
+                            //        }
+                            //    }
                             
+                            ////}
+
+                            //if (RouteCardTemplateGridDetails.Rows[i]["OP_Num"].ToString() == "1" )
+                            //{
+                            //    dGridDetails.Rows[i].Cells["Instructions1"].Value = General.Retrieve_Name("Select Instructions1 from SpecialProcess Where SProcessId=1");
+                            //}
+                            //else if(RouteCardTemplateGridDetails.Rows[i]["OP_Num"].ToString() == "2")
+                            //{
+                            //    dGridDetails.Rows[i].Cells["Instructions1"].Value = General.Retrieve_Name("Select Instructions1 from SpecialProcess Where SProcessId=2");
                             //}
 
-                            if (RouteCardTemplateGridDetails.Rows[i]["OP_Num"].ToString() == "1" )
-                            {
-                                dGridDetails.Rows[i].Cells["Instructions1"].Value = General.Retrieve_Name("Select Instructions1 from SpecialProcess Where SProcessId=1");
-                            }
-                            else if(RouteCardTemplateGridDetails.Rows[i]["OP_Num"].ToString() == "2")
-                            {
-                                dGridDetails.Rows[i].Cells["Instructions1"].Value = General.Retrieve_Name("Select Instructions1 from SpecialProcess Where SProcessId=2");
-                            }
-
                             if (RouteCardTemplateGridDetails.Rows[i]["OP_Num"].ToString()!="0")
-                                dGridDetails.Rows[i].Cells["OPNo"].Value = "OP-" + RouteCardTemplateGridDetails.Rows[i]["OP_Num"].ToString();
+                                dGridDetails.Rows[i].Cells["OPNo"].Value = "OP-" + Convert.ToInt32(RouteCardTemplateGridDetails.Rows[i]["OP_Num"]).ToString("00");
                             //dGridDetails.Rows[i].Cells["OPNo"].Value = "OP-" + RouteCardTemplateGridDetails.Rows[i]["OP_Num"].ToString();
                             if (General.Retrieve_Id("Select MainProcessId from SpecialProcess Where SprocessId=" + RouteCardTemplateGridDetails.Rows[i]["OPId"].ToString()) > 0)
                             {
@@ -836,6 +837,7 @@ public void getGvDetailsIntoTable()
                                     RouteCardTemplateGridDetails.Rows[i]["OPId"].ToString() + " and P.ProcId=SP.MainProcessId") + "-" +
                                     General.Retrieve_Name("Select ProcessName from SpecialProcess Where SprocessId=" + RouteCardTemplateGridDetails.Rows[i]["OPId"].ToString());
                             }
+
                             if (General.Retrieve_Id("Select P.ProcessType from Process P,SpecialProcess SP Where SP.SprocessId=" +
                                     RouteCardTemplateGridDetails.Rows[i]["OPId"].ToString() + " and P.ProcId=SP.MainProcessId and SP.MainProcessId>0") == 0)
                             {
@@ -848,8 +850,6 @@ public void getGvDetailsIntoTable()
 
                                 txtSpecialProcess.Text = SpecialProcess;
                             }
-
-
 
                             dGridDetails.Rows[i].Cells["IntermediatePartCode"].Value = General.Retrieve_Name("select ItemCode from item where ItemId = " + dGridDetails.Rows[i].Cells["IntermediatePartId"].Value + "");
 
@@ -1132,7 +1132,7 @@ public void getGvDetailsIntoTable()
                     objVRouteCardTemplate.PartNo = cmbPartNo.Text;
                     objVRouteCardTemplate.DrawingNo = txtDrawingNo.Text;
                     objVRouteCardTemplate.MatSize = txtRMSize.Text;
-                    objVRouteCardTemplate.MatSpec = txtRMSpec.Text;
+                    objVRouteCardTemplate.RMId = Convert.ToInt32(cmbRMSpec.SelectedValue);
                     objVRouteCardTemplate.DrawingRevNo = txtDrawingRevNo.Text;
                     objVRouteCardTemplate.InspectionPlan = txtIspectionPlanRefNo.Text;
                     objVRouteCardTemplate.MachiningPlan = txtMachiningPlanRefNo.Text;
@@ -1394,7 +1394,31 @@ public void getGvDetailsIntoTable()
             gAdd_Edite_InsertInMid = "Add";
             OPValidation();
             Variabl.gPGridSlNo = dGridDetails.Rows.Count;
-            Variabl.gPreviousFixtureId = Convert.ToInt32(General.Val(dGridDetails.Rows[dGridDetails.Rows.Count - 1].Cells["refFixtureId"].Value.ToString()));
+            
+
+            for(int i = dGridDetails.Rows.Count-1; i>=0; i--)
+            {
+                if (dGridDetails.Rows[i].Cells["Department"].Value.ToString() == "MC - SHOP")
+                {
+                    if (dGridDetails.Rows[i].Cells["Loading_Condition"].Value.ToString() != "")
+                    {
+                        Variabl.gPreviousLoadStatus = dGridDetails.Rows[i].Cells["Loading_Condition"].Value.ToString();
+                        break;
+                    }
+                }
+
+            }
+
+            for (int i = dGridDetails.Rows.Count - 1; i >= 0; i--)
+            {
+                if (dGridDetails.Rows[i].Cells["Department"].Value.ToString() == "MC - SHOP")
+                {
+                    Variabl.gPreviousFixtureId = Convert.ToInt32(dGridDetails.Rows[i].Cells["refFixtureId"].Value.ToString());
+                    break;
+                }
+
+            }
+
             Variabl.gPreviousLoadAllMachinesStatus = dGridDetails.Rows[dGridDetails.Rows.Count - 1].Cells["LoadAllMachines"].Value==null? 0 :
           
 
@@ -1529,7 +1553,7 @@ public void getGvDetailsIntoTable()
 
             dRow["SlNo"] = chfrmRouteCardTemplateGridDetails.SLNO;
             dRow["RefRCSummaryId"] = txtRCTId.Text;
-            dRow["OPNo"] = "OP-" + chfrmRouteCardTemplateGridDetails.OPNo.ToString();
+            dRow["OPNo"] = "OP-" + Convert.ToInt32(chfrmRouteCardTemplateGridDetails.OPNo).ToString("00");
             dRow["OperatorId"] = chfrmRouteCardTemplateGridDetails.OperatorId;
             //dRow["Operator"] = General.Retrieve_Name("Select EmpName from Staff Where EmpId = " + chfrmRouteCardTemplateGridDetails.OperatorId);
             dRow["OPId"] = Table.Rows[0]["SprocessId"].ToString();
@@ -1603,6 +1627,7 @@ public void getGvDetailsIntoTable()
 
            // dRow["Instructions1"] = General.Retrieve_Name("select InstructEnglish from OpInstructions Where OPInstructionId = " +  chfrmRouteCardTemplateGridDetails.OPInstructionIdsGrid + " "); 
             dRow["Instructions2"] = chfrmRouteCardTemplateGridDetails.Instruction2;
+            dRow["Instructions1"] = chfrmRouteCardTemplateGridDetails.Instruction1;
             if (General.Retrieve_Id("Select P.ProcessType from Process P,SpecialProcess SP Where P.ProcId=SP.MainProcessId and SP.SProcessid=" + Table.Rows[0]["SprocessId"].ToString()) == 0)
             {
                 dRow["SPInstructions"] = Table.Rows[0]["Instructions1"].ToString();
@@ -1638,9 +1663,33 @@ public void getGvDetailsIntoTable()
 
             if (dGridDetails.CurrentRow.Index < 0)
             {
-                MessageBox.Show(Form.ActiveForm, " Please select a row to edit!", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
+                MessageBox.Show(Form.ActiveForm, " Please select a row to edit!", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                 return;
             }
+
+            for (int i = dGridDetails.CurrentRow.Index; i >= 0; i--)
+            {
+                if (dGridDetails.Rows[i].Cells["Department"].Value.ToString() == "MC - SHOP")
+                {
+                    if (dGridDetails.Rows[i].Cells["Loading_Condition"].Value.ToString() != "")
+                    {
+                        Variabl.gPreviousLoadStatus = dGridDetails.Rows[i].Cells["Loading_Condition"].Value.ToString();
+                        break;
+                    }
+                }
+
+            }
+
+            for (int i = dGridDetails.CurrentRow.Index; i >= 0; i--)
+            {
+                if (dGridDetails.Rows[i].Cells["Department"].Value.ToString() == "MC - SHOP")
+                {
+                    Variabl.gPreviousFixtureId = Convert.ToInt32(dGridDetails.Rows[i].Cells["refFixtureId"].Value.ToString());
+                    break;
+                }
+
+            }
+
             Variabl.gGridAddOrUpdate = false; //Only Updating Row
             Variabl.gPGridSlNo = Convert.ToInt32(dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["SlNo"].Value.ToString());
             Variabl.gPGridSelectedRowIndex = dGridDetails.CurrentRow.Index;
@@ -2306,6 +2355,7 @@ public void getGvDetailsIntoTable()
                 txtMachiningPlanRefNo.Text = "Machining Plan - " + General.Retrieve_Name("Select CompRefNo from Item where ItemId=" + cmbPartNo.SelectedValue);
                 txtIspectionPlanRefNo.Text = "QA_01 - " + General.Retrieve_Name("Select CompRefNo from Item where ItemId=" + cmbPartNo.SelectedValue);
                 txtControlPlanRef.Text = "Control Plan - " + General.Retrieve_Name("Select CompRefNo from Item where ItemId=" + cmbPartNo.SelectedValue);
+                General.Load_Combo(cmbRMSpec, "Select ItemId,ItemCode from Item I, ItemRMDetails IRD Where I.ItemId=IRD.RMId and IRD.RefCompId=" + cmbPartNo.SelectedValue);
             }
         }
 
@@ -2330,12 +2380,14 @@ public void getGvDetailsIntoTable()
                 txtIspectionPlanRefNo.Text = General.Retrieve_Name("Select CompRefNo from Item where ItemId=" + cmbPartNo.SelectedValue);
                 txtDrawingNo.Text = General.Retrieve_Name("Select DrawingNo from Item where ItemId=" + cmbPartNo.SelectedValue);
                 txtDrawingRevNo.Text = General.Retrieve_Name("Select DrawingRevNo from Item where ItemId=" + cmbPartNo.SelectedValue);
-                txtRMSpec.Text = General.Retrieve_Name("Select ItemCode from Item where ItemId=(Select RawMaterialId from Item Where ItemId=" + cmbPartNo.SelectedValue + ")");
-                txtRMSize.Text = General.Retrieve_Name("Select CONCAT(RawMaterialSize_L,'X',RawMaterialSize_W,'X',RawMaterialSize_T) from Item where ItemId=" + cmbPartNo.SelectedValue);
+                //txtRMSpe.Text = General.Retrieve_Name("Select ItemCode from Item where ItemId=(Select RawMaterialId from Item Where ItemId=" + cmbPartNo.SelectedValue + ")");
+                //txtRMSize.Text = General.Retrieve_Name("Select CONCAT(RawMaterialSize_L,'X',RawMaterialSize_W,'X',RawMaterialSize_T) from Item where ItemId=" + cmbPartNo.SelectedValue);
+                
                 Load_default_OPs();
                 txtMachiningPlanRefNo.Text = "Machining Plan - " + General.Retrieve_Name("Select CompRefNo from Item where ItemId=" + cmbPartNo.SelectedValue);
                 txtIspectionPlanRefNo.Text = "QA_01 - " + General.Retrieve_Name("Select CompRefNo from Item where ItemId=" + cmbPartNo.SelectedValue);
                 txtControlPlanRef.Text = "Control Plan - " + General.Retrieve_Name("Select CompRefNo from Item where ItemId=" + cmbPartNo.SelectedValue);
+                General.Load_Combo(cmbRMSpec, "Select ItemId,ItemCode from Item I, ItemRMDetails IRD Where I.ItemId=IRD.RMId and IRD.RefCompId=" + cmbPartNo.SelectedValue);
             }
         }
 
@@ -2554,7 +2606,7 @@ public void getGvDetailsIntoTable()
                 cmbCompRefCode.Text = "";
                 txtDrawingNo.Text = "";
                 txtRMSize.Text = "";
-                txtRMSpec.Text = "";
+                cmbRMSpec.Text = "";
                 txtDrawingRevNo.Text = "";
                 txtIspectionPlanRefNo.Text = "";
                 txtMachiningPlanRefNo.Text = "";
@@ -2614,7 +2666,7 @@ public void getGvDetailsIntoTable()
                 cmbCompRefCode.Text = "";
                 txtDrawingNo.Text = "";
                 txtRMSize.Text = "";
-                txtRMSpec.Text = "";
+                //txtRMSpe.Text = "";
                 txtDrawingRevNo.Text = "";
                 txtIspectionPlanRefNo.Text = "";
                 txtMachiningPlanRefNo.Text = "";
@@ -2809,6 +2861,21 @@ public void getGvDetailsIntoTable()
             
 
 
+        }
+
+        private void lblMoreDetails_Click(object sender, EventArgs e)
+        {
+            Variabl.gRCItemIdId = Convert.ToInt32(cmbCompRefCode.SelectedValue);
+            frmFetchMoreDetails chfrmFetchMoreDetails = new Forms.frmFetchMoreDetails();
+            chfrmFetchMoreDetails.ShowDialog(this);
+
+            txtMoreDetails.Text = Variabl.gRCTFetchMoreDetails;
+        }
+
+        private void cmbRMSpec_SelectionChangeCommitted(object sender, EventArgs e)
+        {
+            txtRMSize.Text = General.Retrieve_Name("Select CONCAT(RawMaterialSize_L,'X',RawMaterialSize_W,'X',RawMaterialSize_T) from Item where ItemId=" + cmbRMSpec.SelectedValue);
+            lblRMUnit.Text = General.Retrieve_Name("Select MeasureUnit from Item where ItemId=" + cmbRMSpec.SelectedValue);
         }
 
 

@@ -160,6 +160,8 @@ namespace eTrans.Modules
             return tId;
         }
 
+        
+
         static public string Retrieve_Name(string tQuery)
         {
             string tName = "";
@@ -1287,8 +1289,36 @@ namespace eTrans.Modules
             return Table;
         }
 
+        public static DataTable Grid_to_Table_Checked(DataGridView dGrid,DataGridViewColumn Col)
+        {
+            DataTable Table = new DataTable();
+            foreach (DataGridViewColumn col in dGrid.Columns)
+            {
+                if (Table.Columns.Contains(col.Name) == false)
+                    Table.Columns.Add(col.Name);
+            }
 
-     
+            foreach (DataGridViewRow row in dGrid.Rows)
+            {
+                if (Convert.IsDBNull(row.Cells["Selected"].Value) == false)
+                {
+                    if (Convert.ToBoolean(row.Cells["Selected"].Value) == true)
+                    {
+                        DataRow dRow = Table.NewRow();
+                        foreach (DataGridViewCell cell in row.Cells)
+                        {
+                            dRow[cell.ColumnIndex] = cell.Value;
+                        }
+                        Table.Rows.Add(dRow);
+                    }
+                }
+            }
+
+            return Table;
+        }
+
+
+
 
 
         public static string RandomCodeGeneration(int length)
@@ -1337,6 +1367,9 @@ namespace eTrans.Modules
             }
             return SunCount;
         }
+
+
+        
 
 
 

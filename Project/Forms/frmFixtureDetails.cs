@@ -353,20 +353,24 @@ namespace eTrans.Forms
 
         public void SaveToInstrumentDetails()
         {
-            General.Insert_Update_Delete("Insert Into Fixture_Details (ItemId,FixtureTypeId,MakeModel,RefPartItemidId,Remarks,FixtureCrib,RackNo,SubLocation,ValidationFrom,ValidationTo,MakeModelRevNo,Operations,OPNos,SlNo,RefCompId,CustId,FixtureDetailsFixOrJig) " + 
+            General.Insert_Update_Delete("Insert Into Fixture_Details (ItemId,FixtureTypeId,MakeModel,RefPartItemidId,Remarks,FixtureCrib,RackNo,SubLocation,ValidationFrom,ValidationTo," + 
+                "MakeModelRevNo,Operations,OPNos,SlNo,RefCompId,CustId,FixtureDetailsFixOrJig,CommonFixtureOrJig) " + 
                 " Values (" + lblItemId.Text + "," + cmbFixtureType.SelectedValue + ",'" + txtModelNo.Text + "'," + 
                 (Convert.ToInt32(cmbPartCode.SelectedValue == null ? "0": cmbPartCode.SelectedValue)) + ",'" + txtRemarks.Text + "','" + 
                 txtFixtureCrib.Text + "','" + txtRackNo.Text + "','" + txtSubLocation.Text + "','" + dtpFrom.Value.ToString("yyyy/MM/dd hh:mm:ss") + 
-                "','" + dtpTo.Value.ToString("yyyy/MM/dd hh:mm:ss") + "','" + txtMakeModel.Text + "','" + Operations + "','" + OPNos + "'," + txtSlno.Text + ", '" + RefItemId + "', " + cmbCustomer.SelectedValue + ", " + Variabl.FixtureDetailsFixOrJig + ")");
+                "','" + dtpTo.Value.ToString("yyyy/MM/dd hh:mm:ss") + "','" + txtMakeModel.Text + "','" + Operations + "','" + OPNos + "'," + txtSlno.Text + ", '" + RefItemId + "', " 
+                + cmbCustomer.SelectedValue + ", " + Variabl.FixtureDetailsFixOrJig + "," + (chkCommanFixture.Checked==true?"1":"0") + ")");
         }
 
         public void UpdateToInstrumentDetails()
         {
             General.Insert_Update_Delete("Update Fixture_Details Set ItemId=" + lblItemId.Text + ",MakeModel='" + txtMakeModel.Text + "',FixtureTypeId=" + 
-                cmbFixtureType.SelectedValue + ",RefPartItemidId =" + Convert.ToInt32(cmbPartCode.SelectedValue == null ? "0" : cmbPartCode.SelectedValue) + ",Remarks='" + txtRemarks.Text + "',FixtureCrib='" + 
+                cmbFixtureType.SelectedValue + ",RefPartItemidId =" + Convert.ToInt32(cmbPartCode.SelectedValue == null ? "0" : cmbPartCode.SelectedValue) + 
+                ",Remarks='" + txtRemarks.Text + "',FixtureCrib='" + 
                 txtFixtureCrib.Text + "',RackNo='" + txtRackNo.Text + "',SubLocation='" + txtSubLocation.Text + "',ValidationFrom='" + 
                 dtpFrom.Value.ToString("yyyy/MM/dd hh:mm:ss") + "',ValidationTo='" + dtpTo.Value.ToString("yyyy/MM/dd hh:mm:ss") + "',MakeModelRevNo='" + txtMakeModel.Text + 
-                "',Operations='" + Operations + "',OPNos='" + OPNos + "', SlNo = " + txtSlno.Text + ",RefCompId ='" + RefItemId + "',CustId = " + cmbCustomer.SelectedValue + ",FixtureDetailsFixOrJig = " + Variabl.FixtureDetailsFixOrJig + "" +
+                "',Operations='" + Operations + "',OPNos='" + OPNos + "', SlNo = " + txtSlno.Text + ",RefCompId ='" + RefItemId + "',CustId = " + cmbCustomer.SelectedValue + 
+                ",FixtureDetailsFixOrJig = " + Variabl.FixtureDetailsFixOrJig + ",CommonFixtureOrJig = " + (chkCommanFixture.Checked == true ? "1" : "0") + "" +
                 " Where ItemId=" + lblItemId.Text);
         }
 
@@ -500,49 +504,65 @@ namespace eTrans.Forms
         private void label16_Click(object sender, EventArgs e)
         {
             RefItemId = "";
-            if (chklstFTCodeDetails.CheckedItems.Count > 0)
+            if (chklstFTCodeDetails.CheckedItems.Count > 0 | chkCommanFixture.Checked == true)
             {
                 string FTcode = "";
-                List<int> ItemID = new List<int>();
-                foreach (object items in chklstFTCodeDetails.CheckedItems)
+                if (chkCommanFixture.Checked == false)
                 {
-                    DataRowView row = items as DataRowView;
-                    ItemID.Add(Convert.ToInt32(row["ItemId"]));
-                    
-                }
+                    List<int> ItemID = new List<int>();
+                    foreach (object items in chklstFTCodeDetails.CheckedItems)
+                    {
+                        DataRowView row = items as DataRowView;
+                        ItemID.Add(Convert.ToInt32(row["ItemId"]));
 
-                ItemID.Sort();
-                //foreach (object items in ItemID)
-                //{
-                //    FTcode = FTcode.Trim() + General.Retrieve_Name("select CompRefNo from item where itemid = " + items + "").Trim() + "_";
+                    }
 
-                //}
-                foreach (object items in ItemID)
-                {
-                    FTcode = FTcode.Trim() + General.Retrieve_Name("select CompRefNo from item where itemid = " + items + "").Trim() + " & ";
-                    RefItemId = RefItemId.Trim() + items.ToString() + ",";
+                    ItemID.Sort();
+                    //foreach (object items in ItemID)
+                    //{
+                    //    FTcode = FTcode.Trim() + General.Retrieve_Name("select CompRefNo from item where itemid = " + items + "").Trim() + "_";
+
+                    //}
+
+                    foreach (object items in ItemID)
+                    {
+                        FTcode = FTcode.Trim() + General.Retrieve_Name("select CompRefNo from item where itemid = " + items + "").Trim() + " & ";
+                        RefItemId = RefItemId.Trim() + items.ToString() + ",";
+                    }
+                    FTcode = FTcode.Remove(FTcode.Length - 3);
+                    RefItemId = RefItemId.Remove(RefItemId.Length - 1).Trim();
                 }
-                FTcode = FTcode.Remove(FTcode.Length - 3);
-                RefItemId = RefItemId.Remove(RefItemId.Length - 1).Trim();
 
                 CategoryID = General.Retrieve_Id("select CategoryCode from Category where CategoryName = 'FIXTURES'");
                 //if (Variabl.gCategoryId == General.Retrieve_Id("select CategoryCode from Category where CategoryName = 'FIXTURES'"))
                 //{
                 if (Variabl.FixtureDetailsFixOrJig == 1)
                 {
-                    SlNo = General.Retrieve_Id("select max(SlNo) from Fixture_Details where RefCompId = '" + RefItemId.Trim() + "'  and FixtureDetailsFixOrJig = 1") + 1;
+                    if(chkCommanFixture.Checked==true)
+                        SlNo = General.Retrieve_Id("select max(SlNo) from Fixture_Details where FixtureDetailsFixOrJig = 1") + 1;
+                    else
+                        SlNo = General.Retrieve_Id("select max(SlNo) from Fixture_Details where RefCompId = '" + RefItemId.Trim() + "'  and FixtureDetailsFixOrJig = 1") + 1;
                 }
                 else
                 {
-                    SlNo = General.Retrieve_Id("select max(SlNo) from Fixture_Details where RefCompId = '" + RefItemId.Trim() + "'  and FixtureDetailsFixOrJig = 0 ") + 1 ;
+                    if (chkCommanFixture.Checked == true)
+                        SlNo = General.Retrieve_Id("select max(SlNo) from Fixture_Details where FixtureDetailsFixOrJig = 0 ") + 1 ;
+                    else
+                        SlNo = General.Retrieve_Id("select max(SlNo) from Fixture_Details where RefCompId = '" + RefItemId.Trim() + "'  and FixtureDetailsFixOrJig = 0 ") + 1;
                 }
                 if(Variabl.FixtureDetailsFixOrJig == 1)
                 {
-                    FTcode = "FIX/" +  FTcode + " - F" + SlNo; 
+                    if (chkCommanFixture.Checked == true)
+                        FTcode = "COMMON FIX/" + FTcode + " - CF" + SlNo + "(" + cmbFixtureType.Text + ")";
+                    else
+                        FTcode = "FIX/" +  FTcode + " - F" + SlNo; 
                 }
                 else
                 {
-                    FTcode = cmbFixtureType.Text + " JIG" + "-" + FTcode + "-"  + "J" + SlNo;
+                    if (chkCommanFixture.Checked == true)
+                        FTcode = cmbFixtureType.Text + "COMMON JIG" + "-" + FTcode + "-" + "CJ" + SlNo + "(" + cmbFixtureType.Text + ")";
+                    else
+                        FTcode = cmbFixtureType.Text + " JIG" + "-" + FTcode + "-"  + "J" + SlNo;
                 }
                     
                 txtSlno.Text = SlNo.ToString();
@@ -567,7 +587,7 @@ namespace eTrans.Forms
                 }
                 txtFixtureName.Text = cmbFixtureType.Text + " : " + Operations + " : " + OPNos;
 
-                // End of Fixture Descriptio Creation
+                // End of Fixture Description Creation
 
                 //}
                 //else if (Variabl.gCategoryId == General.Retrieve_Id("select CategoryCode from Category where CategoryName = 'JIG'"))

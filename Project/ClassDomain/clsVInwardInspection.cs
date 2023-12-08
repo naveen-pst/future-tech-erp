@@ -35,6 +35,7 @@ namespace eTrans.ClassDomain
         public int InspectionType;
         public int AcceptQty;  //Accept qty irrespective of inspection
         public string BatchNo;
+        public int RMShapeSlNo;
         public string CustWoRo;
 
         public double ReWorkQty; //New textbox created by darshan

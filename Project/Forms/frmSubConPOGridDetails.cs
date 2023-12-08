@@ -306,7 +306,7 @@ namespace eTrans.Forms
                 }
                 return false;
             }
-            else if (string.IsNullOrEmpty(cmbProcesName.Text))
+            else if (string.IsNullOrEmpty(cmbProcesName.Text) && Variabl.gProcessId!=2)
             {
                 MessageBox.Show(Form.ActiveForm, "Please Select Mainprocess Name .....", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                 return false;
@@ -499,7 +499,8 @@ namespace eTrans.Forms
 
                     cmbProcesName.Enabled = false;
                     label11.Enabled = false;
-                    General.Load_Combo(CmbProcessSpecification, "select S.SProcessid,CONCAT(P.ProcName,':',S.ProcessName) As ProcessName from rc_op_ref RCF,specialprocess S,process P where RCF.OPId = S.SProcessid and RCF.ItemId = " + cmbItemCode.SelectedValue + " and P.ProcID = S.MainProcessId and P.ProcessType = 0");
+                    //General.Load_Combo(CmbProcessSpecification, "select S.SProcessid,CONCAT(P.ProcName,':',S.ProcessName) As ProcessName from rc_op_ref RCF,specialprocess S,process P where RCF.OPId = S.SProcessid and RCF.ItemId = " + cmbItemCode.SelectedValue + " and P.ProcID = S.MainProcessId and P.ProcessType = 0");
+                    General.Load_Combo(CmbProcessSpecification, "select SProcessid,ProcessName from SpecialProcess  order by ProcessName");
 
                     // General.Load_Combo(cmbMainProcess, "select ProcID,ProcName from Process Where ProcessType=0 Order by ProcName");
                     //General.Load_Combo(cmbSpecialShortName, "select SProcessid,ProcessName from SpecialProcess Where ProcessType=0 order by ProcessName");
@@ -511,7 +512,7 @@ namespace eTrans.Forms
                 }
 
                 //cmbFTPartcode.Text = General.Retrieve_Name(" Select  CompRefNo,ItemId from Item where ItemId = " + Convert.ToInt32(cmbItemCode.SelectedValue) + " Order by CompRefNo ");
-                General.Load_Combo(cmbFTPartcode, "Select ItemId,CompRefNo from Item where ItemId =(select ForPartId from subconquotesub where QuoteId=" + cmbQuote.SelectedValue + ")");
+                General.Load_Combo(cmbFTPartcode, "Select ItemId,CompRefNo from Item where ItemId in (select ForPartId from subconquotesub where QuoteId=" + cmbQuote.SelectedValue + ")");
 
             }
             //General.Load_ComboBox_DispNValue("Select SProcessid,ProcessName from Specialprocess where SProcessid in (Select SProcessid from  SubconquoteSub where QuoteId=" + cmbQuote.SelectedValue + ") order by ProcessName", CmbProcessSpecification, "ProcessName", "SProcessid");
@@ -541,6 +542,27 @@ namespace eTrans.Forms
 
             //CmbProcessSpecification.SelectedValue = General.Retrieve_Id("Select SProcessId from SubConQuoteSub Where QuoteId=" + cmbQuote.SelectedValue + " and ItemId = " + cmbItemCode.SelectedValue + " and ProcId = " + cmbProcesName.SelectedValue);
             txtUnitPrice.Text = General.Retrieve_Double("Select Rate from SubConQuoteSub Where QuoteId=" + cmbQuote.SelectedValue + " and ItemId = " + cmbItemCode.SelectedValue + " and ProcId = " + cmbProcesName.SelectedValue).ToString("0.00");
+        }
+
+        private void CmbProcessSpecification_DrawItem(object sender, DrawItemEventArgs e)
+        {
+            if (e.Index < 0) { return; }
+            string text = CmbProcessSpecification.GetItemText(CmbProcessSpecification.Items[e.Index]);
+            e.DrawBackground();
+            using (SolidBrush br = new SolidBrush(e.ForeColor))
+            {
+                e.Graphics.DrawString(text, e.Font, br, e.Bounds);
+            }
+            if ((e.State & DrawItemState.Selected) == DrawItemState.Selected)
+            {
+                toolTip1.Show(text, CmbProcessSpecification, e.Bounds.Right, e.Bounds.Bottom);
+            }
+            e.DrawFocusRectangle();
+        }
+
+        private void CmbProcessSpecification_DropDownClosed(object sender, EventArgs e)
+        {
+            toolTip1.Hide(CmbProcessSpecification);
         }
     }
 }

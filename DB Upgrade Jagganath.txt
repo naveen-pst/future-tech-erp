@@ -1,20 +1,4 @@
-ALTER TABLE `future_tech_erp`.`servicepo` 
-DROP INDEX `PONo_UNIQUE` ;
+ALTER TABLE `future_tech_erp`.`rc_op_ref` 
+ADD COLUMN `RefRMId` INT(6) NULL DEFAULT 0 AFTER `IntermediatePartId`;
 
-
-ALTER TABLE `future_tech_erp`.`ppcdaysdetails` 
-ADD COLUMN `DaysSlNo` INT(5) NULL DEFAULT 0 AFTER `AsmResources`,
-ADD COLUMN `DepartmentId` INT(5) NULL DEFAULT 0 AFTER `DaysSlNo`,
-ADD COLUMN `NoEmpBooked` DOUBLE NULL DEFAULT 0 AFTER `DepartmentId`,
-ADD COLUMN `BookedFrom` DATETIME NULL AFTER `NoEmpBooked`,
-ADD COLUMN `BookedTill` DATETIME NULL AFTER `BookedFrom`,
-ADD COLUMN `OperationDays` DOUBLE NULL DEFAULT 0 AFTER `BookedTill`,
-ADD COLUMN `OP_Num` INT(5) NULL DEFAULT 0 AFTER `OperationDays`,
-ADD COLUMN `TotEstTime` DOUBLE NULL DEFAULT 0 AFTER `OP_Num`,
-ADD COLUMN `TotalResource` DOUBLE NULL DEFAULT 0 AFTER `TotEstTime`,
-ADD COLUMN `ResourceAllocation` DOUBLE NULL DEFAULT 0 AFTER `TotalResource`,
-ADD COLUMN `MachineId` INT(5) NULL DEFAULT 0 AFTER `ResourceAllocation`;
-
-ALTER TABLE `future_tech_erp`.`productionplanning` 
-ADD COLUMN `CustReqDate` DATETIME NULL AFTER `RC_TempletId`;
 

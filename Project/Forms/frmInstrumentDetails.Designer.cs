@@ -125,10 +125,13 @@
             "0.01",
             "0.05",
             "0.1",
-            "0.5"});
+            "0.5",
+            "1.0",
+            "5.0",
+            "10.0"});
             this.cmbLeastCount.Location = new System.Drawing.Point(310, 196);
             this.cmbLeastCount.Name = "cmbLeastCount";
-            this.cmbLeastCount.Size = new System.Drawing.Size(66, 21);
+            this.cmbLeastCount.Size = new System.Drawing.Size(66, 24);
             this.cmbLeastCount.TabIndex = 443;
             this.cmbLeastCount.SelectionChangeCommitted += new System.EventHandler(this.cmbLeastCount_SelectionChangeCommitted);
             // 
@@ -139,7 +142,7 @@
             this.lblSlNo.ForeColor = System.Drawing.Color.RoyalBlue;
             this.lblSlNo.Location = new System.Drawing.Point(362, 16);
             this.lblSlNo.Name = "lblSlNo";
-            this.lblSlNo.Size = new System.Drawing.Size(14, 13);
+            this.lblSlNo.Size = new System.Drawing.Size(17, 17);
             this.lblSlNo.TabIndex = 442;
             this.lblSlNo.Text = "0";
             // 
@@ -150,7 +153,7 @@
             this.label3.ForeColor = System.Drawing.Color.RoyalBlue;
             this.label3.Location = new System.Drawing.Point(481, 165);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(84, 13);
+            this.label3.Size = new System.Drawing.Size(107, 17);
             this.label3.TabIndex = 441;
             this.label3.Text = "Display Type:";
             // 
@@ -165,7 +168,7 @@
             "N/A"});
             this.cmbDisplayType.Location = new System.Drawing.Point(575, 159);
             this.cmbDisplayType.Name = "cmbDisplayType";
-            this.cmbDisplayType.Size = new System.Drawing.Size(123, 21);
+            this.cmbDisplayType.Size = new System.Drawing.Size(123, 24);
             this.cmbDisplayType.TabIndex = 440;
             // 
             // txtInstrumentCode
@@ -175,7 +178,7 @@
             this.txtInstrumentCode.MaxLength = 250;
             this.txtInstrumentCode.Name = "txtInstrumentCode";
             this.txtInstrumentCode.ReadOnly = true;
-            this.txtInstrumentCode.Size = new System.Drawing.Size(339, 20);
+            this.txtInstrumentCode.Size = new System.Drawing.Size(339, 23);
             this.txtInstrumentCode.TabIndex = 439;
             // 
             // txtRemarks
@@ -193,7 +196,7 @@
             this.label14.ForeColor = System.Drawing.Color.RoyalBlue;
             this.label14.Location = new System.Drawing.Point(52, 277);
             this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(60, 13);
+            this.label14.Size = new System.Drawing.Size(76, 17);
             this.label14.TabIndex = 436;
             this.label14.Text = "Remarks:";
             // 
@@ -204,7 +207,7 @@
             this.label2.ForeColor = System.Drawing.Color.RoyalBlue;
             this.label2.Location = new System.Drawing.Point(517, 83);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(51, 13);
+            this.label2.Size = new System.Drawing.Size(64, 17);
             this.label2.TabIndex = 428;
             this.label2.Text = "Project:";
             // 
@@ -227,7 +230,7 @@
             "36"});
             this.cmbProject.Location = new System.Drawing.Point(575, 79);
             this.cmbProject.Name = "cmbProject";
-            this.cmbProject.Size = new System.Drawing.Size(224, 21);
+            this.cmbProject.Size = new System.Drawing.Size(224, 24);
             this.cmbProject.TabIndex = 427;
             // 
             // label13
@@ -237,7 +240,7 @@
             this.label13.ForeColor = System.Drawing.Color.RoyalBlue;
             this.label13.Location = new System.Drawing.Point(50, 167);
             this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(63, 13);
+            this.label13.Size = new System.Drawing.Size(81, 17);
             this.label13.TabIndex = 426;
             this.label13.Text = "Customer:";
             // 
@@ -260,7 +263,7 @@
             "36"});
             this.cmbCustomer.Location = new System.Drawing.Point(119, 163);
             this.cmbCustomer.Name = "cmbCustomer";
-            this.cmbCustomer.Size = new System.Drawing.Size(239, 21);
+            this.cmbCustomer.Size = new System.Drawing.Size(239, 24);
             this.cmbCustomer.TabIndex = 425;
             // 
             // label12
@@ -270,7 +273,7 @@
             this.label12.ForeColor = System.Drawing.Color.RoyalBlue;
             this.label12.Location = new System.Drawing.Point(464, 135);
             this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(102, 13);
+            this.label12.Size = new System.Drawing.Size(130, 17);
             this.label12.TabIndex = 424;
             this.label12.Text = "Measuring Units:";
             // 
@@ -286,7 +289,7 @@
             "Degree"});
             this.cmbUnits.Location = new System.Drawing.Point(575, 129);
             this.cmbUnits.Name = "cmbUnits";
-            this.cmbUnits.Size = new System.Drawing.Size(123, 21);
+            this.cmbUnits.Size = new System.Drawing.Size(123, 24);
             this.cmbUnits.TabIndex = 423;
             // 
             // label11
@@ -296,7 +299,7 @@
             this.label11.ForeColor = System.Drawing.Color.RoyalBlue;
             this.label11.Location = new System.Drawing.Point(225, 228);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(81, 13);
+            this.label11.Size = new System.Drawing.Size(102, 17);
             this.label11.TabIndex = 422;
             this.label11.Text = "Total Range:";
             // 
@@ -307,7 +310,7 @@
             this.txtTotalRange.MaxLength = 250;
             this.txtTotalRange.Name = "txtTotalRange";
             this.txtTotalRange.ReadOnly = true;
-            this.txtTotalRange.Size = new System.Drawing.Size(48, 20);
+            this.txtTotalRange.Size = new System.Drawing.Size(48, 23);
             this.txtTotalRange.TabIndex = 421;
             this.txtTotalRange.Text = "0";
             this.txtTotalRange.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
@@ -320,7 +323,7 @@
             this.label10.ForeColor = System.Drawing.Color.RoyalBlue;
             this.label10.Location = new System.Drawing.Point(232, 201);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(79, 13);
+            this.label10.Size = new System.Drawing.Size(100, 17);
             this.label10.TabIndex = 420;
             this.label10.Text = "Least Count:";
             // 
@@ -331,7 +334,7 @@
             this.label9.ForeColor = System.Drawing.Color.RoyalBlue;
             this.label9.Location = new System.Drawing.Point(14, 140);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(100, 13);
+            this.label9.Size = new System.Drawing.Size(124, 17);
             this.label9.TabIndex = 418;
             this.label9.Text = "Make Model No:";
             // 
@@ -341,7 +344,7 @@
             this.txtMakeModel.Location = new System.Drawing.Point(119, 137);
             this.txtMakeModel.MaxLength = 250;
             this.txtMakeModel.Name = "txtMakeModel";
-            this.txtMakeModel.Size = new System.Drawing.Size(339, 20);
+            this.txtMakeModel.Size = new System.Drawing.Size(339, 23);
             this.txtMakeModel.TabIndex = 417;
             // 
             // label8
@@ -351,7 +354,7 @@
             this.label8.ForeColor = System.Drawing.Color.IndianRed;
             this.label8.Location = new System.Drawing.Point(14, 113);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(110, 13);
+            this.label8.Size = new System.Drawing.Size(139, 17);
             this.label8.TabIndex = 416;
             this.label8.Text = "Instrument Descn:";
             // 
@@ -361,7 +364,7 @@
             this.txtInstrumentName.Location = new System.Drawing.Point(119, 111);
             this.txtInstrumentName.MaxLength = 250;
             this.txtInstrumentName.Name = "txtInstrumentName";
-            this.txtInstrumentName.Size = new System.Drawing.Size(339, 20);
+            this.txtInstrumentName.Size = new System.Drawing.Size(339, 23);
             this.txtInstrumentName.TabIndex = 415;
             // 
             // lblItemId
@@ -371,7 +374,7 @@
             this.lblItemId.ForeColor = System.Drawing.Color.RoyalBlue;
             this.lblItemId.Location = new System.Drawing.Point(172, 16);
             this.lblItemId.Name = "lblItemId";
-            this.lblItemId.Size = new System.Drawing.Size(14, 13);
+            this.lblItemId.Size = new System.Drawing.Size(17, 17);
             this.lblItemId.TabIndex = 414;
             this.lblItemId.Text = "1";
             // 
@@ -382,7 +385,7 @@
             this.label6.ForeColor = System.Drawing.Color.RoyalBlue;
             this.label6.Location = new System.Drawing.Point(116, 16);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(50, 13);
+            this.label6.Size = new System.Drawing.Size(61, 17);
             this.label6.TabIndex = 413;
             this.label6.Text = "Item Id:";
             // 
@@ -393,7 +396,7 @@
             this.label4.ForeColor = System.Drawing.Color.IndianRed;
             this.label4.Location = new System.Drawing.Point(15, 87);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(103, 13);
+            this.label4.Size = new System.Drawing.Size(131, 17);
             this.label4.TabIndex = 409;
             this.label4.Text = "Instrument Code:";
             // 
@@ -404,7 +407,7 @@
             this.label28.ForeColor = System.Drawing.Color.RoyalBlue;
             this.label28.Location = new System.Drawing.Point(13, 59);
             this.label28.Name = "label28";
-            this.label28.Size = new System.Drawing.Size(102, 13);
+            this.label28.Size = new System.Drawing.Size(130, 17);
             this.label28.TabIndex = 402;
             this.label28.Text = "Instrument Type:";
             // 
@@ -414,7 +417,7 @@
             this.cmbInstrumentType.FormattingEnabled = true;
             this.cmbInstrumentType.Location = new System.Drawing.Point(119, 56);
             this.cmbInstrumentType.Name = "cmbInstrumentType";
-            this.cmbInstrumentType.Size = new System.Drawing.Size(339, 21);
+            this.cmbInstrumentType.Size = new System.Drawing.Size(339, 24);
             this.cmbInstrumentType.TabIndex = 401;
             this.cmbInstrumentType.SelectionChangeCommitted += new System.EventHandler(this.cmbInstrumentType_SelectionChangeCommitted);
             // 
@@ -425,7 +428,7 @@
             this.label1.ForeColor = System.Drawing.Color.RoyalBlue;
             this.label1.Location = new System.Drawing.Point(495, 58);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(76, 13);
+            this.label1.Size = new System.Drawing.Size(97, 17);
             this.label1.TabIndex = 400;
             this.label1.Text = "Department:";
             // 
@@ -448,7 +451,7 @@
             "36"});
             this.cmbDepartment.Location = new System.Drawing.Point(575, 54);
             this.cmbDepartment.Name = "cmbDepartment";
-            this.cmbDepartment.Size = new System.Drawing.Size(224, 21);
+            this.cmbDepartment.Size = new System.Drawing.Size(224, 24);
             this.cmbDepartment.TabIndex = 399;
             // 
             // lblThickness
@@ -458,7 +461,7 @@
             this.lblThickness.ForeColor = System.Drawing.Color.RoyalBlue;
             this.lblThickness.Location = new System.Drawing.Point(46, 251);
             this.lblThickness.Name = "lblThickness";
-            this.lblThickness.Size = new System.Drawing.Size(67, 13);
+            this.lblThickness.Size = new System.Drawing.Size(84, 17);
             this.lblThickness.TabIndex = 398;
             this.lblThickness.Text = "Range To:";
             // 
@@ -468,7 +471,7 @@
             this.txtRangeTo.Location = new System.Drawing.Point(120, 248);
             this.txtRangeTo.MaxLength = 250;
             this.txtRangeTo.Name = "txtRangeTo";
-            this.txtRangeTo.Size = new System.Drawing.Size(48, 20);
+            this.txtRangeTo.Size = new System.Drawing.Size(48, 23);
             this.txtRangeTo.TabIndex = 397;
             this.txtRangeTo.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             this.txtRangeTo.TextChanged += new System.EventHandler(this.txtRangeTo_TextChanged);
@@ -481,7 +484,7 @@
             this.lblWidth.ForeColor = System.Drawing.Color.RoyalBlue;
             this.lblWidth.Location = new System.Drawing.Point(35, 225);
             this.lblWidth.Name = "lblWidth";
-            this.lblWidth.Size = new System.Drawing.Size(79, 13);
+            this.lblWidth.Size = new System.Drawing.Size(101, 17);
             this.lblWidth.TabIndex = 396;
             this.lblWidth.Text = "Range From:";
             // 
@@ -491,7 +494,7 @@
             this.txtRangeFrom.Location = new System.Drawing.Point(120, 222);
             this.txtRangeFrom.MaxLength = 250;
             this.txtRangeFrom.Name = "txtRangeFrom";
-            this.txtRangeFrom.Size = new System.Drawing.Size(48, 20);
+            this.txtRangeFrom.Size = new System.Drawing.Size(48, 23);
             this.txtRangeFrom.TabIndex = 395;
             this.txtRangeFrom.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             this.txtRangeFrom.TextChanged += new System.EventHandler(this.txtRangeFrom_TextChanged);
@@ -504,7 +507,7 @@
             this.lblLength.ForeColor = System.Drawing.Color.RoyalBlue;
             this.lblLength.Location = new System.Drawing.Point(42, 199);
             this.lblLength.Name = "lblLength";
-            this.lblLength.Size = new System.Drawing.Size(72, 13);
+            this.lblLength.Size = new System.Drawing.Size(90, 17);
             this.lblLength.TabIndex = 394;
             this.lblLength.Text = "Range Min:";
             // 
@@ -515,7 +518,7 @@
             this.txtRangeMin.MaxLength = 250;
             this.txtRangeMin.Name = "txtRangeMin";
             this.txtRangeMin.ReadOnly = true;
-            this.txtRangeMin.Size = new System.Drawing.Size(48, 20);
+            this.txtRangeMin.Size = new System.Drawing.Size(48, 23);
             this.txtRangeMin.TabIndex = 393;
             this.txtRangeMin.Text = "0";
             this.txtRangeMin.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
@@ -528,7 +531,7 @@
             this.label18.ForeColor = System.Drawing.Color.IndianRed;
             this.label18.Location = new System.Drawing.Point(527, 109);
             this.label18.Name = "label18";
-            this.label18.Size = new System.Drawing.Size(39, 13);
+            this.label18.Size = new System.Drawing.Size(48, 17);
             this.label18.TabIndex = 392;
             this.label18.Text = "UOM:";
             // 
@@ -551,7 +554,7 @@
             "36"});
             this.cmbUOM.Location = new System.Drawing.Point(575, 105);
             this.cmbUOM.Name = "cmbUOM";
-            this.cmbUOM.Size = new System.Drawing.Size(123, 21);
+            this.cmbUOM.Size = new System.Drawing.Size(123, 24);
             this.cmbUOM.TabIndex = 389;
             // 
             // btnQuit

@@ -81,7 +81,8 @@ namespace eTrans.ClassImpl
 
             tQuery = "INSERT INTO " + TableName + " (ItemId,ItemCode,CategoryCode,ItemName,MeasureUnit,AltMeasureUnit,Rate,ROL,RmWeight,RackNo,CompanyId,Active,BOM,Hide,HSNCode,SGST,CGST," +
                 "IGST,BasicCustomsDuty,Cess,LogisticFactor,PartShapeId,DrawingUnit,ConsumableSelfLife,UnitConvert,Density,CustOrStandardPart,OneOff,DrawingNo," +
-                "DrawingRevNo,PartRevisionNo,RevisionNotes,RevisionSheetNo,Createdby,CreatedOn,RawMaterialSize_L,RawMaterialSize_W,RawMaterialSize_T,PartFormId,PartTypeId,FTCode,ProjectId,PartlistRevNo,DatasheetRevNo,3DmodelRevNo,OEMdrawingRevNo,ItemNameForAnnexure,MainPartIdForIntermediatePart,NameCharacteristics,CustSlno,AutoGenCustSlno) VALUES " +
+                "DrawingRevNo,PartRevisionNo,RevisionNotes,RevisionSheetNo,Createdby,CreatedOn,RawMaterialSize_L,RawMaterialSize_W,RawMaterialSize_T,PartFormId,PartTypeId,FTCode,ProjectId," + 
+                "PartlistRevNo,DatasheetRevNo,3DmodelRevNo,OEMdrawingRevNo,ItemNameForAnnexure,MainPartIdForIntermediatePart,NameCharacteristics,CustSlno,AutoGenCustSlno) VALUES " +
                 " (" + objVItem.ItemId + ",'" + objVItem.ItemCode.Replace("'", "''") + "'," + objVItem.Category + ",'" + objVItem.ItemName.Replace("'", "''") + "','" + objVItem.Unit + "'" +
                 ",'" + objVItem.AltUnit + "'," + objVItem.UnitRate + "," + objVItem.OrderLevel + "," + objVItem.RMWeight + ",'" + objVItem.RackNo +
                 "'," + objVItem.CompanyId + "," + objVItem.IsActive + "," + objVItem.IsBOM + ",0,'" + objVItem.HSNCode + "'," + objVItem.SGST + "," + objVItem.CGST + "," +
@@ -90,7 +91,9 @@ namespace eTrans.ClassImpl
                  ",'" + objVItem.DrawingNo + "','" + objVItem.DrawingRevNo + "','" + objVItem.PartRevNo +
                 "','" + objVItem.RevisionNotes + "','" + objVItem.RevisionSheetNo + "'," + Variabl.gUserId + ",'" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") + "'," +
                 objVItem.RMLength + "," + objVItem.RMWidth + "," + objVItem.RMThickness + "," + objVItem.PartShapeId + "," + objVItem.PartTypeId + "," + objVItem.FTCode +
-                "," + objVItem.ProjectId + ",'" + objVItem.PLRevNo + "','" + objVItem.DLRevNo + "','" + objVItem.DModelRevNo + "','" + objVItem.OEMRevNo + "','" + objVItem.ItemNameForAnnexure.Replace("'", "?") + "'," + objVItem.MainPartIdForIntermediatePart + ",'" + objVItem.NameCharacteristics.Replace("'", "?")+"',"+ objVItem.CustSlno + ","+ objVItem.AutoGenCustSlno + ")";
+                "," + objVItem.ProjectId + ",'" + objVItem.PLRevNo + "','" + objVItem.DLRevNo + "','" + objVItem.DModelRevNo + "','" + objVItem.OEMRevNo + "','" + 
+                objVItem.ItemNameForAnnexure.Replace("'", "?") + "'," + objVItem.MainPartIdForIntermediatePart + ",'" + objVItem.NameCharacteristics.Replace("'", "?")+"'," + 
+                objVItem.CustSlno + ","+ objVItem.AutoGenCustSlno + ")";
             
             return (General.Execute_Query(tQuery));
         }

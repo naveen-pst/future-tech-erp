@@ -97,17 +97,31 @@ namespace eTrans.ClassImpl
             string tQuery = "";
             if (btnAdd.Text == "&Save")
             {
-                tQuery = "INSERT INTO SubConPO (POId,PONo,PODate,VendId,ValidFrom,ValidTo,Remark,ReTrkRej,PurchVal,NoOfItems,KindAttn,companyId,IsOpenPO,IsSchedulePO,CustId,RefQuoteNo,QuoteDate,CustomerPoNO,IsFromMfg,POType,SGST,CGST,IGST,Amount,WoNo,CreatedBy,CreatedOn,CurrencyId,PaymentTerms,TermsId,termsconditons,Note,SelectProcess) VALUES " +
-                        "(" + objVSubConPO.POId + ",'" + objVSubConPO.PONo + "','" + objVSubConPO.PODate.ToString("yyyy/MM/dd hh:mm:ss") + "'," + objVSubConPO.VendId + ",'" + objVSubConPO.ValidFrom.ToString("yyyy/MM/dd hh:mm:ss") + "','" + objVSubConPO.ValidTo.ToString("yyyy/MM/dd hh:mm:ss") + "','" + objVSubConPO.Remark + "'," + objVSubConPO.ReTrkRej + "," + objVSubConPO.Val + "" +
-                          "," + NoOfItems + ",'" + objVSubConPO.KindAttn + "'," + objVSubConPO.CompanyId + "," + objVSubConPO.IsOpenPO + "," + objVSubConPO.IsSchedulePO + ",'" + objVSubConPO.CustomerId + "', '" + objVSubConPO.Quote + "', '" + objVSubConPO.QuoteDate.ToString("yyyy/MM/dd hh:mm:ss") + "','" + objVSubConPO.CusPONo + "'," + objVSubConPO.Type + ",'" + objVSubConPO.PoType +
-                          "'," + objVSubConPO.SGST + "," + objVSubConPO.CGST + "," + objVSubConPO.IGST + "," + objVSubConPO.Val + ",'" + objVSubConPO.WorkOrderNo + "'," + Variabl.gUserId + ",'" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") + "', " + objVSubConPO.CurrencyType + "," + objVSubConPO.PaymentTerms + ", " + objVSubConPO.TermsId + ",'" + objVSubConPO.termsconditons + "','" + objVSubConPO.Note + "'," + objVSubConPO.SelectProcess + ")";
+                tQuery = "INSERT INTO SubConPO (POId,PONo,PODate,VendId,ValidFrom,ValidTo,Remark,ReTrkRej,PurchVal,NoOfItems,KindAttn,companyId,IsOpenPO,IsSchedulePO,CustId," +
+                        "RefQuoteNo,QuoteDate,CustomerPoNO,IsFromMfg,POType,SGST,CGST,IGST,Amount,WoNo,CreatedBy,CreatedOn,CurrencyId,PaymentTerms,TermsId,termsconditons,Note,SelectProcess,DeliveryDate) VALUES " +
+                        "(" + objVSubConPO.POId + ",'" + objVSubConPO.PONo + "','" + objVSubConPO.PODate.ToString("yyyy/MM/dd hh:mm:ss") + "'," + objVSubConPO.VendId + ",'" + 
+                        objVSubConPO.ValidFrom.ToString("yyyy/MM/dd hh:mm:ss") + "','" + objVSubConPO.ValidTo.ToString("yyyy/MM/dd hh:mm:ss") + "','" + objVSubConPO.Remark + "'," + 
+                        objVSubConPO.ReTrkRej + "," + objVSubConPO.Val + "" +
+                        "," + NoOfItems + ",'" + objVSubConPO.KindAttn + "'," + objVSubConPO.CompanyId + "," + objVSubConPO.IsOpenPO + "," + objVSubConPO.IsSchedulePO + ",'" + 
+                        objVSubConPO.CustomerId + "', '" + objVSubConPO.Quote + "', '" + objVSubConPO.QuoteDate.ToString("yyyy/MM/dd hh:mm:ss") + "','" + objVSubConPO.CusPONo + "'," + 
+                        objVSubConPO.Type + ",'" + objVSubConPO.PoType +
+                        "'," + objVSubConPO.SGST + "," + objVSubConPO.CGST + "," + objVSubConPO.IGST + "," + objVSubConPO.Val + ",'" + objVSubConPO.WorkOrderNo + "'," + 
+                        Variabl.gUserId + ",'" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") + "', " + objVSubConPO.CurrencyType + "," + objVSubConPO.PaymentTerms + ", " + 
+                        objVSubConPO.TermsId + ",'" + objVSubConPO.termsconditons + "','" + objVSubConPO.Note + "'," + objVSubConPO.SelectProcess + ",'" + objVSubConPO.DeliveryDate.ToString("yyyy/MM/dd hh:mm:ss") + "')";
             }
             else
             {
-                tQuery = "UPDATE SubConPO SET PONo = '" + objVSubConPO.PONo + "', PODate='" + objVSubConPO.PODate.ToString("yyyy/MM/dd hh:mm:ss") + "',VendId = " + objVSubConPO.VendId + ",ValidFrom='" + objVSubConPO.ValidFrom.ToString("yyyy/MM/dd hh:mm:ss") + "'" +
-                         ",ValidTo='" + objVSubConPO.ValidTo.ToString("yyyy/MM/dd hh:mm:ss") + "',Remark='" + objVSubConPO.Remark + "',ReTrkRej=" + objVSubConPO.ReTrkRej + ",PurchVal = " + objVSubConPO.Val + ",NoOfItems = " + NoOfItems + "" +
-                         ",CompanyId= " + objVSubConPO.CompanyId + ",IsOpenPO=" + objVSubConPO.IsOpenPO + ",IsSchedulePO=" + objVSubConPO.IsSchedulePO + ",CustId= '" + objVSubConPO.CustomerId + "',RefQuoteNo='" + objVSubConPO.Quote + "',QuoteDate='" + objVSubConPO.QuoteDate.ToString("yyyy/MM/dd hh:mm:ss") +
-                         "',CustomerPoNO='" + objVSubConPO.CusPONo + "',IsFromMfg=" + objVSubConPO.Type + ",POType ='" + objVSubConPO.PoType + "',SGST = " + objVSubConPO.SGST + ",CGST = " + objVSubConPO.CGST + ",IGST=" + objVSubConPO.IGST + ",Amount =" + objVSubConPO.Val + ", WoNo ='" + objVSubConPO.WorkOrderNo + "',ModifiedBy=" + Variabl.gUserId + ",ModifiedOn='" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") + "',ReviewedBy=" + objVSubConPO.ReviewedBy + ",ApprovedBy=" + objVSubConPO.ApprovedBy + ",CurrencyId =" + objVSubConPO.CurrencyType + ",PaymentTerms = " + objVSubConPO.PaymentTerms + ",TermsId = " + objVSubConPO.TermsId + ",termsconditons ='" + objVSubConPO.termsconditons + "',Note =' " + objVSubConPO.Note + "',SelectProcess=" + objVSubConPO.SelectProcess + "  WHERE POId = " + objVSubConPO.POId + "";
+                tQuery = "UPDATE SubConPO SET PONo = '" + objVSubConPO.PONo + "', PODate='" + objVSubConPO.PODate.ToString("yyyy/MM/dd hh:mm:ss") + "',VendId = " + objVSubConPO.VendId + 
+                         ",ValidFrom='" + objVSubConPO.ValidFrom.ToString("yyyy/MM/dd hh:mm:ss") + "'" + ",ValidTo='" + objVSubConPO.ValidTo.ToString("yyyy/MM/dd hh:mm:ss") + 
+                         "',Remark='" + objVSubConPO.Remark + "',ReTrkRej=" + objVSubConPO.ReTrkRej + ",PurchVal = " + objVSubConPO.Val + ",NoOfItems = " + NoOfItems + "" +
+                         ",CompanyId= " + objVSubConPO.CompanyId + ",IsOpenPO=" + objVSubConPO.IsOpenPO + ",IsSchedulePO=" + objVSubConPO.IsSchedulePO + 
+                         ",CustId= '" + objVSubConPO.CustomerId + "',RefQuoteNo='" + objVSubConPO.Quote + "',QuoteDate='" + objVSubConPO.QuoteDate.ToString("yyyy/MM/dd hh:mm:ss") +
+                         "',CustomerPoNO='" + objVSubConPO.CusPONo + "',IsFromMfg=" + objVSubConPO.Type + ",POType ='" + objVSubConPO.PoType + "',SGST = " + objVSubConPO.SGST + 
+                         ",CGST = " + objVSubConPO.CGST + ",IGST=" + objVSubConPO.IGST + ",Amount =" + objVSubConPO.Val + ", WoNo ='" + objVSubConPO.WorkOrderNo + 
+                         "',ModifiedBy=" + Variabl.gUserId + ",ModifiedOn='" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") + "',ReviewedBy=" + objVSubConPO.ReviewedBy + 
+                         ",ApprovedBy=" + objVSubConPO.ApprovedBy + ",CurrencyId =" + objVSubConPO.CurrencyType + ",PaymentTerms = " + objVSubConPO.PaymentTerms + 
+                         ",TermsId = " + objVSubConPO.TermsId + ",termsconditons ='" + objVSubConPO.termsconditons + "',Note =' " + objVSubConPO.Note + 
+                         "',SelectProcess=" + objVSubConPO.SelectProcess + ",DeliveryDate='" + objVSubConPO.DeliveryDate.ToString("yyyy/MM/dd hh:mm:ss") + "' WHERE POId = " + objVSubConPO.POId + "";
             }
             return (General.Execute_Query(tQuery));
         }
@@ -209,7 +223,7 @@ namespace eTrans.ClassImpl
                 objVSubConPO.CGST = Convert.ToDecimal(table.Rows[0]["CGST"].ToString());
                 objVSubConPO.IGST = Convert.ToDecimal(table.Rows[0]["IGST"].ToString());
                 objVSubConPO.CurrencyType = Convert.ToInt32(table.Rows[0]["CurrencyId"]);
-               // objVSubConPO.DeliveryDate = Convert.ToDateTime(table.Rows[0]["DeliveryDate"].ToString());
+                objVSubConPO.DeliveryDate = Convert.ToDateTime(table.Rows[0]["DeliveryDate"].ToString());
                 objVSubConPO.PaymentTerms = Convert.ToDouble(table.Rows[0]["PaymentTerms"].ToString());
                 objVSubConPO.TermsId = Convert.ToInt32(table.Rows[0]["TermsId"].ToString());
                 objVSubConPO.termsconditons = Convert.ToString(table.Rows[0]["termsconditons"].ToString());

@@ -117,21 +117,6 @@
             this.groupBox7 = new System.Windows.Forms.GroupBox();
             this.groupBox9 = new System.Windows.Forms.GroupBox();
             this.dGridDaysDetails = new System.Windows.Forms.DataGridView();
-            this.DaysSlNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.MachineName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.MachineId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.OP_Num = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Department = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Operation = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.TotEstTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.TotalResource = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ResourceAllocation = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.DaysRCPID = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.DepartmentId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.NoEmpBooked = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.BookedFrom = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.BookedTill = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.OperationDays = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.dGridMainAddOnMCDetails = new System.Windows.Forms.DataGridView();
             this.AddOnMcMachineId = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.AddonMCRCPId = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -171,6 +156,22 @@
             this.CustomerWONo = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.RouteCardNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.GenerateRC = new System.Windows.Forms.DataGridViewButtonColumn();
+            this.DaysSlNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.MachineName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.MachineId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.OP_Num = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Department = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Operation = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.TotEstTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.TotalResource = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ResourceAllocation = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.DaysRCPID = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.DepartmentId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.NoEmpBooked = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.BalanceHrs = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.BookedFrom = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.BookedTill = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.OperationDays = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.groupBox1.SuspendLayout();
             this.groupBox8.SuspendLayout();
             this.groupBox3.SuspendLayout();
@@ -1034,6 +1035,7 @@
             this.DaysRCPID,
             this.DepartmentId,
             this.NoEmpBooked,
+            this.BalanceHrs,
             this.BookedFrom,
             this.BookedTill,
             this.OperationDays});
@@ -1053,103 +1055,6 @@
             this.dGridDaysDetails.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dGridDaysDetails.Size = new System.Drawing.Size(980, 240);
             this.dGridDaysDetails.TabIndex = 17;
-            // 
-            // DaysSlNo
-            // 
-            this.DaysSlNo.DataPropertyName = "DaysSlNo";
-            this.DaysSlNo.HeaderText = "SlNo";
-            this.DaysSlNo.Name = "DaysSlNo";
-            this.DaysSlNo.Width = 40;
-            // 
-            // MachineName
-            // 
-            this.MachineName.DataPropertyName = "MachineName";
-            this.MachineName.HeaderText = "MachineName";
-            this.MachineName.Name = "MachineName";
-            // 
-            // MachineId
-            // 
-            this.MachineId.DataPropertyName = "MachineId";
-            this.MachineId.HeaderText = "MachineId";
-            this.MachineId.Name = "MachineId";
-            this.MachineId.Visible = false;
-            // 
-            // OP_Num
-            // 
-            this.OP_Num.DataPropertyName = "OP_Num";
-            this.OP_Num.HeaderText = "OPNumber";
-            this.OP_Num.Name = "OP_Num";
-            // 
-            // Department
-            // 
-            this.Department.DataPropertyName = "Department";
-            this.Department.HeaderText = "Department";
-            this.Department.Name = "Department";
-            this.Department.Width = 300;
-            // 
-            // Operation
-            // 
-            this.Operation.DataPropertyName = "Operation";
-            this.Operation.HeaderText = "Operation";
-            this.Operation.Name = "Operation";
-            // 
-            // TotEstTime
-            // 
-            this.TotEstTime.DataPropertyName = "TotEstTime";
-            this.TotEstTime.HeaderText = "TotEstTime";
-            this.TotEstTime.Name = "TotEstTime";
-            // 
-            // TotalResource
-            // 
-            this.TotalResource.DataPropertyName = "TotalResource";
-            this.TotalResource.HeaderText = "TotalResource";
-            this.TotalResource.Name = "TotalResource";
-            // 
-            // ResourceAllocation
-            // 
-            this.ResourceAllocation.DataPropertyName = "ResourceAllocation";
-            this.ResourceAllocation.HeaderText = "ResourceAllocation";
-            this.ResourceAllocation.Name = "ResourceAllocation";
-            // 
-            // DaysRCPID
-            // 
-            this.DaysRCPID.DataPropertyName = "DaysRCPID";
-            this.DaysRCPID.HeaderText = "DaysRCPID";
-            this.DaysRCPID.Name = "DaysRCPID";
-            this.DaysRCPID.Visible = false;
-            // 
-            // DepartmentId
-            // 
-            this.DepartmentId.DataPropertyName = "DepartmentId";
-            this.DepartmentId.HeaderText = "DepartmentId";
-            this.DepartmentId.Name = "DepartmentId";
-            this.DepartmentId.Visible = false;
-            // 
-            // NoEmpBooked
-            // 
-            this.NoEmpBooked.DataPropertyName = "NoEmpBooked";
-            this.NoEmpBooked.HeaderText = "NoEmpBooked";
-            this.NoEmpBooked.Name = "NoEmpBooked";
-            // 
-            // BookedFrom
-            // 
-            this.BookedFrom.DataPropertyName = "BookedFrom";
-            this.BookedFrom.HeaderText = "BookedFrom";
-            this.BookedFrom.Name = "BookedFrom";
-            this.BookedFrom.Width = 200;
-            // 
-            // BookedTill
-            // 
-            this.BookedTill.DataPropertyName = "BookedTill";
-            this.BookedTill.HeaderText = "BookedTill";
-            this.BookedTill.Name = "BookedTill";
-            this.BookedTill.Width = 200;
-            // 
-            // OperationDays
-            // 
-            this.OperationDays.DataPropertyName = "OperationDays";
-            this.OperationDays.HeaderText = "OperationDays";
-            this.OperationDays.Name = "OperationDays";
             // 
             // dGridMainAddOnMCDetails
             // 
@@ -1597,6 +1502,109 @@
             this.GenerateRC.Text = "Generate RC";
             this.GenerateRC.UseColumnTextForButtonValue = true;
             // 
+            // DaysSlNo
+            // 
+            this.DaysSlNo.DataPropertyName = "DaysSlNo";
+            this.DaysSlNo.HeaderText = "SlNo";
+            this.DaysSlNo.Name = "DaysSlNo";
+            this.DaysSlNo.Width = 40;
+            // 
+            // MachineName
+            // 
+            this.MachineName.DataPropertyName = "MachineName";
+            this.MachineName.HeaderText = "MachineName";
+            this.MachineName.Name = "MachineName";
+            // 
+            // MachineId
+            // 
+            this.MachineId.DataPropertyName = "MachineId";
+            this.MachineId.HeaderText = "MachineId";
+            this.MachineId.Name = "MachineId";
+            this.MachineId.Visible = false;
+            // 
+            // OP_Num
+            // 
+            this.OP_Num.DataPropertyName = "OP_Num";
+            this.OP_Num.HeaderText = "OPNumber";
+            this.OP_Num.Name = "OP_Num";
+            // 
+            // Department
+            // 
+            this.Department.DataPropertyName = "Department";
+            this.Department.HeaderText = "Department";
+            this.Department.Name = "Department";
+            this.Department.Width = 300;
+            // 
+            // Operation
+            // 
+            this.Operation.DataPropertyName = "Operation";
+            this.Operation.HeaderText = "Operation";
+            this.Operation.Name = "Operation";
+            // 
+            // TotEstTime
+            // 
+            this.TotEstTime.DataPropertyName = "TotEstTime";
+            this.TotEstTime.HeaderText = "TotEstTime";
+            this.TotEstTime.Name = "TotEstTime";
+            // 
+            // TotalResource
+            // 
+            this.TotalResource.DataPropertyName = "TotalResource";
+            this.TotalResource.HeaderText = "TotalResource";
+            this.TotalResource.Name = "TotalResource";
+            // 
+            // ResourceAllocation
+            // 
+            this.ResourceAllocation.DataPropertyName = "ResourceAllocation";
+            this.ResourceAllocation.HeaderText = "ResourceAllocation";
+            this.ResourceAllocation.Name = "ResourceAllocation";
+            // 
+            // DaysRCPID
+            // 
+            this.DaysRCPID.DataPropertyName = "DaysRCPID";
+            this.DaysRCPID.HeaderText = "DaysRCPID";
+            this.DaysRCPID.Name = "DaysRCPID";
+            this.DaysRCPID.Visible = false;
+            // 
+            // DepartmentId
+            // 
+            this.DepartmentId.DataPropertyName = "DepartmentId";
+            this.DepartmentId.HeaderText = "DepartmentId";
+            this.DepartmentId.Name = "DepartmentId";
+            this.DepartmentId.Visible = false;
+            // 
+            // NoEmpBooked
+            // 
+            this.NoEmpBooked.DataPropertyName = "NoEmpBooked";
+            this.NoEmpBooked.HeaderText = "NoEmpBooked";
+            this.NoEmpBooked.Name = "NoEmpBooked";
+            // 
+            // BalanceHrs
+            // 
+            this.BalanceHrs.DataPropertyName = "BalanceHrs";
+            this.BalanceHrs.HeaderText = "Balance Hrs";
+            this.BalanceHrs.Name = "BalanceHrs";
+            // 
+            // BookedFrom
+            // 
+            this.BookedFrom.DataPropertyName = "BookedFrom";
+            this.BookedFrom.HeaderText = "BookedFrom";
+            this.BookedFrom.Name = "BookedFrom";
+            this.BookedFrom.Width = 200;
+            // 
+            // BookedTill
+            // 
+            this.BookedTill.DataPropertyName = "BookedTill";
+            this.BookedTill.HeaderText = "BookedTill";
+            this.BookedTill.Name = "BookedTill";
+            this.BookedTill.Width = 200;
+            // 
+            // OperationDays
+            // 
+            this.OperationDays.DataPropertyName = "OperationDays";
+            this.OperationDays.HeaderText = "OperationDays";
+            this.OperationDays.Name = "OperationDays";
+            // 
             // frmRouteCardPlanning
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
@@ -1738,21 +1746,6 @@
         private System.Windows.Forms.TextBox txtRouteCardTemNo;
         private System.Windows.Forms.Label label19;
         private System.Windows.Forms.CheckBox chIsActive;
-        private System.Windows.Forms.DataGridViewTextBoxColumn DaysSlNo;
-        private System.Windows.Forms.DataGridViewTextBoxColumn MachineName;
-        private System.Windows.Forms.DataGridViewTextBoxColumn MachineId;
-        private System.Windows.Forms.DataGridViewTextBoxColumn OP_Num;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Department;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Operation;
-        private System.Windows.Forms.DataGridViewTextBoxColumn TotEstTime;
-        private System.Windows.Forms.DataGridViewTextBoxColumn TotalResource;
-        private System.Windows.Forms.DataGridViewTextBoxColumn ResourceAllocation;
-        private System.Windows.Forms.DataGridViewTextBoxColumn DaysRCPID;
-        private System.Windows.Forms.DataGridViewTextBoxColumn DepartmentId;
-        private System.Windows.Forms.DataGridViewTextBoxColumn NoEmpBooked;
-        private System.Windows.Forms.DataGridViewTextBoxColumn BookedFrom;
-        private System.Windows.Forms.DataGridViewTextBoxColumn BookedTill;
-        private System.Windows.Forms.DataGridViewTextBoxColumn OperationDays;
         private System.Windows.Forms.DataGridViewCheckBoxColumn Selected;
         private System.Windows.Forms.DataGridViewTextBoxColumn SlNo;
         private System.Windows.Forms.DataGridViewTextBoxColumn DCId;
@@ -1768,5 +1761,21 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn CustomerWONo;
         private System.Windows.Forms.DataGridViewTextBoxColumn RouteCardNo;
         private System.Windows.Forms.DataGridViewButtonColumn GenerateRC;
+        private System.Windows.Forms.DataGridViewTextBoxColumn DaysSlNo;
+        private System.Windows.Forms.DataGridViewTextBoxColumn MachineName;
+        private System.Windows.Forms.DataGridViewTextBoxColumn MachineId;
+        private System.Windows.Forms.DataGridViewTextBoxColumn OP_Num;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Department;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Operation;
+        private System.Windows.Forms.DataGridViewTextBoxColumn TotEstTime;
+        private System.Windows.Forms.DataGridViewTextBoxColumn TotalResource;
+        private System.Windows.Forms.DataGridViewTextBoxColumn ResourceAllocation;
+        private System.Windows.Forms.DataGridViewTextBoxColumn DaysRCPID;
+        private System.Windows.Forms.DataGridViewTextBoxColumn DepartmentId;
+        private System.Windows.Forms.DataGridViewTextBoxColumn NoEmpBooked;
+        private System.Windows.Forms.DataGridViewTextBoxColumn BalanceHrs;
+        private System.Windows.Forms.DataGridViewTextBoxColumn BookedFrom;
+        private System.Windows.Forms.DataGridViewTextBoxColumn BookedTill;
+        private System.Windows.Forms.DataGridViewTextBoxColumn OperationDays;
     }
 }

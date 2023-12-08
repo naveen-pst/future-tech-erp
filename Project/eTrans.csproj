@@ -701,6 +701,24 @@
     <Compile Include="Forms\frmFixtureElementDetails.designer.cs">
       <DependentUpon>frmFixtureElementDetails.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\frmFetchMoreDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmFetchMoreDetails.Designer.cs">
+      <DependentUpon>frmFetchMoreDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmItemMoreDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmItemMoreDetails.designer.cs">
+      <DependentUpon>FrmItemMoreDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmRMAssign.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmRMAssign.designer.cs">
+      <DependentUpon>frmRMAssign.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\frmFixtureItemDetials.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -1940,6 +1958,16 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\frmFixtureElementDetails.resx">
       <DependentUpon>frmFixtureElementDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmFetchMoreDetails.resx">
+      <DependentUpon>frmFetchMoreDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmItemMoreDetails.resx">
+      <DependentUpon>FrmItemMoreDetails.cs</DependentUpon>
+      <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmRMAssign.resx">
+      <DependentUpon>frmRMAssign.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\frmFixtureItemDetials.resx">
       <DependentUpon>frmFixtureItemDetials.cs</DependentUpon>

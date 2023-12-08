@@ -317,6 +317,25 @@ namespace eTrans.Forms
                     "for Project: " + General.Retrieve_Name("Select ProjectName from Projects Where Id=" + ProjectId) + System.Environment.NewLine +
                      System.Environment.NewLine + "Regards," + System.Environment.NewLine + Variabl.gUserName;
             }
+            else if (Variabl.gDocumentTypeIdForApproval == 5)   //Request for Approval of Deviation in Inward Inspection Report RM 
+            {
+                //IndentId = General.Retrieve_Id("Select IndentId from purchaseindent Where IndentId=" + Variabl.gDocumentIdForApproval);
+                //ProjectId = General.Retrieve_Id("Select ProjectId from PurchaseIndent Where IndentId = " + IndentId);
+                string PartCode = General.Retrieve_Name("Select CompRefNo from Item Where ItemId = (Select ItemId from InwardInspection Where Id=" + Variabl.gDocumentTypeIdForApproval + ")");
+                string BatchNO = General.Retrieve_Name("Select BatchNo from InwardInspection Where Id=" + Variabl.gDocumentTypeIdForApproval);
+                int DepartmentId = General.Retrieve_Id("Select Id from Department Where DeptName like '%ENGINEERING%'");
+                General.Load_List(lstNames, "Select S.EmpId,S.EmpName from Staff S,User U Where U.EmpId=S.EmpId and (U.DeviationReqInInspectionPermisssion=1 or S.Dept=" + DepartmentId + ") and " +
+                    " U.UserId Not In(Select ApproverId from ApproveByMail Where DocumentType=5 and DocumentId=" + Variabl.gDocumentIdForApproval + ") Order by S.EmpName");
+                lstNames.SetItemCheckState(0, CheckState.Indeterminate);
+                lstNames.SetItemCheckState(1, CheckState.Indeterminate);
+                lblApprovalDocument.Text = "Request for Approval of Deviation" ;
+                lblDocumentId.Text = Variabl.gDocumentIdForApproval.ToString();
+                txtSubject.Text = "Request for Approval of Deviation in Part Code: " + PartCode + " Batch No: " + BatchNO;
+                txtBody.Text = "Dear Sir/Madam," + System.Environment.NewLine + System.Environment.NewLine +
+                    "Please Approve Deviation in : " + General.Retrieve_Name("Select InsNo from InwardInspection Where Id=" + Variabl.gDocumentIdForApproval) + System.Environment.NewLine +
+                    //"for Project: " + General.Retrieve_Name("Select ProjectName from Projects Where Id=" + ProjectId) + System.Environment.NewLine +
+                     System.Environment.NewLine + "Regards," + System.Environment.NewLine + Variabl.gUserName;
+            }
 
             if (Variabl.gDocumentTypeIdForApprovalAlert == 1)   //  Purchase PO Approval Alert 
             {
@@ -493,13 +512,13 @@ namespace eTrans.Forms
                 
                 filename = System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location) + "\\Documents\\PurchasePO\\"  +
                     General.Retrieve_Name("Select PONo from PurchPO Where POId=" + Variabl.gDocumentIdForApproval) + "_" + General.Retrieve_Name("Select POPrefix from PurchPO Where POId=" + Variabl.gDocumentIdForApproval).ToString().Replace('/', '_') + "_" + "Dt_"+
-                    Convert.ToDateTime(General.Retrieve_Name("Select PODate from PurchPO Where POId=" + Variabl.gDocumentIdForApproval)).ToString("dd/MMM/yyyy") + "-"+
-                    General.Retrieve_Name("Select VendName from Vendor V,PurchPO P Where P.POId=" + Variabl.gDocumentIdForApproval + " and P.VendId=V.VendId").ToString().Replace(' ','_') + ".pdf";
+                    Convert.ToDateTime(General.Retrieve_Name("Select PODate from PurchPO Where POId=" + Variabl.gDocumentIdForApproval)).ToString("dd-MMM-yyyy") + "-"+
+                    General.Retrieve_Name("Select VendName from Vendor V,PurchPO P Where P.POId=" + Variabl.gDocumentIdForApproval + " and P.VendId=V.VendId").ToString().Replace(' ','_').Replace('.', '_') + ".pdf";
 
                 filename2 = System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location) + "\\Documents\\PurchasePO\\Annexure_for" + "_"  +
                     General.Retrieve_Name("Select PONo from PurchPO Where POId=" + Variabl.gDocumentIdForApproval) + "_" + General.Retrieve_Name("Select POPrefix from PurchPO Where POId=" + Variabl.gDocumentIdForApproval).ToString().Replace('/', '_') + "_" + "Dt_" +
-                    Convert.ToDateTime(General.Retrieve_Name("Select PODate from PurchPO Where POId=" + Variabl.gDocumentIdForApproval)).ToString("dd/MMM/yyyy") + "-" +
-                    General.Retrieve_Name("Select VendName from Vendor V,PurchPO P Where P.POId=" + Variabl.gDocumentIdForApproval + " and P.VendId=V.VendId").ToString().Replace(' ','_') + ".pdf";
+                    Convert.ToDateTime(General.Retrieve_Name("Select PODate from PurchPO Where POId=" + Variabl.gDocumentIdForApproval)).ToString("dd-MMM-yyyy") + "-" +
+                    General.Retrieve_Name("Select VendName from Vendor V,PurchPO P Where P.POId=" + Variabl.gDocumentIdForApproval + " and P.VendId=V.VendId").ToString().Replace(' ','_').Replace('.', '_') + ".pdf";
 
 
 
@@ -582,13 +601,13 @@ namespace eTrans.Forms
                 //Send Mail to customer's email id using pdf file as an attachment
                 string filename;
 
-                filename = System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location) + "\\Documents\\OutsourcingPO\\" +
+                filename = System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location) + "\\Documents\\OutPO\\" +
                     General.Retrieve_Name("Select PONo from subconpo Where POId=" + Variabl.gDocumentIdForApproval) + "-" +
-                    General.Retrieve_Name("Select VendName from Vendor V,subconpo P Where P.POId=" + Variabl.gDocumentIdForApproval + " and P.VendId=V.VendId") + ".pdf";
+                    General.Retrieve_Name("Select VendName from Vendor V,subconpo P Where P.POId=" + Variabl.gDocumentIdForApproval + " and P.VendId=V.VendId").Replace(" ","_") + ".pdf";
 
-                filename2 = System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location) + "\\Documents\\OutsourcingPO\\Annexure_for" +
+                filename2 = System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location) + "\\Documents\\OutPO\\Annexure_for" +
                     General.Retrieve_Name("Select PONo from subconpo Where POId=" + Variabl.gDocumentIdForApproval) + "-" +
-                    General.Retrieve_Name("Select VendName from Vendor V,subconpo P Where P.POId=" + Variabl.gDocumentIdForApproval + " and P.VendId=V.VendId") + ".pdf";
+                    General.Retrieve_Name("Select VendName from Vendor V,subconpo P Where P.POId=" + Variabl.gDocumentIdForApproval + " and P.VendId=V.VendId").Replace(" ", "_") + ".pdf";
 
 
                 foreach (object itemChecked in lstNames.CheckedItems)
@@ -653,6 +672,39 @@ namespace eTrans.Forms
                         Variabl.gDocumentTypeIdForApproval + " and DocumentId=" + Variabl.gDocumentIdForApproval);
                     SmtpServer.Send(mail);
                 }
+                MessageBox.Show(Form.ActiveForm, "e-Mail sent successfully!", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                //End of Send Mail to customer's email id using pdf file as an attachment
+            }
+            else if (Variabl.gDocumentTypeIdForApproval == 5) //Reques for approval of Deviation in Inward Inspection 
+            {
+                funSave();
+                //Send Mail to customer's email id using pdf file as an attachment
+                //string filename;
+
+                //filename = System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location) + "\\Documents\\PurchasePO\\" +
+                //    General.Retrieve_Name("Select IndentNo from purchaseindent Where IndentId=" + Variabl.gDocumentIdForApproval) + "-" +
+                //    General.Retrieve_Name("Select VendName from Vendor V,PurchPO P Where P.POId=" + Variabl.gDocumentIdForApproval + " and P.VendId=V.VendId") + ".pdf";
+                SmtpClient SmtpServer = new SmtpClient(General.Retrieve_Name("Select EmailSMTP from MiscMore"));
+                MailMessage mail = new MailMessage();
+                foreach (object itemChecked in lstNames.CheckedItems)
+                {
+                    mail.From = new MailAddress(General.Retrieve_Name("Select EmailFrom from MiscMore"));
+                    //mail.To.Add (General.Retrieve_Name("Select Email from Customer Where CustName = '" + cmbCust.Text + "'"));
+                    mail.Subject = txtSubject.Text;
+
+                    //Attachment attachment = new Attachment(filename);
+                    //mail.Attachments.Add(attachment);
+                    SmtpServer.Port = General.Retrieve_Id("Select EmailSMTPPort from MiscMore");
+                    SmtpServer.Credentials = new System.Net.NetworkCredential(General.Retrieve_Name("Select EmailUN from MiscMore"), General.Retrieve_Name("Select EmailPWD from MiscMore"));
+                    SmtpServer.EnableSsl = false;
+                    DataRowView castedItem = itemChecked as DataRowView;
+                    mail.To.Add(General.Retrieve_Name("Select Email from Staff Where EmpId=" + castedItem["EmpId"].ToString()));
+                    mail.ReplyTo = new MailAddress(General.Retrieve_Name("Select Email from Staff S,User U Where S.EmpId=U.EmpId and U.UserId=" + Variabl.gUserId));
+                    mail.Body = txtBody.Text + Environment.NewLine + Environment.NewLine + "Approval Code:" + Environment.NewLine +
+                        General.Retrieve_Name("Select ApprovalCode from ApproveByMail Where ApproverId =" + castedItem["EmpId"].ToString() + " and DocumentType=" +
+                        Variabl.gDocumentTypeIdForApproval + " and DocumentId=" + Variabl.gDocumentIdForApproval);
+                }
+                SmtpServer.Send(mail);
                 MessageBox.Show(Form.ActiveForm, "e-Mail sent successfully!", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                 //End of Send Mail to customer's email id using pdf file as an attachment
             }

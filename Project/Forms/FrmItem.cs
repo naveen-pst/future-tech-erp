@@ -89,7 +89,6 @@ namespace eTrans.Forms
                     btnAdd.Enabled = true;
                     btnAdd.Text = "&Add";
 
-
                     btnEdit.Enabled = false;
                     btnEdit.Text = "&Edit";
 
@@ -499,14 +498,13 @@ namespace eTrans.Forms
                  if (cboCategory.Text == "COMPONENT" && chkIntermediatePart.Checked == false)
                  {
                     string CompRefCode = "";
+                    int CategoryCode = General.Retrieve_Id("Select CategoryCode from Category Where CategoryName='COMPONENT'");
                     string Ref = General.Retrieve_Name("Select CustReff from Customer where CustId = " + cmbCustomer.SelectedValue.ToString() + "");
                     //string CompRef = General.Retrieve_Name("Select CompRefCode from ItemSub where NameId = " + cmbCustomer.SelectedValue.ToString() + " and ClassId = 1 order by ItemId Desc");
-                    CompRef = General.Retrieve_Name("Select CompRefNo from Item where CustId = " + cmbCustomer.SelectedValue.ToString() + " order by ItemId Desc");
+                    CompRef = General.Retrieve_Name("Select CompRefNo from Item where CategoryCode=" + CategoryCode + " and CustId = " + cmbCustomer.SelectedValue.ToString() + " order by ItemId Desc");
                     bool OneOff = General.Retrieve_Boolean("Select Oneoff from Item Where ItemId = " + txtItemId.Text);
 
-
-
-
+                    
                     if (OneOff == true)
                     {
                         if (CompRef != "")
@@ -578,6 +576,11 @@ namespace eTrans.Forms
                         {
                             CompRefCode = Ref + "-" + "A" + ".0001";
                         }
+                    }
+                    if (General.Chk_Rec_Exist("Select * from Item Where CompRefNo='" + CompRefCode + "'"))
+                    {
+                        MessageBox.Show(Form.ActiveForm, "Component Reference number already exists!", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                        return;
                     }
                     General.Insert_Update_Delete("Update Item Set CustId =" + cmbCustomer.SelectedValue.ToString() + ", CompRefNo ='" + CompRefCode + "' Where ItemId =" + Convert.ToInt32(txtItemId.Text.Trim()));
                     General.Insert_Update_Delete("INSERT INTO ItemSub (ItemId,NameId,Rate,ClassId,CompRefCode) VALUES " +
@@ -858,7 +861,7 @@ namespace eTrans.Forms
                             }
                         }
                         txtItemNameForAnnexure.Text = objVItem.ItemNameForAnnexure;
-                        lblRMDetails.Visible = true;
+                        //lblRMDetails.Visible = true;
 
                         if (Convert.ToInt32(objVItem.MainPartIdForIntermediatePart) >0)
                         {
@@ -1349,6 +1352,7 @@ namespace eTrans.Forms
             label9.Visible = false;
             txtBasicCustomsDuty.Visible = false;
             lblRMFixterDetailes.Visible = false;
+            lblMoreDetails.Visible = false;
 
             //End of Moved bfollowing fields to HSN Master
         }
@@ -1406,9 +1410,12 @@ namespace eTrans.Forms
                 label22.Visible = true;
                 txtCompRefCode.Visible = true;
                 lblRMDetails.Text = "RM Details";
-                lblRMDetails.Visible = true;
+                lblRMDetails.Visible = false;
+                lblRMFixterDetailes.Text = "Assigned RMs";
+                lblRMFixterDetailes.Visible = true;
                 chkIntermediatePart.Visible = true;
                 lblSpecialProcess.Visible = true;
+                lblMoreDetails.Visible = true;
                 if(btnEdit.Text == "&Update")
                 {
                     lblSpecialProcess.Enabled = true;
@@ -1491,6 +1498,8 @@ namespace eTrans.Forms
                 cmbItemName.Visible = true;
                 label18.Text = "Select Material:";
                 General.Load_Combo(cmbItemName, "Select Id,Description from RM_Description Order by Description");
+                lblRMFixterDetailes.Text = "Assign Comps";
+                lblRMFixterDetailes.Visible = true;
                 //chkAltqty.Enabled = true;
 
 
@@ -1575,6 +1584,7 @@ namespace eTrans.Forms
                 lblRMDetails.Visible = true;
                 lblFixtureElements.Visible = true;
                 lblFixtureItemDetails.Visible = true;
+                lblRMFixterDetailes.Text = "RM Details";
                 lblRMFixterDetailes.Visible = true;
                 lblSpecialProcess.Visible = true;
                 if (btnEdit.Text == "&Update")
@@ -1596,6 +1606,7 @@ namespace eTrans.Forms
                 lblRMDetails.Visible = true;
                 lblFixtureElements.Visible = true;
                 lblFixtureItemDetails.Visible = true;
+                lblRMFixterDetailes.Text = "RM Details";
                 lblRMFixterDetailes.Visible = true;
                 lblSpecialProcess.Visible = true;
                 if (btnEdit.Text == "&Update")
@@ -1651,7 +1662,7 @@ namespace eTrans.Forms
             {
                 //label5.Visible = true;
                 //txtRMRate.Visible = true;
-                lblRMDetails.Visible = false;
+                lblRMDetails.Visible = true;
                 //cmbRawMaterial.Visible = false;
                 //label7.Visible = true;
                 //txtRMWeight.Visible = true;
@@ -1665,9 +1676,14 @@ namespace eTrans.Forms
 
 
             {
-                lblRMDetails.Visible = true;
+                if (cboCategory.Text.Contains("COMPONENT") == true)
+                    lblRMDetails.Visible = false;
+                else
+                    lblRMDetails.Visible = true;
+
                 if (cboCategory.Text.Contains("COMPONENT") == true)
                     lblMachineDetails.Visible = true;
+                
             }
             else
             {
@@ -1920,7 +1936,7 @@ namespace eTrans.Forms
                 if (Variabl.gItemIdForRMDetails > 0 & btnAdd.Enabled == false)
                 {
 
-                  Variabl.RawMaterialId = General.Retrieve_Id("Select RefRawMaterialSpecId from Item Where ItemId=(Select RawMaterialId from item where Itemid = " + txtItemId.Text + ")");
+                    Variabl.RawMaterialId = General.Retrieve_Id("Select RefRawMaterialSpecId from Item Where ItemId=(Select RawMaterialId from item where Itemid = " + txtItemId.Text + ")");
 
                     frmRMDetails chfrmRMDetails = new frmRMDetails();
                     chfrmRMDetails.ShowDialog();
@@ -1938,7 +1954,7 @@ namespace eTrans.Forms
                     frmInstrumentDetails chfrmInstrumentDetails = new frmInstrumentDetails();
                     chfrmInstrumentDetails.ShowDialog();
                 }
-                //After savint instrument directly view it in Item form Jagannath 11/11/2020
+                //After saving instrument directly view it in Item form Jagannath 11/11/2020
                 if (General.Chk_Rec_Exist("Select * from Item Where ItemId=" + txtItemId.Text) == true)
                 {
                     Variabl.gViewValue = txtItemId.Text;
@@ -2119,10 +2135,10 @@ namespace eTrans.Forms
         private void txtItemName_TextChanged(object sender, EventArgs e)
         {
            
-            if(txtItemName.Text.Length > 400 )
+            if(txtItemName.Text.Length > 400  )
             {
 
-                MessageBox.Show(Form.ActiveForm, "ItemName contain more than 400 Character, please enter remaining detailes in annexure filed...", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                MessageBox.Show(Form.ActiveForm, "ItemName contain more than 400 Character, please enter remaining details in annexure field...", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
 
                 //DialogResult res = MessageBox.Show(Form.ActiveForm, "ItemName contain more than 500 Character, Do you want enter remaining detailes in annexure filed...? ", "e-Trans", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
 
@@ -2161,14 +2177,37 @@ namespace eTrans.Forms
 
         private void lblRMFixterDetailes_Click(object sender, EventArgs e)
         {
-            Variabl.gItemIdForRMDetails = Convert.ToInt32(txtItemId.Text);
-            if (Variabl.gItemIdForRMDetails > 0 & btnAdd.Enabled == false)
+            if (lblRMFixterDetailes.Text == "RM Details")
             {
+                Variabl.gItemIdForRMDetails = Convert.ToInt32(txtItemId.Text);
+                if (Variabl.gItemIdForRMDetails > 0 & btnAdd.Enabled == false)
+                {
 
-                Variabl.RawMaterialId = General.Retrieve_Id("Select RefRawMaterialSpecId from Item Where ItemId=(Select RawMaterialId from item where Itemid = " + txtItemId.Text + ")");
+                    Variabl.RawMaterialId = General.Retrieve_Id("Select RefRawMaterialSpecId from Item Where ItemId=(Select RawMaterialId from item where Itemid = " + txtItemId.Text + ")");
 
-                frmRMDetails chfrmRMDetails = new frmRMDetails();
-                chfrmRMDetails.ShowDialog();
+                    frmRMDetails chfrmRMDetails = new frmRMDetails();
+                    chfrmRMDetails.ShowDialog();
+                }
+            }
+            else if (lblRMFixterDetailes.Text == "Assigned RMs")
+            {
+                Variabl.gCompOrRM = true; // Called from Comps 
+                Variabl.gItemIdForRMDetails = Convert.ToInt32(txtItemId.Text);
+                if (Variabl.gItemIdForRMDetails > 0 & btnAdd.Enabled == false)
+                {
+                    frmRMAssign chfrmRMDetails = new frmRMAssign();
+                    chfrmRMDetails.ShowDialog();
+                }
+            }
+            else if (lblRMFixterDetailes.Text == "Assign Comps")
+            {
+                Variabl.gCompOrRM = false; // Called from RM 
+                Variabl.gItemIdForRMDetails = Convert.ToInt32(txtItemId.Text);
+                if (Variabl.gItemIdForRMDetails > 0 & btnAdd.Enabled == false)
+                {
+                    frmRMAssign chfrmRMDetails = new frmRMAssign();
+                    chfrmRMDetails.ShowDialog();
+                }
             }
         }
 
@@ -2189,7 +2228,7 @@ namespace eTrans.Forms
             //    txtItemNameForAnnexure.Enabled = true;
             //}
 
-            if (txtItemNameForAnnexure.Text.Length > 20)
+            if (txtItemNameForAnnexure.Text.Length > 20 & txtItemName.Text.Trim()!="")
             {
                 txtItemName.Text = (txtItemName.Text) + Environment.NewLine + ("Refer Annexure for details and scope ");
                 //txtItemNameForAnnexure.Enabled = true;
@@ -2227,6 +2266,7 @@ namespace eTrans.Forms
                 cmbIntermediatePart.Visible = false;
                 cmbIntermediatePart.SelectedValue = 0;
                 lblRMDetails.Visible = true;
+                lblRMFixterDetailes.Text = "RM Details";
                 lblRMFixterDetailes.Visible = true;
                 cmbHSNCode.Visible = true;
                 label1.Visible = true;
@@ -2285,6 +2325,16 @@ namespace eTrans.Forms
                 label4.Visible = false;
             }
             
+        }
+
+        private void label44_Click(object sender, EventArgs e)
+        {
+            Variabl.gItemIdForMoreDetails = Convert.ToInt32(txtItemId.Text);
+            if (Variabl.gItemIdForMoreDetails > 0 & btnAdd.Enabled == false)
+            {
+                FrmItemMoreDetails chfrmMoreDetails = new FrmItemMoreDetails();
+                chfrmMoreDetails.ShowDialog();
+            }
         }
     }
 

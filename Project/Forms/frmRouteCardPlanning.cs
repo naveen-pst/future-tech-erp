@@ -272,6 +272,10 @@ namespace eTrans.Forms
                 RootCardPlanningGridDetails = objRootCardPlanning.ClearIndentGrid();
                 dGridDetails.AutoGenerateColumns = false;
                 dGridDetails.DataSource = RootCardPlanningGridDetails;
+
+                RCPDaysDetails = objRootCardPlanning.ClearDaysGrid();
+                dGridDetails.AutoGenerateColumns = false;
+                dGridDaysDetails.DataSource = RCPDaysDetails;
             }
             catch (Exception ee)
             {
@@ -451,6 +455,7 @@ namespace eTrans.Forms
                 button1.Text = "EDC";
             }
 
+            //Variabl.gEDC_OP_Details[Variabl.gEDCCurrentRowNo].Clear();
 
         }
 
@@ -541,6 +546,7 @@ namespace eTrans.Forms
                         if (objRootCardPlanning.SaveRootCardPlanning(objVRootCardPlanning, NoOfItems) == true)
                         {
                             objRootCardPlanning.SaveGridRootCardPlan(ppcresourcestracker, new_flag,objVRootCardPlanning,RootCardPlanningGridDetails, RCPMainPrimaryMCDetails, RCPMainAddOnMCDetails, RCPDaysDetails, Asm_series,(Convert.ToInt32(txtRCPlanId.Text).ToString()));
+                            Variabl.gEDC_OP_Details[Variabl.gEDCCurrentRowNo].Clear();
                             MessageBox.Show(Form.ActiveForm, "Information Saved Successfully", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                             SetFormState(Convert.ToInt16(Enum_SetFormState.eSave), Convert.ToInt16(User_Value));
                            
@@ -2631,6 +2637,10 @@ namespace eTrans.Forms
 
         private void btnEDC_Click(object sender, EventArgs e)
         {
+            if(cmbProjects.SelectedIndex==-1)
+            {
+
+            }
             Variabl.gPartIdforRoutCardPlanning = Convert.ToInt32(cmbPartNo.SelectedValue);
             Variabl.gCustIdforRoutCardPlanning = Convert.ToInt32(cmbCustomer.SelectedValue);
             Variabl.gProjectIdforRoutCardPlanning = Convert.ToInt32(cmbProjects.SelectedValue);
@@ -2924,6 +2934,11 @@ namespace eTrans.Forms
                     if (dGridDaysDetails.Columns.Contains(DaysRCPID) == false)
                     {
                         dGridDaysDetails.Columns.Add(DaysRCPID);
+
+                    }
+                    if (dGridDaysDetails.Columns.Contains(DaysSlNo) == false)
+                    {
+                        dGridDaysDetails.Columns.Add(DaysSlNo);
 
                     }
                     dGridDaysDetails.Rows[i].Cells["DaysRCPID"].Value = txtRCPlanId.Text.ToString();

@@ -12,6 +12,7 @@ using Excel = Microsoft.Office.Interop.Excel;
 using eTrans.Modules;
 using eTrans.ClassDomain;
 using eTrans.ClassImpl;
+using System.Globalization;
 
 
 namespace eTrans.Forms
@@ -2370,7 +2371,7 @@ namespace eTrans.Forms
                             worksheet.Cells[rc + a, 10] = dGridDetails.Rows[X].Cells["SGST"].Value + "%";
                             //if (dGridDetails.Rows[X].Cells["AltQty"].Value.ToString() == "0.00")
                             //{
-                            worksheet.Cells[rc + a, 11] = "'" + CurrencySymbol + " " + (Convert.ToDecimal(Convert.ToDouble(dGridDetails.Rows[X].Cells["Rate"].Value) * Convert.ToDouble(dGridDetails.Rows[X].Cells["Qty"].Value))) * (Convert.ToDecimal(dGridDetails.Rows[X].Cells["SGST"].Value) / 100);
+                            worksheet.Cells[rc + a, 11] = "'" + CurrencySymbol + " " + ((Convert.ToDecimal(Convert.ToDouble(dGridDetails.Rows[X].Cells["Rate"].Value) * Convert.ToDouble(dGridDetails.Rows[X].Cells["Qty"].Value))) * (Convert.ToDecimal(dGridDetails.Rows[X].Cells["SGST"].Value) / 100)).ToString("N", new CultureInfo("en-IN"));
                             //}
                             //else
                             //{
@@ -2380,7 +2381,7 @@ namespace eTrans.Forms
                             worksheet.Cells[rc + a, 12] = dGridDetails.Rows[X].Cells["CGST"].Value + "%";
                             //if (dGridDetails.Rows[X].Cells["AltQty"].Value.ToString() == "0.00")
                             //{
-                            worksheet.Cells[rc + a, 13] = "'" + CurrencySymbol + " " + (Convert.ToDecimal(Convert.ToDouble(dGridDetails.Rows[X].Cells["Rate"].Value) * Convert.ToDouble(dGridDetails.Rows[X].Cells["Qty"].Value))) * (Convert.ToDecimal(dGridDetails.Rows[X].Cells["CGST"].Value) / 100);
+                            worksheet.Cells[rc + a, 13] = "'" + CurrencySymbol + " " + ((Convert.ToDecimal(Convert.ToDouble(dGridDetails.Rows[X].Cells["Rate"].Value) * Convert.ToDouble(dGridDetails.Rows[X].Cells["Qty"].Value))) * (Convert.ToDecimal(dGridDetails.Rows[X].Cells["CGST"].Value) / 100)).ToString("N", new CultureInfo("en-IN"));
                             //}
                             //else
                             //{
@@ -2399,7 +2400,7 @@ namespace eTrans.Forms
                             worksheet.Cells[rc + a, 10] = dGridDetails.Rows[X].Cells["IGST"].Value + "%";
                             //if (dGridDetails.Rows[X].Cells["AltQty"].Value.ToString() == "0.00")
                             //{
-                                worksheet.Cells[rc + a, 11] = "'" + CurrencySymbol + " " + (Convert.ToDecimal(Convert.ToDouble(dGridDetails.Rows[X].Cells["Rate"].Value) * Convert.ToDouble(dGridDetails.Rows[X].Cells["Qty"].Value))) * (Convert.ToDecimal(dGridDetails.Rows[X].Cells["IGST"].Value) / 100);
+                                worksheet.Cells[rc + a, 11] = "'" + CurrencySymbol + " " + ((Convert.ToDecimal(Convert.ToDouble(dGridDetails.Rows[X].Cells["Rate"].Value) * Convert.ToDouble(dGridDetails.Rows[X].Cells["Qty"].Value))) * (Convert.ToDecimal(dGridDetails.Rows[X].Cells["IGST"].Value) / 100)).ToString("N", new CultureInfo("en-IN")); ;
                             //}
                             //else
                             //{

@@ -62,6 +62,7 @@
             this.label2 = new System.Windows.Forms.Label();
             this.lblMeasureUnit = new System.Windows.Forms.Label();
             this.lblPartForm = new System.Windows.Forms.Label();
+            this.cmbFTCodeWithToolTip = new MyComboBox();
             this.label8 = new System.Windows.Forms.Label();
             this.label7 = new System.Windows.Forms.Label();
             this.txtItemName = new System.Windows.Forms.TextBox();
@@ -82,7 +83,6 @@
             this.label4 = new System.Windows.Forms.Label();
             this.label11 = new System.Windows.Forms.Label();
             this.lblItemCode = new System.Windows.Forms.Label();
-            this.cmbFTCodeWithToolTip = new MyComboBox();
             this.grpMain.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -273,7 +273,7 @@
             this.cmbUOM.FormattingEnabled = true;
             this.cmbUOM.Location = new System.Drawing.Point(666, 175);
             this.cmbUOM.Name = "cmbUOM";
-            this.cmbUOM.Size = new System.Drawing.Size(98, 21);
+            this.cmbUOM.Size = new System.Drawing.Size(98, 24);
             this.cmbUOM.TabIndex = 351;
             // 
             // cmbFor
@@ -281,7 +281,7 @@
             this.cmbFor.FormattingEnabled = true;
             this.cmbFor.Location = new System.Drawing.Point(168, 427);
             this.cmbFor.Name = "cmbFor";
-            this.cmbFor.Size = new System.Drawing.Size(192, 21);
+            this.cmbFor.Size = new System.Drawing.Size(192, 24);
             this.cmbFor.TabIndex = 349;
             this.cmbFor.Visible = false;
             this.cmbFor.SelectionChangeCommitted += new System.EventHandler(this.cmbFTCode_SelectionChangeCommitted);
@@ -302,7 +302,7 @@
             this.comboBox1.FormattingEnabled = true;
             this.comboBox1.Location = new System.Drawing.Point(554, 502);
             this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(192, 21);
+            this.comboBox1.Size = new System.Drawing.Size(192, 24);
             this.comboBox1.TabIndex = 345;
             this.comboBox1.Visible = false;
             // 
@@ -323,7 +323,7 @@
             this.CmbItemName.FormattingEnabled = true;
             this.CmbItemName.Location = new System.Drawing.Point(164, 454);
             this.CmbItemName.Name = "CmbItemName";
-            this.CmbItemName.Size = new System.Drawing.Size(192, 21);
+            this.CmbItemName.Size = new System.Drawing.Size(192, 24);
             this.CmbItemName.TabIndex = 346;
             this.CmbItemName.Visible = false;
             // 
@@ -367,9 +367,12 @@
             this.cmbSpecialShortName.FormattingEnabled = true;
             this.cmbSpecialShortName.Location = new System.Drawing.Point(179, 209);
             this.cmbSpecialShortName.Name = "cmbSpecialShortName";
-            this.cmbSpecialShortName.Size = new System.Drawing.Size(230, 21);
+            this.cmbSpecialShortName.Size = new System.Drawing.Size(230, 24);
             this.cmbSpecialShortName.TabIndex = 340;
+            this.cmbSpecialShortName.DrawItem += new System.Windows.Forms.DrawItemEventHandler(this.cmbSpecialShortName_DrawItem);
+            this.cmbSpecialShortName.SelectedIndexChanged += new System.EventHandler(this.cmbSpecialShortName_SelectedIndexChanged);
             this.cmbSpecialShortName.SelectionChangeCommitted += new System.EventHandler(this.cmbSpecialShortName_SelectionChangeCommitted);
+            this.cmbSpecialShortName.DropDownClosed += new System.EventHandler(this.cmbSpecialShortName_DropDownClosed);
             // 
             // cmbMainProcess
             // 
@@ -377,7 +380,7 @@
             this.cmbMainProcess.FormattingEnabled = true;
             this.cmbMainProcess.Location = new System.Drawing.Point(179, 179);
             this.cmbMainProcess.Name = "cmbMainProcess";
-            this.cmbMainProcess.Size = new System.Drawing.Size(230, 21);
+            this.cmbMainProcess.Size = new System.Drawing.Size(230, 24);
             this.cmbMainProcess.TabIndex = 339;
             this.cmbMainProcess.SelectionChangeCommitted += new System.EventHandler(this.cmbMainProcess_SelectionChangeCommitted);
             // 
@@ -388,7 +391,7 @@
             this.cmbPartNo.FormattingEnabled = true;
             this.cmbPartNo.Location = new System.Drawing.Point(179, 147);
             this.cmbPartNo.Name = "cmbPartNo";
-            this.cmbPartNo.Size = new System.Drawing.Size(230, 21);
+            this.cmbPartNo.Size = new System.Drawing.Size(230, 24);
             this.cmbPartNo.TabIndex = 282;
             this.cmbPartNo.SelectionChangeCommitted += new System.EventHandler(this.cmbPartNo_SelectionChangeCommitted_1);
             // 
@@ -435,7 +438,7 @@
             this.cmbForPart.FormattingEnabled = true;
             this.cmbForPart.Location = new System.Drawing.Point(179, 61);
             this.cmbForPart.Name = "cmbForPart";
-            this.cmbForPart.Size = new System.Drawing.Size(228, 21);
+            this.cmbForPart.Size = new System.Drawing.Size(228, 24);
             this.cmbForPart.TabIndex = 254;
             this.cmbForPart.SelectionChangeCommitted += new System.EventHandler(this.cmbForPart_SelectionChangeCommitted);
             // 
@@ -473,6 +476,17 @@
             this.lblPartForm.TabIndex = 276;
             this.lblPartForm.Text = "Part Form:";
             this.lblPartForm.Visible = false;
+            // 
+            // cmbFTCodeWithToolTip
+            // 
+            this.cmbFTCodeWithToolTip.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
+            this.cmbFTCodeWithToolTip.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
+            this.cmbFTCodeWithToolTip.FormattingEnabled = true;
+            this.cmbFTCodeWithToolTip.Location = new System.Drawing.Point(580, 475);
+            this.cmbFTCodeWithToolTip.Name = "cmbFTCodeWithToolTip";
+            this.cmbFTCodeWithToolTip.Size = new System.Drawing.Size(149, 24);
+            this.cmbFTCodeWithToolTip.TabIndex = 275;
+            this.cmbFTCodeWithToolTip.Visible = false;
             // 
             // label8
             // 
@@ -594,7 +608,7 @@
             this.cmbCategory.FormattingEnabled = true;
             this.cmbCategory.Location = new System.Drawing.Point(179, 120);
             this.cmbCategory.Name = "cmbCategory";
-            this.cmbCategory.Size = new System.Drawing.Size(230, 21);
+            this.cmbCategory.Size = new System.Drawing.Size(230, 24);
             this.cmbCategory.TabIndex = 262;
             this.cmbCategory.SelectionChangeCommitted += new System.EventHandler(this.cmbCategory_SelectionChangeCommitted);
             // 
@@ -615,7 +629,7 @@
             this.chkTools.ForeColor = System.Drawing.Color.RoyalBlue;
             this.chkTools.Location = new System.Drawing.Point(227, 19);
             this.chkTools.Name = "chkTools";
-            this.chkTools.Size = new System.Drawing.Size(100, 19);
+            this.chkTools.Size = new System.Drawing.Size(113, 21);
             this.chkTools.TabIndex = 261;
             this.chkTools.Text = "Adding Tools";
             this.chkTools.UseVisualStyleBackColor = true;
@@ -692,21 +706,10 @@
             this.lblItemCode.Text = " Description:";
             this.lblItemCode.Visible = false;
             // 
-            // cmbFTCodeWithToolTip
-            // 
-            this.cmbFTCodeWithToolTip.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.Suggest;
-            this.cmbFTCodeWithToolTip.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
-            this.cmbFTCodeWithToolTip.FormattingEnabled = true;
-            this.cmbFTCodeWithToolTip.Location = new System.Drawing.Point(580, 475);
-            this.cmbFTCodeWithToolTip.Name = "cmbFTCodeWithToolTip";
-            this.cmbFTCodeWithToolTip.Size = new System.Drawing.Size(149, 21);
-            this.cmbFTCodeWithToolTip.TabIndex = 275;
-            this.cmbFTCodeWithToolTip.Visible = false;
-            // 
             // frmOutsourcingIndentGridDetails
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.ClientSize = new System.Drawing.Size(804, 375);
+            this.ClientSize = new System.Drawing.Size(787, 361);
             this.Controls.Add(this.grpMain);
             this.Controls.Add(this.btnQuit);
             this.Controls.Add(this.btnAdd);

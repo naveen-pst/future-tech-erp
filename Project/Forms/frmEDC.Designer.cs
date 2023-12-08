@@ -33,6 +33,7 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
@@ -41,7 +42,6 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             this.grpMain = new System.Windows.Forms.GroupBox();
             this.label20 = new System.Windows.Forms.Label();
             this.txtSlno = new System.Windows.Forms.TextBox();
@@ -49,23 +49,9 @@
             this.label7 = new System.Windows.Forms.Label();
             this.btnEditRow = new System.Windows.Forms.Button();
             this.btnDeleteRow = new System.Windows.Forms.Button();
-            this.btnAddRow = new System.Windows.Forms.Button();
             this.Re = new System.Windows.Forms.GroupBox();
             this.dGridForResource = new System.Windows.Forms.DataGridView();
-            this.OP_Num = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.MachineId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.MachineName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.SelectMachine = new System.Windows.Forms.DataGridViewButtonColumn();
-            this.Department = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Operation = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.DepartmentId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.TotEstTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.TotalResource = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ResourceAllocation = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.NoEmpBooked = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.BookedFrom = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.BookedTill = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.OperationDays = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.btnAddRow = new System.Windows.Forms.Button();
             this.dtpForStInS_2 = new System.Windows.Forms.DateTimePicker();
             this.dtpForCMM = new System.Windows.Forms.DateTimePicker();
             this.dtpForStInS_1 = new System.Windows.Forms.DateTimePicker();
@@ -121,6 +107,19 @@
             this.txtRMQty = new System.Windows.Forms.TextBox();
             this.groupBox5 = new System.Windows.Forms.GroupBox();
             this.dGridDetails = new System.Windows.Forms.DataGridView();
+            this.Selected = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.DCId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ItemId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.DCSlNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.SlNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.RMBatchCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.WONo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.RMBalQty = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.EDCQty = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.CustomerWONo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ComponentSlNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.DCRMGatePassDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.GenerateWoRo = new System.Windows.Forms.DataGridViewButtonColumn();
             this.label4 = new System.Windows.Forms.Label();
             this.txtFTCode = new System.Windows.Forms.TextBox();
             this.label28 = new System.Windows.Forms.Label();
@@ -156,19 +155,22 @@
             this.chkManualEDC = new System.Windows.Forms.CheckBox();
             this.label8 = new System.Windows.Forms.Label();
             this.dtpCustReqDate = new System.Windows.Forms.DateTimePicker();
-            this.Selected = new System.Windows.Forms.DataGridViewCheckBoxColumn();
-            this.DCId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ItemId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.DCSlNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.SlNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.RMBatchCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.WONo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.RMBalQty = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.EDCQty = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.CustomerWONo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ComponentSlNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.DCRMGatePassDate = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.GenerateWoRo = new System.Windows.Forms.DataGridViewButtonColumn();
+            this.OP_Num = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.MachineId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.MachineName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.SelectMachine = new System.Windows.Forms.DataGridViewButtonColumn();
+            this.Department = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Operation = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.DepartmentId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.EstimatedTimeInMins = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.TotEstTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.TotalResource = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ResourceAllocation = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.NoEmpBooked = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.BalanceHrs = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.BookedFrom = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.BookedTill = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.OperationDays = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.grpMain.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.Re.SuspendLayout();
@@ -321,23 +323,6 @@
             this.btnDeleteRow.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btnDeleteRow.UseVisualStyleBackColor = true;
             // 
-            // btnAddRow
-            // 
-            this.btnAddRow.Anchor = System.Windows.Forms.AnchorStyles.Right;
-            this.btnAddRow.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold);
-            this.btnAddRow.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.btnAddRow.Image = ((System.Drawing.Image)(resources.GetObject("btnAddRow.Image")));
-            this.btnAddRow.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnAddRow.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.btnAddRow.Location = new System.Drawing.Point(959, -12);
-            this.btnAddRow.Name = "btnAddRow";
-            this.btnAddRow.Size = new System.Drawing.Size(28, 25);
-            this.btnAddRow.TabIndex = 459;
-            this.btnAddRow.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
-            this.btnAddRow.UseVisualStyleBackColor = true;
-            this.btnAddRow.Visible = false;
-            this.btnAddRow.Click += new System.EventHandler(this.btnAddRow_Click);
-            // 
             // Re
             // 
             this.Re.Controls.Add(this.dGridForResource);
@@ -371,10 +356,12 @@
             this.Department,
             this.Operation,
             this.DepartmentId,
+            this.EstimatedTimeInMins,
             this.TotEstTime,
             this.TotalResource,
             this.ResourceAllocation,
             this.NoEmpBooked,
+            this.BalanceHrs,
             this.BookedFrom,
             this.BookedTill,
             this.OperationDays});
@@ -400,102 +387,22 @@
             this.dGridForResource.Scroll += new System.Windows.Forms.ScrollEventHandler(this.dGridForResource_Scroll);
             this.dGridForResource.Leave += new System.EventHandler(this.dGridForResource_Leave);
             // 
-            // OP_Num
+            // btnAddRow
             // 
-            this.OP_Num.DataPropertyName = "OP_Num";
-            this.OP_Num.HeaderText = "OPNo";
-            this.OP_Num.Name = "OP_Num";
-            this.OP_Num.Width = 70;
-            // 
-            // MachineId
-            // 
-            this.MachineId.DataPropertyName = "MachineId";
-            this.MachineId.HeaderText = "MachineId";
-            this.MachineId.Name = "MachineId";
-            this.MachineId.Visible = false;
-            // 
-            // MachineName
-            // 
-            this.MachineName.DataPropertyName = "MachineName";
-            this.MachineName.HeaderText = "Machine Name";
-            this.MachineName.Name = "MachineName";
-            this.MachineName.Width = 70;
-            // 
-            // SelectMachine
-            // 
-            this.SelectMachine.DataPropertyName = "SelectMachine";
-            this.SelectMachine.HeaderText = "Select Machine";
-            this.SelectMachine.Name = "SelectMachine";
-            this.SelectMachine.Text = "...";
-            this.SelectMachine.Width = 50;
-            // 
-            // Department
-            // 
-            this.Department.DataPropertyName = "Department";
-            this.Department.HeaderText = "Department";
-            this.Department.Name = "Department";
-            // 
-            // Operation
-            // 
-            this.Operation.DataPropertyName = "Operation";
-            this.Operation.HeaderText = "Operation";
-            this.Operation.Name = "Operation";
-            this.Operation.Width = 200;
-            // 
-            // DepartmentId
-            // 
-            this.DepartmentId.DataPropertyName = "DepartmentId";
-            this.DepartmentId.HeaderText = "DepartmentId";
-            this.DepartmentId.Name = "DepartmentId";
-            this.DepartmentId.Visible = false;
-            // 
-            // TotEstTime
-            // 
-            this.TotEstTime.DataPropertyName = "TotEstTime";
-            this.TotEstTime.HeaderText = "Tot. Est. Time(Hrs)";
-            this.TotEstTime.Name = "TotEstTime";
-            this.TotEstTime.Width = 70;
-            // 
-            // TotalResource
-            // 
-            this.TotalResource.DataPropertyName = "TotalResource";
-            this.TotalResource.HeaderText = "Total Available Resource (in Hrs)";
-            this.TotalResource.Name = "TotalResource";
-            this.TotalResource.Width = 70;
-            // 
-            // ResourceAllocation
-            // 
-            this.ResourceAllocation.DataPropertyName = "ResourceAllocation";
-            this.ResourceAllocation.HeaderText = "Employees Allocation";
-            this.ResourceAllocation.Name = "ResourceAllocation";
-            this.ResourceAllocation.Width = 70;
-            // 
-            // NoEmpBooked
-            // 
-            this.NoEmpBooked.DataPropertyName = "NoEmpBooked";
-            this.NoEmpBooked.HeaderText = "No. of Emp/Mc Booked";
-            this.NoEmpBooked.Name = "NoEmpBooked";
-            this.NoEmpBooked.Visible = false;
-            this.NoEmpBooked.Width = 70;
-            // 
-            // BookedFrom
-            // 
-            this.BookedFrom.DataPropertyName = "BookedFrom";
-            this.BookedFrom.HeaderText = "Booked From";
-            this.BookedFrom.Name = "BookedFrom";
-            // 
-            // BookedTill
-            // 
-            this.BookedTill.DataPropertyName = "BookedTill";
-            this.BookedTill.HeaderText = "Booked Till";
-            this.BookedTill.Name = "BookedTill";
-            // 
-            // OperationDays
-            // 
-            this.OperationDays.DataPropertyName = "OperationDays";
-            this.OperationDays.HeaderText = "Operation Days";
-            this.OperationDays.Name = "OperationDays";
-            this.OperationDays.Width = 70;
+            this.btnAddRow.Anchor = System.Windows.Forms.AnchorStyles.Right;
+            this.btnAddRow.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold);
+            this.btnAddRow.ForeColor = System.Drawing.Color.RoyalBlue;
+            this.btnAddRow.Image = ((System.Drawing.Image)(resources.GetObject("btnAddRow.Image")));
+            this.btnAddRow.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
+            this.btnAddRow.ImeMode = System.Windows.Forms.ImeMode.NoControl;
+            this.btnAddRow.Location = new System.Drawing.Point(959, -12);
+            this.btnAddRow.Name = "btnAddRow";
+            this.btnAddRow.Size = new System.Drawing.Size(28, 25);
+            this.btnAddRow.TabIndex = 459;
+            this.btnAddRow.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
+            this.btnAddRow.UseVisualStyleBackColor = true;
+            this.btnAddRow.Visible = false;
+            this.btnAddRow.Click += new System.EventHandler(this.btnAddRow_Click);
             // 
             // dtpForStInS_2
             // 
@@ -1078,6 +985,92 @@
             this.dGridDetails.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.dGridDetails_CellValueChanged);
             this.dGridDetails.Click += new System.EventHandler(this.dGridDetails_Click);
             // 
+            // Selected
+            // 
+            this.Selected.HeaderText = "";
+            this.Selected.Name = "Selected";
+            this.Selected.Width = 40;
+            // 
+            // DCId
+            // 
+            this.DCId.DataPropertyName = "DcId";
+            this.DCId.HeaderText = "DCId";
+            this.DCId.Name = "DCId";
+            this.DCId.Visible = false;
+            // 
+            // ItemId
+            // 
+            this.ItemId.DataPropertyName = "ItemId";
+            this.ItemId.HeaderText = "ItemId";
+            this.ItemId.Name = "ItemId";
+            this.ItemId.Visible = false;
+            // 
+            // DCSlNo
+            // 
+            this.DCSlNo.DataPropertyName = "DCSlNo";
+            this.DCSlNo.HeaderText = "DC Sl No";
+            this.DCSlNo.Name = "DCSlNo";
+            this.DCSlNo.Visible = false;
+            // 
+            // SlNo
+            // 
+            this.SlNo.HeaderText = "SlNo";
+            this.SlNo.Name = "SlNo";
+            this.SlNo.Width = 40;
+            // 
+            // RMBatchCode
+            // 
+            this.RMBatchCode.DataPropertyName = "RMBatchCode";
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.RMBatchCode.DefaultCellStyle = dataGridViewCellStyle4;
+            this.RMBatchCode.HeaderText = "Mtl Batch Code";
+            this.RMBatchCode.Name = "RMBatchCode";
+            // 
+            // WONo
+            // 
+            this.WONo.DataPropertyName = "WONo";
+            this.WONo.FillWeight = 300F;
+            this.WONo.HeaderText = "FT WorkOrder #";
+            this.WONo.Name = "WONo";
+            // 
+            // RMBalQty
+            // 
+            this.RMBalQty.DataPropertyName = "RMBalQty";
+            this.RMBalQty.HeaderText = "RM Qty In Stock";
+            this.RMBalQty.Name = "RMBalQty";
+            // 
+            // EDCQty
+            // 
+            this.EDCQty.DataPropertyName = "EDCQty";
+            this.EDCQty.HeaderText = "EDC Issue Qty";
+            this.EDCQty.Name = "EDCQty";
+            // 
+            // CustomerWONo
+            // 
+            this.CustomerWONo.DataPropertyName = "CustomerWONo";
+            this.CustomerWONo.HeaderText = "Customer WO";
+            this.CustomerWONo.Name = "CustomerWONo";
+            // 
+            // ComponentSlNo
+            // 
+            this.ComponentSlNo.DataPropertyName = "ComponentSlNo";
+            this.ComponentSlNo.HeaderText = "Customer SlNo";
+            this.ComponentSlNo.Name = "ComponentSlNo";
+            // 
+            // DCRMGatePassDate
+            // 
+            this.DCRMGatePassDate.DataPropertyName = "DCRMGatePassDate";
+            this.DCRMGatePassDate.HeaderText = "DC/RM Gatepass Date";
+            this.DCRMGatePassDate.Name = "DCRMGatePassDate";
+            // 
+            // GenerateWoRo
+            // 
+            this.GenerateWoRo.HeaderText = "";
+            this.GenerateWoRo.Name = "GenerateWoRo";
+            this.GenerateWoRo.Text = "Generate Work Order";
+            this.GenerateWoRo.UseColumnTextForButtonValue = true;
+            this.GenerateWoRo.Width = 200;
+            // 
             // label4
             // 
             this.label4.AutoSize = true;
@@ -1482,91 +1475,115 @@
             this.dtpCustReqDate.Size = new System.Drawing.Size(95, 23);
             this.dtpCustReqDate.TabIndex = 436;
             // 
-            // Selected
+            // OP_Num
             // 
-            this.Selected.HeaderText = "";
-            this.Selected.Name = "Selected";
-            this.Selected.Width = 40;
+            this.OP_Num.DataPropertyName = "OP_Num";
+            this.OP_Num.HeaderText = "OPNo";
+            this.OP_Num.Name = "OP_Num";
+            this.OP_Num.Width = 50;
             // 
-            // DCId
+            // MachineId
             // 
-            this.DCId.DataPropertyName = "DcId";
-            this.DCId.HeaderText = "DCId";
-            this.DCId.Name = "DCId";
-            this.DCId.Visible = false;
+            this.MachineId.DataPropertyName = "MachineId";
+            this.MachineId.HeaderText = "MachineId";
+            this.MachineId.Name = "MachineId";
+            this.MachineId.Visible = false;
             // 
-            // ItemId
+            // MachineName
             // 
-            this.ItemId.DataPropertyName = "ItemId";
-            this.ItemId.HeaderText = "ItemId";
-            this.ItemId.Name = "ItemId";
-            this.ItemId.Visible = false;
+            this.MachineName.DataPropertyName = "MachineName";
+            this.MachineName.HeaderText = "Machine Name";
+            this.MachineName.Name = "MachineName";
+            this.MachineName.Width = 70;
             // 
-            // DCSlNo
+            // SelectMachine
             // 
-            this.DCSlNo.DataPropertyName = "DCSlNo";
-            this.DCSlNo.HeaderText = "DC Sl No";
-            this.DCSlNo.Name = "DCSlNo";
-            this.DCSlNo.Visible = false;
+            this.SelectMachine.DataPropertyName = "SelectMachine";
+            this.SelectMachine.HeaderText = "Select Machine";
+            this.SelectMachine.Name = "SelectMachine";
+            this.SelectMachine.Text = "...";
+            this.SelectMachine.Width = 50;
             // 
-            // SlNo
+            // Department
             // 
-            this.SlNo.HeaderText = "SlNo";
-            this.SlNo.Name = "SlNo";
-            this.SlNo.Width = 40;
+            this.Department.DataPropertyName = "Department";
+            this.Department.HeaderText = "Department";
+            this.Department.Name = "Department";
+            this.Department.Width = 75;
             // 
-            // RMBatchCode
+            // Operation
             // 
-            this.RMBatchCode.DataPropertyName = "RMBatchCode";
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            this.RMBatchCode.DefaultCellStyle = dataGridViewCellStyle4;
-            this.RMBatchCode.HeaderText = "Mtl Batch Code";
-            this.RMBatchCode.Name = "RMBatchCode";
+            this.Operation.DataPropertyName = "Operation";
+            this.Operation.HeaderText = "Operation";
+            this.Operation.Name = "Operation";
+            this.Operation.Width = 200;
             // 
-            // WONo
+            // DepartmentId
             // 
-            this.WONo.DataPropertyName = "WONo";
-            this.WONo.FillWeight = 300F;
-            this.WONo.HeaderText = "FT WorkOrder #";
-            this.WONo.Name = "WONo";
+            this.DepartmentId.DataPropertyName = "DepartmentId";
+            this.DepartmentId.HeaderText = "DepartmentId";
+            this.DepartmentId.Name = "DepartmentId";
+            this.DepartmentId.Visible = false;
             // 
-            // RMBalQty
+            // EstimatedTimeInMins
             // 
-            this.RMBalQty.DataPropertyName = "RMBalQty";
-            this.RMBalQty.HeaderText = "RM Qty In Stock";
-            this.RMBalQty.Name = "RMBalQty";
+            this.EstimatedTimeInMins.DataPropertyName = "EstimatedTimeInMins";
+            this.EstimatedTimeInMins.HeaderText = "Estimated Time (Min/Unit)";
+            this.EstimatedTimeInMins.Name = "EstimatedTimeInMins";
             // 
-            // EDCQty
+            // TotEstTime
             // 
-            this.EDCQty.DataPropertyName = "EDCQty";
-            this.EDCQty.HeaderText = "EDC Issue Qty";
-            this.EDCQty.Name = "EDCQty";
+            this.TotEstTime.DataPropertyName = "TotEstTime";
+            this.TotEstTime.HeaderText = "Tot. Est. Time(Hrs)";
+            this.TotEstTime.Name = "TotEstTime";
+            this.TotEstTime.Width = 70;
             // 
-            // CustomerWONo
+            // TotalResource
             // 
-            this.CustomerWONo.DataPropertyName = "CustomerWONo";
-            this.CustomerWONo.HeaderText = "Customer WO";
-            this.CustomerWONo.Name = "CustomerWONo";
+            this.TotalResource.DataPropertyName = "TotalResource";
+            this.TotalResource.HeaderText = "Total Resource Available (in Hrs)";
+            this.TotalResource.Name = "TotalResource";
+            this.TotalResource.Width = 70;
             // 
-            // ComponentSlNo
+            // ResourceAllocation
             // 
-            this.ComponentSlNo.DataPropertyName = "ComponentSlNo";
-            this.ComponentSlNo.HeaderText = "Customer SlNo";
-            this.ComponentSlNo.Name = "ComponentSlNo";
+            this.ResourceAllocation.DataPropertyName = "ResourceAllocation";
+            this.ResourceAllocation.HeaderText = "Employees Allocation";
+            this.ResourceAllocation.Name = "ResourceAllocation";
+            this.ResourceAllocation.Width = 70;
             // 
-            // DCRMGatePassDate
+            // NoEmpBooked
             // 
-            this.DCRMGatePassDate.DataPropertyName = "DCRMGatePassDate";
-            this.DCRMGatePassDate.HeaderText = "DC/RM Gatepass Date";
-            this.DCRMGatePassDate.Name = "DCRMGatePassDate";
+            this.NoEmpBooked.DataPropertyName = "NoEmpBooked";
+            this.NoEmpBooked.HeaderText = "No. of Emp/Mc Booked";
+            this.NoEmpBooked.Name = "NoEmpBooked";
+            this.NoEmpBooked.Visible = false;
+            this.NoEmpBooked.Width = 70;
             // 
-            // GenerateWoRo
+            // BalanceHrs
             // 
-            this.GenerateWoRo.HeaderText = "";
-            this.GenerateWoRo.Name = "GenerateWoRo";
-            this.GenerateWoRo.Text = "Generate Work Order";
-            this.GenerateWoRo.UseColumnTextForButtonValue = true;
-            this.GenerateWoRo.Width = 200;
+            this.BalanceHrs.DataPropertyName = "BalanceHrs";
+            this.BalanceHrs.HeaderText = "Balance Hrs";
+            this.BalanceHrs.Name = "BalanceHrs";
+            // 
+            // BookedFrom
+            // 
+            this.BookedFrom.DataPropertyName = "BookedFrom";
+            this.BookedFrom.HeaderText = "Booked From";
+            this.BookedFrom.Name = "BookedFrom";
+            // 
+            // BookedTill
+            // 
+            this.BookedTill.DataPropertyName = "BookedTill";
+            this.BookedTill.HeaderText = "Booked Till";
+            this.BookedTill.Name = "BookedTill";
+            // 
+            // OperationDays
+            // 
+            this.OperationDays.DataPropertyName = "OperationDays";
+            this.OperationDays.HeaderText = "Operation Days";
+            this.OperationDays.Name = "OperationDays";
+            this.OperationDays.Width = 70;
             // 
             // frmEDC
             // 
@@ -1677,20 +1694,6 @@
         internal System.Windows.Forms.Label label7;
         private System.Windows.Forms.GroupBox groupBox5;
         public System.Windows.Forms.DataGridView dGridDetails;
-        private System.Windows.Forms.DataGridViewTextBoxColumn OP_Num;
-        private System.Windows.Forms.DataGridViewTextBoxColumn MachineId;
-        private System.Windows.Forms.DataGridViewTextBoxColumn MachineName;
-        private System.Windows.Forms.DataGridViewButtonColumn SelectMachine;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Department;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Operation;
-        private System.Windows.Forms.DataGridViewTextBoxColumn DepartmentId;
-        private System.Windows.Forms.DataGridViewTextBoxColumn TotEstTime;
-        private System.Windows.Forms.DataGridViewTextBoxColumn TotalResource;
-        private System.Windows.Forms.DataGridViewTextBoxColumn ResourceAllocation;
-        private System.Windows.Forms.DataGridViewTextBoxColumn NoEmpBooked;
-        private System.Windows.Forms.DataGridViewTextBoxColumn BookedFrom;
-        private System.Windows.Forms.DataGridViewTextBoxColumn BookedTill;
-        private System.Windows.Forms.DataGridViewTextBoxColumn OperationDays;
         private System.Windows.Forms.GroupBox groupBox3;
         public System.Windows.Forms.DataGridView dGridAddOnMCDetails;
         private System.Windows.Forms.DataGridViewCheckBoxColumn AddOnMcSelected;
@@ -1733,5 +1736,21 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn ComponentSlNo;
         private System.Windows.Forms.DataGridViewTextBoxColumn DCRMGatePassDate;
         private System.Windows.Forms.DataGridViewButtonColumn GenerateWoRo;
+        private System.Windows.Forms.DataGridViewTextBoxColumn OP_Num;
+        private System.Windows.Forms.DataGridViewTextBoxColumn MachineId;
+        private System.Windows.Forms.DataGridViewTextBoxColumn MachineName;
+        private System.Windows.Forms.DataGridViewButtonColumn SelectMachine;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Department;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Operation;
+        private System.Windows.Forms.DataGridViewTextBoxColumn DepartmentId;
+        private System.Windows.Forms.DataGridViewTextBoxColumn EstimatedTimeInMins;
+        private System.Windows.Forms.DataGridViewTextBoxColumn TotEstTime;
+        private System.Windows.Forms.DataGridViewTextBoxColumn TotalResource;
+        private System.Windows.Forms.DataGridViewTextBoxColumn ResourceAllocation;
+        private System.Windows.Forms.DataGridViewTextBoxColumn NoEmpBooked;
+        private System.Windows.Forms.DataGridViewTextBoxColumn BalanceHrs;
+        private System.Windows.Forms.DataGridViewTextBoxColumn BookedFrom;
+        private System.Windows.Forms.DataGridViewTextBoxColumn BookedTill;
+        private System.Windows.Forms.DataGridViewTextBoxColumn OperationDays;
     }
 }

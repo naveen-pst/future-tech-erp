@@ -35,6 +35,7 @@ namespace eTrans.Forms
         public string TotEstTime { get; set; }
         public string Remarks { get; set; }
         public string Instruction2 { get; set; }
+        public string Instruction1 { get; set; }
 
         public int IntermediatePartId { get; set; }
 
@@ -104,7 +105,8 @@ namespace eTrans.Forms
         private void LoadDefaults()
         {
             General.Load_Combo(cmbDepartment, "Select Id,Department from rcdepartment order by Department");
-            General.Load_Combo(cmbFixtures, "select I.Itemid, I.Itemcode from Item I, Fixtureitemdetails F where F.FixtureId = I.ItemId and F.PartId = "+ Variabl.gRCItemIdId + "");
+            //General.Load_Combo(cmbFixtures, "select I.Itemid, I.Itemcode from Item I, Fixtureitemdetails F where F.FixtureId = I.ItemId and F.PartId = "+ Variabl.gRCItemIdId + "");
+            General.Load_Combo(cmbFixtures, "select I.Itemid, I.Itemcode from Item I, Fixture_Details F where F.ItemId = I.ItemId and (F.RefCompId like '%" + Variabl.gRCItemIdId + "%' Or F.CommonFixtureOrJig=1)");
             General.Load_Combo(cmbMachine, "Select M.MachId,M.MachineSerialNumber from Machine M,ItemMachineDetails IMD Where M.MachId=IMD.MachId and IMD.ItemId=" + Variabl.gRCItemIdId +
                  " order by M.MachineSerialNumber");
             General.Load_Combo(cmbIntermediatePart,"select ItemId,ItemCode from item where CategoryCode = 2  and MainPartIdForIntermediatePart = " + Variabl.gRCItemIdId + " ");
@@ -178,36 +180,37 @@ namespace eTrans.Forms
 
 
 
-                string text = General.Retrieve_Name(" select R.InstructionsIDs from RC_OP_Ref R Where R.OPId = " + Variabl.gOperationId + " and ItemId=" + Variabl.gRCItemIdId);
-                if (text.Length > 0)
-                {
-                    string s = text;
-                    if (text.Contains(",") == true)
-                    {
-                        string[] values = s.Split(',');
+                //string text = General.Retrieve_Name(" select R.InstructionsIDs from RC_OP_Ref R Where R.OPId = " + Variabl.gOperationId + " and ItemId=" + Variabl.gRCItemIdId);
+                //if (text.Length > 0)
+                //{
+                //    string s = text;
+                //    if (text.Contains(",") == true)
+                //    {
+                //        string[] values = s.Split(',');
 
-                        for (int i = 0; i < values.Length; i++)
-                        {
-                            values[i] = values[i].Trim();
+                //        for (int i = 0; i < values.Length; i++)
+                //        {
+                //            values[i] = values[i].Trim();
 
-                            if (txtInstructions1.Text == "" | txtInstructions1.Text == null)
-                                txtInstructions1.Text = General.Retrieve_Name("Select O.InstructEnglish from opinstructions O Where  O.OPInstructionId = " + values[i]).Replace("PartCode",General.Retrieve_Name("Select CompRefNo from Item Where ItemId=" + Variabl.gRCItemIdId));
-                            else
-                                txtInstructions1.Text = txtInstructions1.Text + Environment.NewLine +
-                                    General.Retrieve_Name("Select O.InstructEnglish from opinstructions O Where  O.OPInstructionId = " + values[i].Replace("PartCode", General.Retrieve_Name("Select CompRefNo from Item Where ItemId=" + Variabl.gRCItemIdId)));
+                //            if (txtInstructions1.Text == "" | txtInstructions1.Text == null)
+                //                txtInstructions1.Text = General.Retrieve_Name("Select O.InstructEnglish from opinstructions O Where  O.OPInstructionId = " + values[i]).Replace("PartCode",General.Retrieve_Name("Select CompRefNo from Item Where ItemId=" + Variabl.gRCItemIdId));
+                //            else
+                //                txtInstructions1.Text = txtInstructions1.Text + Environment.NewLine +
+                //                    General.Retrieve_Name("Select O.InstructEnglish from opinstructions O Where  O.OPInstructionId = " + values[i].Replace("PartCode", General.Retrieve_Name("Select CompRefNo from Item Where ItemId=" + Variabl.gRCItemIdId)));
 
-                        }
-                    }
-                    else
-                    {
-                        txtInstructions1.Text = General.Retrieve_Name("Select O.InstructEnglish from opinstructions O Where  O.OPInstructionId = " + text).Replace("PartCode", General.Retrieve_Name("Select CompRefNo from Item Where ItemId=" + Variabl.gRCItemIdId));
-                    }
-                }
+                //        }
+                //    }
+                //    else
+                //    {
+                //        txtInstructions1.Text = General.Retrieve_Name("Select O.InstructEnglish from opinstructions O Where  O.OPInstructionId = " + text).Replace("PartCode", General.Retrieve_Name("Select CompRefNo from Item Where ItemId=" + Variabl.gRCItemIdId));
+                //    }
+                //}
 
                        
                 
                 //txtVerification.Text = Convert.ToString(Table.Rows[0]["Ve"].ToString());
                 txtInstructions2.Text = General.Retrieve_Name(" select Instructions2 from RC_OP_Ref Where OPId = " + Variabl.gOperationId + " and ItemId=" + Variabl.gRCItemIdId);
+                txtInstructions1.Text = General.Retrieve_Name(" select Instructions1 from RC_OP_Ref Where OPId = " + Variabl.gOperationId + " and ItemId=" + Variabl.gRCItemIdId);
                 txtSPInstructions.Text = General.Retrieve_Name(" select SPInstructions from RC_OP_Ref Where OPId = " + Variabl.gOperationId + " and ItemId=" + Variabl.gRCItemIdId);
                 txtEstimatedTime.Text = Variabl.gRCTEstMctime;
                 txtOPSetupTime.Text = Variabl.gRCTEstOptime;
@@ -314,6 +317,7 @@ namespace eTrans.Forms
                         Verification = txtVerification.Text;
                         Remarks = txtRemarks.Text;
                         Instruction2 = txtInstructions2.Text;
+                        Instruction1 = txtInstructions1.Text;
                         FixtureItemId = Convert.ToInt32(cmbFixtures.SelectedValue == null?0: cmbFixtures.SelectedValue);
                         EstLeadDays = Convert.ToDouble(txtEstLeaddays.Text);
                         CMMNestingQty = Convert.ToInt32(txtCMMnNestingQty.Text);
@@ -409,7 +413,7 @@ namespace eTrans.Forms
         {
             if (string.IsNullOrEmpty(cmbOperation.Text))
             {
-                MessageBox.Show(Form.ActiveForm, "Please select Operation!", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                MessageBox.Show(Form.ActiveForm, "Please select Operation!", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                 if (cmbOperation.Enabled == true)
                 {
                     cmbOperation.Focus();
@@ -418,7 +422,7 @@ namespace eTrans.Forms
             }
             else if (txtOPNo.Text.Length <= 0)
             {
-                MessageBox.Show(Form.ActiveForm, "Please Enter OP Number ", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                MessageBox.Show(Form.ActiveForm, "Please Enter OP Number ", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                 txtOPNo.Focus();
                 return false;
             }
@@ -432,6 +436,23 @@ namespace eTrans.Forms
             }
             else if(OPS() == false)
             {
+                return false;
+            }
+            else if(Variabl.gPreviousFixtureId!= Convert.ToInt32( cmbFixtures.SelectedValue) && (General.Val(txtFixtureUnload.Text)==0 || General.Val(txtJobUnload.Text) == 0))
+            {
+                MessageBox.Show(Form.ActiveForm, "Since fixture is changed, Please enter values for Fixture Unload and Job Unload ", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                return false;
+            }
+            else if(rdbUnload.Checked==true & General.Val( txtJobUnload.Text)==0)
+            {
+                MessageBox.Show(Form.ActiveForm, "Please Enter Job Unload Time ", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                txtJobUnload.Focus();
+                return false;
+            }
+            else if(General.Retrieve_Id("select id from department where DeptName like '%MC - SHOP%'").ToString() == cmbDepartment.SelectedValue.ToString() & Convert.ToInt32(cmbFixtures.SelectedValue)<=0)
+            {
+                MessageBox.Show(Form.ActiveForm, "Please select Fixture ", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                cmbFixtures.Focus();
                 return false;
             }
             else
@@ -478,33 +499,33 @@ namespace eTrans.Forms
                     txtCMMnNestingQty.Enabled = false;
                     txtCMMnNestingQty.Text = "0";
                 }
-                string OPDetailsId;
-                string FixtureId = General.Retrieve_Name("select FixtureId from fixtureitemdetails where PartId = " + Variabl.gRCItemIdId + " ");
+                //string OPDetailsId;
+                //string FixtureId = General.Retrieve_Name("select FixtureId from fixtureitemdetails where PartId = " + Variabl.gRCItemIdId + " ");
 
 
-                if(FixtureId != "")
-                { 
-                if (FixtureId.Contains(',') == true)
-                {
-                    foreach (var items in FixtureId.Split(','))
-                    {
-                        OPDetailsId = General.Retrieve_Name("select OPDetailsId from fixtureitemdetails where FixtureId = " + items + "");
-                        if (OPDetailsId.Contains(cmbOperation.SelectedValue.ToString()) == true)
-                        {
-                            cmbFixtures.SelectedValue = items;
-                                break;
-                        }
-                    }
-                }
-                else
-                {
-                    OPDetailsId = General.Retrieve_Name("select OPDetailsId from fixtureitemdetails where FixtureId = " + FixtureId + "");
-                    if (OPDetailsId.Contains(cmbOperation.SelectedValue.ToString()) == true)
-                    {
-                        cmbFixtures.SelectedValue = FixtureId;
-                    }
-                }
-            }
+                //if (FixtureId != "")
+                //{
+                //    if (FixtureId.Contains(',') == true)
+                //    {
+                //        foreach (var items in FixtureId.Split(','))
+                //        {
+                //            OPDetailsId = General.Retrieve_Name("select OPDetailsId from fixtureitemdetails where FixtureId = " + items + "");
+                //            if (OPDetailsId.Contains(cmbOperation.SelectedValue.ToString()) == true)
+                //            {
+                //                cmbFixtures.SelectedValue = items;
+                //                break;
+                //            }
+                //        }
+                //    }
+                //    else
+                //    {
+                //        OPDetailsId = General.Retrieve_Name("select OPDetailsId from fixtureitemdetails where FixtureId = " + FixtureId + "");
+                //        if (OPDetailsId.Contains(cmbOperation.SelectedValue.ToString()) == true)
+                //        {
+                //            cmbFixtures.SelectedValue = FixtureId;
+                //        }
+                //    }
+                //}
             }
 
         }
@@ -516,21 +537,21 @@ namespace eTrans.Forms
 
             if (Convert.ToInt32(cmbDepartment.SelectedValue) > 0)
             {
-                if (Variabl.OPValidations.Contains(5) == false)
-                {
+                //if (Variabl.OPValidations.Contains(5) == false)
+                //{
 
-                    MessageBox.Show(Form.ActiveForm, "Machining OP Cannot Be selected before OP-05 " + Variabl.gPreviousLoadStatus == "U" ? "Unload" : Variabl.gPreviousLoadStatus == null ? "First M/c OP" : "Load & Unload" + "! .....", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
-                    cmbDepartment.Text = "";
-                    return;
-                }
-                else
-                {
+                //    MessageBox.Show(Form.ActiveForm, "Machining OP Cannot Be selected before OP-05 " + Variabl.gPreviousLoadStatus == "U" ? "Unload" : Variabl.gPreviousLoadStatus == null ? "First M/c OP" : "Load & Unload" + "! .....", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                //    cmbDepartment.Text = "";
+                //    return;
+                //}
+                //else
+                //{
                     General.Load_Combo(cmbOperation, "Select SP.SProcessid,CONCAT(P.ProcName,':',SP.ProcessName) As ProcessName from SpecialProcess SP,Process P Where P.ProcId=SP.MainProcessId and SP.DeptId = " + cmbDepartment.SelectedValue + " order by ProcessName");
                     General.Load_Combo(cmbOperator, "Select EmpId,EmpName from Staff Where Dept Like '%" + cmbDepartment.SelectedText + "%' Order by EmpName");
-                }
+                //}
             }
 
-            if (Convert.ToInt32(cmbDepartment.SelectedValue) == 4)
+            if (Convert.ToInt32(cmbDepartment.SelectedValue) == 4)   //Vendor
             {
                 txtEstimatedTime.Enabled = false;
                 txtOPSetupTime.Enabled = false;
@@ -541,6 +562,28 @@ namespace eTrans.Forms
                 txtFixtureUnload.Enabled = false;
                 txtTotalEstimatedTime.Enabled = false;
                 txtEstLeaddays.Enabled = true;
+
+                groupBox2.Enabled = false;
+                chkLoadAllMachines.Enabled = false;
+                lblMachine.Enabled = false;
+                cmbMachine.Enabled = false;
+            }
+            else if(Convert.ToInt32(cmbDepartment.SelectedValue) == 3)
+            {
+                txtEstimatedTime.Enabled = true;
+                txtOPSetupTime.Enabled = true;
+                txtToolSetupTime.Enabled = true;
+                txtPartSetupTime.Enabled = true;
+                txtIPTime.Enabled = true;
+                txtJobUnload.Enabled = true;
+                txtFixtureUnload.Enabled = true;
+                txtTotalEstimatedTime.Enabled = true;
+                txtEstLeaddays.Enabled = false;
+
+                groupBox2.Enabled = true;
+                chkLoadAllMachines.Enabled = true;
+                lblMachine.Enabled = true;
+                cmbMachine.Enabled = true;
             }
             else
             {
@@ -553,6 +596,11 @@ namespace eTrans.Forms
                 txtFixtureUnload.Enabled = true;
                 txtTotalEstimatedTime.Enabled = true;
                 txtEstLeaddays.Enabled = false;
+
+                groupBox2.Enabled = false;
+                chkLoadAllMachines.Enabled = false;
+                lblMachine.Enabled = false;
+                cmbMachine.Enabled = false;
             }
         
 
@@ -597,30 +645,33 @@ namespace eTrans.Forms
 
         public  bool OPS()
         {
-            
-            if(Variabl.OPValidations.Contains(5) == false && Convert.ToInt32(txtOPNo.Text) < 5 && Convert.ToInt32(cmbDepartment.SelectedValue) == 3)
+
+            if (Variabl.OPValidations.Contains(5) == false && Convert.ToInt32(txtOPNo.Text) < 5 && Convert.ToInt32(cmbDepartment.SelectedValue) == 3)
             {
                 MessageBox.Show(Form.ActiveForm, "Machining OP Cannot Be selected before OP-05.....", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                 txtOPNo.Text = "";
                 return false;
 
             }
-            else if (Variabl.OPValidations.Contains(10) == true && (General.Retrieve_Id("select SProcessid from specialprocess where ProcessName = 'SPECIAL PROCESS STAGE INSPECTION'") == Convert.ToInt32(cmbOperation.SelectedValue) || General.Retrieve_Id("select SProcessid from specialprocess where ProcessName = 'STAGE INSPECTION'") == Convert.ToInt32(cmbOperation.SelectedValue)))
-            {
-                if(Convert.ToInt32(txtOPNo.Text)%10 != 0 || Convert.ToInt32(txtOPNo.Text) % 5 != 0)
-                {
-                    MessageBox.Show(Form.ActiveForm, "OP NO  Should be divided by 5 or 10.....", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
-                    txtOPNo.Text = "";
-                    return false;
-                }
-                else
+            else if (Variabl.OPValidations.Contains(10) == true &&
+                (General.Retrieve_Id("select SProcessid from specialprocess where ProcessName = 'Deburr & Polish'") == Convert.ToInt32(cmbOperation.SelectedValue) ||
+                General.Retrieve_Id("select SProcessid from specialprocess where ProcessName = 'Deburring'") == Convert.ToInt32(cmbOperation.SelectedValue) ||
+                General.Retrieve_Id("select SProcessid from specialprocess where ProcessName = 'Visual Inspection'") == Convert.ToInt32(cmbOperation.SelectedValue) ||
+                General.Retrieve_Id("select SProcessid from specialprocess where ProcessName = 'STAGE INSPECTION'") == Convert.ToInt32(cmbOperation.SelectedValue)))
+                if (Convert.ToInt32(txtOPNo.Text) % 10 == 0 || Convert.ToInt32(txtOPNo.Text) % 5 == 0)
                 {
                     return true;
                 }
-            }
-            else if(Variabl.OPValidations.Contains(10) == true && Convert.ToInt32(txtOPNo.Text) % 10 != 0)
+                else
+                {
+                    MessageBox.Show(Form.ActiveForm, "OP No  should be divisible by 5 or 10.....", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                    txtOPNo.Text = "";
+                    return false;
+                }
+            
+            else if(Variabl.OPValidations.Contains(10) == true && Convert.ToInt32(txtOPNo.Text) >= 10 && Convert.ToInt32(txtOPNo.Text) % 10 != 0)
             {
-                MessageBox.Show(Form.ActiveForm, "OP NO  Should be divided by 10.....", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                MessageBox.Show(Form.ActiveForm, "OP No should be divisible by 10.....", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                 txtOPNo.Text = "";
                 return false;
 
@@ -718,9 +769,6 @@ namespace eTrans.Forms
             txtInstructions1.Text = chfrmOPInstructionList.Gap.Replace("PartCode", General.Retrieve_Name("Select CompRefNo from Item Where ItemId=" + Variabl.gRCItemIdId));
             OPInstructionIdsGrid = chfrmOPInstructionList.OPInstructionIds;
 
-            
-            
-            
 
             //for (int i = 0; i < chfrmOPInstructionList.OPTable.Rows.Count; i++)
             //{
@@ -780,8 +828,7 @@ namespace eTrans.Forms
                 }
                 else
                 {
-                    MessageBox.Show(Form.ActiveForm, "Cannot select MidOP  because last MachinigOP Loading Condition is" + Variabl.gPreviousLoadStatus == "U" ? "Unload" : Variabl.gPreviousLoadStatus == null?"First M/c OP":"Load & Unload" + "! .....", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
-
+                    MessageBox.Show(Form.ActiveForm, "Cannot select MidOP  because previous MachinigOP loading condition is " + (Variabl.gPreviousLoadStatus == "U" ? "Unload" : "Load & Unload"), "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                     rdbMidOP.Checked = false;
                 }
             }
@@ -809,7 +856,7 @@ namespace eTrans.Forms
                 }
                 else
                 {
-                    MessageBox.Show(Form.ActiveForm, "Cannot select MidOP  because last MachinigOP Loading Condition is" + Variabl.gPreviousLoadStatus == "U" ? "Unload" : Variabl.gPreviousLoadStatus == null?"First M/C OP":"Load & Unload" + "! .....", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                    MessageBox.Show(Form.ActiveForm, "Cannot select UNLOAD  because previous MachinigOP loading condition is " + (Variabl.gPreviousLoadStatus == "U" ? "Unload" :"Load & Unload"), "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
 
                     rdbUnload.Checked = false;
                 }
@@ -844,14 +891,13 @@ namespace eTrans.Forms
         {
             if (rdbLoad.Checked == true)
             {
-                if (Variabl.gPreviousLoadStatus == null || Variabl.gPreviousLoadStatus == "U" || Variabl.gPreviousLoadStatus == "L & U")
+                if (Variabl.gPreviousLoadStatus == null || Variabl.gPreviousLoadStatus == ""  || Variabl.gPreviousLoadStatus == "U" || Variabl.gPreviousLoadStatus == "L & U")
                 {
                     rdbLoad.Checked = true;
                 }
                 else
                 {
-                    MessageBox.Show(Form.ActiveForm, "Cannot select LOAD  because last MachinigOP Loading Condition is"+ Variabl.gPreviousLoadStatus == "L"?"Load": "MidOP" + "! .....", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
-                    
+                    MessageBox.Show(Form.ActiveForm, "Cannot select Load  because previous MachinigOP loading condition is "+ (Variabl.gPreviousLoadStatus == "L"?"Load": "Load & Unload"), "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                     rdbLoad.Checked = false;
                 }
             }
@@ -862,19 +908,39 @@ namespace eTrans.Forms
         {
             if (rdbLoadUnload.Checked == true)
             {
-                if (Variabl.gPreviousLoadStatus == null || Variabl.gPreviousLoadStatus == "U" )
+                if (Variabl.gPreviousLoadStatus == null || Variabl.gPreviousLoadStatus == "U" || Variabl.gPreviousLoadStatus == "L & U")
                 {
                     rdbLoadUnload.Checked = true;
                 }
                 else
                 {
-                    MessageBox.Show(Form.ActiveForm, "Cannot select LOAD  because last MachinigOP Loading Condition is" + (Variabl.gPreviousLoadStatus == "L" ? "Load" : (Variabl.gPreviousLoadStatus == "M"?"MidOP": "Load & Unload")) + "! .....", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                    MessageBox.Show(Form.ActiveForm, "Cannot select LOAD & UNLOAD  because previous MachinigOP loading condition is " + (Variabl.gPreviousLoadStatus == "L" ? "Load" : (Variabl.gPreviousLoadStatus == "M"?"MidOP": "Load & Unload")) + "! .....", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
 
                     rdbLoadUnload.Checked = false;
                 }
             }
 
 
+        }
+
+        private void chkEditInstruction_CheckedChanged(object sender, EventArgs e)
+        {
+            if(chkEditInstruction.Checked==true)
+            {
+                txtInstructions1.Enabled = true;
+            }
+            else
+            {
+                txtInstructions1.Enabled = false;
+            }
+        }
+
+        private void cmbFixtures_SelectionChangeCommitted(object sender, EventArgs e)
+        {
+            if(Convert.ToInt32(cmbFixtures.SelectedValue)>0)
+            {
+                lblFixtureRev.Text = "Rev:" + General.Retrieve_Name("Select MakeModelRevNo from fixture_details Where ItemId=" + cmbFixtures.SelectedValue);
+            }
         }
     }
     

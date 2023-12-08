@@ -526,7 +526,7 @@ namespace eTrans.Forms
                         }
 
                     }
-                    else if (General.GridChk_Dupl_Item(dGridDetails, "ItemId") == false)
+                    else if (General.GridChk_Dupl_3Cols(dGridDetails, "ForPartNoId", "ItemId", "SProcessId") == false)
                     {
                         return false;
                     }

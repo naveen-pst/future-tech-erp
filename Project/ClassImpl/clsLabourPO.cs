@@ -67,17 +67,18 @@ namespace eTrans.ClassImpl
             string tQuery = "";
             if (btnAdd.Text == "&Save")
             {
-                tQuery = "INSERT INTO LabPO (POId,PONo,PODate,CustId,ValidFrom,ValidTo,Remark,ReTrkRej,PoTally,PoTallyR,Cancl,PayTerm,SGST,CGST,IGST,PurchVal,NoOfItems,companyId,IsOpenPO,IsSchedulePO,WorkOrderNo,CreatedBy,CreatedOn) VALUES " +
+                tQuery = "INSERT INTO LabPO (POId,PONo,PODate,CustId,ValidFrom,ValidTo,Remark,ReTrkRej,PayTerm,SGST,CGST,IGST,PurchVal,NoOfItems,companyId,IsOpenPO,IsSchedulePO,WorkOrderNo,CreatedBy,CreatedOn) VALUES " +
                         "(" + objVLabourPO.POId + ",'" + objVLabourPO.PONo + "','" + objVLabourPO.PODate.ToString("yyyy/MM/dd hh:mm:ss") + "'," + objVLabourPO.CustId + ",'" + objVLabourPO.ValidFrom.ToString("yyyy/MM/dd hh:mm:ss") + 
-                        "','" + objVLabourPO.ValidTo.ToString("yyyy/MM/dd hh:mm:ss") + "','" + objVLabourPO.Remark + "'," + objVLabourPO.ReTrkRej + "," + objVLabourPO.ReTrkRej + "," + objVLabourPO.ReTrkRej + "," + objVLabourPO.ReTrkRej + 
-                        ",'" + objVLabourPO.PayTerm + "','" + objVLabourPO.SGST + "','" + objVLabourPO.CGST + "','" + objVLabourPO.IGST + "'," + objVLabourPO.Val + "" +
+                        "','" + objVLabourPO.ValidTo.ToString("yyyy/MM/dd hh:mm:ss") + "','" + objVLabourPO.Remark + "'," + objVLabourPO.ReTrkRej + ",'" + objVLabourPO.PayTerm + 
+                        "','" + objVLabourPO.SGST + "','" + objVLabourPO.CGST + "','" + objVLabourPO.IGST + "'," + objVLabourPO.Val + "" +
                           "," + NoOfItems + "," + objVLabourPO.CompanyId + "," + objVLabourPO.IsOpenPO + "," + objVLabourPO.IsSchedulePO + ",'" + objVLabourPO.WorkOrderNo.ToString() + "'," + Variabl.gUserId + ",'" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") + "')";
                 
             }
             else
             {
                 tQuery = "UPDATE LabPO SET PONo= '" + objVLabourPO.PONo + "',PODate='" + objVLabourPO.PODate.ToString("yyyy/MM/dd hh:mm:ss")  + "',CustId = " + objVLabourPO.CustId + ",ValidFrom='" + objVLabourPO.ValidFrom.ToString("yyyy/MM/dd hh:mm:ss")  + "'" +
-                    ",ValidTo='" + objVLabourPO.ValidTo.ToString("yyyy/MM/dd hh:mm:ss") + "',Remark='" + objVLabourPO.Remark + "',ReTrkRej=" + objVLabourPO.ReTrkRej + ",PoTally=" + objVLabourPO.ReTrkRej + ",PoTallyR=" + objVLabourPO.ReTrkRej + ",Cancl=" + objVLabourPO.ReTrkRej + ",  PayTerm = '" + objVLabourPO.PayTerm + "',SGST='" + objVLabourPO.SGST + "', CGST='" + objVLabourPO.CGST + "',IGST='" + objVLabourPO.IGST + "',PurchVal = " + objVLabourPO.Val + ",NoOfItems= " + NoOfItems + "" +
+                    ",ValidTo='" + objVLabourPO.ValidTo.ToString("yyyy/MM/dd hh:mm:ss") + "',Remark='" + objVLabourPO.Remark + "',ReTrkRej=" + objVLabourPO.ReTrkRej + ",  PayTerm = '" + objVLabourPO.PayTerm + "',SGST='" + objVLabourPO.SGST + "', CGST='" + objVLabourPO.CGST + 
+                    "',IGST='" + objVLabourPO.IGST + "',PurchVal = " + objVLabourPO.Val + ",NoOfItems= " + NoOfItems + "" +
                     ",CompanyId= " + objVLabourPO.CompanyId + ", IsOpenPO =" + objVLabourPO.IsOpenPO + ",IsSchedulePO =" + objVLabourPO.IsSchedulePO + ",WorkOrderNo ='" + objVLabourPO.WorkOrderNo.ToString() + "',ModifiedBy= " + Variabl.gUserId + ",ModifiedOn= '" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") + "'  WHERE POId = " + objVLabourPO.POId + "";
             }
             return (General.Execute_Query(tQuery));

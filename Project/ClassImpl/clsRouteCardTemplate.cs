@@ -83,9 +83,9 @@ namespace eTrans.ClassImpl
         {
             string tQuery = "";
 
-            tQuery = "INSERT INTO RC_Summary (ID,RC_Rev,Template_Date_Time,Part_Code,Part_Number,ItemId,Drawing_Number,Material_Spec,Material_Size_and_Grain_Direction,CreatedBy,CreatedOn,CompanyId) VALUES " +
-                    "(" + objVRouteCardTemplate.RCTId + ",0,'" + objVRouteCardTemplate.DtpRCTDate.ToString("yyyy/MM/dd hh:mm:ss") + "','" + objVRouteCardTemplate.PartCode + "','" + objVRouteCardTemplate.PartNo + "'," + objVRouteCardTemplate.ItemId + ",'" + objVRouteCardTemplate.DrawingNo + "','" + objVRouteCardTemplate.MatSpec +
-                    "','" + objVRouteCardTemplate.MatSize + "'," + Variabl.gUserId + ",'" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") + "'," + Variabl.gCompanyId + ")";
+            tQuery = "INSERT INTO RC_Summary (ID,RC_Rev,Template_Date_Time,Part_Code,Part_Number,ItemId,Drawing_Number,RefRMId,Material_Size_and_Grain_Direction,CreatedBy,CreatedOn,CompanyId) VALUES " +
+                    "(" + objVRouteCardTemplate.RCTId + ",0,'" + objVRouteCardTemplate.DtpRCTDate.ToString("yyyy/MM/dd hh:mm:ss") + "','" + objVRouteCardTemplate.PartCode + "','" + objVRouteCardTemplate.PartNo + "'," + objVRouteCardTemplate.ItemId + ",'" + objVRouteCardTemplate.DrawingNo + "'," + objVRouteCardTemplate.RMId +
+                    ",'" + objVRouteCardTemplate.MatSize + "'," + Variabl.gUserId + ",'" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") + "'," + Variabl.gCompanyId + ")";
 
             return (General.Execute_Query(tQuery));
         }
@@ -99,7 +99,7 @@ namespace eTrans.ClassImpl
                 
                 tQuery = "INSERT INTO RC_OP_Ref (OPId,OP_Num,Operation,Department,Nesting_Qty,Job_Setup_Time,OP_Setup_Time,Verification,EstimatedTime,TotEstTime,ToolSetupTime," +
                     "Remarks,Part_Code,ItemId,InstructionsIDs,Instructions2,SPInstructions, refFixtureId,Loading_Condition,RefRCSummaryId,In_Process_Inspection,Job_Unloading_Time," +
-                    "Fixture_Unloading_Time,LoadAllMachines,RefMachineId,EstLeadDays,PoType,CMMNestingQTY,RefDepartment,IntermediatePartId) VALUES " +
+                    "Fixture_Unloading_Time,LoadAllMachines,RefMachineId,EstLeadDays,PoType,CMMNestingQTY,RefDepartment,IntermediatePartId,Instructions1) VALUES " +
                     "('" + dRow["OPId"] + "','" + (dRow["OPNo"].ToString()==""?"0":dRow["OPNo"].ToString().Split('-')[1]) + "','" + dRow["Operation"] + "','" + dRow["Department"] + "'," + 
                       (dRow["Nesting_Qty"].ToString()==""?1:dRow["Nesting_Qty"]) + ",'" + dRow["Job_Setup_Time"] + "','" + 
                       dRow["OP_Setup_Time"] + "','" + dRow["Verification"] + "','" + dRow["EstimatedTime"] + "','" + dRow["TotEstTime"] + "','" + dRow["ToolSetupTime"] + "','" +
@@ -111,7 +111,7 @@ namespace eTrans.ClassImpl
                       "," + (dRow["Fixture_Unloading_Time"].ToString() == "" ? 0 : dRow["Fixture_Unloading_Time"]) +
                       "," + (dRow["LoadAllMachines"].ToString() == "" ? 0 : dRow["LoadAllMachines"]) + "," + (dRow["RefMachineId"].ToString() == "" ? 0 : dRow["RefMachineId"]) +
                       ",'" + (dRow["EstLeadDays"].ToString() == "" ? 0 : dRow["EstLeadDays"]) + "','" + (dRow["PoType"].ToString() == "" ? 0 : dRow["PoType"]) + "'," + (dRow["CMMNestingQTY"].ToString() == "" ? 0 : dRow["CMMNestingQTY"]) + "," + (dRow["RefDepartment"].ToString() == "" ? 0 : dRow["RefDepartment"])
-                      + "," + (dRow["IntermediatePartId"].ToString() == "" ? 0 : dRow["IntermediatePartId"]) + ")";
+                      + "," + (dRow["IntermediatePartId"].ToString() == "" ? 0 : dRow["IntermediatePartId"]) + ",'" + dRow["Instructions1"] +"')";
                 General.Execute_Query(tQuery);
             }
                // General.Execute_Query(tQuery);
@@ -161,7 +161,8 @@ namespace eTrans.ClassImpl
             objVRouteCardTemplate.ItemId = (Convert.ToInt16((table.Rows[0]["ItemId"])) == 0 ? 0 : Convert.ToInt16(table.Rows[0]["ItemId"]));
             objVRouteCardTemplate.PartNo = table.Rows[0]["Part_Number"].ToString();
             //objVRouteCardTemplate.PartRevNo = table.Rows[0]["Part_Number"].ToString();
-            objVRouteCardTemplate.MatSpec = table.Rows[0]["Material_Spec"].ToString();
+            //objVRouteCardTemplate.MatSpec = table.Rows[0]["Material_Spec"].ToString();
+            objVRouteCardTemplate.RMId = Convert.ToInt32( table.Rows[0]["RefRMId"].ToString());
             objVRouteCardTemplate.MatSize = table.Rows[0]["Material_Size_and_Grain_Direction"].ToString();
             objVRouteCardTemplate.CompanyId = Convert.ToInt16(table.Rows[0]["CompanyId"].ToString());
             if(objVRouteCardTemplate.RevNo >0)
@@ -230,8 +231,8 @@ namespace eTrans.ClassImpl
 
             tQuery = "Update RC_Summary SET ID=" + objVRouteCardTemplate.RCTId + ",Template_Date_Time='" + objVRouteCardTemplate.DtpRCTDate.ToString("yyyy/MM/dd hh:mm:ss") +
                 "',Part_Code='" + objVRouteCardTemplate.PartCode + "',Part_Number='" + objVRouteCardTemplate.PartNo + "',ItemId=" + objVRouteCardTemplate.ItemId +
-                ",Drawing_Number='" + objVRouteCardTemplate.DrawingNo + "',Material_Spec='" + objVRouteCardTemplate.MatSpec +
-                "',Material_Size_and_Grain_Direction='" + objVRouteCardTemplate.MatSize + "',CreatedBy=" + Variabl.gUserId + ",CreatedOn='" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") +
+                ",Drawing_Number='" + objVRouteCardTemplate.DrawingNo + "',RefRMId=" + objVRouteCardTemplate.RMId +
+                ",Material_Size_and_Grain_Direction='" + objVRouteCardTemplate.MatSize + "',CreatedBy=" + Variabl.gUserId + ",CreatedOn='" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") +
                 "',CompanyId=" + Variabl.gCompanyId + ",ReviseNote = '"+ objVRouteCardTemplate.RCTReviseNote + "' Where ID=" + objVRouteCardTemplate.RCTId;
 
             return (General.Execute_Query(tQuery));

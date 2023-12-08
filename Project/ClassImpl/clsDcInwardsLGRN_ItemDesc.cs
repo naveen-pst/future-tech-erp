@@ -20,7 +20,8 @@ namespace eTrans.ClassImpl
             {
                 General.Load_ComboBox_DispNValue("select * from Measurement order by MeasureName", cmbUOM, "MeasureName", "MeasureCode");
                 General.Load_ComboBox_DispNValue("select * from PartShape order by PShape", cmbShape, "PShape", "Id");
-                General.Load_ComboBox_DispNValue("select * from Item Where CategoryCode = (Select CategoryCode from Category Where CategoryName like '%RAW MATERIAL%' ) order by ItemCode", cmbRMSpec, "ItemCode", "ItemId");
+                General.Load_ComboBox_DispNValue("select I.ItemId,I.ItemCode from Item I, ItemRMDetails IR Where I.ItemId=IR.RMId and IR.RefCompId=" + Variabl.gItemId + 
+                    " and I.CategoryCode = (Select CategoryCode from Category Where CategoryName like '%RAW MATERIAL%' ) order by I.ItemCode", cmbRMSpec, "ItemCode", "ItemId");
                
             }
             catch (Exception ee)

@@ -155,4 +155,80 @@ Priority change option also happens similar to above logic. EDC will change in c
 
 
 
+10/07/2023
+TIME : mastERTIme
+Time_DB_Path(\\FT-FILESERVER\ftdb\List\FTDB_FTEPL_Time_Master.mdb
+Tables to Synch:
+1. RC_Summary
+2. RC_OP_Ref
+3. RC_OP_Comments
+4. Mc_Plan_Header
+5. Mc_Plan_Table
+6. 
+
+For all Machining OP's start comment :
+CNC MILLING AS PLAN AS PER MACHINING PLAN - A 5.0002 - Rev ## > Mc_Plan_Header.MP_Rev
+CNC MILLING AS PER NC PROGRAM SUMMARY SHEET : OP-10 - A5.0002 _ Rev ## > Mc_Plan_Header.NC_Rev
+
+Cycle time > First Priority > Mc_Plan_Header.Actual_Cycle_Time
+if .Actual_Cycle_Time is Null > Second Priority > Mc_Plan_Header.Estimated_Cycle_Time
+
+Table :  Mc_Plan_Header
+Fixture_Setting_Time
+Job_Setting_Time
+Job_Unloading_Time
+
+Check for RC Machining OP Qty and Number with RC OP Qty and Number 
+
+In case of manual operations on the CNC machine, comment will be present in  Mc_Plan_Table.Work_CoOrdinate_System
+this col if not numeric then it means its a manual operation on the CNC machine.
+
+if a Lot has not yet started and if there is  change in route card for latest generated Lot, warning to be thrown giving the list of lots for the part where the update maybe pending. If update has to be done then old lot has to be cancelled and new lot to be generated.
+
+
+
+27/07/2023
+RM Desc: <Shape> + existing string
+
+
+
+
+
+30/08/2023
+Total Est time for Machining >
+Comes from Machining Plan Table >
+
+If Actual_Cycle_Time = "" then
+	Estimated_Cycle_Time + Job_Setting_Time + Job_Unloading_Time + (Fixture_Setting_Time / OP Qty)
+ElseIf Actual_Cycle_Time <> "" then
+	Actual_Cycle_Time (factor not considered only for actual Mc time) + Job_Setting_Time + Job_Unloading_Time + (Fixture_Setting_Time / OP Qty)
+End if
+
+Always take route card machining OP time from MP Table so that it always remains relevant.
+If there is  change in OP No.s or Qty between RC and MP, raise alarm and quit.
+
+OP_Setup time = Fixture Setting Time
+
+
+
+
+
+
+13/09/2023
+1. Display factor in % in EDC grid
+				
+\\FT-FILESERVer\ftdb\List
+mastERTIme
+
+
+Mc - 01 > 2 parts > Deburr 13/09/2023 - 4 - 8PM
+Mc - 02 > 0
+Mc - 02 > 3 parts > Deburr 14/06/2023 - 4 - 10 PM (10 AM)
+
+Mc - 01 > 2 parts > Deburr 13/09/2023 - 4 - 8PM
+Mc - 02 > 0
+Mc - 02 > 3 parts > Deburr 14/06/2023 - 4 - 10 PM (10 AM)
+
+
+
 

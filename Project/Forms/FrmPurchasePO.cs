@@ -38,7 +38,7 @@ namespace eTrans.Forms
         string SimilarPONo;
         string RevisedPOId;
 
-        double TaxableTotal = 0;
+        
 
 
         DataTable PurchPOGridDetails = new DataTable();
@@ -895,9 +895,9 @@ namespace eTrans.Forms
                 return false;
             }
 
-            else if (txtPaymentTerms.Text == "")
+            else if (txtPaymentTerms.Text == "" )
             {
-                MessageBox.Show(Form.ActiveForm, "Payment terms can not be empty.", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                MessageBox.Show(Form.ActiveForm, "Please enter Payment Terms", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                 txtPaymentTerms.Focus();
                 return false;
             }
@@ -913,9 +913,9 @@ namespace eTrans.Forms
                 cmbCurrency.Focus();
                 return false;
             }
-            else if (dtpDeliveryDate.Checked == false)
+            else if (dtpDeliveryDate.Checked == false & chkDeliveryTerms.Checked==false)
             {
-                MessageBox.Show(Form.ActiveForm, "Please Select Delivery Date!", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                MessageBox.Show(Form.ActiveForm, "Please Select either Delivery Date or Delivery Terms!", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                 dtpDeliveryDate.Focus();
                 return false;
             }
@@ -1670,6 +1670,13 @@ namespace eTrans.Forms
                         {
                             lblApprovalRequest.Enabled = true;
                         }
+                        if (objVPurchPO.DeliveryTerms == null)
+                            chkDeliveryTerms.Checked = false;
+                        else
+                        {
+                            chkDeliveryTerms.Checked = true;
+                            txtDeliveryTerms.Text = objVPurchPO.DeliveryTerms;
+                        }
 
                         PurchPOGridDetails = objPurchPO.GetGridPurchPO(txtPOId.Text.Trim());
                         dGridDetails.DataSource = PurchPOGridDetails;
@@ -2320,7 +2327,7 @@ namespace eTrans.Forms
                 //range.Find.Execute(FindText: "find text", ReplaceWith: "replace text", Replace: Word.WdReplace.wdReplaceAll);
             }
 
-            doc.ExportAsFixedFormat(System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location) + "\\Documents\\PurchasePO\\Annexure_for" + "_" + txtPONo.Text + "_" + txtPrefix.Text.Replace('/','_') + "_" + "Dt_" + dtpPODate.Value.ToString("dd-MMM-yyyy") + "-" + cmbVendor.Text.Replace(' ','_') + ".pdf", Word.WdExportFormat.wdExportFormatPDF);
+            doc.ExportAsFixedFormat(System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location) + "\\Documents\\PurchasePO\\Annexure_for" + "_" + txtPONo.Text + "_" + txtPrefix.Text.Replace('/','_') + "_" + "Dt_" + dtpPODate.Value.ToString("dd-MMM-yyyy") + "-" + (cmbVendor.Text.Replace(' ', '_')).ToString().Replace('.', '_') + ".pdf", Word.WdExportFormat.wdExportFormatPDF);
 
 
             string filename;
@@ -2442,6 +2449,12 @@ namespace eTrans.Forms
                     else
                         worksheet.Cells[4, 13] = "PO NO.: " + Convert.ToInt32(txtPONo.Text).ToString("000") + "/" + txtPrefix.Text.Trim();
                     worksheet.Cells[5, 13] = "PO Dt. " + dtpPODate.Value.ToString("dd-MMM-yyyy");
+
+                    if (chkOpenPO.Checked == true)
+                        worksheet.Cells[6, 13] = "PO Type: Open";
+                    else if (chkScheduledPO.Checked == true)
+                        worksheet.Cells[6, 13] = "PO Type: Scheduled";
+
                     worksheet.Cells[12, 1] = "Ref:Your Quotation No: " + General.Retrieve_Name("Select PQ.QuoteNo from PurchaseQuote PQ, PurchPOSub PPS Where PQ.QuoteId=PPS.QuoteId and PPS.POId =" + txtPOId.Text) +
                         " Dt: " + General.Retrieve_Date(" Select PQ.QuoteDate from PurchaseQuote PQ, PurchPOSub PPS Where PQ.QuoteId=PPS.QuoteId and PPS.POId =" + txtPOId.Text).ToString("dd-MMM-yyyy");
 
@@ -2541,7 +2554,10 @@ namespace eTrans.Forms
 
                     
                     double SubTotal = 0;
-                    
+                    string MfgCode = "";
+                    String AID = "";
+
+
                     for (X = 0; X <= dGridDetails.Rows.Count - 1; X++)
                     {
                         if (X > 0)
@@ -2583,6 +2599,21 @@ namespace eTrans.Forms
                                 //+ "(" + dGridDetails.Rows[X].Cells["FTCode"].Value.ToString() + ")";
                             }
                         }
+                        else if ((General.Retrieve_Id("select CategoryCode from category where CategoryName = 'TOOLS' ") == General.Retrieve_Id("select CategoryCode from item where ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value + " ")) ||
+                            (General.Retrieve_Id("select CategoryCode from category where CategoryName = 'HAND TOOLS' ") == General.Retrieve_Id("select CategoryCode from item where ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value + " ")))
+                        {
+                            AID = General.Retrieve_Name("Select AID from tools_master_list Where EnquiryItemId =" + dGridDetails.Rows[X].Cells["ItemId"].Value);
+                            MfgCode = General.Retrieve_Name("Select Mfg_Code from tools_master_list Where EnquiryItemId =" + dGridDetails.Rows[X].Cells["ItemId"].Value);
+                            if(MfgCode=="" & AID=="")
+                                worksheet.Cells[rc + a, 4] = General.Retrieve_Name("Select ItemCode from Item Where ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value).Replace("/", "");
+                            else if(MfgCode=="")
+                                worksheet.Cells[rc + a, 4] = General.Retrieve_Name("Select ItemCode from Item Where ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value).Replace(AID, "").Replace("/", "");
+                            else if(AID=="")
+                                worksheet.Cells[rc + a, 4] = MfgCode + Environment.NewLine + Environment.NewLine + General.Retrieve_Name("Select ItemCode from Item Where ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value).Replace(MfgCode, "").Replace("/", "");
+                            else
+                                worksheet.Cells[rc + a, 4] = MfgCode + Environment.NewLine + Environment.NewLine + General.Retrieve_Name("Select ItemCode from Item Where ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value).Replace(MfgCode, "").Replace(AID,"").Replace("/","");
+                              
+                        }
                         else
                         {
                             //worksheet.Cells[rc + a, 4] = dGridDetails.Rows[X].Cells["ItemName"].Value.ToString()  + " / " +  RMSize + "";
@@ -2593,7 +2624,8 @@ namespace eTrans.Forms
                         string s2;
                         if (General.Retrieve_Id("select CategoryCode from category where CategoryName = 'TOOLS' ") == General.Retrieve_Id("select CategoryCode from item where ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value + " "))
                         {
-                            s2 = General.Retrieve_Name("Select substring_index(ItemCode, '/',-1) from Item Where ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value);
+                            s2 = MfgCode;
+                            //s2 = General.Retrieve_Name("Select substring_index(ItemCode, '/',-1) from Item Where ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value);
                             L = s2.Length;
                         }
                         else
@@ -2840,7 +2872,7 @@ namespace eTrans.Forms
 
                     if (chkOpenPO.Checked == false) //For Open PO Total and in words not required. //There are too many unncessory for loops in below block need to be merged
                     {
-
+                        double TaxableTotal = 0;
                         for (int j = 0; j < dGridDetails.Rows.Count; j++)
                         {
 
@@ -2988,7 +3020,7 @@ namespace eTrans.Forms
                         //worksheet.Cells[83, 1] = General.Str_Split_Using_Separator(tmp, sep, 0);
                         TermsNConditions = "";
                         int NoOfLines;
-                        for (i = 1; i <= 9; i++)
+                        for (i = 1; i <= 50; i++)  //Assuming max 50 lines
                         {
                             tmp2 = General.Str_Split_Using_Separator(tmp, sep, i);
                             if ((tmp2.Length) > 1)
@@ -3064,7 +3096,7 @@ namespace eTrans.Forms
                         //worksheet.Cells[23, 1] = "Terms & Conditions : ";
                         //worksheet.Cells[89, 1] = General.Str_Split_Using_Separator(tmp, sep, 0);
                         Note = "";
-                        for (i = 1; i <= 9; i++)
+                        for (i = 1; i <= 50; i++)  //Assuming max 50 lines
                         {
                             tmp2 = General.Str_Split_Using_Separator(tmp, sep, i);
                             if ((tmp2.Length) > 1)
@@ -3181,7 +3213,7 @@ namespace eTrans.Forms
                     {
                         //excelWorkbook.PrintPreview();
                         //worksheet.PrintPreview();
-                        excelWorkbook.ExportAsFixedFormat(Microsoft.Office.Interop.Excel.XlFixedFormatType.xlTypePDF, System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location) + "\\Documents\\PurchasePO\\" + txtPONo.Text + "_" + txtPrefix.Text.Replace('/','_') + "_" + "Dt_" + dtpPODate.Value.ToString("dd-MMM-yyyy") + "-" + cmbVendor.Text.Replace(' ','_') + ".pdf");
+                        excelWorkbook.ExportAsFixedFormat(Microsoft.Office.Interop.Excel.XlFixedFormatType.xlTypePDF, System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location) + "\\Documents\\PurchasePO\\" + txtPONo.Text + "_" + txtPrefix.Text.Replace('/','_') + "_" + "Dt_" + dtpPODate.Value.ToString("dd-MMM-yyyy") + "-" + (cmbVendor.Text.Replace(' ', '_')).ToString().Replace('.', '_') + ".pdf");
                         string filename;
                         filename = System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location) + "\\Documents\\PurchasePO\\" + txtPONo.Text + "_" + txtPrefix.Text.Replace('/', '_') + "_" + "Dt_" + dtpPODate.Value.ToString("dd-MMM-yyyy") + "-" + (cmbVendor.Text.Replace(' ', '_')).ToString().Replace('.', '_') + ".pdf";
                         System.Diagnostics.Process.Start(filename);
@@ -3856,8 +3888,6 @@ namespace eTrans.Forms
                                 dGridDetails.Rows[i].Cells["IGST"].Value = 0;
                                 dGridDetails.Rows[i].Cells["BCD"].Value = 0;
                                 dGridDetails.Rows[i].Cells["CustomsCess_Surcharge"].Value = 0;
-
-
                             }
                         }
                         else

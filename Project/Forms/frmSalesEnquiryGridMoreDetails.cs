@@ -1304,13 +1304,13 @@ namespace eTrans.Forms
                double PartSetupTime= Convert.ToDouble(txtCMMPartSetUpTime.Text);
                double InsTime = Convert.ToDouble(txtCMMInspectionTime.Text);
                double CMMRate = Convert.ToDouble(txtCMMRate.Text);
-               if (YearlyQty > 0)
-               {
+               //if (YearlyQty > 0)
+               //{
                    //txtCMMCost.Text = (((Convert.ToDouble(txtCMMPartSetUpTime.Text) / Batch) + Convert.ToDouble(txtCMMInspectionTime.Text))*(Convert.ToDouble(txtCMMRate.Text)/60)).ToString("0.00");
                    //((Prog Time/YrlyQty)+ (PartSetupTime+CMMInsTime))*(CMM Rate/60)  //Given by sachin, authorised by Madhav on phone Dt: 18/09/2018
                    //txtCMMCost.Text = (((ProgTime / YearlyQty) + (PartSetupTime + InsTime)) * CMMRate).ToString("0.00");
                    txtCMMCost.Text = (((PartSetupTime/60) + (InsTime/60)) * CMMRate).ToString("0.00");
-               }
+               //}
                
            
            }

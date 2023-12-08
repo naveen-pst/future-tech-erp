@@ -64,6 +64,10 @@ namespace eTrans.Forms
             ClearFields();
             LoadDefaults();
 
+            cmbSpecialShortName.DrawMode = DrawMode.OwnerDrawFixed;
+            cmbSpecialShortName.DrawItem += cmbSpecialShortName_DrawItem;
+            cmbSpecialShortName.DropDownClosed += cmbSpecialShortName_DropDownClosed;
+
         }
         public void ClearFields()
         {
@@ -710,6 +714,32 @@ namespace eTrans.Forms
             {
                 txtQtyProcd.Text = (General.Val(txtQtyReqd.Text) - General.Val(txtQtystk.Text)).ToString();
             }
+        }
+
+        private void cmbSpecialShortName_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            
+        }
+
+        private void cmbSpecialShortName_DrawItem(object sender, DrawItemEventArgs e)
+        {
+            if (e.Index < 0) { return; } 
+            string text = cmbSpecialShortName.GetItemText(cmbSpecialShortName.Items[e.Index]);
+            e.DrawBackground();
+            using (SolidBrush br = new SolidBrush(e.ForeColor))
+            {
+                e.Graphics.DrawString(text, e.Font, br, e.Bounds);
+            }
+            if ((e.State & DrawItemState.Selected) == DrawItemState.Selected)
+            {
+                toolTip1.Show(text, cmbSpecialShortName, e.Bounds.Right, e.Bounds.Bottom);
+            }
+            e.DrawFocusRectangle();
+        }
+
+        private void cmbSpecialShortName_DropDownClosed(object sender, EventArgs e)
+        {
+            toolTip1.Hide(cmbSpecialShortName);
         }
     }
   }

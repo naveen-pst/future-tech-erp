@@ -20,6 +20,7 @@ namespace eTrans.Forms
     {
         public int CheckValue { get; set; }
         public int RawMaterialId;
+        DataTable RMShapeDetails = new DataTable();
 
 
 
@@ -158,6 +159,8 @@ namespace eTrans.Forms
 
                 txtRMDescription.Text = General.Retrieve_Name("Select RMDescription from Item Where ItemId = (Select RawMaterialId from item where Itemid = " + Variabl.gItemIdForRMDetails + " )").ToString();
 
+                //RMShapeDetails = General.Get_DBRec_Details("Select * from RMShapeDetails Where RMId = " + Variabl.gItemIdForRMDetails);
+
                 FunWeightCalc();
                 
                 //if ((General.Retrieve_Id("Select RefRawMaterialSpecId from item where Itemid = " + Variabl.gItemIdForRMDetails + "") == 0))
@@ -251,7 +254,7 @@ namespace eTrans.Forms
                     string tQuery = "";
                     if (General.Retrieve_Id("Select Count(*) as tCount  from  Item where ItemCode='" + txtCode.Text + "'") == 0)
                     {
-                        DialogResult res = MessageBox.Show(Form.ActiveForm, "New RawMaterial Will be Created to this COMPONENT,Do you want to save the information? ", "e-Trans", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
+                        DialogResult res = MessageBox.Show(Form.ActiveForm, "New RawMaterial Will be Created.  Do you want to save the information? ", "e-Trans", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
 
                         if (res == DialogResult.Yes)
                         {
@@ -273,6 +276,8 @@ namespace eTrans.Forms
                                     objVItem.CurrencyId + "," + objVItem.CurrencyRate + "," + objVItem.Rm_Desc_For_AdvLisc + ",'" + objVItem.DrawingNo + "'," + objVItem.RMLeadTime + 
                                     ",'" + objVItem.RMDescription + "')";
                             General.Execute_Query(tQuery);
+
+                            
                         }
                         else
                         {
@@ -715,6 +720,7 @@ namespace eTrans.Forms
             }
            
         }
+
     }
 }
 
