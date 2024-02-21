@@ -230,7 +230,8 @@
             "CMM",
             "Assembly",
             "Special Process",
-            "Welding"});
+            "Welding",
+            "Manual Drilling"});
             this.chklstOperations.Location = new System.Drawing.Point(51, 226);
             this.chklstOperations.MultiColumn = true;
             this.chklstOperations.Name = "chklstOperations";

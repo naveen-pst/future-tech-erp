@@ -52,7 +52,9 @@ namespace eTrans.ClassDomain
         public string termsconditons;
         public string Note;
         public int SelectProcess;
-
+        public int RefOpenPOId;
+        public int ScopeOfSupplyId;
+        public bool IsRegularPO;
 
     }
 }

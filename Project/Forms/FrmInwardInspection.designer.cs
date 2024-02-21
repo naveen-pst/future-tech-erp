@@ -35,6 +35,7 @@
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
             System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
+            this.lblFileUpload = new System.Windows.Forms.Label();
             this.txtNote = new System.Windows.Forms.TextBox();
             this.label19 = new System.Windows.Forms.Label();
             this.groupBox5 = new System.Windows.Forms.GroupBox();
@@ -136,6 +137,7 @@
             // 
             // groupBox1
             // 
+            this.groupBox1.Controls.Add(this.lblFileUpload);
             this.groupBox1.Controls.Add(this.txtNote);
             this.groupBox1.Controls.Add(this.label19);
             this.groupBox1.Controls.Add(this.groupBox5);
@@ -154,6 +156,18 @@
             this.groupBox1.TabIndex = 0;
             this.groupBox1.TabStop = false;
             this.groupBox1.Text = "Quality Control - Inward Inspecion";
+            // 
+            // lblFileUpload
+            // 
+            this.lblFileUpload.AutoSize = true;
+            this.lblFileUpload.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.lblFileUpload.ForeColor = System.Drawing.Color.RoyalBlue;
+            this.lblFileUpload.Location = new System.Drawing.Point(708, 0);
+            this.lblFileUpload.Name = "lblFileUpload";
+            this.lblFileUpload.Size = new System.Drawing.Size(90, 17);
+            this.lblFileUpload.TabIndex = 458;
+            this.lblFileUpload.Text = "File Upload";
+            this.lblFileUpload.Click += new System.EventHandler(this.lblFileUpload_Click);
             // 
             // txtNote
             // 
@@ -473,11 +487,11 @@
             this.lblApprovalRequest.Enabled = false;
             this.lblApprovalRequest.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblApprovalRequest.ForeColor = System.Drawing.Color.Purple;
-            this.lblApprovalRequest.Location = new System.Drawing.Point(809, 248);
+            this.lblApprovalRequest.Location = new System.Drawing.Point(795, 248);
             this.lblApprovalRequest.Name = "lblApprovalRequest";
-            this.lblApprovalRequest.Size = new System.Drawing.Size(207, 17);
+            this.lblApprovalRequest.Size = new System.Drawing.Size(212, 17);
             this.lblApprovalRequest.TabIndex = 377;
-            this.lblApprovalRequest.Text = "Request approval by e-Mail";
+            this.lblApprovalRequest.Text = "Deviation Request by e-Mail";
             this.lblApprovalRequest.Click += new System.EventHandler(this.lblApprovalRequest_Click);
             // 
             // label23
@@ -1398,5 +1412,6 @@
         private System.Windows.Forms.Label lblApprovalRequest;
         private System.Windows.Forms.ComboBox cmbRMShape;
         private System.Windows.Forms.Label label24;
+        internal System.Windows.Forms.Label lblFileUpload;
     }
 }

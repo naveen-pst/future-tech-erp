@@ -42,9 +42,15 @@
             this.btnAddFile = new System.Windows.Forms.Button();
             this.groupBox5 = new System.Windows.Forms.GroupBox();
             this.dGridDetails = new System.Windows.Forms.DataGridView();
+            this.txtSystemFileName = new System.Windows.Forms.TextBox();
+            this.label1 = new System.Windows.Forms.Label();
+            this.label2 = new System.Windows.Forms.Label();
+            this.cmbFileType = new System.Windows.Forms.ComboBox();
             this.Delete = new System.Windows.Forms.DataGridViewImageColumn();
             this.SlNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Id = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.FileTypeId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.FileType = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.DocumentId = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.ScreenId = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.FileName = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -64,9 +70,10 @@
             this.btnQuit.Image = ((System.Drawing.Image)(resources.GetObject("btnQuit.Image")));
             this.btnQuit.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
             this.btnQuit.ImeMode = System.Windows.Forms.ImeMode.NoControl;
-            this.btnQuit.Location = new System.Drawing.Point(545, 313);
+            this.btnQuit.Location = new System.Drawing.Point(727, 385);
+            this.btnQuit.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnQuit.Name = "btnQuit";
-            this.btnQuit.Size = new System.Drawing.Size(28, 29);
+            this.btnQuit.Size = new System.Drawing.Size(37, 36);
             this.btnQuit.TabIndex = 272;
             this.btnQuit.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btnQuit.UseVisualStyleBackColor = true;
@@ -75,20 +82,22 @@
             // txtFileName
             // 
             this.txtFileName.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtFileName.Location = new System.Drawing.Point(86, 28);
+            this.txtFileName.Location = new System.Drawing.Point(121, 2);
+            this.txtFileName.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.txtFileName.MaxLength = 70;
             this.txtFileName.Multiline = true;
             this.txtFileName.Name = "txtFileName";
-            this.txtFileName.Size = new System.Drawing.Size(240, 20);
+            this.txtFileName.Size = new System.Drawing.Size(319, 24);
             this.txtFileName.TabIndex = 282;
             // 
             // btnUpload
             // 
             this.btnUpload.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnUpload.ForeColor = System.Drawing.Color.Black;
-            this.btnUpload.Location = new System.Drawing.Point(330, 28);
+            this.btnUpload.Location = new System.Drawing.Point(448, 2);
+            this.btnUpload.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnUpload.Name = "btnUpload";
-            this.btnUpload.Size = new System.Drawing.Size(29, 22);
+            this.btnUpload.Size = new System.Drawing.Size(39, 27);
             this.btnUpload.TabIndex = 283;
             this.btnUpload.Text = "...";
             this.btnUpload.TextAlign = System.Drawing.ContentAlignment.TopCenter;
@@ -100,11 +109,12 @@
             this.lblFileName.AutoSize = true;
             this.lblFileName.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.lblFileName.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.lblFileName.Location = new System.Drawing.Point(6, 30);
+            this.lblFileName.Location = new System.Drawing.Point(15, 2);
+            this.lblFileName.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
             this.lblFileName.Name = "lblFileName";
-            this.lblFileName.Size = new System.Drawing.Size(73, 15);
+            this.lblFileName.Size = new System.Drawing.Size(98, 18);
             this.lblFileName.TabIndex = 284;
-            this.lblFileName.Text = "FileName:";
+            this.lblFileName.Text = "File Upload:";
             // 
             // dlgBrowse
             // 
@@ -114,9 +124,10 @@
             // 
             this.btnAddFile.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.btnAddFile.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.btnAddFile.Location = new System.Drawing.Point(12, 59);
+            this.btnAddFile.Location = new System.Drawing.Point(16, 73);
+            this.btnAddFile.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.btnAddFile.Name = "btnAddFile";
-            this.btnAddFile.Size = new System.Drawing.Size(75, 22);
+            this.btnAddFile.Size = new System.Drawing.Size(100, 27);
             this.btnAddFile.TabIndex = 285;
             this.btnAddFile.Text = "Add File";
             this.btnAddFile.UseVisualStyleBackColor = true;
@@ -125,9 +136,11 @@
             // groupBox5
             // 
             this.groupBox5.Controls.Add(this.dGridDetails);
-            this.groupBox5.Location = new System.Drawing.Point(5, 87);
+            this.groupBox5.Location = new System.Drawing.Point(7, 107);
+            this.groupBox5.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.groupBox5.Name = "groupBox5";
-            this.groupBox5.Size = new System.Drawing.Size(585, 221);
+            this.groupBox5.Padding = new System.Windows.Forms.Padding(4, 4, 4, 4);
+            this.groupBox5.Size = new System.Drawing.Size(780, 272);
             this.groupBox5.TabIndex = 286;
             this.groupBox5.TabStop = false;
             this.groupBox5.Text = "Available Files";
@@ -149,6 +162,8 @@
             this.Delete,
             this.SlNo,
             this.Id,
+            this.FileTypeId,
+            this.FileType,
             this.DocumentId,
             this.ScreenId,
             this.FileName,
@@ -165,13 +180,60 @@
             dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.False;
             this.dGridDetails.DefaultCellStyle = dataGridViewCellStyle5;
             this.dGridDetails.EnableHeadersVisualStyles = false;
-            this.dGridDetails.Location = new System.Drawing.Point(4, 19);
+            this.dGridDetails.Location = new System.Drawing.Point(5, 23);
+            this.dGridDetails.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.dGridDetails.MultiSelect = false;
             this.dGridDetails.Name = "dGridDetails";
             this.dGridDetails.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dGridDetails.Size = new System.Drawing.Size(577, 198);
+            this.dGridDetails.Size = new System.Drawing.Size(769, 244);
             this.dGridDetails.TabIndex = 40;
             this.dGridDetails.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dGridDetails_CellContentClick);
+            // 
+            // txtSystemFileName
+            // 
+            this.txtSystemFileName.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.txtSystemFileName.Location = new System.Drawing.Point(121, 34);
+            this.txtSystemFileName.Margin = new System.Windows.Forms.Padding(4);
+            this.txtSystemFileName.MaxLength = 70;
+            this.txtSystemFileName.Multiline = true;
+            this.txtSystemFileName.Name = "txtSystemFileName";
+            this.txtSystemFileName.ReadOnly = true;
+            this.txtSystemFileName.Size = new System.Drawing.Size(319, 24);
+            this.txtSystemFileName.TabIndex = 287;
+            // 
+            // label1
+            // 
+            this.label1.AutoSize = true;
+            this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.label1.ForeColor = System.Drawing.Color.RoyalBlue;
+            this.label1.Location = new System.Drawing.Point(15, 37);
+            this.label1.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label1.Name = "label1";
+            this.label1.Size = new System.Drawing.Size(89, 18);
+            this.label1.TabIndex = 288;
+            this.label1.Text = "File Name:";
+            // 
+            // label2
+            // 
+            this.label2.AutoSize = true;
+            this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
+            this.label2.ForeColor = System.Drawing.Color.RoyalBlue;
+            this.label2.Location = new System.Drawing.Point(464, 37);
+            this.label2.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label2.Name = "label2";
+            this.label2.Size = new System.Drawing.Size(81, 18);
+            this.label2.TabIndex = 289;
+            this.label2.Text = "File Type:";
+            // 
+            // cmbFileType
+            // 
+            this.cmbFileType.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend;
+            this.cmbFileType.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
+            this.cmbFileType.FormattingEnabled = true;
+            this.cmbFileType.Location = new System.Drawing.Point(552, 37);
+            this.cmbFileType.Name = "cmbFileType";
+            this.cmbFileType.Size = new System.Drawing.Size(205, 24);
+            this.cmbFileType.TabIndex = 290;
             // 
             // Delete
             // 
@@ -200,6 +262,19 @@
             this.Id.Name = "Id";
             this.Id.ReadOnly = true;
             this.Id.Visible = false;
+            // 
+            // FileTypeId
+            // 
+            this.FileTypeId.DataPropertyName = "FileTypeId";
+            this.FileTypeId.HeaderText = "FileTypeId";
+            this.FileTypeId.Name = "FileTypeId";
+            this.FileTypeId.Visible = false;
+            // 
+            // FileType
+            // 
+            this.FileType.DataPropertyName = "FileType";
+            this.FileType.HeaderText = "File Type";
+            this.FileType.Name = "FileType";
             // 
             // DocumentId
             // 
@@ -258,9 +333,13 @@
             // 
             // frmFileUpload
             // 
-            this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
+            this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.ClientSize = new System.Drawing.Size(596, 344);
+            this.ClientSize = new System.Drawing.Size(795, 423);
+            this.Controls.Add(this.cmbFileType);
+            this.Controls.Add(this.label2);
+            this.Controls.Add(this.label1);
+            this.Controls.Add(this.txtSystemFileName);
             this.Controls.Add(this.groupBox5);
             this.Controls.Add(this.btnAddFile);
             this.Controls.Add(this.lblFileName);
@@ -268,6 +347,7 @@
             this.Controls.Add(this.txtFileName);
             this.Controls.Add(this.btnQuit);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
+            this.Margin = new System.Windows.Forms.Padding(4, 4, 4, 4);
             this.MaximizeBox = false;
             this.MinimizeBox = false;
             this.Name = "frmFileUpload";
@@ -290,9 +370,15 @@
         private System.Windows.Forms.Button btnAddFile;
         private System.Windows.Forms.GroupBox groupBox5;
         public System.Windows.Forms.DataGridView dGridDetails;
+        private System.Windows.Forms.TextBox txtSystemFileName;
+        private System.Windows.Forms.Label label1;
+        private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.ComboBox cmbFileType;
         private System.Windows.Forms.DataGridViewImageColumn Delete;
         private System.Windows.Forms.DataGridViewTextBoxColumn SlNo;
         private System.Windows.Forms.DataGridViewTextBoxColumn Id;
+        private System.Windows.Forms.DataGridViewTextBoxColumn FileTypeId;
+        private System.Windows.Forms.DataGridViewTextBoxColumn FileType;
         private System.Windows.Forms.DataGridViewTextBoxColumn DocumentId;
         private System.Windows.Forms.DataGridViewTextBoxColumn ScreenId;
         private System.Windows.Forms.DataGridViewTextBoxColumn FileName;
@@ -300,6 +386,5 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Uploader;
         private System.Windows.Forms.DataGridViewTextBoxColumn UploadedOn;
         private System.Windows.Forms.DataGridViewTextBoxColumn Path;
-
     }
 }

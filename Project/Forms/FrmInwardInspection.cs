@@ -317,7 +317,8 @@ namespace eTrans.Forms
         {
             try
             {
-                Calculate_AcceptedQty();
+                if(chkAcceptQty.Checked==false)
+                    Calculate_AcceptedQty();
                 if (PageValid() == true)
                 {
                     if (check_For_Duplication() == true)
@@ -883,8 +884,9 @@ namespace eTrans.Forms
                             General.Load_Combo(cmbParty, "Select Distinct(V.VendId),V.VendName from Vendor V,Purchase P Where V.VendId=P.VendId and P.GRNNo is not null");
                             cmbParty.SelectedValue = objVInspection.CustId.ToString();
                             cmbParty_SelectionChangeCommitted(null, null);
-                            General.Load_Combo(cmbGRNNo, "Select InvId,DcNo from Purchase  Where VendId=" + cmbParty.SelectedValue + " Order by DcNo");
-                            cmbGRNNo.SelectedValue = General.Retrieve_Id("Select InvId from Purchase Where DcNo='" + objVInspection.DcNo + "' and VendId=" + cmbParty.SelectedValue);
+                            General.Load_Combo(cmbGRNNo, "Select InvId,DcNo from Purchase Where VendId=" + cmbParty.SelectedValue + " Order by DcNo");
+                            cmbGRNNo.SelectedValue = General.Retrieve_Id("Select P.InvId from Purchase P,PurchaseSub PS Where PS.InvId=P.InvId and PS.InwardInspectionId=" + 
+                                txtInspectionId.Text + " and P.DcNo='" + objVInspection.DcNo + "' and P.VendId=" + cmbParty.SelectedValue);
                         }
                         else if(objVInspection.DcType == 2)
                         {
@@ -3124,14 +3126,14 @@ namespace eTrans.Forms
             
             if (Convert.ToInt32(cmbSource.SelectedIndex) == 0)
             {
-                txtMillreport.Text = General.Retrieve_Name("select MillReport_coc from purchaseSub Where InvId=" + cmbGRNNo.SelectedValue + " and ForPartId = " + cmbPartNo.SelectedValue + " and BatchNo = '" + cmbBatchNo.Text + "'");
-
-                txtGRNQty.Text = General.Retrieve_Name("Select QtyDN from purchaseSub Where InvId=" + cmbGRNNo.SelectedValue + " and ForPartId = " + cmbPartNo.SelectedValue + " and BatchNo = '" + cmbBatchNo.Text + "' " );
+                //txtMillreport.Text = General.Retrieve_Name("select MillReport_coc from purchaseSub Where InvId=" + cmbGRNNo.SelectedValue + " and ForPartId = " + cmbPartNo.SelectedValue + " and BatchNo = '" + cmbBatchNo.Text + "'");
+                txtMillreport.Text = General.Retrieve_Name("select MillReport_coc from purchaseSub Where InvId=" + cmbGRNNo.SelectedValue + " and InwardInspectionId = " + Convert.ToInt32(txtInspectionId.Text));
+                txtGRNQty.Text = General.Retrieve_Name("Select QtyDN from purchaseSub Where InvId=" + cmbGRNNo.SelectedValue + " and InwardInspectionId = " + Convert.ToInt32(txtInspectionId.Text));
                 if (btnAdd.Text == "&Save")
                 {
                     if (txtCategory.Text == "COMPONENT" | txtCategory.Text == "RAW MATERIAL")
                     {
-                        dGridDetails.Rows[0].Cells["Characteristics"].Value = General.Retrieve_Name("Select ItemCode from item I,purchasesub PS where I.ItemId = PS.ItemId and PS.InvId=" + cmbGRNNo.SelectedValue + " and PS.ForPartId = " + cmbPartNo.SelectedValue + " and PS.BatchNo = '" + cmbBatchNo.Text + "'    ");
+                        dGridDetails.Rows[0].Cells["Characteristics"].Value = General.Retrieve_Name("Select ItemCode from item I,purchasesub PS where I.ItemId = PS.ItemId and PS.InvId=" + cmbGRNNo.SelectedValue + " and PS.InwardInspectionId = " + Convert.ToInt32(txtInspectionId.Text));
                     }
                 }
 
@@ -3221,6 +3223,17 @@ namespace eTrans.Forms
         private void cmbPartNo_SelectedIndexChanged(object sender, EventArgs e)
         {
 
+        }
+
+        private void lblFileUpload_Click(object sender, EventArgs e)
+        {
+            frmFileUpload chfrmFileUpload = new frmFileUpload();
+            Variabl.gFileUploadScreenId = General.Retrieve_Id("Select SlNo from ViewRights Where frmname='frmInwardInspection'");
+            Variabl.gFileUploadDocumentId = Convert.ToInt32(txtInspectionId.Text);
+            //Variabl.gFileUploadedBy = userId
+
+            chfrmFileUpload.StartPosition = FormStartPosition.CenterParent;
+            chfrmFileUpload.ShowDialog(this);
         }
     }
 }

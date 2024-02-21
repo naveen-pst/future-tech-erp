@@ -93,9 +93,9 @@ namespace eTrans.Forms
                 dRow = AssigndGridDetails.NewRow();
 
                 dRow["ItemId"] = txtItemId.Text;
-                dRow["Label"] = HeadingsTbl.Rows[0]["Heading"].ToString(); 
-                dRow["Value"] = General.Retrieve_Name("Select Value from Item_More_Details Where ItemId =" + txtItemId.Text + " and Label='" + HeadingsTbl.Rows[0]["Heading"].ToString() + "'" );
-                dRow["Revision"] = General.Retrieve_Name("Select Revision from Item_More_Details Where ItemId =" + txtItemId.Text + " and Label='" + HeadingsTbl.Rows[0]["Heading"].ToString() + "'");
+                dRow["Label"] = HeadingsTbl.Rows[i]["Heading"].ToString(); 
+                dRow["Value"] = General.Retrieve_Name("Select Value from Item_More_Details Where ItemId =" + txtItemId.Text + " and Label='" + HeadingsTbl.Rows[i]["Heading"].ToString() + "'" );
+                dRow["Revision"] = General.Retrieve_Name("Select Revision from Item_More_Details Where ItemId =" + txtItemId.Text + " and Label='" + HeadingsTbl.Rows[i]["Heading"].ToString() + "'");
 
                 AssigndGridDetails.Rows.Add(dRow);
                 dGridDetails.DataSource = AssigndGridDetails;

@@ -2022,3 +2022,5 @@ F:\Projects\future-tech-erp\Project\obj\Debug\eTrans.Forms.frmMachineDetailsForE
 F:\Projects\future-tech-erp\Project\obj\Debug\eTrans.Forms.frmRMAssign.resources
 F:\Projects\future-tech-erp\Project\obj\Debug\eTrans.Forms.FrmItemMoreDetails.resources
 F:\Projects\future-tech-erp\Project\obj\Debug\eTrans.Forms.frmFetchMoreDetails.resources
+F:\Projects\future-tech-erp\Project\obj\Debug\eTrans.Forms.FrmSubConPOProcessDetails.resources
+F:\Projects\future-tech-erp\Project\obj\Debug\eTrans.Forms.FrmSubConPOOPDetails.resources

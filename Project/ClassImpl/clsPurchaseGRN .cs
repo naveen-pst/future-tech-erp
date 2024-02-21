@@ -106,16 +106,16 @@ namespace eTrans.ClassImpl
 
                         if (tIsPoAvail == true)
                         {
-                            DataTable tbl = General.Get_DBRec_Details("select QtyToReci from PurchPOsub where ItemId= " + dRow["ItemId"] + " and QtyToReci>0  and ForPartId = " + dRow["ForPartId"] + " and  POId = (select POId from PurchPO where POId ='" + Variabl.gGrngridchildPoNo + "' and VendId=" + Variabl.VendId + " ) order by POId");
+                            DataTable tbl = General.Get_DBRec_Details("select QtyToReci from PurchPOsub where ItemId= " + dRow["ItemId"] + " and QtyToReci>0  and ForPartId = " + dRow["ForPartId"] + " and  POId = (select POId from PurchPO where POId =" + Variabl.gGrngridchildPoNo + " and VendId=" + Variabl.VendId + " ) order by POId");
                             if (tbl.Rows.Count > 0)
                             {
                                 //decimal tQtyToReci = 0;
                                 //tQtyToReci = Convert.ToDecimal(tbl.Rows[0]["QtyToReci"]) - Convert.ToDecimal(dRow["QtyRecd"]);
                                 //General.Insert_Update_Delete("update PurchPOsub set QtyToReci = " + tQtyToReci + " where ItemId=" + dRow["ItemId"] + " And QtyToReci>0  and POId = (select POId from PurchPO where PONo='" + Variabl.gGrngridchildPoNo + "' and VendId=" + Variabl.VendId + ") ");
                                 double tQtyToReci = 0;
-                                int l_poid = General.Retrieve_Id("select POId from PurchPO where POId ='" + Variabl.gGrngridchildPoNo + "' and VendId=" + Variabl.VendId + " ");
+                                int l_poid = General.Retrieve_Id("select POId from PurchPO where POId =" + Variabl.gGrngridchildPoNo + " and VendId=" + Variabl.VendId + " ");
                                 tQtyToReci = Convert.ToDouble(tbl.Rows[0]["QtyToReci"]) - Convert.ToDouble(dRow["QtyRecd"]);
-                                General.Insert_Update_Delete("update PurchPOsub set QtyToReci = " + tQtyToReci + " where ItemId=" + dRow["ItemId"] + " And QtyToReci>0  and ForPartId = "+ dRow["ForPartId"] + " and POId = (select POId from PurchPO where POId ='" + Variabl.gGrngridchildPoNo + "' and VendId=" + Variabl.VendId + ") ");
+                                General.Insert_Update_Delete("update PurchPOsub set QtyToReci = " + tQtyToReci + " where ItemId=" + dRow["ItemId"] + " And QtyToReci>0  and ForPartId = "+ dRow["ForPartId"] + " and POId = (select POId from PurchPO where POId =" + Variabl.gGrngridchildPoNo + " and VendId=" + Variabl.VendId + ") ");
                                 Add_row_to_POTrack_Tbl(l_poid, tInvId, Convert.ToInt32(dRow["SlNo"]), Convert.ToInt32(dRow["ItemId"]), tQtyToReci);
                             }
                         }

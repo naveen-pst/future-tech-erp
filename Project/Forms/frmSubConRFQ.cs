@@ -462,7 +462,8 @@ namespace eTrans.Forms
             {
                 for (int j = i + 1; j < dGridDetails.Rows.Count; j++)
                 {
-                    if ((Convert.ToInt32(dGridDetails.Rows[i].Cells["ItemId"].Value) == Convert.ToInt32(dGridDetails.Rows[j].Cells["ItemId"].Value)) & (Convert.ToInt32(dGridDetails.Rows[i].Cells["SProcessid"].Value) == Convert.ToInt32(dGridDetails.Rows[j].Cells["SProcessid"].Value)))
+                    //if ((Convert.ToInt32(dGridDetails.Rows[i].Cells["ItemId"].Value) == Convert.ToInt32(dGridDetails.Rows[j].Cells["ItemId"].Value)) & (Convert.ToInt32(dGridDetails.Rows[i].Cells["SProcessid"].Value) == Convert.ToInt32(dGridDetails.Rows[j].Cells["SProcessid"].Value)))
+                    if ((Convert.ToInt32(dGridDetails.Rows[i].Cells["ItemId"].Value) == Convert.ToInt32(dGridDetails.Rows[j].Cells["ItemId"].Value)))
                     {
                         MessageBox.Show(Form.ActiveForm, "Duplication of Item Code and Process is not Allowed...!" + Environment.NewLine + "See Rows: " + Convert.ToInt32(i + 1) + " and  " + Convert.ToInt32(j + 1), "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                         return false;

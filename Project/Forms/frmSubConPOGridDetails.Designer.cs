@@ -31,6 +31,8 @@
             this.components = new System.ComponentModel.Container();
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmSubConPoGridDetails));
             this.grpMain = new System.Windows.Forms.GroupBox();
+            this.comboBox1 = new System.Windows.Forms.ComboBox();
+            this.label13 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
             this.txtDrwRevNo = new System.Windows.Forms.TextBox();
             this.cmbFTPartcode = new System.Windows.Forms.ComboBox();
@@ -70,8 +72,6 @@
             this.btnQuit = new System.Windows.Forms.Button();
             this.btnAdd = new System.Windows.Forms.Button();
             this.toolTip1 = new System.Windows.Forms.ToolTip(this.components);
-            this.comboBox1 = new System.Windows.Forms.ComboBox();
-            this.label13 = new System.Windows.Forms.Label();
             this.grpMain.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -122,6 +122,27 @@
             this.grpMain.Size = new System.Drawing.Size(800, 433);
             this.grpMain.TabIndex = 50;
             this.grpMain.TabStop = false;
+            // 
+            // comboBox1
+            // 
+            this.comboBox1.FormattingEnabled = true;
+            this.comboBox1.Location = new System.Drawing.Point(191, 224);
+            this.comboBox1.Margin = new System.Windows.Forms.Padding(4);
+            this.comboBox1.Name = "comboBox1";
+            this.comboBox1.Size = new System.Drawing.Size(224, 24);
+            this.comboBox1.TabIndex = 383;
+            // 
+            // label13
+            // 
+            this.label13.AutoSize = true;
+            this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label13.ForeColor = System.Drawing.Color.RoyalBlue;
+            this.label13.Location = new System.Drawing.Point(67, 224);
+            this.label13.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
+            this.label13.Name = "label13";
+            this.label13.Size = new System.Drawing.Size(120, 17);
+            this.label13.TabIndex = 382;
+            this.label13.Text = "Route Card No:";
             // 
             // label8
             // 
@@ -199,6 +220,7 @@
             this.CmbProcessSpecification.Name = "CmbProcessSpecification";
             this.CmbProcessSpecification.Size = new System.Drawing.Size(256, 24);
             this.CmbProcessSpecification.TabIndex = 10;
+            this.CmbProcessSpecification.Visible = false;
             this.CmbProcessSpecification.DrawItem += new System.Windows.Forms.DrawItemEventHandler(this.CmbProcessSpecification_DrawItem);
             this.CmbProcessSpecification.DropDownClosed += new System.EventHandler(this.CmbProcessSpecification_DropDownClosed);
             // 
@@ -211,6 +233,7 @@
             this.cmbProcesName.Name = "cmbProcesName";
             this.cmbProcesName.Size = new System.Drawing.Size(256, 24);
             this.cmbProcesName.TabIndex = 9;
+            this.cmbProcesName.Visible = false;
             this.cmbProcesName.SelectionChangeCommitted += new System.EventHandler(this.cmbProcesName_SelectionChangeCommitted);
             // 
             // label9
@@ -224,6 +247,7 @@
             this.label9.Size = new System.Drawing.Size(164, 17);
             this.label9.TabIndex = 127;
             this.label9.Text = "Process Specification";
+            this.label9.Visible = false;
             // 
             // label11
             // 
@@ -236,6 +260,7 @@
             this.label11.Size = new System.Drawing.Size(102, 17);
             this.label11.TabIndex = 125;
             this.label11.Text = "Main Proces ";
+            this.label11.Visible = false;
             // 
             // dtpDueDate
             // 
@@ -564,27 +589,6 @@
             this.btnAdd.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btnAdd.UseVisualStyleBackColor = true;
             this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
-            // 
-            // comboBox1
-            // 
-            this.comboBox1.FormattingEnabled = true;
-            this.comboBox1.Location = new System.Drawing.Point(191, 224);
-            this.comboBox1.Margin = new System.Windows.Forms.Padding(4);
-            this.comboBox1.Name = "comboBox1";
-            this.comboBox1.Size = new System.Drawing.Size(224, 24);
-            this.comboBox1.TabIndex = 383;
-            // 
-            // label13
-            // 
-            this.label13.AutoSize = true;
-            this.label13.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label13.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label13.Location = new System.Drawing.Point(67, 224);
-            this.label13.Margin = new System.Windows.Forms.Padding(4, 0, 4, 0);
-            this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(120, 17);
-            this.label13.TabIndex = 382;
-            this.label13.Text = "Route Card No:";
             // 
             // frmSubConPoGridDetails
             // 

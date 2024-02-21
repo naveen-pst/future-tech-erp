@@ -1,4 +1,7 @@
 ALTER TABLE `future_tech_erp`.`rc_op_ref` 
-ADD COLUMN `RefRMId` INT(6) NULL DEFAULT 0 AFTER `IntermediatePartId`;
+ADD COLUMN `ProcessType` VARCHAR(100) NULL AFTER `InstrumentsId`;
 
 
+
+ALTER TABLE `future_tech_erp`.`rc_op_ref` 
+ADD COLUMN `Outsourced` TINYINT(1) NULL DEFAULT 0 AFTER `ProcessType`;

@@ -250,18 +250,18 @@ namespace eTrans
             {
                 if (NO_OF_IMPS > NO_OF_LIC_USERS)
                 {
-                    DataTable tblImpsystems = new DataTable();
-                    tblImpsystems = General.Get_DBRec_Details("select * from Impsystems");
-                    if (tblImpsystems.Rows.Count != 0)
-                    {
-                        SYSInfo = "System IP ADDRESS  :  System Name  :  System BoardSlNo" + Environment.NewLine;
-                        for (int i = 0; i < tblImpsystems.Rows.Count; i++)
-                        {
-                            SYSInfo = SYSInfo + tblImpsystems.Rows[i]["SysIp"].ToString() + "  :  " + tblImpsystems.Rows[i]["SysName"].ToString() + "  :  " + tblImpsystems.Rows[i]["BoardSlNo"].ToString() + Environment.NewLine;
-                        }
-                        MessageBox.Show(Form.ActiveForm, "No of Licenses Completed. Please Contact Your Vendor!!!!! " + Environment.NewLine + SYSInfo);
-                        Environment.Exit(0);
-                    }
+                    //DataTable tblImpsystems = new DataTable();
+                    //tblImpsystems = General.Get_DBRec_Details("select * from Impsystems");
+                    //if (tblImpsystems.Rows.Count != 0)
+                    //{
+                    //    SYSInfo = "System IP ADDRESS  :  System Name  :  System BoardSlNo" + Environment.NewLine;
+                    //    for (int i = 0; i < tblImpsystems.Rows.Count; i++)
+                    //    {
+                    //        SYSInfo = SYSInfo + tblImpsystems.Rows[i]["SysIp"].ToString() + "  :  " + tblImpsystems.Rows[i]["SysName"].ToString() + "  :  " + tblImpsystems.Rows[i]["BoardSlNo"].ToString() + Environment.NewLine;
+                    //    }
+                    //    MessageBox.Show(Form.ActiveForm, "No of Licenses Completed. Please Contact Your Vendor!!!!! " + Environment.NewLine + SYSInfo);
+                    //    Environment.Exit(0);
+                    //}
                 }
                 else
                 {

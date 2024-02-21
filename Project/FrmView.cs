@@ -299,7 +299,7 @@ namespace eTrans
                     break;
 
                 case "FrmPurchasePO":
-                    tQuery = "select PO.POId as SlNo,PO.POId as POId, PO.PONo as PONo,RevisionNo as RevNo,PODate as PODate," +
+                    tQuery = "select PO.POId as SlNo,PO.POId as POId, PO.PONo as PONo,RevisionNo as RevNo,PODate as PODate,(select IndentNo from PurchaseIndent where IndentId = PO.IndentId) as IndentNo," +
                     "(select VendName from Vendor where VendId = PO.VendId) as VendName, PO.PurchVal as PurchVal " +
                     "from PurchPO PO where CompanyId =  " + Variabl.gCompanyId + " Order by PODate ";
                     General.Get_DBRec_BindGrid(dGridView, tQuery);
@@ -416,7 +416,7 @@ namespace eTrans
                 case "FrmSubConPO":
                     tQuery = "select POId as SlNo,POId as POId,PONo as PONo,Format(PODate ,'dd/mm/yyyy') as PODate," +
                     "(select VendName from Vendor where VendId = PO.VendId) as VendName, PurchVal as PurchVal " +
-                    "from SubConPO PO where CompanyId =  " + Variabl.gCompanyId + " ";
+                    "from SubConPO PO where CompanyId =  " + Variabl.gCompanyId + " Order by POId ";
                     General.Get_DBRec_BindGrid(dGridView, tQuery);
                     dGridView.Columns["POId"].Visible = false;
                     break;
@@ -941,6 +941,7 @@ namespace eTrans
                 case "FrmPurchasePO":
                     cboSelectCriterea.Items.Add("PO No");
                     cboSelectCriterea.Items.Add("VendorName");
+                    cboSelectCriterea.Items.Add("IndentNo");
                     break;
 
                 case "FrmServicePO":
@@ -1203,12 +1204,21 @@ namespace eTrans
                     cboSelectCriterea.Items.Add("PartName");
                     //cboSelectCriterea.Items.Add("VendorName");
                     break;
+
+                case "frmMainProcess":
+                    cboSelectCriterea.Items.Add("ProcessName");
+                    break;
+
+                case "frmInstrumentType":
+                    cboSelectCriterea.Items.Add("Description");
+                    break;
+                    
             }
         }        
 
         private void txtSelectText_KeyPress(object sender, KeyPressEventArgs e)
         {
-            ClassValidation.validAlphaNumarric(e);
+            //ClassValidation.validAlphaNumarric(e);
         }
 
         private void dGridAddSlno()
@@ -1682,17 +1692,29 @@ namespace eTrans
 
 
                             tQuery = "select SProcessid as SlNo,SProcessid as Id,ProcessName as SpecialProcessName, ProcessSpecification" +
-                                     " from specialprocess where ProcessName like '" + tSelectedTex + "' and  CompanyId = " + Variabl.gCompanyId + " and ProcessType=0 ";
+                                     " from specialprocess where ProcessName like '%" + tSelectedTex + "%' and  CompanyId = " + Variabl.gCompanyId + " and ProcessType=0 ";
                             dGridView.Columns["Id"].Visible = false;
                             break;
 
                         case "ProcessSpecification":
                             tQuery = "select SProcessid as SlNo,SProcessid as Id,ProcessName as SpecialProcessName, ProcessSpecification" +
-                                      " from specialprocess where  ProcessSpecification like '" + tSelectedTex + "' and  CompanyId = " + Variabl.gCompanyId + " and ProcessType=0 ";
+                                      " from specialprocess where  ProcessSpecification like '%" + tSelectedTex + "%' and  CompanyId = " + Variabl.gCompanyId + " and ProcessType=0 ";
                             dGridView.Columns["Id"].Visible = false;
                             break;
                     }
                     break;
+                case "frmMainProcess":
+                    switch (tSelectedCriteria)
+                    {
+                        case "ProcessName":
+                            tQuery = "select ProcId as SlNo,ProcId as Id,ProcName as ProcessName" +
+                             " from Process where ProcName like '%" + tSelectedTex + "%' and CompanyId = " + Variabl.gCompanyId + " ";
+                            dGridView.Columns["Id"].Visible = false;
+                            break;
+
+                    }
+                    break;
+
                 //case "frmPurchaseSCN":
                 //    cboSelectCriterea.Items.Add("SCNPurchaseId");
                 //    cboSelectCriterea.Items.Add("VendorName");
@@ -1707,8 +1729,8 @@ namespace eTrans
                 //    break;
 
 
-                
-                    break;
+
+
 
                 case "frmPartShape":
                     switch (tSelectedCriteria)
@@ -2040,6 +2062,14 @@ namespace eTrans
                                      "where VM.VendName like '" + tSelectedTex + "' and PO.CompanyId=" + Variabl.gCompanyId + "";
                             dGridView.Columns["SlNo"].Visible = false;
                             break;
+
+                        case "IndentNo":
+
+                            tQuery = "select PO.POId as SlNo, PO.POId as POId, PO.PONo as PONo,RevisionNo as RevNo, PO.PODate as PODate," +
+                                     "VM.VendName as VendName, I.IndentNo as IndentNo from Vendor VM,purchpo PO,PurchaseIndent I Where VM.VendId = PO.VendId and I.IndentId=PO.IndentId " +
+                                     "And I.IndentNo like '" + tSelectedTex + "' and PO.CompanyId=" + Variabl.gCompanyId + "";
+                            dGridView.Columns["SlNo"].Visible = false;
+                            break;
                     }
                     break;
 
@@ -2286,7 +2316,7 @@ namespace eTrans
                         case "PO No":
                             tQuery = "select SCP.POId as SlNo,SCP.POId as POId,SCP.PONo as PONo,SCP.PODate as PODate," +
                                     "(select VendName from Vendor where VendId = SCP.VendId) as VendorName, SCP.PurchVal as PurchVal " +
-                                    "from SubConPO SCP where SCP.PONo like '" + tSelectedTex + "' and SCP.CompanyId = " + Variabl.gCompanyId + " ";
+                                    "from SubConPO SCP where SCP.PONo like '" + tSelectedTex + "' and SCP.CompanyId = " + Variabl.gCompanyId + " Order by POId";
                             dGridView.Columns["POId"].Visible = false;
                             break;
 
@@ -3071,6 +3101,24 @@ namespace eTrans
                     //cboSelectCriterea.Items.Add("PartName");
                     //cboSelectCriterea.Items.Add("VendorName");
                     break;
+
+                case "frmInstrumentType":
+                    switch (tSelectedCriteria)
+                    {
+                        case "Description":
+                            //tQuery = "select PI.IndentId as SlNo,PI.IndentId as IndentId,PI.IndentNo as IndentNo,(select P.ProjectName from Projects P where P.Id = PI.ProjectId) as Project,(select I.ItemCode from item I where PSI.ForPartNoId = I.ItemId) as ForPartNo from outsourcingindent PI,outsourcingindentsub PSI where PI.IndentId =PSI.IndentId  AND PI.IndentNo like '" + tSelectedTex + "' AND PI.CompanyId = " + Variabl.gCompanyId + " ";
+                            tQuery = "select ID as SNo,ID as Id,Description as Description,Code as Code from instrument_Type Where Description like '%" + tSelectedTex + "%' ";
+                            General.Get_DBRec_BindGrid(dGridView, tQuery);
+                            dGridView.Columns["Id"].Visible = false;
+                            break;
+
+                    }
+                    //cboSelectCriterea.Items.Add("AdvanceLiscNo");
+                    //cboSelectCriterea.Items.Add("Customer");
+                    //cboSelectCriterea.Items.Add("PartName");
+                    //cboSelectCriterea.Items.Add("VendorName");
+                    break;
+                    
 
 
 

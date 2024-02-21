@@ -229,8 +229,6 @@ namespace eTrans.Forms
 
 
 
-
-
                 clsPurchaseQuotation objPurchQuote = new clsPurchaseQuotation();
                 clsVPurchaseQuotation objVPurchquote = new clsVPurchaseQuotation();
 
@@ -1164,10 +1162,10 @@ namespace eTrans.Forms
                     string ItemId = dGridDetails.Rows[i].Cells["ItemId"].Value.ToString();
                     if (General.Retrieve_Id("Select CategoryCode from Item Where ItemId = " + ItemId) == CatgoryIdForRM)
                     {
-                        if (GridChk_Dupl_2Cols2(dGridDetails, "ForPartId", "ItemId") == false)
-                        {
-                            return false;
-                        }
+                        //if (GridChk_Dupl_2Cols2(dGridDetails, "ForPartId", "ItemId") == false)
+                        //{
+                        //    return false;
+                        //}
 
                     }
                     else if (General.GridChk_Dupl_Item(dGridDetails, "ItemId") == false)
@@ -1196,11 +1194,12 @@ namespace eTrans.Forms
             {
                 for (int j = i + 1; j < dGridDetails.Rows.Count; j++)
                 {
-                    int a = Convert.ToInt32(dGridDetails.Rows[i].Cells[Col1].Value.ToString()) + Convert.ToInt32(dGridDetails.Rows[i].Cells[Col2].Value.ToString());
-                    int b = Convert.ToInt32(dGridDetails.Rows[j].Cells[Col1].Value.ToString()) + Convert.ToInt32(dGridDetails.Rows[j].Cells[Col2].Value.ToString());
-                    if (a == b)
+                    //int a = Convert.ToInt32(dGridDetails.Rows[i].Cells[Col1].Value.ToString()) + Convert.ToInt32(dGridDetails.Rows[i].Cells[Col2].Value.ToString());
+                    //int b = Convert.ToInt32(dGridDetails.Rows[j].Cells[Col1].Value.ToString()) + Convert.ToInt32(dGridDetails.Rows[j].Cells[Col2].Value.ToString());
+                    if (dGridDetails.Rows[i].Cells[Col1].Value.ToString() == dGridDetails.Rows[j].Cells[Col1].Value.ToString() &
+                        dGridDetails.Rows[i].Cells[Col2].Value.ToString() == dGridDetails.Rows[j].Cells[Col2].Value.ToString())
                     {
-                        MessageBox.Show(Form.ActiveForm, "Duplication of Item," + Col2 + " is not Allowed...!" + Environment.NewLine + "See Rows: " + i + " and  " + j, "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                        MessageBox.Show(Form.ActiveForm, "Duplication of " + Col1 + " and " + Col2 + " is not Allowed...!" + Environment.NewLine + "See Rows: " + i + " and  " + j, "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                         return false;
                     }
                 }

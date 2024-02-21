@@ -29,12 +29,12 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmRouteCardTemplate));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle18 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle14 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle15 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle16 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle17 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
             this.btnPrint = new System.Windows.Forms.Button();
             this.btnQuit = new System.Windows.Forms.Button();
             this.btnDelete = new System.Windows.Forms.Button();
@@ -55,47 +55,10 @@
             this.btnEditRow = new System.Windows.Forms.Button();
             this.btnDeleteRow = new System.Windows.Forms.Button();
             this.dGridDetails = new System.Windows.Forms.DataGridView();
-            this.SlNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.IntermediatePartCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.PoType = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.RefRCSummaryId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.refFixtureId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.OPId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.RefMachineId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.LoadAllMachines = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.OPNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Department = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.RefDepartment = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.EstimatedTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Fixture = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Machine = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Operation = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.OperatorId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Operator = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.OP_Setup_Time = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Job_Setup_Time = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ActualTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ToolSetupTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.EstLoadUnloadOp = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Job_Unloading_Time = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Fixture_Unloading_Time = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.In_Process_Inspection = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.TotEstTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.EstLeadDays = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Nesting_Qty = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.CMMNestingQTY = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Inspector = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Instructions1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.InstructionsIDs = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Instructions2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Verification = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Remarks = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Loading_Condition = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.SPInstructions = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.IntermediatePartId = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.lblPurchaseId = new System.Windows.Forms.Label();
             this.txtRCTId = new System.Windows.Forms.TextBox();
             this.groupBox2 = new System.Windows.Forms.GroupBox();
+            this.cmbRMSpec = new System.Windows.Forms.ComboBox();
             this.lblRMUnit = new System.Windows.Forms.Label();
             this.lblMoreDetails = new System.Windows.Forms.Label();
             this.txtMoreDetails = new System.Windows.Forms.TextBox();
@@ -136,7 +99,47 @@
             this.lblCreatedBy = new System.Windows.Forms.Label();
             this.lblCreatedOn = new System.Windows.Forms.Label();
             this.btnRevise = new System.Windows.Forms.Button();
-            this.cmbRMSpec = new System.Windows.Forms.ComboBox();
+            this.SlNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.IntermediatePartCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.PoType = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.RefRCSummaryId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.refFixtureId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.OPId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.RefMachineId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.LoadAllMachines = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.OPNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Department = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Outsourced = new System.Windows.Forms.DataGridViewCheckBoxColumn();
+            this.RefDepartment = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.EstimatedTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Fixture = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Machine = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ProcessType = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Operation = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.OperatorId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Operator = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.OP_Setup_Time = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Job_Setup_Time = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ActualTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ToolSetupTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.EstLoadUnloadOp = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Job_Unloading_Time = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Fixture_Unloading_Time = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.In_Process_Inspection = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.TotEstTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.EstLeadDays = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Nesting_Qty = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.CMMNestingQTY = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Inspector = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Instructions1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.InstructionsIDs = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Instructions2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Verification = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Remarks = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Loading_Condition = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.SPInstructions = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.IntermediatePartId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.InstrumentsId = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.groupBox1.SuspendLayout();
             this.GroupBox5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dGridDetails)).BeginInit();
@@ -149,9 +152,9 @@
             this.btnPrint.ForeColor = System.Drawing.Color.RoyalBlue;
             this.btnPrint.Image = ((System.Drawing.Image)(resources.GetObject("btnPrint.Image")));
             this.btnPrint.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnPrint.Location = new System.Drawing.Point(549, 624);
+            this.btnPrint.Location = new System.Drawing.Point(574, 624);
             this.btnPrint.Name = "btnPrint";
-            this.btnPrint.Size = new System.Drawing.Size(62, 43);
+            this.btnPrint.Size = new System.Drawing.Size(71, 49);
             this.btnPrint.TabIndex = 29;
             this.btnPrint.Text = "&Print";
             this.btnPrint.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
@@ -164,9 +167,9 @@
             this.btnQuit.ForeColor = System.Drawing.Color.RoyalBlue;
             this.btnQuit.Image = ((System.Drawing.Image)(resources.GetObject("btnQuit.Image")));
             this.btnQuit.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnQuit.Location = new System.Drawing.Point(681, 624);
+            this.btnQuit.Location = new System.Drawing.Point(731, 624);
             this.btnQuit.Name = "btnQuit";
-            this.btnQuit.Size = new System.Drawing.Size(62, 43);
+            this.btnQuit.Size = new System.Drawing.Size(71, 49);
             this.btnQuit.TabIndex = 32;
             this.btnQuit.Text = "&Quit";
             this.btnQuit.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
@@ -179,9 +182,9 @@
             this.btnDelete.ForeColor = System.Drawing.Color.RoyalBlue;
             this.btnDelete.Image = ((System.Drawing.Image)(resources.GetObject("btnDelete.Image")));
             this.btnDelete.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnDelete.Location = new System.Drawing.Point(417, 624);
+            this.btnDelete.Location = new System.Drawing.Point(432, 624);
             this.btnDelete.Name = "btnDelete";
-            this.btnDelete.Size = new System.Drawing.Size(65, 43);
+            this.btnDelete.Size = new System.Drawing.Size(71, 49);
             this.btnDelete.TabIndex = 30;
             this.btnDelete.Text = "&Delete";
             this.btnDelete.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
@@ -194,9 +197,9 @@
             this.btnView.ForeColor = System.Drawing.Color.RoyalBlue;
             this.btnView.Image = ((System.Drawing.Image)(resources.GetObject("btnView.Image")));
             this.btnView.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnView.Location = new System.Drawing.Point(293, 624);
+            this.btnView.Location = new System.Drawing.Point(290, 624);
             this.btnView.Name = "btnView";
-            this.btnView.Size = new System.Drawing.Size(62, 43);
+            this.btnView.Size = new System.Drawing.Size(71, 49);
             this.btnView.TabIndex = 27;
             this.btnView.Text = "&View";
             this.btnView.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
@@ -209,9 +212,9 @@
             this.btnReset.ForeColor = System.Drawing.Color.RoyalBlue;
             this.btnReset.Image = ((System.Drawing.Image)(resources.GetObject("btnReset.Image")));
             this.btnReset.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnReset.Location = new System.Drawing.Point(485, 624);
+            this.btnReset.Location = new System.Drawing.Point(503, 624);
             this.btnReset.Name = "btnReset";
-            this.btnReset.Size = new System.Drawing.Size(62, 43);
+            this.btnReset.Size = new System.Drawing.Size(71, 49);
             this.btnReset.TabIndex = 31;
             this.btnReset.Text = "&Reset";
             this.btnReset.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
@@ -224,9 +227,9 @@
             this.btnAdd.ForeColor = System.Drawing.Color.RoyalBlue;
             this.btnAdd.Image = ((System.Drawing.Image)(resources.GetObject("btnAdd.Image")));
             this.btnAdd.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnAdd.Location = new System.Drawing.Point(229, 624);
+            this.btnAdd.Location = new System.Drawing.Point(219, 624);
             this.btnAdd.Name = "btnAdd";
-            this.btnAdd.Size = new System.Drawing.Size(62, 43);
+            this.btnAdd.Size = new System.Drawing.Size(71, 49);
             this.btnAdd.TabIndex = 26;
             this.btnAdd.Text = "&Add";
             this.btnAdd.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
@@ -239,9 +242,9 @@
             this.btnEdit.ForeColor = System.Drawing.Color.RoyalBlue;
             this.btnEdit.Image = ((System.Drawing.Image)(resources.GetObject("btnEdit.Image")));
             this.btnEdit.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnEdit.Location = new System.Drawing.Point(357, 624);
+            this.btnEdit.Location = new System.Drawing.Point(361, 624);
             this.btnEdit.Name = "btnEdit";
-            this.btnEdit.Size = new System.Drawing.Size(62, 43);
+            this.btnEdit.Size = new System.Drawing.Size(71, 49);
             this.btnEdit.TabIndex = 28;
             this.btnEdit.Text = "&Edit";
             this.btnEdit.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
@@ -409,14 +412,14 @@
             this.dGridDetails.AllowUserToDeleteRows = false;
             this.dGridDetails.BackgroundColor = System.Drawing.Color.White;
             this.dGridDetails.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            dataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.BottomCenter;
-            dataGridViewCellStyle13.BackColor = System.Drawing.Color.SteelBlue;
-            dataGridViewCellStyle13.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle13.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle13.SelectionBackColor = System.Drawing.Color.Maroon;
-            dataGridViewCellStyle13.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle13.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dGridDetails.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle13;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.BottomCenter;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.SteelBlue;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.Maroon;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dGridDetails.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dGridDetails.ColumnHeadersHeight = 30;
             this.dGridDetails.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.SlNo,
@@ -429,10 +432,12 @@
             this.LoadAllMachines,
             this.OPNo,
             this.Department,
+            this.Outsourced,
             this.RefDepartment,
             this.EstimatedTime,
             this.Fixture,
             this.Machine,
+            this.ProcessType,
             this.Operation,
             this.OperatorId,
             this.Operator,
@@ -456,15 +461,16 @@
             this.Remarks,
             this.Loading_Condition,
             this.SPInstructions,
-            this.IntermediatePartId});
-            dataGridViewCellStyle18.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle18.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle18.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle18.ForeColor = System.Drawing.SystemColors.WindowText;
-            dataGridViewCellStyle18.SelectionBackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle18.SelectionForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle18.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dGridDetails.DefaultCellStyle = dataGridViewCellStyle18;
+            this.IntermediatePartId,
+            this.InstrumentsId});
+            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle6.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle6.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle6.ForeColor = System.Drawing.SystemColors.WindowText;
+            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dGridDetails.DefaultCellStyle = dataGridViewCellStyle6;
             this.dGridDetails.EnableHeadersVisualStyles = false;
             this.dGridDetails.Location = new System.Drawing.Point(9, 40);
             this.dGridDetails.MultiSelect = false;
@@ -475,320 +481,6 @@
             this.dGridDetails.TabIndex = 251;
             this.dGridDetails.CellContentClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dGridDetails_CellContentClick);
             this.dGridDetails.RowStateChanged += new System.Windows.Forms.DataGridViewRowStateChangedEventHandler(this.dGridDetails_RowStateChanged_1);
-            // 
-            // SlNo
-            // 
-            this.SlNo.DataPropertyName = "SlNo";
-            dataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.SlNo.DefaultCellStyle = dataGridViewCellStyle14;
-            this.SlNo.FillWeight = 21.2467F;
-            this.SlNo.HeaderText = "SlNo";
-            this.SlNo.Name = "SlNo";
-            this.SlNo.ReadOnly = true;
-            this.SlNo.Width = 50;
-            // 
-            // IntermediatePartCode
-            // 
-            this.IntermediatePartCode.DataPropertyName = "IntermediatePartCode";
-            this.IntermediatePartCode.HeaderText = "IntermediatePartCode";
-            this.IntermediatePartCode.Name = "IntermediatePartCode";
-            this.IntermediatePartCode.ReadOnly = true;
-            this.IntermediatePartCode.Width = 200;
-            // 
-            // PoType
-            // 
-            this.PoType.DataPropertyName = "PoType";
-            this.PoType.HeaderText = "PoType";
-            this.PoType.Name = "PoType";
-            this.PoType.ReadOnly = true;
-            this.PoType.Visible = false;
-            // 
-            // RefRCSummaryId
-            // 
-            this.RefRCSummaryId.DataPropertyName = "RefRCSummaryId";
-            this.RefRCSummaryId.HeaderText = "RCTId";
-            this.RefRCSummaryId.Name = "RefRCSummaryId";
-            this.RefRCSummaryId.ReadOnly = true;
-            this.RefRCSummaryId.Visible = false;
-            // 
-            // refFixtureId
-            // 
-            this.refFixtureId.DataPropertyName = "refFixtureId";
-            this.refFixtureId.HeaderText = "refFixtureId";
-            this.refFixtureId.Name = "refFixtureId";
-            this.refFixtureId.ReadOnly = true;
-            this.refFixtureId.Visible = false;
-            // 
-            // OPId
-            // 
-            this.OPId.DataPropertyName = "OPId";
-            dataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            this.OPId.DefaultCellStyle = dataGridViewCellStyle15;
-            this.OPId.FillWeight = 290.6855F;
-            this.OPId.HeaderText = "OPId";
-            this.OPId.Name = "OPId";
-            this.OPId.ReadOnly = true;
-            this.OPId.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.OPId.Visible = false;
-            this.OPId.Width = 150;
-            // 
-            // RefMachineId
-            // 
-            this.RefMachineId.DataPropertyName = "RefMachineId";
-            this.RefMachineId.HeaderText = "MachineId";
-            this.RefMachineId.Name = "RefMachineId";
-            this.RefMachineId.ReadOnly = true;
-            this.RefMachineId.Visible = false;
-            // 
-            // LoadAllMachines
-            // 
-            this.LoadAllMachines.DataPropertyName = "LoadAllMachines";
-            this.LoadAllMachines.HeaderText = "LoadAllMachines";
-            this.LoadAllMachines.Name = "LoadAllMachines";
-            this.LoadAllMachines.ReadOnly = true;
-            this.LoadAllMachines.Visible = false;
-            // 
-            // OPNo
-            // 
-            this.OPNo.DataPropertyName = "OPNo";
-            this.OPNo.HeaderText = "OPNo";
-            this.OPNo.Name = "OPNo";
-            this.OPNo.ReadOnly = true;
-            this.OPNo.Width = 70;
-            // 
-            // Department
-            // 
-            this.Department.DataPropertyName = "Department";
-            dataGridViewCellStyle16.Format = "N2";
-            dataGridViewCellStyle16.NullValue = "0";
-            this.Department.DefaultCellStyle = dataGridViewCellStyle16;
-            this.Department.HeaderText = "Dept";
-            this.Department.Name = "Department";
-            this.Department.ReadOnly = true;
-            // 
-            // RefDepartment
-            // 
-            this.RefDepartment.DataPropertyName = "RefDepartment";
-            this.RefDepartment.HeaderText = "RefDepartment";
-            this.RefDepartment.Name = "RefDepartment";
-            this.RefDepartment.ReadOnly = true;
-            this.RefDepartment.Visible = false;
-            // 
-            // EstimatedTime
-            // 
-            this.EstimatedTime.DataPropertyName = "EstimatedTime";
-            this.EstimatedTime.HeaderText = "Est. Mc Time";
-            this.EstimatedTime.Name = "EstimatedTime";
-            this.EstimatedTime.ReadOnly = true;
-            this.EstimatedTime.Visible = false;
-            this.EstimatedTime.Width = 75;
-            // 
-            // Fixture
-            // 
-            this.Fixture.DataPropertyName = "Fixture";
-            this.Fixture.HeaderText = "Fixture";
-            this.Fixture.Name = "Fixture";
-            this.Fixture.ReadOnly = true;
-            // 
-            // Machine
-            // 
-            this.Machine.DataPropertyName = "Machine";
-            this.Machine.HeaderText = "Machine";
-            this.Machine.Name = "Machine";
-            this.Machine.ReadOnly = true;
-            // 
-            // Operation
-            // 
-            this.Operation.DataPropertyName = "Operation";
-            this.Operation.HeaderText = "Operation";
-            this.Operation.Name = "Operation";
-            this.Operation.ReadOnly = true;
-            this.Operation.Width = 150;
-            // 
-            // OperatorId
-            // 
-            this.OperatorId.DataPropertyName = "OperatorId";
-            this.OperatorId.HeaderText = "OperatorId";
-            this.OperatorId.Name = "OperatorId";
-            this.OperatorId.ReadOnly = true;
-            this.OperatorId.Visible = false;
-            // 
-            // Operator
-            // 
-            this.Operator.DataPropertyName = "Operator";
-            this.Operator.HeaderText = "Operator";
-            this.Operator.Name = "Operator";
-            this.Operator.ReadOnly = true;
-            // 
-            // OP_Setup_Time
-            // 
-            this.OP_Setup_Time.DataPropertyName = "OP_Setup_Time";
-            this.OP_Setup_Time.HeaderText = "Est. OP Setup Min";
-            this.OP_Setup_Time.Name = "OP_Setup_Time";
-            this.OP_Setup_Time.ReadOnly = true;
-            this.OP_Setup_Time.Visible = false;
-            this.OP_Setup_Time.Width = 75;
-            // 
-            // Job_Setup_Time
-            // 
-            this.Job_Setup_Time.DataPropertyName = "Job_Setup_Time";
-            this.Job_Setup_Time.HeaderText = "Est. Part Setup Min";
-            this.Job_Setup_Time.Name = "Job_Setup_Time";
-            this.Job_Setup_Time.ReadOnly = true;
-            this.Job_Setup_Time.Visible = false;
-            this.Job_Setup_Time.Width = 75;
-            // 
-            // ActualTime
-            // 
-            this.ActualTime.HeaderText = "Actual Hrs:Mins";
-            this.ActualTime.Name = "ActualTime";
-            this.ActualTime.ReadOnly = true;
-            this.ActualTime.Visible = false;
-            this.ActualTime.Width = 75;
-            // 
-            // ToolSetupTime
-            // 
-            this.ToolSetupTime.DataPropertyName = "ToolSetupTime";
-            this.ToolSetupTime.HeaderText = "Est. ToolSetup Min";
-            this.ToolSetupTime.Name = "ToolSetupTime";
-            this.ToolSetupTime.ReadOnly = true;
-            this.ToolSetupTime.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
-            this.ToolSetupTime.Visible = false;
-            this.ToolSetupTime.Width = 75;
-            // 
-            // EstLoadUnloadOp
-            // 
-            this.EstLoadUnloadOp.DataPropertyName = "EstLoadUnloadOp";
-            this.EstLoadUnloadOp.HeaderText = "EstLoadUnloadOp";
-            this.EstLoadUnloadOp.Name = "EstLoadUnloadOp";
-            this.EstLoadUnloadOp.ReadOnly = true;
-            this.EstLoadUnloadOp.Visible = false;
-            this.EstLoadUnloadOp.Width = 75;
-            // 
-            // Job_Unloading_Time
-            // 
-            this.Job_Unloading_Time.DataPropertyName = "Job_Unloading_Time";
-            this.Job_Unloading_Time.HeaderText = "Est. JobUnload Time";
-            this.Job_Unloading_Time.Name = "Job_Unloading_Time";
-            this.Job_Unloading_Time.ReadOnly = true;
-            this.Job_Unloading_Time.Visible = false;
-            this.Job_Unloading_Time.Width = 75;
-            // 
-            // Fixture_Unloading_Time
-            // 
-            this.Fixture_Unloading_Time.DataPropertyName = "Fixture_Unloading_Time";
-            this.Fixture_Unloading_Time.HeaderText = "Est. FixtureUnload Time";
-            this.Fixture_Unloading_Time.Name = "Fixture_Unloading_Time";
-            this.Fixture_Unloading_Time.ReadOnly = true;
-            this.Fixture_Unloading_Time.Visible = false;
-            this.Fixture_Unloading_Time.Width = 75;
-            // 
-            // In_Process_Inspection
-            // 
-            this.In_Process_Inspection.DataPropertyName = "In_Process_Inspection";
-            this.In_Process_Inspection.HeaderText = "Est IP Time";
-            this.In_Process_Inspection.Name = "In_Process_Inspection";
-            this.In_Process_Inspection.ReadOnly = true;
-            this.In_Process_Inspection.Visible = false;
-            this.In_Process_Inspection.Width = 75;
-            // 
-            // TotEstTime
-            // 
-            this.TotEstTime.DataPropertyName = "TotEstTime";
-            this.TotEstTime.HeaderText = "Tot Est Time";
-            this.TotEstTime.Name = "TotEstTime";
-            this.TotEstTime.ReadOnly = true;
-            this.TotEstTime.Width = 75;
-            // 
-            // EstLeadDays
-            // 
-            this.EstLeadDays.DataPropertyName = "EstLeadDays";
-            this.EstLeadDays.HeaderText = "Est Lead Days";
-            this.EstLeadDays.Name = "EstLeadDays";
-            this.EstLeadDays.ReadOnly = true;
-            // 
-            // Nesting_Qty
-            // 
-            this.Nesting_Qty.DataPropertyName = "Nesting_Qty";
-            dataGridViewCellStyle17.NullValue = "1";
-            this.Nesting_Qty.DefaultCellStyle = dataGridViewCellStyle17;
-            this.Nesting_Qty.HeaderText = "Nesting Qty";
-            this.Nesting_Qty.Name = "Nesting_Qty";
-            this.Nesting_Qty.ReadOnly = true;
-            this.Nesting_Qty.Width = 50;
-            // 
-            // CMMNestingQTY
-            // 
-            this.CMMNestingQTY.DataPropertyName = "CMMNestingQTY";
-            this.CMMNestingQTY.HeaderText = "CMM Nesting Qty";
-            this.CMMNestingQTY.Name = "CMMNestingQTY";
-            this.CMMNestingQTY.ReadOnly = true;
-            // 
-            // Inspector
-            // 
-            this.Inspector.HeaderText = "Inspector";
-            this.Inspector.Name = "Inspector";
-            this.Inspector.ReadOnly = true;
-            // 
-            // Instructions1
-            // 
-            this.Instructions1.DataPropertyName = "Instructions1";
-            this.Instructions1.HeaderText = "Instructions1";
-            this.Instructions1.Name = "Instructions1";
-            this.Instructions1.ReadOnly = true;
-            // 
-            // InstructionsIDs
-            // 
-            this.InstructionsIDs.DataPropertyName = "InstructionsIDs";
-            this.InstructionsIDs.HeaderText = "InstructionsIDs";
-            this.InstructionsIDs.Name = "InstructionsIDs";
-            this.InstructionsIDs.ReadOnly = true;
-            this.InstructionsIDs.Visible = false;
-            // 
-            // Instructions2
-            // 
-            this.Instructions2.DataPropertyName = "Instructions2";
-            this.Instructions2.HeaderText = "Instructions2";
-            this.Instructions2.Name = "Instructions2";
-            this.Instructions2.ReadOnly = true;
-            // 
-            // Verification
-            // 
-            this.Verification.DataPropertyName = "Verification";
-            this.Verification.HeaderText = "Verification";
-            this.Verification.Name = "Verification";
-            this.Verification.ReadOnly = true;
-            this.Verification.Visible = false;
-            // 
-            // Remarks
-            // 
-            this.Remarks.DataPropertyName = "Remarks";
-            this.Remarks.HeaderText = "Remarks";
-            this.Remarks.Name = "Remarks";
-            this.Remarks.ReadOnly = true;
-            // 
-            // Loading_Condition
-            // 
-            this.Loading_Condition.DataPropertyName = "Loading_Condition";
-            this.Loading_Condition.HeaderText = "Loading Condition";
-            this.Loading_Condition.Name = "Loading_Condition";
-            this.Loading_Condition.ReadOnly = true;
-            this.Loading_Condition.Width = 50;
-            // 
-            // SPInstructions
-            // 
-            this.SPInstructions.DataPropertyName = "SPInstructions";
-            this.SPInstructions.HeaderText = "SP Instructions";
-            this.SPInstructions.Name = "SPInstructions";
-            this.SPInstructions.ReadOnly = true;
-            // 
-            // IntermediatePartId
-            // 
-            this.IntermediatePartId.DataPropertyName = "IntermediatePartId";
-            this.IntermediatePartId.HeaderText = "IntermediatePartId";
-            this.IntermediatePartId.Name = "IntermediatePartId";
-            this.IntermediatePartId.ReadOnly = true;
-            this.IntermediatePartId.Visible = false;
             // 
             // lblPurchaseId
             // 
@@ -857,6 +549,17 @@
             this.groupBox2.Size = new System.Drawing.Size(1093, 312);
             this.groupBox2.TabIndex = 0;
             this.groupBox2.TabStop = false;
+            // 
+            // cmbRMSpec
+            // 
+            this.cmbRMSpec.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend;
+            this.cmbRMSpec.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
+            this.cmbRMSpec.FormattingEnabled = true;
+            this.cmbRMSpec.Location = new System.Drawing.Point(658, 95);
+            this.cmbRMSpec.Name = "cmbRMSpec";
+            this.cmbRMSpec.Size = new System.Drawing.Size(185, 25);
+            this.cmbRMSpec.TabIndex = 314;
+            this.cmbRMSpec.SelectionChangeCommitted += new System.EventHandler(this.cmbRMSpec_SelectionChangeCommitted);
             // 
             // lblRMUnit
             // 
@@ -1221,7 +924,7 @@
             // 
             this.lblModifiedBy.AutoSize = true;
             this.lblModifiedBy.ForeColor = System.Drawing.SystemColors.ControlDark;
-            this.lblModifiedBy.Location = new System.Drawing.Point(480, 672);
+            this.lblModifiedBy.Location = new System.Drawing.Point(480, 683);
             this.lblModifiedBy.Name = "lblModifiedBy";
             this.lblModifiedBy.Size = new System.Drawing.Size(77, 17);
             this.lblModifiedBy.TabIndex = 271;
@@ -1231,7 +934,7 @@
             // 
             this.lblModifiedOn.AutoSize = true;
             this.lblModifiedOn.ForeColor = System.Drawing.SystemColors.ControlDark;
-            this.lblModifiedOn.Location = new System.Drawing.Point(721, 672);
+            this.lblModifiedOn.Location = new System.Drawing.Point(721, 683);
             this.lblModifiedOn.Name = "lblModifiedOn";
             this.lblModifiedOn.Size = new System.Drawing.Size(80, 17);
             this.lblModifiedOn.TabIndex = 270;
@@ -1241,7 +944,7 @@
             // 
             this.lblCreatedBy.AutoSize = true;
             this.lblCreatedBy.ForeColor = System.Drawing.SystemColors.ControlDark;
-            this.lblCreatedBy.Location = new System.Drawing.Point(16, 672);
+            this.lblCreatedBy.Location = new System.Drawing.Point(16, 683);
             this.lblCreatedBy.Name = "lblCreatedBy";
             this.lblCreatedBy.Size = new System.Drawing.Size(74, 17);
             this.lblCreatedBy.TabIndex = 269;
@@ -1251,7 +954,7 @@
             // 
             this.lblCreatedOn.AutoSize = true;
             this.lblCreatedOn.ForeColor = System.Drawing.SystemColors.ControlDark;
-            this.lblCreatedOn.Location = new System.Drawing.Point(236, 672);
+            this.lblCreatedOn.Location = new System.Drawing.Point(236, 683);
             this.lblCreatedOn.Name = "lblCreatedOn";
             this.lblCreatedOn.Size = new System.Drawing.Size(77, 17);
             this.lblCreatedOn.TabIndex = 268;
@@ -1264,31 +967,359 @@
             this.btnRevise.ForeColor = System.Drawing.Color.RoyalBlue;
             this.btnRevise.Image = ((System.Drawing.Image)(resources.GetObject("btnRevise.Image")));
             this.btnRevise.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnRevise.Location = new System.Drawing.Point(615, 624);
+            this.btnRevise.Location = new System.Drawing.Point(645, 624);
             this.btnRevise.Name = "btnRevise";
-            this.btnRevise.Size = new System.Drawing.Size(67, 43);
+            this.btnRevise.Size = new System.Drawing.Size(82, 49);
             this.btnRevise.TabIndex = 272;
             this.btnRevise.Text = "&Revise";
             this.btnRevise.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btnRevise.UseVisualStyleBackColor = true;
             this.btnRevise.Click += new System.EventHandler(this.btnRevise_Click);
             // 
-            // cmbRMSpec
+            // SlNo
             // 
-            this.cmbRMSpec.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend;
-            this.cmbRMSpec.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
-            this.cmbRMSpec.FormattingEnabled = true;
-            this.cmbRMSpec.Location = new System.Drawing.Point(658, 95);
-            this.cmbRMSpec.Name = "cmbRMSpec";
-            this.cmbRMSpec.Size = new System.Drawing.Size(185, 25);
-            this.cmbRMSpec.TabIndex = 314;
-            this.cmbRMSpec.SelectionChangeCommitted += new System.EventHandler(this.cmbRMSpec_SelectionChangeCommitted);
+            this.SlNo.DataPropertyName = "SlNo";
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.SlNo.DefaultCellStyle = dataGridViewCellStyle2;
+            this.SlNo.FillWeight = 21.2467F;
+            this.SlNo.HeaderText = "SlNo";
+            this.SlNo.Name = "SlNo";
+            this.SlNo.ReadOnly = true;
+            this.SlNo.Width = 50;
+            // 
+            // IntermediatePartCode
+            // 
+            this.IntermediatePartCode.DataPropertyName = "IntermediatePartCode";
+            this.IntermediatePartCode.HeaderText = "IntermediatePartCode";
+            this.IntermediatePartCode.Name = "IntermediatePartCode";
+            this.IntermediatePartCode.ReadOnly = true;
+            this.IntermediatePartCode.Width = 200;
+            // 
+            // PoType
+            // 
+            this.PoType.DataPropertyName = "PoType";
+            this.PoType.HeaderText = "PoType";
+            this.PoType.Name = "PoType";
+            this.PoType.ReadOnly = true;
+            this.PoType.Visible = false;
+            // 
+            // RefRCSummaryId
+            // 
+            this.RefRCSummaryId.DataPropertyName = "RefRCSummaryId";
+            this.RefRCSummaryId.HeaderText = "RCTId";
+            this.RefRCSummaryId.Name = "RefRCSummaryId";
+            this.RefRCSummaryId.ReadOnly = true;
+            this.RefRCSummaryId.Visible = false;
+            // 
+            // refFixtureId
+            // 
+            this.refFixtureId.DataPropertyName = "refFixtureId";
+            this.refFixtureId.HeaderText = "refFixtureId";
+            this.refFixtureId.Name = "refFixtureId";
+            this.refFixtureId.ReadOnly = true;
+            this.refFixtureId.Visible = false;
+            // 
+            // OPId
+            // 
+            this.OPId.DataPropertyName = "OPId";
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.OPId.DefaultCellStyle = dataGridViewCellStyle3;
+            this.OPId.FillWeight = 290.6855F;
+            this.OPId.HeaderText = "OPId";
+            this.OPId.Name = "OPId";
+            this.OPId.ReadOnly = true;
+            this.OPId.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.OPId.Visible = false;
+            this.OPId.Width = 150;
+            // 
+            // RefMachineId
+            // 
+            this.RefMachineId.DataPropertyName = "RefMachineId";
+            this.RefMachineId.HeaderText = "MachineId";
+            this.RefMachineId.Name = "RefMachineId";
+            this.RefMachineId.ReadOnly = true;
+            this.RefMachineId.Visible = false;
+            // 
+            // LoadAllMachines
+            // 
+            this.LoadAllMachines.DataPropertyName = "LoadAllMachines";
+            this.LoadAllMachines.HeaderText = "LoadAllMachines";
+            this.LoadAllMachines.Name = "LoadAllMachines";
+            this.LoadAllMachines.ReadOnly = true;
+            this.LoadAllMachines.Visible = false;
+            // 
+            // OPNo
+            // 
+            this.OPNo.DataPropertyName = "OPNo";
+            this.OPNo.HeaderText = "OPNo";
+            this.OPNo.Name = "OPNo";
+            this.OPNo.ReadOnly = true;
+            this.OPNo.Width = 70;
+            // 
+            // Department
+            // 
+            this.Department.DataPropertyName = "Department";
+            dataGridViewCellStyle4.Format = "N2";
+            dataGridViewCellStyle4.NullValue = "0";
+            this.Department.DefaultCellStyle = dataGridViewCellStyle4;
+            this.Department.HeaderText = "Dept";
+            this.Department.Name = "Department";
+            this.Department.ReadOnly = true;
+            // 
+            // Outsourced
+            // 
+            this.Outsourced.DataPropertyName = "Outsourced";
+            this.Outsourced.HeaderText = "Outsourced";
+            this.Outsourced.Name = "Outsourced";
+            this.Outsourced.ReadOnly = true;
+            this.Outsourced.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.Outsourced.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
+            this.Outsourced.Width = 70;
+            // 
+            // RefDepartment
+            // 
+            this.RefDepartment.DataPropertyName = "RefDepartment";
+            this.RefDepartment.HeaderText = "RefDepartment";
+            this.RefDepartment.Name = "RefDepartment";
+            this.RefDepartment.ReadOnly = true;
+            this.RefDepartment.Visible = false;
+            // 
+            // EstimatedTime
+            // 
+            this.EstimatedTime.DataPropertyName = "EstimatedTime";
+            this.EstimatedTime.HeaderText = "Est. Mc Time";
+            this.EstimatedTime.Name = "EstimatedTime";
+            this.EstimatedTime.ReadOnly = true;
+            this.EstimatedTime.Visible = false;
+            this.EstimatedTime.Width = 75;
+            // 
+            // Fixture
+            // 
+            this.Fixture.DataPropertyName = "Fixture";
+            this.Fixture.HeaderText = "Fixture";
+            this.Fixture.Name = "Fixture";
+            this.Fixture.ReadOnly = true;
+            // 
+            // Machine
+            // 
+            this.Machine.DataPropertyName = "Machine";
+            this.Machine.HeaderText = "Machine";
+            this.Machine.Name = "Machine";
+            this.Machine.ReadOnly = true;
+            // 
+            // ProcessType
+            // 
+            this.ProcessType.DataPropertyName = "ProcessType";
+            this.ProcessType.HeaderText = "Process Type";
+            this.ProcessType.Name = "ProcessType";
+            this.ProcessType.ReadOnly = true;
+            // 
+            // Operation
+            // 
+            this.Operation.DataPropertyName = "Operation";
+            this.Operation.HeaderText = "Operation";
+            this.Operation.Name = "Operation";
+            this.Operation.ReadOnly = true;
+            this.Operation.Width = 150;
+            // 
+            // OperatorId
+            // 
+            this.OperatorId.DataPropertyName = "OperatorId";
+            this.OperatorId.HeaderText = "OperatorId";
+            this.OperatorId.Name = "OperatorId";
+            this.OperatorId.ReadOnly = true;
+            this.OperatorId.Visible = false;
+            // 
+            // Operator
+            // 
+            this.Operator.DataPropertyName = "Operator";
+            this.Operator.HeaderText = "Operator";
+            this.Operator.Name = "Operator";
+            this.Operator.ReadOnly = true;
+            // 
+            // OP_Setup_Time
+            // 
+            this.OP_Setup_Time.DataPropertyName = "OP_Setup_Time";
+            this.OP_Setup_Time.HeaderText = "Est. OP Setup Min";
+            this.OP_Setup_Time.Name = "OP_Setup_Time";
+            this.OP_Setup_Time.ReadOnly = true;
+            this.OP_Setup_Time.Visible = false;
+            this.OP_Setup_Time.Width = 75;
+            // 
+            // Job_Setup_Time
+            // 
+            this.Job_Setup_Time.DataPropertyName = "Job_Setup_Time";
+            this.Job_Setup_Time.HeaderText = "Est. Part Setup Min";
+            this.Job_Setup_Time.Name = "Job_Setup_Time";
+            this.Job_Setup_Time.ReadOnly = true;
+            this.Job_Setup_Time.Visible = false;
+            this.Job_Setup_Time.Width = 75;
+            // 
+            // ActualTime
+            // 
+            this.ActualTime.HeaderText = "Actual Hrs:Mins";
+            this.ActualTime.Name = "ActualTime";
+            this.ActualTime.ReadOnly = true;
+            this.ActualTime.Visible = false;
+            this.ActualTime.Width = 75;
+            // 
+            // ToolSetupTime
+            // 
+            this.ToolSetupTime.DataPropertyName = "ToolSetupTime";
+            this.ToolSetupTime.HeaderText = "Est. ToolSetup Min";
+            this.ToolSetupTime.Name = "ToolSetupTime";
+            this.ToolSetupTime.ReadOnly = true;
+            this.ToolSetupTime.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Programmatic;
+            this.ToolSetupTime.Visible = false;
+            this.ToolSetupTime.Width = 75;
+            // 
+            // EstLoadUnloadOp
+            // 
+            this.EstLoadUnloadOp.DataPropertyName = "EstLoadUnloadOp";
+            this.EstLoadUnloadOp.HeaderText = "EstLoadUnloadOp";
+            this.EstLoadUnloadOp.Name = "EstLoadUnloadOp";
+            this.EstLoadUnloadOp.ReadOnly = true;
+            this.EstLoadUnloadOp.Visible = false;
+            this.EstLoadUnloadOp.Width = 75;
+            // 
+            // Job_Unloading_Time
+            // 
+            this.Job_Unloading_Time.DataPropertyName = "Job_Unloading_Time";
+            this.Job_Unloading_Time.HeaderText = "Est. JobUnload Time";
+            this.Job_Unloading_Time.Name = "Job_Unloading_Time";
+            this.Job_Unloading_Time.ReadOnly = true;
+            this.Job_Unloading_Time.Visible = false;
+            this.Job_Unloading_Time.Width = 75;
+            // 
+            // Fixture_Unloading_Time
+            // 
+            this.Fixture_Unloading_Time.DataPropertyName = "Fixture_Unloading_Time";
+            this.Fixture_Unloading_Time.HeaderText = "Est. FixtureUnload Time";
+            this.Fixture_Unloading_Time.Name = "Fixture_Unloading_Time";
+            this.Fixture_Unloading_Time.ReadOnly = true;
+            this.Fixture_Unloading_Time.Visible = false;
+            this.Fixture_Unloading_Time.Width = 75;
+            // 
+            // In_Process_Inspection
+            // 
+            this.In_Process_Inspection.DataPropertyName = "In_Process_Inspection";
+            this.In_Process_Inspection.HeaderText = "Est IP Time";
+            this.In_Process_Inspection.Name = "In_Process_Inspection";
+            this.In_Process_Inspection.ReadOnly = true;
+            this.In_Process_Inspection.Visible = false;
+            this.In_Process_Inspection.Width = 75;
+            // 
+            // TotEstTime
+            // 
+            this.TotEstTime.DataPropertyName = "TotEstTime";
+            this.TotEstTime.HeaderText = "Tot Est Time";
+            this.TotEstTime.Name = "TotEstTime";
+            this.TotEstTime.ReadOnly = true;
+            this.TotEstTime.Width = 75;
+            // 
+            // EstLeadDays
+            // 
+            this.EstLeadDays.DataPropertyName = "EstLeadDays";
+            this.EstLeadDays.HeaderText = "Est Lead Days";
+            this.EstLeadDays.Name = "EstLeadDays";
+            this.EstLeadDays.ReadOnly = true;
+            // 
+            // Nesting_Qty
+            // 
+            this.Nesting_Qty.DataPropertyName = "Nesting_Qty";
+            dataGridViewCellStyle5.NullValue = "1";
+            this.Nesting_Qty.DefaultCellStyle = dataGridViewCellStyle5;
+            this.Nesting_Qty.HeaderText = "Nesting Qty";
+            this.Nesting_Qty.Name = "Nesting_Qty";
+            this.Nesting_Qty.ReadOnly = true;
+            this.Nesting_Qty.Width = 50;
+            // 
+            // CMMNestingQTY
+            // 
+            this.CMMNestingQTY.DataPropertyName = "CMMNestingQTY";
+            this.CMMNestingQTY.HeaderText = "CMM Nesting Qty";
+            this.CMMNestingQTY.Name = "CMMNestingQTY";
+            this.CMMNestingQTY.ReadOnly = true;
+            // 
+            // Inspector
+            // 
+            this.Inspector.HeaderText = "Inspector";
+            this.Inspector.Name = "Inspector";
+            this.Inspector.ReadOnly = true;
+            // 
+            // Instructions1
+            // 
+            this.Instructions1.DataPropertyName = "Instructions1";
+            this.Instructions1.HeaderText = "Instructions1";
+            this.Instructions1.Name = "Instructions1";
+            this.Instructions1.ReadOnly = true;
+            // 
+            // InstructionsIDs
+            // 
+            this.InstructionsIDs.DataPropertyName = "InstructionsIDs";
+            this.InstructionsIDs.HeaderText = "InstructionsIDs";
+            this.InstructionsIDs.Name = "InstructionsIDs";
+            this.InstructionsIDs.ReadOnly = true;
+            this.InstructionsIDs.Visible = false;
+            // 
+            // Instructions2
+            // 
+            this.Instructions2.DataPropertyName = "Instructions2";
+            this.Instructions2.HeaderText = "Instructions2";
+            this.Instructions2.Name = "Instructions2";
+            this.Instructions2.ReadOnly = true;
+            // 
+            // Verification
+            // 
+            this.Verification.DataPropertyName = "Verification";
+            this.Verification.HeaderText = "Verification";
+            this.Verification.Name = "Verification";
+            this.Verification.ReadOnly = true;
+            this.Verification.Visible = false;
+            // 
+            // Remarks
+            // 
+            this.Remarks.DataPropertyName = "Remarks";
+            this.Remarks.HeaderText = "Remarks";
+            this.Remarks.Name = "Remarks";
+            this.Remarks.ReadOnly = true;
+            // 
+            // Loading_Condition
+            // 
+            this.Loading_Condition.DataPropertyName = "Loading_Condition";
+            this.Loading_Condition.HeaderText = "Loading Condition";
+            this.Loading_Condition.Name = "Loading_Condition";
+            this.Loading_Condition.ReadOnly = true;
+            this.Loading_Condition.Width = 50;
+            // 
+            // SPInstructions
+            // 
+            this.SPInstructions.DataPropertyName = "SPInstructions";
+            this.SPInstructions.HeaderText = "SP Instructions";
+            this.SPInstructions.Name = "SPInstructions";
+            this.SPInstructions.ReadOnly = true;
+            // 
+            // IntermediatePartId
+            // 
+            this.IntermediatePartId.DataPropertyName = "IntermediatePartId";
+            this.IntermediatePartId.HeaderText = "IntermediatePartId";
+            this.IntermediatePartId.Name = "IntermediatePartId";
+            this.IntermediatePartId.ReadOnly = true;
+            this.IntermediatePartId.Visible = false;
+            // 
+            // InstrumentsId
+            // 
+            this.InstrumentsId.DataPropertyName = "InstrumentsId";
+            this.InstrumentsId.HeaderText = "Instruments Id";
+            this.InstrumentsId.Name = "InstrumentsId";
+            this.InstrumentsId.ReadOnly = true;
+            this.InstrumentsId.Visible = false;
             // 
             // frmRouteCardTemplate
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.ClientSize = new System.Drawing.Size(1121, 694);
+            this.ClientSize = new System.Drawing.Size(1121, 705);
             this.Controls.Add(this.btnRevise);
             this.Controls.Add(this.lblModifiedBy);
             this.Controls.Add(this.lblModifiedOn);
@@ -1381,6 +1412,7 @@
         private System.Windows.Forms.Label lblMoreDetails;
         private System.Windows.Forms.TextBox txtMoreDetails;
         private System.Windows.Forms.Label lblRMUnit;
+        private System.Windows.Forms.ComboBox cmbRMSpec;
         private System.Windows.Forms.DataGridViewTextBoxColumn SlNo;
         private System.Windows.Forms.DataGridViewTextBoxColumn IntermediatePartCode;
         private System.Windows.Forms.DataGridViewTextBoxColumn PoType;
@@ -1391,10 +1423,12 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn LoadAllMachines;
         private System.Windows.Forms.DataGridViewTextBoxColumn OPNo;
         private System.Windows.Forms.DataGridViewTextBoxColumn Department;
+        private System.Windows.Forms.DataGridViewCheckBoxColumn Outsourced;
         private System.Windows.Forms.DataGridViewTextBoxColumn RefDepartment;
         private System.Windows.Forms.DataGridViewTextBoxColumn EstimatedTime;
         private System.Windows.Forms.DataGridViewTextBoxColumn Fixture;
         private System.Windows.Forms.DataGridViewTextBoxColumn Machine;
+        private System.Windows.Forms.DataGridViewTextBoxColumn ProcessType;
         private System.Windows.Forms.DataGridViewTextBoxColumn Operation;
         private System.Windows.Forms.DataGridViewTextBoxColumn OperatorId;
         private System.Windows.Forms.DataGridViewTextBoxColumn Operator;
@@ -1419,6 +1453,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Loading_Condition;
         private System.Windows.Forms.DataGridViewTextBoxColumn SPInstructions;
         private System.Windows.Forms.DataGridViewTextBoxColumn IntermediatePartId;
-        private System.Windows.Forms.ComboBox cmbRMSpec;
+        private System.Windows.Forms.DataGridViewTextBoxColumn InstrumentsId;
     }
 }

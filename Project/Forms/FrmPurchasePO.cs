@@ -339,27 +339,29 @@ namespace eTrans.Forms
 
 
             txtPOId.Text = General.Get_New_Id("PurchPO", "POId");
-            //int PONo = General.Retrieve_Id("SELECT POno from PurchPo where Poid=(select max(Poid) from PurchPo)") + 1;
 
-            int PONo = General.Retrieve_Id("Select distinct(PO.POmax) from  (select PP.PONo as PPNo,SP.PONo  , case when (select CONVERT(PONo, UNSIGNED) from PurchPo where POId = (select max(POId) from PurchPo ) ) >= (select CONVERT(PONo, UNSIGNED) from ServicePo where POId = (select max(POId) from ServicePo))" +
-           "then(select PONo from PurchPo where POId = (select max(POId) from PurchPo)) else (select PONo from ServicePo where POId = (select max(POId) from ServicePo)) end as POmax from ServicePo SP,PurchPo PP) PO") + 1;
-
-            PONo = General.Retrieve_Id("Select distinct(PO.POmax) from  (select PP.PONo as PPNo,SP.PONo  , case when (select CONVERT(PONo, UNSIGNED) from PurchPo where POId = (select max(POId) from PurchPo where PODate between '" + General.get_FinYear(dtpPODate.Value) + "/4/1' and '" + (General.get_FinYear(dtpPODate.Value) + 1) + "/3/31 23:59') ) >= (select CONVERT(PONo, UNSIGNED) from ServicePo where POId = (select max(POId) from ServicePo where PODate between '" + General.get_FinYear(dtpPODate.Value) + "/4/1' and '" + (General.get_FinYear(dtpPODate.Value) + 1) + "/3/31 23:59') )" +
-          "then(select PONo from PurchPo where POId = (select max(POId) from PurchPo where PODate between '" + General.get_FinYear(dtpPODate.Value) + "/4/1' and '" + (General.get_FinYear(dtpPODate.Value) + 1) + "/3/31 23:59')) else (select PONo from ServicePo where POId = (select max(POId) from ServicePo where PODate between '" + General.get_FinYear(dtpPODate.Value) + "/4/1' and '" + (General.get_FinYear(dtpPODate.Value) + 1) + "/3/31 23:59')) end as POmax from ServicePo SP,PurchPo PP) PO") + 1;
-
-
-
+            int PONo = General.Retrieve_Id("SELECT Max(PONo) FROM (SELECT  Max(Cast(P.PONo as Unsigned)) AS PONo FROM PurchPO P UNION ALL SELECT  Max(Cast(S.PONo as Unsigned)) AS PONo FROM ServicePO S UNION ALL SELECT  Max(Cast(SC.PONo as Unsigned)) AS PONo FROM SubConPO SC) As PONo") + 1;
             txtPONo.Text = PONo.ToString();
-            PONo = General.Retrieve_Id("SELECT POno from PurchPo where Poid=(select max(Poid) from PurchPo where PODate between '" + General.get_FinYear(dtpPODate.Value) + "/4/1' and '" + (General.get_FinYear(dtpPODate.Value) + 1) + "/3/31 23:59')") + 1;
-            int sPONo = General.Retrieve_Id("SELECT POno from ServicePo where Poid=(select max(Poid) from ServicePo where PODate between '" + General.get_FinYear(dtpPODate.Value) + "/4/1' and '" + (General.get_FinYear(dtpPODate.Value) + 1) + "/3/31 23:59')") + 1;
-            if(PONo >= sPONo)
-            {
-                txtPONo.Text = PONo.ToString();
-            }
-            else
-            {
-                txtPONo.Text = sPONo.ToString();
-            }
+
+            //  int PONo = General.Retrieve_Id("Select distinct(PO.POmax) from  (select PP.PONo as PPNo,SP.PONo  , case when (select CONVERT(PONo, UNSIGNED) from PurchPo where POId = (select max(POId) from PurchPo ) ) >= (select CONVERT(PONo, UNSIGNED) from ServicePo where POId = (select max(POId) from ServicePo))" +
+            // "then(select PONo from PurchPo where POId = (select max(POId) from PurchPo)) else (select PONo from ServicePo where POId = (select max(POId) from ServicePo)) end as POmax from ServicePo SP,PurchPo PP) PO") + 1;
+
+            //  PONo = General.Retrieve_Id("Select distinct(PO.POmax) from  (select PP.PONo as PPNo,SP.PONo  , case when (select CONVERT(PONo, UNSIGNED) from PurchPo where POId = (select max(POId) from PurchPo where PODate between '" + General.get_FinYear(dtpPODate.Value) + "/4/1' and '" + (General.get_FinYear(dtpPODate.Value) + 1) + "/3/31 23:59') ) >= (select CONVERT(PONo, UNSIGNED) from ServicePo where POId = (select max(POId) from ServicePo where PODate between '" + General.get_FinYear(dtpPODate.Value) + "/4/1' and '" + (General.get_FinYear(dtpPODate.Value) + 1) + "/3/31 23:59') )" +
+            //"then(select PONo from PurchPo where POId = (select max(POId) from PurchPo where PODate between '" + General.get_FinYear(dtpPODate.Value) + "/4/1' and '" + (General.get_FinYear(dtpPODate.Value) + 1) + "/3/31 23:59')) else (select PONo from ServicePo where POId = (select max(POId) from ServicePo where PODate between '" + General.get_FinYear(dtpPODate.Value) + "/4/1' and '" + (General.get_FinYear(dtpPODate.Value) + 1) + "/3/31 23:59')) end as POmax from ServicePo SP,PurchPo PP) PO") + 1;
+
+
+
+            //  txtPONo.Text = PONo.ToString();
+            //  PONo = General.Retrieve_Id("SELECT POno from PurchPo where Poid=(select max(Poid) from PurchPo where PODate between '" + General.get_FinYear(dtpPODate.Value) + "/4/1' and '" + (General.get_FinYear(dtpPODate.Value) + 1) + "/3/31 23:59')") + 1;
+            //  int sPONo = General.Retrieve_Id("SELECT POno from ServicePo where Poid=(select max(Poid) from ServicePo where PODate between '" + General.get_FinYear(dtpPODate.Value) + "/4/1' and '" + (General.get_FinYear(dtpPODate.Value) + 1) + "/3/31 23:59')") + 1;
+            //  if(PONo >= sPONo)
+            //  {
+            //      txtPONo.Text = PONo.ToString();
+            //  }
+            //  else
+            //  {
+            //      txtPONo.Text = sPONo.ToString();
+            //  }
             //General.Get_New_Id("PurchPO", "PONo");
             txtPrefix.Text = General.GetPfx_FrmMaster("Misc", "PrefixPO");
             lblApprovalRequest.Enabled = false;
@@ -530,10 +532,11 @@ namespace eTrans.Forms
                 if (isvalid() == true)
                 {
 
-                    if (check_For_Duplication() == true)
+                    if (check_For_Duplication() == true & new_flag==true)
                     {
                         MessageBox.Show(Form.ActiveForm, "A Record with same Order No. already exist...", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                         cmbVendor.Focus();
+                        return;
                     }
                     clsPurchPO objPurchPO = new clsPurchPO();
                     clsVPurchPO objVPurchPO = new clsVPurchPO();
@@ -1106,11 +1109,12 @@ namespace eTrans.Forms
             {
                 for (int j = i + 1; j < dGridDetails.Rows.Count; j++)
                 {
-                    int a = Convert.ToInt32(dGridDetails.Rows[i].Cells[Col1].Value.ToString()) + Convert.ToInt32(dGridDetails.Rows[i].Cells[Col2].Value.ToString());
-                    int b = Convert.ToInt32(dGridDetails.Rows[j].Cells[Col1].Value.ToString()) + Convert.ToInt32(dGridDetails.Rows[j].Cells[Col2].Value.ToString());
-                    if (a == b)
+                    //int a = Convert.ToInt32(dGridDetails.Rows[i].Cells[Col1].Value.ToString()) + Convert.ToInt32(dGridDetails.Rows[i].Cells[Col2].Value.ToString());
+                    //int b = Convert.ToInt32(dGridDetails.Rows[j].Cells[Col1].Value.ToString()) + Convert.ToInt32(dGridDetails.Rows[j].Cells[Col2].Value.ToString());
+                    if (dGridDetails.Rows[i].Cells[Col1].Value.ToString() == dGridDetails.Rows[j].Cells[Col1].Value.ToString() &
+                        dGridDetails.Rows[i].Cells[Col2].Value.ToString()== dGridDetails.Rows[j].Cells[Col2].Value.ToString())
                     {
-                        MessageBox.Show(Form.ActiveForm, "Duplication of Item," + Col2 + " is not Allowed...!" + Environment.NewLine + "See Rows: " + i + " and  " + j, "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                        MessageBox.Show(Form.ActiveForm, "Duplication of " + Col1 + " and " + Col2 + " is not Allowed...!" + Environment.NewLine + "See Rows: " + i + " and  " + j, "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                         return false;
                     }
                 }
@@ -2588,14 +2592,20 @@ namespace eTrans.Forms
                             {
                                 RMSize = dGridDetails.Rows[X].Cells["RMSize"].Value.ToString();
                             }
-
+                            
                             if (General.Retrieve_Name("select ItemNameForAnnexure from item where ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value + "  ").ToString() != "")
                             {
-                                worksheet.Cells[rc + a, 4] = General.Retrieve_Name("Select concat(RS.Description,' ',RS.Specification) from  rawmaterialspec RS,Item I where RS.Id = I.RefRawMaterialSpecId and I.ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value.ToString() + " ") + " / " + RMSize + " ";
+                                if(chkPrintPart.Checked==true)
+                                    worksheet.Cells[rc + a, 4] = General.Retrieve_Name("Select concat(RS.Description,' ',RS.Specification) from  rawmaterialspec RS,Item I where RS.Id = I.RefRawMaterialSpecId and I.ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value.ToString() + " ") + " / " + RMSize + Environment.NewLine + "(For Part: " + dGridDetails.Rows[X].Cells["ItemCode"].Value.ToString() + ")";
+                                else
+                                    worksheet.Cells[rc + a, 4] = General.Retrieve_Name("Select concat(RS.Description,' ',RS.Specification) from  rawmaterialspec RS,Item I where RS.Id = I.RefRawMaterialSpecId and I.ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value.ToString() + " ") + " / " + RMSize + " ";
                             }
                             else
                             {
-                                worksheet.Cells[rc + a, 4] = General.Retrieve_Name("Select concat(RS.Description,' ',RS.Specification) from  rawmaterialspec RS,Item I where RS.Id = I.RefRawMaterialSpecId and I.ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value.ToString() + " ") + " / " + RMSize + " " ;
+                                if (chkPrintPart.Checked == true)
+                                    worksheet.Cells[rc + a, 4] = General.Retrieve_Name("Select concat(RS.Description,' ',RS.Specification) from  rawmaterialspec RS,Item I where RS.Id = I.RefRawMaterialSpecId and I.ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value.ToString() + " ") + " / " + RMSize + Environment.NewLine + "(For Part: " + dGridDetails.Rows[X].Cells["ItemCode"].Value.ToString() + ")";
+                                else
+                                    worksheet.Cells[rc + a, 4] = General.Retrieve_Name("Select concat(RS.Description,' ',RS.Specification) from  rawmaterialspec RS,Item I where RS.Id = I.RefRawMaterialSpecId and I.ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value.ToString() + " ") + " / " + RMSize + " ";
                                 //+ "(" + dGridDetails.Rows[X].Cells["FTCode"].Value.ToString() + ")";
                             }
                         }
@@ -3662,11 +3672,11 @@ namespace eTrans.Forms
             //To Create Similar PO With new POId and PONo on 25/06/21
             if (SimilarDuplicate == true)
             {
-                strQuery = "select * from PurchPO where PONo='" + (SimilarPONo).Replace("'", "''") + "' and POdate between '4/1/" + CurrentYear1.ToString() + "' and '3/31/" + CurrentYear2.ToString() + " 23:59' and PoId <>" + (SimilarPOId);
+                strQuery = "select * from PurchPO where PONo='" + (SimilarPONo).Replace("'", "''") + "' and POdate between '" + CurrentYear1.ToString() + "/4/1' and '" + CurrentYear2.ToString() + "/3/31 23:59'";
             }
             else
             {
-                strQuery = "select * from PurchPO where PONo='" + (txtPONo.Text).Replace("'", "''") + "' and POdate between '4/1/" + CurrentYear1.ToString() + "' and '3/31/" + CurrentYear2.ToString() + " 23:59' and PoId <>" + (txtPOId.Text);
+                strQuery = "select * from PurchPO where PONo='" + (txtPONo.Text).Replace("'", "''") + "' and POdate between '" + CurrentYear1.ToString() + "'/4/1 and '" + CurrentYear2.ToString() + "/3/31 23:59'";
             }
             //DONE FOR CONTINUOUS No. EVERY YEAR
             //strQuery = "select * from PurchPO where PONo='" + (txtPONo.Text).Replace("'", "''") + "' and PoId <>" + (txtPOId.Text);
@@ -3892,7 +3902,7 @@ namespace eTrans.Forms
                         }
                         else
                         {
-                            MessageBox.Show(Form.ActiveForm, "There is no HSN code for this item. You can not create PO without HSN code!" , "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Stop, MessageBoxDefaultButton.Button1);
+                            MessageBox.Show(Form.ActiveForm, "There is no HSN code for item in line " + (i+1).ToString() + ". You can not create PO without HSN code!" , "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Stop, MessageBoxDefaultButton.Button1);
                             return;
                         }
                     

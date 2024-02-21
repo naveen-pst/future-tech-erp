@@ -464,20 +464,18 @@ namespace eTrans.Forms
                 return false;
             }
 
-
-            else if (btnAdd.Text == "&Save")
+            if (General.Chk_Rec_Exist("select COUNT(*) from Customer where VATRegNo= '" + txtTinNo.Text + "'") == true)
             {
-
-                if (General.Chk_Rec_Exist("select * from Customer where CustName= '" + txtCustomerName.Text + "' and VendCode='" + txtVendorCode.Text + "' ") == true)
-                {
-                    MessageBox.Show(Form.ActiveForm, "Customer Already Exist for this customer Code......!", "Message", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1 );
-                    return false;
-                }
-                else
-                {
-                    return true;
-                }
+                MessageBox.Show(Form.ActiveForm, "GST No already exists. !", "Message", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                return false;
             }
+
+            if (General.Chk_Rec_Exist("select * from Customer where CustName= '" + txtCustomerName.Text + "'") == true)
+            {
+                MessageBox.Show(Form.ActiveForm, "Customer already exists !", "Message", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                return false;
+            }
+          
             else
             {
                 return true;

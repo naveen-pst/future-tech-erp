@@ -425,7 +425,13 @@ namespace eTrans.Modules
         public static bool gReturnRM;
         //// subconpo varibles
         public static string gPotypeString;
+        public static int gSubConPOItemId;
+        public static int gSubConPOId;
+        public static string gSubConPONo;
+        public static int gSubConPOForPartId;
+        public static int gSubConPOSlNo;
         public static bool checkstring;
+        public static DataTable[] gSubConPOProcessDetails = new DataTable[50];  //Array of Tables to Store temporary data untill saved  'Jagannath 04012024
 
         public static bool Manufacture;
         public static bool Labour;
@@ -502,6 +508,7 @@ namespace eTrans.Modules
         public static List<double> OPValidations;
         public static int gIntermediatePartId;
         public static String gRCTFetchMoreDetails;
+        public static int gRCTRefRC_SummaryId;
 
 
 

@@ -277,24 +277,27 @@ namespace eTrans.Forms
             //int PONo = General.Retrieve_Id("Select distinct(PO.POmax) from  (select PP.PONo as PPNo,SP.PONo  , case when (select CONVERT(PONo, UNSIGNED) from PurchPo where POId = (select max(POId) from PurchPo) ) >= (select CONVERT(PONo, UNSIGNED) from ServicePo where POId = (select max(POId) from ServicePo))" +
             //"then(select PONo from PurchPo where POId = (select max(POId) from PurchPo)) else (select PONo from ServicePo where POId = (select max(POId) from ServicePo)) end as POmax from ServicePo SP,PurchPo PP) PO") + 1;
 
-           int PONo = General.Retrieve_Id("Select distinct(PO.POmax) from  (select PP.PONo as PPNo,SP.PONo  , case when (select CONVERT(PONo, UNSIGNED) from PurchPo where POId = (select max(POId) from PurchPo where PODate between '" + General.get_FinYear(dtpPODate.Value) + "/4/1' and '" + (General.get_FinYear(dtpPODate.Value) + 1) + "/3/31 23:59') ) >= (select CONVERT(PONo, UNSIGNED) from ServicePo where POId = (select max(POId) from ServicePo where PODate between '" + General.get_FinYear(dtpPODate.Value) + "/4/1' and '" + (General.get_FinYear(dtpPODate.Value) + 1) + "/3/31 23:59') )" +
-         "then(select PONo from PurchPo where POId = (select max(POId) from PurchPo where PODate between '" + General.get_FinYear(dtpPODate.Value) + "/4/1' and '" + (General.get_FinYear(dtpPODate.Value) + 1) + "/3/31 23:59')) else (select PONo from ServicePo where POId = (select max(POId) from ServicePo where PODate between '" + General.get_FinYear(dtpPODate.Value) + "/4/1' and '" + (General.get_FinYear(dtpPODate.Value) + 1) + "/3/31 23:59')) end as POmax from ServicePo SP,PurchPo PP) PO") + 1;
-
-
+            int PONo = General.Retrieve_Id("SELECT Max(PONo) FROM (SELECT  Max(Cast(P.PONo as Unsigned)) AS PONo FROM PurchPO P UNION ALL SELECT  Max(Cast(S.PONo as Unsigned)) AS PONo FROM ServicePO S UNION ALL SELECT  Max(Cast(SC.PONo as Unsigned)) AS PONo FROM SubConPO SC) As PONo") + 1;
             txtPONo.Text = PONo.ToString();
-            txtPrefix.Text = General.GetPfx_FrmMaster("Misc", "PrefixPO");
-            lblApprovalRequest.Enabled = false;
-            //General.Get_New_Id("PurchPO", "PONo");
-            PONo = General.Retrieve_Id("SELECT POno from PurchPo where Poid=(select max(Poid) from PurchPo where PODate between '" + General.get_FinYear(dtpPODate.Value) + "/4/1' and '" + (General.get_FinYear(dtpPODate.Value) + 1) + "/3/31 23:59')") + 1;
-            int sPONo = General.Retrieve_Id("SELECT POno from ServicePo where Poid=(select max(Poid) from ServicePo where PODate between '" + General.get_FinYear(dtpPODate.Value) + "/4/1' and '" + (General.get_FinYear(dtpPODate.Value) + 1) + "/3/31 23:59')") + 1;
-            if (PONo >= sPONo)
-            {
-                txtPONo.Text = PONo.ToString();
-            }
-            else
-            {
-                txtPONo.Text = sPONo.ToString();
-            }
+
+            //  int PONo = General.Retrieve_Id("Select distinct(PO.POmax) from  (select PP.PONo as PPNo,SP.PONo  , case when (select CONVERT(PONo, UNSIGNED) from PurchPo where POId = (select max(POId) from PurchPo where PODate between '" + General.get_FinYear(dtpPODate.Value) + "/4/1' and '" + (General.get_FinYear(dtpPODate.Value) + 1) + "/3/31 23:59') ) >= (select CONVERT(PONo, UNSIGNED) from ServicePo where POId = (select max(POId) from ServicePo where PODate between '" + General.get_FinYear(dtpPODate.Value) + "/4/1' and '" + (General.get_FinYear(dtpPODate.Value) + 1) + "/3/31 23:59') )" +
+            //"then(select PONo from PurchPo where POId = (select max(POId) from PurchPo where PODate between '" + General.get_FinYear(dtpPODate.Value) + "/4/1' and '" + (General.get_FinYear(dtpPODate.Value) + 1) + "/3/31 23:59')) else (select PONo from ServicePo where POId = (select max(POId) from ServicePo where PODate between '" + General.get_FinYear(dtpPODate.Value) + "/4/1' and '" + (General.get_FinYear(dtpPODate.Value) + 1) + "/3/31 23:59')) end as POmax from ServicePo SP,PurchPo PP) PO") + 1;
+
+
+            //   txtPONo.Text = PONo.ToString();
+            //   txtPrefix.Text = General.GetPfx_FrmMaster("Misc", "PrefixPO");
+            //   lblApprovalRequest.Enabled = false;
+            //   //General.Get_New_Id("PurchPO", "PONo");
+            //   PONo = General.Retrieve_Id("SELECT POno from PurchPo where Poid=(select max(Poid) from PurchPo where PODate between '" + General.get_FinYear(dtpPODate.Value) + "/4/1' and '" + (General.get_FinYear(dtpPODate.Value) + 1) + "/3/31 23:59')") + 1;
+            //   int sPONo = General.Retrieve_Id("SELECT POno from ServicePo where Poid=(select max(Poid) from ServicePo where PODate between '" + General.get_FinYear(dtpPODate.Value) + "/4/1' and '" + (General.get_FinYear(dtpPODate.Value) + 1) + "/3/31 23:59')") + 1;
+            //   if (PONo >= sPONo)
+            //   {
+            //       txtPONo.Text = PONo.ToString();
+            //   }
+            //   else
+            //   {
+            //       txtPONo.Text = sPONo.ToString();
+            //   }
 
             cmbVendor.Focus();
         }

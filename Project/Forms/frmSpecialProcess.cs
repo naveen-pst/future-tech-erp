@@ -308,7 +308,7 @@ namespace eTrans.Forms
             //}
             else if (btnAdd.Text == "&Save")
             {
-                if (objSpecialProcess.GetPartMasterDetails(txtProcessShortName) == false)
+                if (objSpecialProcess.GetPartMasterDetails(txtProcessShortName,Convert.ToInt32(cmbDepartment.SelectedValue) ) == false)
                 {
                     MessageBox.Show(Form.ActiveForm, "Special Process Already Exist", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                     txtSProcessId.Focus();

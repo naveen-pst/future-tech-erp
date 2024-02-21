@@ -828,19 +828,19 @@ namespace eTrans.Forms
                 return false;
             }
 
-            else if (btnAdd.Text == "&Save")
+            if (General.Chk_Rec_Exist("select * from Vendor where VendName= '" + txtVendorName.Text + "'" ) == true & btnAdd.Enabled == true)
             {
-
-                if (General.Chk_Rec_Exist("select * from Vendor where VendName= '" + txtVendorName.Text + "'") == true)
-                {
-                    MessageBox.Show(Form.ActiveForm, "Vendor Already Exists!", "Message", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
-                    return false;
-                }
-                else
-                {
-                    return true;
-                }
+                MessageBox.Show(Form.ActiveForm, "Vendor Already Exists!", "Message", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                return false;
             }
+
+            if ((txtGSTNo.Text!="" | txtGSTNo.Text!=null) &  General.Chk_Rec_Exist("select * from Vendor where GSTNo= '" + txtGSTNo.Text + "'") == true & btnAdd.Enabled == true)
+            {
+                MessageBox.Show(Form.ActiveForm, "GST No already exists !", "Message", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                return false;
+            }
+
+            
             else
             {
                 return true;

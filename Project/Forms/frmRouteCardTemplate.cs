@@ -479,8 +479,19 @@ public void getGvDetailsIntoTable()
             //}
             if (dGridDetails.RowCount == 0)
             {
-                MessageBox.Show(Form.ActiveForm, "Please! Add Operations.", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                MessageBox.Show(Form.ActiveForm, "Please! Add Operations.", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
 
+                return false;
+            }
+            else if(Convert.ToInt32(cmbRMSpec.SelectedValue)<=0)
+            {
+                MessageBox.Show(Form.ActiveForm, "Please select Raw Material!", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                cmbRMSpec.Focus();
+                return false;
+            }
+            else if (General.Chk_Rec_Exist("Select * from RC_Summary Where ItemId=" + cmbPartNo.SelectedValue + " and RefRMId=" + cmbRMSpec.SelectedValue)==true)
+            {
+                MessageBox.Show(Form.ActiveForm, "There is already template created for this Part and RM!", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                 return false;
             }
             //else if (General.GridChk_Dupl_Item(dGridDetails, "ItemId") == false)
@@ -1391,6 +1402,7 @@ public void getGvDetailsIntoTable()
             Variabl.gRCItemIdId = Convert.ToInt32(cmbCompRefCode.SelectedValue);
             //Variabl.gIndentNo = Convert.ToInt32(cmbPartNo.SelectedValue);
             Variabl.gGridAddOrUpdate = true;
+            Variabl.gGridInsertBetweenRows = false;
             gAdd_Edite_InsertInMid = "Add";
             OPValidation();
             Variabl.gPGridSlNo = dGridDetails.Rows.Count;
@@ -1497,22 +1509,22 @@ public void getGvDetailsIntoTable()
 
             if (Variabl.gGridAddOrUpdate == true)
             {
-                //Check if Op Already exists
-                for (int row = 0; row <= dGridDetails.Rows.Count - 1; row++)
-                {
+                ////Check if Op Already exists
+                //for (int row = 0; row <= dGridDetails.Rows.Count - 1; row++)
+                //{
 
-                    //int CatgoryIdForRM = General.Retrieve_Id("Select CategoryCode from Category Where  CategoryName = 'QC' ");
-                    int Dep = Convert.ToInt32(Table.Rows[0]["DeptId"]);
-                    if (Dep != 1)
-                    {
-                        if (dGridDetails.Rows[row].Cells["OPId"].Value.ToString() == Table.Rows[0]["SprocessId"].ToString())
-                        {
-                            MessageBox.Show(Form.ActiveForm, "Operation already exists!", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
-                            return;
-                        }
-                    }
-                }
-                //End of Check if Op Already exists
+                //    //int CatgoryIdForRM = General.Retrieve_Id("Select CategoryCode from Category Where  CategoryName = 'QC' ");
+                //    int Dep = Convert.ToInt32(Table.Rows[0]["DeptId"]);
+                //    if (Dep != 1)
+                //    {
+                //        if (dGridDetails.Rows[row].Cells["OPId"].Value.ToString() == Table.Rows[0]["SprocessId"].ToString())
+                //        {
+                //            MessageBox.Show(Form.ActiveForm, "Operation already exists!", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                //            return;
+                //        }
+                //    }
+                //}
+                ////End of Check if Op Already exists
 
                 // Add Values to the new row ...
                 dRow = dGridTable.NewRow();
@@ -1633,14 +1645,7 @@ public void getGvDetailsIntoTable()
                 dRow["SPInstructions"] = Table.Rows[0]["Instructions1"].ToString();
             }
 
-
-            //this code can short OP in ascending order when OP is added in middle
-            Variabl.OPValidations.Add(Convert.ToDouble(chfrmRouteCardTemplateGridDetails.OPNo));
-            Variabl.OPValidations.Sort();
-            Variabl.OPValidations.IndexOf(Convert.ToDouble(chfrmRouteCardTemplateGridDetails.OPNo));
-
-
-          //dRow.
+            dRow["InstrumentsId"] = chfrmRouteCardTemplateGridDetails.InstrumentsId;
 
          
             //AddGrid(dGridDetails,Variabl.OPValidations.IndexOf(Convert.ToDouble(chfrmRouteCardTemplateGridDetails.OPNo)), dRow);
@@ -1651,6 +1656,13 @@ public void getGvDetailsIntoTable()
                     dGridTable.Rows.InsertAt(dRow, Variabl.gGridInsertingRowIndex);
                 else
                     dGridTable.Rows.Add(dRow);
+            }
+            else if(gAdd_Edite_InsertInMid == "InsertInMid" & chfrmRouteCardTemplateGridDetails.OPId > 0)
+            {
+                //this code can sort OP in ascending order when OP is added in middle
+                Variabl.OPValidations.Add(Convert.ToDouble(chfrmRouteCardTemplateGridDetails.OPNo));
+                Variabl.OPValidations.Sort();
+                Variabl.OPValidations.IndexOf(Convert.ToDouble(chfrmRouteCardTemplateGridDetails.OPNo));
             }
 
             dGridDetails.DataSource = dGridTable;
@@ -1667,7 +1679,7 @@ public void getGvDetailsIntoTable()
                 return;
             }
 
-            for (int i = dGridDetails.CurrentRow.Index; i >= 0; i--)
+            for (int i = dGridDetails.CurrentRow.Index-1; i >= 0; i--)
             {
                 if (dGridDetails.Rows[i].Cells["Department"].Value.ToString() == "MC - SHOP")
                 {
@@ -1680,7 +1692,7 @@ public void getGvDetailsIntoTable()
 
             }
 
-            for (int i = dGridDetails.CurrentRow.Index; i >= 0; i--)
+            for (int i = dGridDetails.CurrentRow.Index-1; i >= 0; i--)
             {
                 if (dGridDetails.Rows[i].Cells["Department"].Value.ToString() == "MC - SHOP")
                 {
@@ -1691,6 +1703,7 @@ public void getGvDetailsIntoTable()
             }
 
             Variabl.gGridAddOrUpdate = false; //Only Updating Row
+            Variabl.gGridInsertBetweenRows = false;
             Variabl.gPGridSlNo = Convert.ToInt32(dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["SlNo"].Value.ToString());
             Variabl.gPGridSelectedRowIndex = dGridDetails.CurrentRow.Index;
             Variabl.gOPNo = dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["OpNo"].Value.ToString();
@@ -1713,6 +1726,7 @@ public void getGvDetailsIntoTable()
             Variabl.gRCTNestingQty = Convert.ToInt16(dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["Nesting_Qty"].Value.ToString());
             Variabl.gCMMNestingQty = Convert.ToInt16(dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["CMMNestingQTY"].Value.ToString());
             Variabl.gIntermediatePartId = Convert.ToInt32(dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["IntermediatePartId"].Value.ToString() == ""? 0 : dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["IntermediatePartId"].Value);
+            Variabl.gRCTRefRC_SummaryId = Convert.ToInt32(txtRCTId.Text);
             gAdd_Edite_InsertInMid = "Eidte";
             OPValidation();
 
@@ -2337,11 +2351,11 @@ public void getGvDetailsIntoTable()
         {
             if (Convert.ToInt32(cmbPartNo.SelectedValue) > 0)
             {
-                if (btnAdd.Text == "&Save" & General.Chk_Rec_Exist("Select * from RC_OP_Ref Where Part_Code = (Select CompRefNo from Item Where ItemId =" + Convert.ToInt32(cmbPartNo.SelectedValue) + ")") == true)
-                {
-                    MessageBox.Show(Form.ActiveForm, "There is a teplate created for this part. Please select it using 'View' button in case you need to edit it.", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
-                    return;
-                }
+                //if (btnAdd.Text == "&Save" & General.Chk_Rec_Exist("Select * from RC_OP_Ref Where Part_Code = (Select CompRefNo from Item Where ItemId =" + Convert.ToInt32(cmbPartNo.SelectedValue) + ")") == true)
+                //{
+                //    MessageBox.Show(Form.ActiveForm, "There is a teplate created for this part. Please select it using 'View' button in case you need to edit it.", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                //    return;
+                //}
                 cmbCompRefCode.SelectedValue = Convert.ToInt32( cmbPartNo.SelectedValue);
                 txtPartName.Text = General.Retrieve_Name("Select ItemName from Item where ItemId=" + cmbPartNo.SelectedValue);
                 txtPartRevNo.Text = General.Retrieve_Name("Select PartRevisionNo from Item where ItemId=" + cmbPartNo.SelectedValue);
@@ -2366,12 +2380,11 @@ public void getGvDetailsIntoTable()
             if (Convert.ToInt32(cmbCompRefCode.SelectedValue) > 0)
             {
                
-                
-                   if (btnAdd.Text == "&Save" & General.Chk_Rec_Exist("Select * from RC_OP_Ref Where Part_Code = (Select CompRefNo from Item Where ItemId =" + Convert.ToInt32(cmbCompRefCode.SelectedValue) + ")") == true)
-                    {
-                        MessageBox.Show(Form.ActiveForm, "There is a template created for this part. Please select it using 'View' button in case you need to edit it.", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
-                        return;
-                    }
+                   //if (btnAdd.Text == "&Save" & General.Chk_Rec_Exist("Select * from RC_OP_Ref Where Part_Code = (Select CompRefNo from Item Where ItemId =" + Convert.ToInt32(cmbCompRefCode.SelectedValue) + ")") == true)
+                   // {
+                   //     MessageBox.Show(Form.ActiveForm, "There is a template created for this part. Please select it using 'View' button in case you need to edit it.", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                   //     return;
+                   // }
                 
                 cmbPartNo.SelectedValue =Convert.ToInt32(cmbCompRefCode.SelectedValue);
                 txtPartName.Text = General.Retrieve_Name("Select ItemName from Item where ItemId=" + cmbPartNo.SelectedValue);
@@ -2582,16 +2595,18 @@ public void getGvDetailsIntoTable()
                 //Add_Or_Update_Row_Grid((DataTable)dGridDetails.DataSource);
                 Add_Or_Update_Row_Grid(General.Grid_to_Table(dGridDetails));
 
+                int OPNo = 0;
+                OPNo = Convert.ToInt32(Variabl.gGridInsertingOPNo) + 10;
+                for (int i = Variabl.gGridInsertingRowIndex + 1; i <= dGridDetails.Rows.Count - 1; i++)
+                {
+
+                    dGridDetails.Rows[i].Cells["OPNo"].Value = "OP-" + OPNo;
+                    OPNo = OPNo + 10;
+                }
+
             }
 
-            int OPNo=0;
-            OPNo= Convert.ToInt32(Variabl.gGridInsertingOPNo)+10;
-            for (int i = Variabl.gGridInsertingRowIndex + 1; i <= dGridDetails.Rows.Count-1; i++)
-            {
-
-                dGridDetails.Rows[i].Cells["OPNo"].Value = "OP-" + OPNo;
-                OPNo = OPNo + 10;
-            }
+            
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -2874,6 +2889,12 @@ public void getGvDetailsIntoTable()
 
         private void cmbRMSpec_SelectionChangeCommitted(object sender, EventArgs e)
         {
+            if (btnAdd.Text == "&Save" & General.Chk_Rec_Exist("Select * from Rc_Summary Where ItemId =" + Convert.ToInt32(cmbPartNo.SelectedValue) + " and RefRMId=" + cmbRMSpec.SelectedValue) == true)
+            {
+                MessageBox.Show(Form.ActiveForm, "There is a teplate created for this Part with same Raw Material. Please select it using 'View' button in case you need to edit it.", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                cmbRMSpec.SelectedValue = 0;
+                return;
+            }
             txtRMSize.Text = General.Retrieve_Name("Select CONCAT(RawMaterialSize_L,'X',RawMaterialSize_W,'X',RawMaterialSize_T) from Item where ItemId=" + cmbRMSpec.SelectedValue);
             lblRMUnit.Text = General.Retrieve_Name("Select MeasureUnit from Item where ItemId=" + cmbRMSpec.SelectedValue);
         }

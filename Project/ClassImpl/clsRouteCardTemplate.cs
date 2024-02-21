@@ -99,7 +99,7 @@ namespace eTrans.ClassImpl
                 
                 tQuery = "INSERT INTO RC_OP_Ref (OPId,OP_Num,Operation,Department,Nesting_Qty,Job_Setup_Time,OP_Setup_Time,Verification,EstimatedTime,TotEstTime,ToolSetupTime," +
                     "Remarks,Part_Code,ItemId,InstructionsIDs,Instructions2,SPInstructions, refFixtureId,Loading_Condition,RefRCSummaryId,In_Process_Inspection,Job_Unloading_Time," +
-                    "Fixture_Unloading_Time,LoadAllMachines,RefMachineId,EstLeadDays,PoType,CMMNestingQTY,RefDepartment,IntermediatePartId,Instructions1) VALUES " +
+                    "Fixture_Unloading_Time,LoadAllMachines,RefMachineId,EstLeadDays,PoType,CMMNestingQTY,RefDepartment,IntermediatePartId,Instructions1,InstrumentsId,ProcessType,Outsourced) VALUES " +
                     "('" + dRow["OPId"] + "','" + (dRow["OPNo"].ToString()==""?"0":dRow["OPNo"].ToString().Split('-')[1]) + "','" + dRow["Operation"] + "','" + dRow["Department"] + "'," + 
                       (dRow["Nesting_Qty"].ToString()==""?1:dRow["Nesting_Qty"]) + ",'" + dRow["Job_Setup_Time"] + "','" + 
                       dRow["OP_Setup_Time"] + "','" + dRow["Verification"] + "','" + dRow["EstimatedTime"] + "','" + dRow["TotEstTime"] + "','" + dRow["ToolSetupTime"] + "','" +
@@ -111,7 +111,8 @@ namespace eTrans.ClassImpl
                       "," + (dRow["Fixture_Unloading_Time"].ToString() == "" ? 0 : dRow["Fixture_Unloading_Time"]) +
                       "," + (dRow["LoadAllMachines"].ToString() == "" ? 0 : dRow["LoadAllMachines"]) + "," + (dRow["RefMachineId"].ToString() == "" ? 0 : dRow["RefMachineId"]) +
                       ",'" + (dRow["EstLeadDays"].ToString() == "" ? 0 : dRow["EstLeadDays"]) + "','" + (dRow["PoType"].ToString() == "" ? 0 : dRow["PoType"]) + "'," + (dRow["CMMNestingQTY"].ToString() == "" ? 0 : dRow["CMMNestingQTY"]) + "," + (dRow["RefDepartment"].ToString() == "" ? 0 : dRow["RefDepartment"])
-                      + "," + (dRow["IntermediatePartId"].ToString() == "" ? 0 : dRow["IntermediatePartId"]) + ",'" + dRow["Instructions1"] +"')";
+                      + "," + (dRow["IntermediatePartId"].ToString() == "" ? 0 : dRow["IntermediatePartId"]) + ",'" + dRow["Instructions1"] +"','" + dRow["InstrumentsId"] + "','" +
+                      dRow["ProcessType"] + "'," + (Convert.IsDBNull(dRow["Outsourced"])?0:Convert.ToInt32(dRow["Outsourced"].ToString())) + " )";
                 General.Execute_Query(tQuery);
             }
                // General.Execute_Query(tQuery);

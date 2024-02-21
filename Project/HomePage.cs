@@ -32,6 +32,21 @@ namespace eTrans
 
         private void HomePage_Load(object sender, EventArgs e)
         {
+            //Change background colour for Test Copy    'Jagannath  22/12/2023
+            if(ModConnection.GeneraloCon.Database == "test-ft")
+            {
+                this.BackColor = Color.RoyalBlue;
+                this.BackgroundImage = null;
+                this.label2.Text = "This is Testing Copy";
+                this.label2.Visible = true;
+            }
+            //else
+            //{
+            //    this.label2.Visible = false;
+            //}
+            //End of Change background colour for Test Copy   'Jagannath  22/12/2023
+
+
             //=====================
             //to get which type of books using for DC  i.e combined book or separate books
             BookTypeDC = General.Retrieve_Id("select BookTypeDC from Misc");

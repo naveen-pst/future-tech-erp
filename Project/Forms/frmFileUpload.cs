@@ -40,6 +40,7 @@ namespace eTrans.Forms
 
         private void frmFileUpload_Load(object sender, EventArgs e)
         {
+            General.Load_Combo(cmbFileType, "Select Id,Description from File_Types Order by Description");
             switch (Variabl.gFileUploadScreenId)
             {
                 case 5: //Master-Vendor
@@ -52,7 +53,6 @@ namespace eTrans.Forms
 
                         switch (Variabl.gattachements)
                         {
-
 
                             case 1:
                                 FolderName = "Resume";
@@ -106,6 +106,12 @@ namespace eTrans.Forms
                         DocumentFolderName = Variabl.gFileUploadDocumentId;
                         break;
                     }
+                case 71:   //Inward Inspection
+                    {
+                        FolderName = "Inward_Inspection";
+                        DocumentFolderName = Variabl.gFileUploadDocumentId;
+                        break;
+                    }
 
             }
 
@@ -117,6 +123,7 @@ namespace eTrans.Forms
                 int UserId = Convert.ToInt32(dGridDetails.Rows[i - 1].Cells["UploadedBy"].Value);
                 dGridDetails.Rows[i - 1].Cells["SlNo"].Value = i.ToString();
                 dGridDetails.Rows[i - 1].Cells["Uploader"].Value = General.Retrieve_Name("Select UserName from User Where UserId = " + UserId);
+                dGridDetails.Rows[i - 1].Cells["FileType"].Value = General.Retrieve_Name("Select Description from File_Types Where Id = " + dGridDetails.Rows[i - 1].Cells["FileTypeId"].Value);
             }
 
         }
@@ -134,14 +141,17 @@ namespace eTrans.Forms
             dlgBrowse.ShowDialog();
             FileNameWithPath = dlgBrowse.FileName;// to get full Path
             txtFileName.Text = dlgBrowse.FileName;
-            strFileName = dlgBrowse.SafeFileName;// to get only filename
+            //strFileName = dlgBrowse.SafeFileName;// to get only filename
+            strFileName = DocumentFolderName + "_" + General.Get_New_Id("Attachments","Id");
+            txtSystemFileName.Text = strFileName;
 
-            
+
+
         }
 
         private void btnAddFile_Click(object sender, EventArgs e)
         {
-            if (txtFileName.Text != "")
+            if (txtFileName.Text != "" && Convert.ToInt32(cmbFileType.SelectedValue)>0)
             {
                 if (!Directory.Exists(System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location) + "\\Attachments\\" + FolderName))
                 {
@@ -155,9 +165,14 @@ namespace eTrans.Forms
 
                 string DestinationPath = ("\\Attachments\\" + FolderName + "\\" + DocumentFolderName + "\\" + strFileName);
                 File.Copy(FileNameWithPath, System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location) + DestinationPath, true);
-                General.Execute_Query("Insert into Attachments (DocumentId,ScreenId,FileName,Path,UploadedBy,UploadedOn) Values(" + Variabl.gFileUploadDocumentId + "," + Variabl.gFileUploadScreenId +
-                    ",'" + strFileName + "','" + DestinationPath.Replace("\\", "\\\\") + "'," + Variabl.gUserId + ",'" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") + "')");
+                General.Execute_Query("Insert into Attachments (DocumentId,ScreenId,FileName,Path,UploadedBy,UploadedOn,FileTypeId) Values(" + Variabl.gFileUploadDocumentId + "," + Variabl.gFileUploadScreenId +
+                    ",'" + strFileName + "','" + DestinationPath.Replace("\\", "\\\\") + "'," + Variabl.gUserId + ",'" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") + "'," + cmbFileType.SelectedValue + ")");
                 frmFileUpload_Load(sender, e);
+            }
+            else
+            {
+                MessageBox.Show(Form.ActiveForm, "Please select File Type and File to Upload! ", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                return;
             }
 
         }

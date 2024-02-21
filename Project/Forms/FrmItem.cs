@@ -1933,7 +1933,7 @@ namespace eTrans.Forms
             {
 
                 Variabl.gItemIdForRMDetails = Convert.ToInt32(txtItemId.Text);
-                if (Variabl.gItemIdForRMDetails > 0 & btnAdd.Enabled == false)
+                if (Variabl.gItemIdForRMDetails > 0 )
                 {
 
                     Variabl.RawMaterialId = General.Retrieve_Id("Select RefRawMaterialSpecId from Item Where ItemId=(Select RawMaterialId from item where Itemid = " + txtItemId.Text + ")");

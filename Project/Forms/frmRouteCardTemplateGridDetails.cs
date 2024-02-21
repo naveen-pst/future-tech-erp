@@ -24,6 +24,8 @@ namespace eTrans.Forms
 
         public int SLNO { get; set; }
         public int OPId { get; set; }
+        public string ProcessType{ get; set; }
+        public int Outsourced { get; set; }
         public int OperatorId { get; set; }
         public string OPNo { get; set; }
         public string EstimatedTime { get; set; }
@@ -57,7 +59,7 @@ namespace eTrans.Forms
         public int CMMNestingQty { get; set; }
         public int Department { get; set; }
 
-
+        public string InstrumentsId { get; set; }
 
 
 
@@ -178,7 +180,7 @@ namespace eTrans.Forms
                 cmbFixtures.SelectedValue = Variabl.gFixtureItemId;
                 cmbIntermediatePart.SelectedValue = Variabl.gIntermediatePartId;
 
-
+                
 
                 //string text = General.Retrieve_Name(" select R.InstructionsIDs from RC_OP_Ref R Where R.OPId = " + Variabl.gOperationId + " and ItemId=" + Variabl.gRCItemIdId);
                 //if (text.Length > 0)
@@ -240,7 +242,7 @@ namespace eTrans.Forms
                 }
 
 
-                DataTable OPRefTable = General.Get_DBRec_Details("Select * from RC_OP_Ref Where OPId = " + Variabl.gOperationId + " and ItemId=" + Variabl.gRCItemIdId);
+                DataTable OPRefTable = General.Get_DBRec_Details("Select * from RC_OP_Ref Where OP_Num = " + Variabl.gOPNo.Remove(0,3)  + " and ItemId=" + Variabl.gRCItemIdId + " and RefRCSummaryId=" + Variabl.gRCTRefRC_SummaryId);
                 if (OPRefTable.Rows.Count > 0)
                 {
                     txtEstimatedTime.Text = OPRefTable.Rows[0]["EstimatedTime"].ToString();
@@ -289,6 +291,26 @@ namespace eTrans.Forms
                         rdbUnload.Checked = true;
                     else if (OPRefTable.Rows[0]["Loading_Condition"].ToString() == "L & U")
                         rdbLoadUnload.Checked = true;
+
+                    if (OPRefTable.Rows[0]["InstrumentsId"].ToString().Length>0)
+                    {
+                        string[] InstrumentsIds = OPRefTable.Rows[0]["InstrumentsId"].ToString().Split(',');
+                        for (int i = 0; i <= InstrumentsIds.Length - 1; i++)
+                        {
+                            for (int k = 0; k < chklstInstruments.Items.Count; k++)
+                            {
+                                if (InstrumentsIds[i] == ((DataRowView)chklstInstruments.Items[k])[0].ToString())
+                                {
+                                    chklstInstruments.SetItemChecked(k, true);
+                                }
+                            }
+                        }
+                    }
+                    cmbProcessType.Text = OPRefTable.Rows[0]["ProcessType"].ToString();
+                    if (Convert.ToInt16(OPRefTable.Rows[0]["ProcessType"]) == 1)
+                        chkVendorDepartment.Checked = true;
+                    else
+                        chkVendorDepartment.Checked = false;
                 }
 
             }
@@ -306,6 +328,11 @@ namespace eTrans.Forms
                     {
                         SLNO = Convert.ToInt32(txSlNo.Text);
                         OPId = Convert.ToInt32(cmbOperation.SelectedValue);
+                        ProcessType = cmbProcessType.Text;
+                        if (chkVendorDepartment.Checked == true)
+                            Outsourced = 1;
+                        else
+                            Outsourced = 0;
                         OperatorId = Convert.ToInt32(cmbOperator.SelectedValue);
                         OPNo = txtOPNo.Text;
                         EstimatedTime = txtEstimatedTime.Text;
@@ -318,22 +345,22 @@ namespace eTrans.Forms
                         Remarks = txtRemarks.Text;
                         Instruction2 = txtInstructions2.Text;
                         Instruction1 = txtInstructions1.Text;
-                        FixtureItemId = Convert.ToInt32(cmbFixtures.SelectedValue == null?0: cmbFixtures.SelectedValue);
+                        FixtureItemId = Convert.ToInt32(cmbFixtures.SelectedValue == null ? 0 : cmbFixtures.SelectedValue);
                         EstLeadDays = Convert.ToDouble(txtEstLeaddays.Text);
                         CMMNestingQty = Convert.ToInt32(txtCMMnNestingQty.Text);
                         Department = Convert.ToInt32(cmbDepartment.SelectedValue);
                         IntermediatePartId = Convert.ToInt32(cmbIntermediatePart.SelectedValue == null ? 0 : cmbIntermediatePart.SelectedValue);
 
 
-                        if (rdbLoad.Checked==true)
-                        { 
+                        if (rdbLoad.Checked == true)
+                        {
                             StatusValue = "L";
                         }
-                        else if(rdbMidOP.Checked==true )
+                        else if (rdbMidOP.Checked == true)
                         {
                             StatusValue = "M";
                         }
-                        else if (rdbUnload.Checked==true)
+                        else if (rdbUnload.Checked == true)
                         {
                             StatusValue = "U";
                         }
@@ -357,7 +384,18 @@ namespace eTrans.Forms
                             MachineId = 0;
                             LoadAllMachines = 0;
                         }
+                        InstrumentsId = "";
+                        foreach (object itemChecked in chklstInstruments.CheckedItems)
+                        {
+                            //CheckState st = chklstInstruments.GetItemCheckState(chklstInstruments.Items.IndexOf(i));
+                            DataRowView castedItem = itemChecked as DataRowView;
+                            if (InstrumentsId == "")
+                                InstrumentsId = castedItem["Id"].ToString();
+                            else
+                                InstrumentsId = InstrumentsId + "," + castedItem["Id"].ToString();
+                        }
                     }
+
                     this.Close();
                 }
             }
@@ -371,7 +409,7 @@ namespace eTrans.Forms
 
         public bool Loadcondition()
         {
-            if(General.Retrieve_Id("select id from department where DeptName like '%MC - SHOP%'").ToString() == cmbDepartment.SelectedValue.ToString())
+            if(General.Retrieve_Id("select ProcessType from Process where ProcID =" + cmbOperation.SelectedValue.ToString()) == 1)
             {
                 if(rdbLoad.Checked == false && rdbMidOP.Checked == false && rdbUnload.Checked == false && rdbLoadUnload.Checked == false)
                 {
@@ -438,7 +476,8 @@ namespace eTrans.Forms
             {
                 return false;
             }
-            else if(Variabl.gPreviousFixtureId!= Convert.ToInt32( cmbFixtures.SelectedValue) && (General.Val(txtFixtureUnload.Text)==0 || General.Val(txtJobUnload.Text) == 0))
+            else if((Variabl.gPreviousFixtureId!= Convert.ToInt32(cmbFixtures.SelectedValue) && Convert.ToInt32(cmbFixtures.SelectedValue)>0 && Convert.ToInt32(cmbMachine.SelectedValue)>0) && 
+                (General.Val(txtFixtureUnload.Text)==0 || General.Val(txtJobUnload.Text) == 0))
             {
                 MessageBox.Show(Form.ActiveForm, "Since fixture is changed, Please enter values for Fixture Unload and Job Unload ", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                 return false;
@@ -449,7 +488,7 @@ namespace eTrans.Forms
                 txtJobUnload.Focus();
                 return false;
             }
-            else if(General.Retrieve_Id("select id from department where DeptName like '%MC - SHOP%'").ToString() == cmbDepartment.SelectedValue.ToString() & Convert.ToInt32(cmbFixtures.SelectedValue)<=0)
+            else if ((General.Retrieve_Id("select ProcessType from Process where ProcID =" + cmbOperation.SelectedValue.ToString()) == 1) & Convert.ToInt32(cmbFixtures.SelectedValue)<=0)
             {
                 MessageBox.Show(Form.ActiveForm, "Please select Fixture ", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                 cmbFixtures.Focus();
@@ -489,10 +528,18 @@ namespace eTrans.Forms
                 // txtInstructions1.Text = General.Retrieve_Name("Select Instructions1 from SpecialProcess Where SProcessId = " + cmbOperation.SelectedValue).Replace("  ",Environment.NewLine);
                 //txtInstructions2.Text = General.Retrieve_Name("Select Instructions2 from SpecialProcess Where SProcessId = " + cmbOperation.SelectedValue);
                 // txtInstructions1.Text = General.Retrieve_Name("Select O.InstructEnglish from opinstructions O, RC_OP_Ref R Where OPInstructionId = " + cmbOperation.SelectedValue).Replace("  ", Environment.NewLine);     
+                label18.Visible = false;
+                chklstInstruments.Visible = false;
                 if (cmbOperation.Text == "INSPECTION:CMM INSPECTION")
                 {
                     txtCMMnNestingQty.Enabled = true;
                     txtCMMnNestingQty.Text = "1";
+                }
+                if (Convert.ToInt32(cmbOperation.SelectedValue)==84)
+                {
+                    label18.Visible = true;
+                    chklstInstruments.Visible = true;
+                    General.Load_CheckList(chklstInstruments, "Select Id,Description from Instrument_Type Order By Description");
                 }
                 else
                 {
@@ -546,7 +593,7 @@ namespace eTrans.Forms
                 //}
                 //else
                 //{
-                    General.Load_Combo(cmbOperation, "Select SP.SProcessid,CONCAT(P.ProcName,':',SP.ProcessName) As ProcessName from SpecialProcess SP,Process P Where P.ProcId=SP.MainProcessId and SP.DeptId = " + cmbDepartment.SelectedValue + " order by ProcessName");
+                    //General.Load_Combo(cmbOperation, "Select SP.SProcessid,CONCAT(P.ProcName,':',SP.ProcessName) As ProcessName from SpecialProcess SP,Process P Where P.ProcId=SP.MainProcessId and SP.DeptId = " + cmbDepartment.SelectedValue + " order by ProcessName");
                     General.Load_Combo(cmbOperator, "Select EmpId,EmpName from Staff Where Dept Like '%" + cmbDepartment.SelectedText + "%' Order by EmpName");
                 //}
             }
@@ -941,6 +988,51 @@ namespace eTrans.Forms
             {
                 lblFixtureRev.Text = "Rev:" + General.Retrieve_Name("Select MakeModelRevNo from fixture_details Where ItemId=" + cmbFixtures.SelectedValue);
             }
+        }
+
+        private void cmbProcessType_SelectionChangeCommitted(object sender, EventArgs e)
+        {
+            //if(cmbProcessType.Text== "Special Process")
+            //{
+            //    General.Load_Combo(cmbOperation, "Select SP.SProcessid,CONCAT(P.ProcName,':',SP.ProcessName) As ProcessName from SpecialProcess SP,Process P Where P.ProcId=SP.MainProcessId and SP.DeptId = " + cmbDepartment.SelectedValue + " order by ProcessName");
+            //}
+        }
+
+        private void cmbProcessType_SelectedIndexChanged(object sender, EventArgs e)
+        {
+            if (cmbProcessType.Text == "Special Process")
+            {
+                General.Load_Combo(cmbOperation, "Select SP.SProcessid,CONCAT(P.ProcName,':',SP.ProcessName) As ProcessName from SpecialProcess SP,Process P Where P.ProcId=SP.MainProcessId and SP.DeptId = " + cmbDepartment.SelectedValue + " order by ProcessName");
+            }
+            else if (cmbProcessType.Text == "Machine Process")
+            {
+                General.Load_Combo(cmbOperation, "Select ProcID,ProcName from Process Where ProcessType=1 order by ProcName");
+            }
+            else if (cmbProcessType.Text == "General Process")
+            {
+                General.Load_Combo(cmbOperation, "Select ProcID,ProcName from Process Where ProcessType=2 order by ProcName");
+            }
+        }
+
+        private void cmbFixtures_DrawItem(object sender, DrawItemEventArgs e)
+        {
+            if (e.Index < 0) { return; }
+            string text = cmbFixtures.GetItemText(cmbFixtures.Items[e.Index]);
+            e.DrawBackground();
+            using (SolidBrush br = new SolidBrush(e.ForeColor))
+            {
+                e.Graphics.DrawString(text, e.Font, br, e.Bounds);
+            }
+            if ((e.State & DrawItemState.Selected) == DrawItemState.Selected)
+            {
+                toolTip1.Show(text, cmbFixtures, e.Bounds.Right, e.Bounds.Bottom);
+            }
+            e.DrawFocusRectangle();
+        }
+
+        private void cmbFixtures_DropDownClosed(object sender, EventArgs e)
+        {
+            toolTip1.Hide(cmbFixtures);
         }
     }
     

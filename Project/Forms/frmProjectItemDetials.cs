@@ -63,6 +63,19 @@ namespace eTrans.Forms
         {
             try
             {
+                //Check for Duplicate Items     Jagannath 14/02/2024
+                for (int i = 0; i < dGridDetails.Rows.Count - 1; i++)
+                {
+                    for (int j = i + 1; j < dGridDetails.Rows.Count; j++)
+                    {
+                        if (dGridDetails.Rows[i].Cells["PartId"].Value.ToString() == dGridDetails.Rows[j].Cells["PartId"].Value.ToString())
+                        {
+                            MessageBox.Show(Form.ActiveForm, "Duplication of Item is not Allowed...!" + Environment.NewLine + "See Rows: " + i + " and  " + j, "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                            return;
+                        }
+                    }
+                }
+                // End of Check for Duplicate Items     Jagannath 14/02/2024
                 if (dGridDetails.Rows.Count >= 1)
                 {
                     General.Insert_Update_Delete("Delete from ProjectItemDetails Where ProjectId=" + cmbProject.SelectedValue);

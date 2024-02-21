@@ -97,6 +97,8 @@ namespace eTrans.Forms
                 cmbCustomer.ValueMember = table.Columns[0].Caption.ToString();
                 cmbCustomer.SelectedValue = 0;
 
+
+
                 load_Items_chkList(chklstRM);
 
                 //General.Load_CheckList(chklstRM, "Select I.ItemId,CONCAT(I.ItemCode,':',I.ItemName) As ItemName from Item I Where I.CategoryCode=1 order by I.ItemCode");
@@ -111,7 +113,7 @@ namespace eTrans.Forms
                     {
                         for (int k = 0; k < chklstRM.Items.Count; k++)
                         {
-                            if (Tbl.Rows[i]["RMId"].ToString() == ((DataRowView)chklstRM.Items[k])[0].ToString())
+                            if (Tbl.Rows[i]["RefCompId"].ToString() == ((DataRowView)chklstRM.Items[k])[0].ToString())
                             {
                                 chklstRM.SetItemChecked(k, true);
                             }
@@ -129,6 +131,22 @@ namespace eTrans.Forms
                 General.Load_CheckList(chkList, "select I.ItemId,CONCAT(I.CompRefNo, '(', I.ItemCode,')') As Part from Item I where I.CategoryCode=2 and I.CustId=" + cmbCustomer.SelectedValue + " ");
             else
                 General.Load_CheckList(chkList, "select I.ItemId,CONCAT(I.CompRefNo, '(', I.ItemCode,')') As Part from Item I Where I.CategoryCode=2 ");
+
+
+            //To enable checkbox for existing assigned items
+            DataTable Tbl = new DataTable();
+            Tbl = General.Get_DBRec_Details("select * from ItemRMDetails Where RMId = " + Variabl.gItemIdForRMDetails);
+            for (int i = 0; i <= Tbl.Rows.Count - 1; i++)
+            {
+                for (int k = 0; k < chklstRM.Items.Count; k++)
+                {
+                    if (Tbl.Rows[i]["RefCompId"].ToString() == ((DataRowView)chklstRM.Items[k])[0].ToString())
+                    {
+                        chklstRM.SetItemChecked(k, true);
+                    }
+                }
+            }
+
 
         }
 

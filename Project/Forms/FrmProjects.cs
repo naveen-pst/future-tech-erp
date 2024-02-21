@@ -44,12 +44,15 @@ namespace eTrans.Forms
                 MessageBox.Show(Form.ActiveForm, "Project already exists for this customer!", "Message", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                 return false;
             }
+            
 
             else
             {
                 return true;
             }
         }
+
+        
 
         private enum Enum_SetFormState
         {

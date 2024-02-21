@@ -90,6 +90,7 @@ namespace eTrans.ClassImpl
         public void delete_details_POId_from_DB(string tPOId)
         {
             General.Insert_Update_Delete("delete from SubConPOsub where POId = " + tPOId + "");
+            General.Insert_Update_Delete("delete from SubConPOProcessDetails where RefPOId = " + tPOId + "");
         }
 
         public bool SaveSubPO(clsVSubConPO objVSubConPO, int NoOfItems, Button btnAdd)
@@ -98,7 +99,8 @@ namespace eTrans.ClassImpl
             if (btnAdd.Text == "&Save")
             {
                 tQuery = "INSERT INTO SubConPO (POId,PONo,PODate,VendId,ValidFrom,ValidTo,Remark,ReTrkRej,PurchVal,NoOfItems,KindAttn,companyId,IsOpenPO,IsSchedulePO,CustId," +
-                        "RefQuoteNo,QuoteDate,CustomerPoNO,IsFromMfg,POType,SGST,CGST,IGST,Amount,WoNo,CreatedBy,CreatedOn,CurrencyId,PaymentTerms,TermsId,termsconditons,Note,SelectProcess,DeliveryDate) VALUES " +
+                        "RefQuoteNo,QuoteDate,CustomerPoNO,IsFromMfg,POType,SGST,CGST,IGST,Amount,WoNo,CreatedBy,CreatedOn,CurrencyId,PaymentTerms,TermsId,termsconditons,Note," +
+                        "SelectProcess,DeliveryDate,RefOpenPOId,ScopeOfSupplyId,IsRegularPO) VALUES " +
                         "(" + objVSubConPO.POId + ",'" + objVSubConPO.PONo + "','" + objVSubConPO.PODate.ToString("yyyy/MM/dd hh:mm:ss") + "'," + objVSubConPO.VendId + ",'" + 
                         objVSubConPO.ValidFrom.ToString("yyyy/MM/dd hh:mm:ss") + "','" + objVSubConPO.ValidTo.ToString("yyyy/MM/dd hh:mm:ss") + "','" + objVSubConPO.Remark + "'," + 
                         objVSubConPO.ReTrkRej + "," + objVSubConPO.Val + "" +
@@ -107,7 +109,8 @@ namespace eTrans.ClassImpl
                         objVSubConPO.Type + ",'" + objVSubConPO.PoType +
                         "'," + objVSubConPO.SGST + "," + objVSubConPO.CGST + "," + objVSubConPO.IGST + "," + objVSubConPO.Val + ",'" + objVSubConPO.WorkOrderNo + "'," + 
                         Variabl.gUserId + ",'" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") + "', " + objVSubConPO.CurrencyType + "," + objVSubConPO.PaymentTerms + ", " + 
-                        objVSubConPO.TermsId + ",'" + objVSubConPO.termsconditons + "','" + objVSubConPO.Note + "'," + objVSubConPO.SelectProcess + ",'" + objVSubConPO.DeliveryDate.ToString("yyyy/MM/dd hh:mm:ss") + "')";
+                        objVSubConPO.TermsId + ",'" + objVSubConPO.termsconditons + "','" + objVSubConPO.Note + "'," + objVSubConPO.SelectProcess + ",'" + 
+                        objVSubConPO.DeliveryDate.ToString("yyyy/MM/dd hh:mm:ss") + "'," + objVSubConPO.RefOpenPOId + "," + objVSubConPO.ScopeOfSupplyId + "," + objVSubConPO.IsRegularPO + ")";
             }
             else
             {
@@ -121,7 +124,9 @@ namespace eTrans.ClassImpl
                          "',ModifiedBy=" + Variabl.gUserId + ",ModifiedOn='" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") + "',ReviewedBy=" + objVSubConPO.ReviewedBy + 
                          ",ApprovedBy=" + objVSubConPO.ApprovedBy + ",CurrencyId =" + objVSubConPO.CurrencyType + ",PaymentTerms = " + objVSubConPO.PaymentTerms + 
                          ",TermsId = " + objVSubConPO.TermsId + ",termsconditons ='" + objVSubConPO.termsconditons + "',Note =' " + objVSubConPO.Note + 
-                         "',SelectProcess=" + objVSubConPO.SelectProcess + ",DeliveryDate='" + objVSubConPO.DeliveryDate.ToString("yyyy/MM/dd hh:mm:ss") + "' WHERE POId = " + objVSubConPO.POId + "";
+                         "',SelectProcess=" + objVSubConPO.SelectProcess + ",DeliveryDate='" + objVSubConPO.DeliveryDate.ToString("yyyy/MM/dd hh:mm:ss") + 
+                         "',RefOpenPOId=" + objVSubConPO.RefOpenPOId + ",ScopeOfSupplyId=" + objVSubConPO.ScopeOfSupplyId + ",IsRegularPO=" + objVSubConPO.IsRegularPO + 
+                         " WHERE POId = " + objVSubConPO.POId + "";
             }
             return (General.Execute_Query(tQuery));
         }
@@ -140,8 +145,10 @@ namespace eTrans.ClassImpl
                 //    chk = false;
                 //else
                 //    chk = true;
-                tQuery = "INSERT INTO SubConPOsub(POId,SlNo,ItemId,UOM,Qty,Rate,Discount,QtyToReci,QtyToSend,ItmCancl,SGST,CGST,IGST,DueDate,Amount,QuoteId,ProcID,SProcessid,ForPartId) VALUES " +
-                      "(" + dRow["POId"] + "," + dRow["SlNo"] + "," + dRow["ItemId"] + ",'" + dRow["UOM"] + "'," + dRow["Qty"] + "," + dRow["Rate"] + "," + dRow["Discount"] + "," + dRow["Qty"] + "," + dRow["Qty"] + "," + dRow["ItmCancl"] + ",'" + dRow["SGST"] + "','" + dRow["CGST"] + "','" + dRow["IGST"] + "','" + Convert.ToDateTime(dRow["DueDate"]).ToString("yyyy/MM/dd hh:mm:ss") + "'," + dRow["Amount"] + "," + dRow["QuoteId"] + ", " + dRow["ProcID"] + ", " + dRow["SProcessid"] + "," + dRow["ForPartId"] + ")";
+                tQuery = "INSERT INTO SubConPOsub(POId,SlNo,ItemId,UOM,Qty,Rate,Discount,QtyToReci,QtyToSend,ItmCancl,SGST,CGST,IGST,DueDate,Amount,QuoteId,ForPartId) VALUES " +
+                      "(" + dRow["POId"] + "," + dRow["SlNo"] + "," + dRow["ItemId"] + ",'" + dRow["UOM"] + "'," + dRow["Qty"] + "," + dRow["Rate"] + "," + dRow["Discount"] + "," + 
+                      dRow["Qty"] + "," + dRow["Qty"] + "," + dRow["ItmCancl"] + ",'" + dRow["SGST"] + "','" + dRow["CGST"] + "','" + dRow["IGST"] + "','" + 
+                      Convert.ToDateTime(dRow["DueDate"]).ToString("yyyy/MM/dd hh:mm:ss") + "'," + dRow["Amount"] + "," + dRow["QuoteId"] + "," + dRow["ForPartId"] + ")";
 
                 General.Execute_Query(tQuery);
 
@@ -153,6 +160,24 @@ namespace eTrans.ClassImpl
                 ////,'" +  (Convert.ToDateTime(dRow.Cells["DueDate"].Value)).ToString("yyyy/MM/dd hh:mm:ss") + "'
                 //General.Execute_Query(tQuery);
             }
+
+            foreach (DataTable Tbl in Variabl.gSubConPOProcessDetails)
+            {
+                if (Tbl != null && Tbl.Rows.Count>0)
+                {
+                    General.Insert_Update_Delete("Delete from SubConPOProcessDetails Where RefPOId=" + Tbl.Rows[0]["RefPOId"] + " and RefItemId=" + Tbl.Rows[0]["RefItemId"]);
+                    foreach (DataRow dRowProcess in Tbl.Rows)
+                    {
+
+                        tQuery = "INSERT INTO SubConPOProcessDetails (RefPOId,RefItemId,ProcId,SProcessid,RefForPartId) VALUES " +
+                           "(" + dRowProcess["RefPOId"] + "," + dRowProcess["RefItemId"] + "," + dRowProcess["ProcId"] + "," + dRowProcess["SProcessid"] + "," +
+                             dRowProcess["RefForPartId"] + ")";
+
+                        General.Execute_Query(tQuery);
+                    }
+                }
+            }
+
         }
 
         public bool check_For_Duplication(string tPONo, int tVendId, int tPOId, bool new_flag)
@@ -246,6 +271,9 @@ namespace eTrans.ClassImpl
 
                 objVSubConPO.KindAttn = (table.Rows[0]["KindAttn"].ToString());
                 objVSubConPO.SelectProcess = Convert.ToInt32(table.Rows[0]["SelectProcess"].ToString());
+                objVSubConPO.ScopeOfSupplyId = Convert.ToInt32(table.Rows[0]["ScopeOfSupplyId"].ToString());
+                objVSubConPO.IsRegularPO = Convert.ToBoolean(table.Rows[0]["IsRegularPO"]);
+                objVSubConPO.RefOpenPOId= Convert.ToInt32(table.Rows[0]["RefOpenPOId"].ToString());
             }
             return objVSubConPO;
         }

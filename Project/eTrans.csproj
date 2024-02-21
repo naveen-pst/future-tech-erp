@@ -713,6 +713,18 @@
     <Compile Include="Forms\FrmItemMoreDetails.designer.cs">
       <DependentUpon>FrmItemMoreDetails.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\FrmSubConPOOPDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmSubConPOOPDetails.designer.cs">
+      <DependentUpon>FrmSubConPOOPDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmSubConPOProcessDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmSubConPOProcessDetails.designer.cs">
+      <DependentUpon>FrmSubConPOProcessDetails.cs</DependentUpon>
+    </Compile>
     <Compile Include="Forms\frmRMAssign.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -1965,6 +1977,12 @@
     <EmbeddedResource Include="Forms\FrmItemMoreDetails.resx">
       <DependentUpon>FrmItemMoreDetails.cs</DependentUpon>
       <SubType>Designer</SubType>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmSubConPOOPDetails.resx">
+      <DependentUpon>FrmSubConPOOPDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmSubConPOProcessDetails.resx">
+      <DependentUpon>FrmSubConPOProcessDetails.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\frmRMAssign.resx">
       <DependentUpon>frmRMAssign.cs</DependentUpon>

@@ -118,11 +118,11 @@ namespace eTrans.ClassImpl
             }
         }
 
-        public bool GetPartMasterDetails(TextBox txtProcessName)
+        public bool GetPartMasterDetails(TextBox txtProcessName,int DeptId)
         {
             string tQuery = "";
 
-            tQuery = "Select Count(*) as tCount  from SpecialProcess where  ProcessName='" + txtProcessName.Text + "'";
+            tQuery = "Select Count(*) as tCount  from SpecialProcess where  ProcessName='" + txtProcessName.Text + "' and DeptId=" + DeptId;
             MySqlDataAdapter adapter = new MySqlDataAdapter(tQuery, ModConnection.GeneraloCon);
             DataTable table = new DataTable();
             adapter.Fill(table);

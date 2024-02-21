@@ -459,6 +459,7 @@ namespace eTrans.Forms
                 txtRMLength.Text = "0";
                 txtRMThickness.Text = "0";
                 txtRMWidth.Text = "0";
+                txtRMWeight.Enabled = false;
             }
             else if (cmbPartForm.Text == "Cylinder")
             {
@@ -469,6 +470,7 @@ namespace eTrans.Forms
                 txtRMLength.Text = "0";
                 txtRMThickness.Text = "0";
                 txtRMWidth.Text = "0";
+                txtRMWeight.Enabled = false;
 
             }
             else if (cmbPartForm.Text == "Tube")
@@ -481,7 +483,10 @@ namespace eTrans.Forms
                 txtRMLength.Text = "0";
                 txtRMThickness.Text = "0";
                 txtRMWidth.Text = "0";
+                txtRMWeight.Enabled = false;
             }
+            else
+                txtRMWeight.Enabled = true;
         }
 
         //private void itemcodeValidation()
@@ -522,7 +527,7 @@ namespace eTrans.Forms
 
                 PartShape = General.Retrieve_Name("select PShape from PartShape where Id = " + PartShapeId + "");
 
-                if (PartShape == "Cuboid" | PartShape == "Rectangle")
+                if (PartShape == "Cuboid")
                 {
                     if ((txtRMLength.Text).ToString() != "" & txtRMWidth.Text != "" & txtRMThickness.Text != "")
                     {
@@ -617,7 +622,8 @@ namespace eTrans.Forms
                     }
                     else
                     {
-                        txtFTCode.Text = "FT-I-" + (General.Retrieve_Id("Select FTCode from Item Where ItemId = (select Max(ItemId) from Item Where FTCode<>0)") + 1).ToString("000000");  txtCode.Text = General.Retrieve_Name(" Select  concat(Description,' ',Specification) from rawmaterialspec where ID = " + cmbRawMaterial.SelectedValue + " ")+"-" + General.Retrieve_Name("Select CompRefNo from Item where Itemid = " + Variabl.gItemIdForRMDetails + " ");
+                        txtFTCode.Text = "FT-I-" + (General.Retrieve_Id("Select FTCode from Item Where ItemId = (select Max(ItemId) from Item Where FTCode<>0)") + 1).ToString("000000");
+                        txtCode.Text = General.Retrieve_Name(" Select  concat(Description,' ',Specification) from rawmaterialspec where ID = " + cmbRawMaterial.SelectedValue + " ")+"-" + General.Retrieve_Name("Select CompRefNo from Item where Itemid = " + Variabl.gItemIdForRMDetails + " ");
                         txtName.Text = General.Retrieve_Name(" Select MaterialName from rawmaterialspec where ID = " + cmbRawMaterial.SelectedValue + " ");
                         txtRMLength.Text = "0";
                         txtRMWidth.Text = "0";
@@ -663,10 +669,8 @@ namespace eTrans.Forms
         private void ItemCodeCreation()
         {
             if (Convert.ToInt32(cmbRawMaterial.SelectedValue) > 0)
-
             {
-                txtCode.Text = General.Retrieve_Name(" Select concat(Description ,Specification) from rawmaterialspec where id = " + cmbRawMaterial.SelectedValue + " ")+"-" + General.Retrieve_Name("Select CompRefNo from Item where Itemid = " + Variabl.gItemIdForRMDetails + " ") +"-"+ General.Val(txtRMLength.Text) + "X" + General.Val(txtRMWidth.Text) + "X" + General.Val(txtRMThickness.Text);
-
+                txtCode.Text = General.Retrieve_Name("Select concat(Description ,Specification) from rawmaterialspec where id = " + cmbRawMaterial.SelectedValue + " ") + "-" + General.Val(txtRMLength.Text) + "X" + General.Val(txtRMWidth.Text) + "X" + General.Val(txtRMThickness.Text) + "(" + cmbdrawingUnit.Text + ")" + "-" + cmbPartForm.Text;
             }
         }
 

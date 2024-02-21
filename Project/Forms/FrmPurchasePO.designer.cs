@@ -91,7 +91,6 @@
             this.txtDeliveryTerms = new System.Windows.Forms.TextBox();
             this.cmbPriceTerms = new System.Windows.Forms.ComboBox();
             this.label20 = new System.Windows.Forms.Label();
-            this.chkImportPO = new System.Windows.Forms.CheckBox();
             this.label19 = new System.Windows.Forms.Label();
             this.label18 = new System.Windows.Forms.Label();
             this.chkLatestIndent = new System.Windows.Forms.CheckBox();
@@ -145,6 +144,7 @@
             this.cmbVendorType = new System.Windows.Forms.ComboBox();
             this.label8 = new System.Windows.Forms.Label();
             this.cmbIndentNo = new System.Windows.Forms.ComboBox();
+            this.chkImportPO = new System.Windows.Forms.CheckBox();
             this.label3 = new System.Windows.Forms.Label();
             this.label2 = new System.Windows.Forms.Label();
             this.txtRem = new System.Windows.Forms.TextBox();
@@ -169,6 +169,7 @@
             this.lblApprovalRequest = new System.Windows.Forms.Label();
             this.button1 = new System.Windows.Forms.Button();
             this.btnRevisePO = new System.Windows.Forms.Button();
+            this.chkPrintPart = new System.Windows.Forms.CheckBox();
             this.groupBox1.SuspendLayout();
             this.GroupBox5.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dGridDetails)).BeginInit();
@@ -809,18 +810,6 @@
             this.label20.TabIndex = 393;
             this.label20.Text = "Price Terms :";
             // 
-            // chkImportPO
-            // 
-            this.chkImportPO.AutoSize = true;
-            this.chkImportPO.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.chkImportPO.ForeColor = System.Drawing.Color.IndianRed;
-            this.chkImportPO.Location = new System.Drawing.Point(295, 13);
-            this.chkImportPO.Name = "chkImportPO";
-            this.chkImportPO.Size = new System.Drawing.Size(102, 21);
-            this.chkImportPO.TabIndex = 384;
-            this.chkImportPO.Text = "Import PO";
-            this.chkImportPO.UseVisualStyleBackColor = true;
-            // 
             // label19
             // 
             this.label19.AutoSize = true;
@@ -1438,6 +1427,18 @@
             this.cmbIndentNo.SelectedIndexChanged += new System.EventHandler(this.cmbIndentNo_SelectedIndexChanged);
             this.cmbIndentNo.SelectionChangeCommitted += new System.EventHandler(this.cmbIndentNo_SelectionChangeCommitted);
             // 
+            // chkImportPO
+            // 
+            this.chkImportPO.AutoSize = true;
+            this.chkImportPO.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chkImportPO.ForeColor = System.Drawing.Color.IndianRed;
+            this.chkImportPO.Location = new System.Drawing.Point(295, 13);
+            this.chkImportPO.Name = "chkImportPO";
+            this.chkImportPO.Size = new System.Drawing.Size(102, 21);
+            this.chkImportPO.TabIndex = 384;
+            this.chkImportPO.Text = "Import PO";
+            this.chkImportPO.UseVisualStyleBackColor = true;
+            // 
             // label3
             // 
             this.label3.AutoSize = true;
@@ -1733,11 +1734,24 @@
             this.btnRevisePO.UseVisualStyleBackColor = true;
             this.btnRevisePO.Click += new System.EventHandler(this.btnRevisePO_Click);
             // 
+            // chkPrintPart
+            // 
+            this.chkPrintPart.AutoSize = true;
+            this.chkPrintPart.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.chkPrintPart.ForeColor = System.Drawing.Color.Black;
+            this.chkPrintPart.Location = new System.Drawing.Point(986, 649);
+            this.chkPrintPart.Name = "chkPrintPart";
+            this.chkPrintPart.Size = new System.Drawing.Size(111, 21);
+            this.chkPrintPart.TabIndex = 384;
+            this.chkPrintPart.Text = "Print Part No";
+            this.chkPrintPart.UseVisualStyleBackColor = true;
+            // 
             // FrmPurchasePO
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
             this.BackColor = System.Drawing.Color.Gainsboro;
             this.ClientSize = new System.Drawing.Size(1202, 695);
+            this.Controls.Add(this.chkPrintPart);
             this.Controls.Add(this.btnRevisePO);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.lblApprovalRequest);
@@ -1912,5 +1926,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Remarks;
         private System.Windows.Forms.DataGridViewCheckBoxColumn ItmCancl;
         private System.Windows.Forms.DataGridViewCheckBoxColumn ChangeQuote;
+        internal System.Windows.Forms.CheckBox chkPrintPart;
     }
 }
