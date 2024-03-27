@@ -134,7 +134,7 @@ namespace eTrans.Forms
             this.lblAlternateMachines.ForeColor = System.Drawing.Color.Purple;
             this.lblAlternateMachines.Location = new System.Drawing.Point(8, 532);
             this.lblAlternateMachines.Name = "lblAlternateMachines";
-            this.lblAlternateMachines.Size = new System.Drawing.Size(116, 13);
+            this.lblAlternateMachines.Size = new System.Drawing.Size(147, 17);
             this.lblAlternateMachines.TabIndex = 390;
             this.lblAlternateMachines.Text = "Alternate Machines";
             this.lblAlternateMachines.Visible = false;
@@ -147,7 +147,7 @@ namespace eTrans.Forms
             this.DtpControllerAMCExpirydate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.DtpControllerAMCExpirydate.Location = new System.Drawing.Point(239, 410);
             this.DtpControllerAMCExpirydate.Name = "DtpControllerAMCExpirydate";
-            this.DtpControllerAMCExpirydate.Size = new System.Drawing.Size(182, 20);
+            this.DtpControllerAMCExpirydate.Size = new System.Drawing.Size(182, 23);
             this.DtpControllerAMCExpirydate.TabIndex = 15;
             // 
             // label18
@@ -157,7 +157,7 @@ namespace eTrans.Forms
             this.label18.ForeColor = System.Drawing.Color.IndianRed;
             this.label18.Location = new System.Drawing.Point(69, 413);
             this.label18.Name = "label18";
-            this.label18.Size = new System.Drawing.Size(164, 13);
+            this.label18.Size = new System.Drawing.Size(209, 17);
             this.label18.TabIndex = 363;
             this.label18.Text = "Controller AMC Expiry Date:";
             // 
@@ -168,7 +168,7 @@ namespace eTrans.Forms
             this.DtpControllerWarrantyExpirydate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.DtpControllerWarrantyExpirydate.Location = new System.Drawing.Point(238, 384);
             this.DtpControllerWarrantyExpirydate.Name = "DtpControllerWarrantyExpirydate";
-            this.DtpControllerWarrantyExpirydate.Size = new System.Drawing.Size(182, 20);
+            this.DtpControllerWarrantyExpirydate.Size = new System.Drawing.Size(182, 23);
             this.DtpControllerWarrantyExpirydate.TabIndex = 14;
             // 
             // label17
@@ -178,7 +178,7 @@ namespace eTrans.Forms
             this.label17.ForeColor = System.Drawing.Color.IndianRed;
             this.label17.Location = new System.Drawing.Point(43, 386);
             this.label17.Name = "label17";
-            this.label17.Size = new System.Drawing.Size(189, 13);
+            this.label17.Size = new System.Drawing.Size(243, 17);
             this.label17.TabIndex = 361;
             this.label17.Text = "Controller Warranty Expiry Date:";
             // 
@@ -199,7 +199,7 @@ namespace eTrans.Forms
             this.label16.ForeColor = System.Drawing.Color.IndianRed;
             this.label16.Location = new System.Drawing.Point(72, 359);
             this.label16.Name = "label16";
-            this.label16.Size = new System.Drawing.Size(160, 13);
+            this.label16.Size = new System.Drawing.Size(204, 17);
             this.label16.TabIndex = 359;
             this.label16.Text = "Additional Special Options:";
             // 
@@ -220,7 +220,7 @@ namespace eTrans.Forms
             this.label15.ForeColor = System.Drawing.Color.IndianRed;
             this.label15.Location = new System.Drawing.Point(84, 328);
             this.label15.Name = "label15";
-            this.label15.Size = new System.Drawing.Size(148, 13);
+            this.label15.Size = new System.Drawing.Size(192, 17);
             this.label15.TabIndex = 357;
             this.label15.Text = "Controller Serial Number:";
             // 
@@ -241,7 +241,7 @@ namespace eTrans.Forms
             this.label14.ForeColor = System.Drawing.Color.IndianRed;
             this.label14.Location = new System.Drawing.Point(132, 306);
             this.label14.Name = "label14";
-            this.label14.Size = new System.Drawing.Size(100, 13);
+            this.label14.Size = new System.Drawing.Size(127, 17);
             this.label14.TabIndex = 356;
             this.label14.Text = "Controller Make:";
             // 
@@ -252,7 +252,7 @@ namespace eTrans.Forms
             this.DtpMachineWarrantyExpiryDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.DtpMachineWarrantyExpiryDate.Location = new System.Drawing.Point(239, 276);
             this.DtpMachineWarrantyExpiryDate.Name = "DtpMachineWarrantyExpiryDate";
-            this.DtpMachineWarrantyExpiryDate.Size = new System.Drawing.Size(182, 20);
+            this.DtpMachineWarrantyExpiryDate.Size = new System.Drawing.Size(182, 23);
             this.DtpMachineWarrantyExpiryDate.TabIndex = 10;
             // 
             // label12
@@ -262,7 +262,7 @@ namespace eTrans.Forms
             this.label12.ForeColor = System.Drawing.Color.IndianRed;
             this.label12.Location = new System.Drawing.Point(49, 278);
             this.label12.Name = "label12";
-            this.label12.Size = new System.Drawing.Size(183, 13);
+            this.label12.Size = new System.Drawing.Size(232, 17);
             this.label12.TabIndex = 353;
             this.label12.Text = "Machine Warranty Expiry Date:";
             // 
@@ -273,7 +273,7 @@ namespace eTrans.Forms
             this.dtpMachineInstallationDate.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpMachineInstallationDate.Location = new System.Drawing.Point(240, 251);
             this.dtpMachineInstallationDate.Name = "dtpMachineInstallationDate";
-            this.dtpMachineInstallationDate.Size = new System.Drawing.Size(182, 20);
+            this.dtpMachineInstallationDate.Size = new System.Drawing.Size(182, 23);
             this.dtpMachineInstallationDate.TabIndex = 9;
             // 
             // label11
@@ -283,7 +283,7 @@ namespace eTrans.Forms
             this.label11.ForeColor = System.Drawing.Color.IndianRed;
             this.label11.Location = new System.Drawing.Point(76, 257);
             this.label11.Name = "label11";
-            this.label11.Size = new System.Drawing.Size(156, 13);
+            this.label11.Size = new System.Drawing.Size(196, 17);
             this.label11.TabIndex = 351;
             this.label11.Text = "Machine Installation Date:";
             // 
@@ -304,7 +304,7 @@ namespace eTrans.Forms
             this.label10.ForeColor = System.Drawing.Color.IndianRed;
             this.label10.Location = new System.Drawing.Point(142, 226);
             this.label10.Name = "label10";
-            this.label10.Size = new System.Drawing.Size(90, 13);
+            this.label10.Size = new System.Drawing.Size(115, 17);
             this.label10.TabIndex = 350;
             this.label10.Text = "Spindle Taper:";
             // 
@@ -325,7 +325,7 @@ namespace eTrans.Forms
             this.label7.ForeColor = System.Drawing.Color.IndianRed;
             this.label7.Location = new System.Drawing.Point(114, 171);
             this.label7.Name = "label7";
-            this.label7.Size = new System.Drawing.Size(119, 13);
+            this.label7.Size = new System.Drawing.Size(150, 17);
             this.label7.TabIndex = 348;
             this.label7.Text = "Maximum  Z Storke:";
             // 
@@ -346,7 +346,7 @@ namespace eTrans.Forms
             this.label5.ForeColor = System.Drawing.Color.IndianRed;
             this.label5.Location = new System.Drawing.Point(118, 141);
             this.label5.Name = "label5";
-            this.label5.Size = new System.Drawing.Size(115, 13);
+            this.label5.Size = new System.Drawing.Size(145, 17);
             this.label5.TabIndex = 346;
             this.label5.Text = "Maximum Y Storke:";
             // 
@@ -367,7 +367,7 @@ namespace eTrans.Forms
             this.label2.ForeColor = System.Drawing.Color.IndianRed;
             this.label2.Location = new System.Drawing.Point(117, 117);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(115, 13);
+            this.label2.Size = new System.Drawing.Size(145, 17);
             this.label2.TabIndex = 344;
             this.label2.Text = "Maximum X Storke:";
             // 
@@ -388,7 +388,7 @@ namespace eTrans.Forms
             this.label1.ForeColor = System.Drawing.Color.IndianRed;
             this.label1.Location = new System.Drawing.Point(122, 62);
             this.label1.Name = "label1";
-            this.label1.Size = new System.Drawing.Size(110, 13);
+            this.label1.Size = new System.Drawing.Size(137, 17);
             this.label1.TabIndex = 341;
             this.label1.Text = "Make  And Model:";
             // 
@@ -409,7 +409,7 @@ namespace eTrans.Forms
             this.label9.ForeColor = System.Drawing.Color.IndianRed;
             this.label9.Location = new System.Drawing.Point(108, 199);
             this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(124, 13);
+            this.label9.Size = new System.Drawing.Size(153, 17);
             this.label9.TabIndex = 339;
             this.label9.Text = "Machinne Max RPM:";
             // 
@@ -430,7 +430,7 @@ namespace eTrans.Forms
             this.label8.ForeColor = System.Drawing.Color.IndianRed;
             this.label8.Location = new System.Drawing.Point(117, 440);
             this.label8.Name = "label8";
-            this.label8.Size = new System.Drawing.Size(115, 13);
+            this.label8.Size = new System.Drawing.Size(145, 17);
             this.label8.TabIndex = 337;
             this.label8.Text = "Machine Serial No:";
             // 
@@ -451,7 +451,7 @@ namespace eTrans.Forms
             this.label4.ForeColor = System.Drawing.Color.IndianRed;
             this.label4.Location = new System.Drawing.Point(141, 90);
             this.label4.Name = "label4";
-            this.label4.Size = new System.Drawing.Size(91, 13);
+            this.label4.Size = new System.Drawing.Size(114, 17);
             this.label4.TabIndex = 335;
             this.label4.Text = "Machine Type:";
             // 
@@ -472,9 +472,9 @@ namespace eTrans.Forms
             this.label3.ForeColor = System.Drawing.Color.IndianRed;
             this.label3.Location = new System.Drawing.Point(72, 35);
             this.label3.Name = "label3";
-            this.label3.Size = new System.Drawing.Size(165, 13);
+            this.label3.Size = new System.Drawing.Size(186, 17);
             this.label3.TabIndex = 333;
-            this.label3.Text = "FT Machine  Serial Number:";
+            this.label3.Text = "Machine  Serial Number:";
             // 
             // label13
             // 
@@ -482,7 +482,7 @@ namespace eTrans.Forms
             this.label13.ForeColor = System.Drawing.Color.IndianRed;
             this.label13.Location = new System.Drawing.Point(441, 0);
             this.label13.Name = "label13";
-            this.label13.Size = new System.Drawing.Size(112, 13);
+            this.label13.Size = new System.Drawing.Size(143, 17);
             this.label13.TabIndex = 255;
             this.label13.Text = "* Mandatory Fields";
             // 
@@ -492,7 +492,7 @@ namespace eTrans.Forms
             this.txtMacRatePerHr.Location = new System.Drawing.Point(240, 462);
             this.txtMacRatePerHr.MaxLength = 250;
             this.txtMacRatePerHr.Name = "txtMacRatePerHr";
-            this.txtMacRatePerHr.Size = new System.Drawing.Size(291, 20);
+            this.txtMacRatePerHr.Size = new System.Drawing.Size(291, 23);
             this.txtMacRatePerHr.TabIndex = 17;
             this.txtMacRatePerHr.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
             // 
@@ -503,7 +503,7 @@ namespace eTrans.Forms
             this.txtMacNameandId.Location = new System.Drawing.Point(162, -3);
             this.txtMacNameandId.MaxLength = 250;
             this.txtMacNameandId.Name = "txtMacNameandId";
-            this.txtMacNameandId.Size = new System.Drawing.Size(104, 20);
+            this.txtMacNameandId.Size = new System.Drawing.Size(104, 23);
             this.txtMacNameandId.TabIndex = 5;
             this.txtMacNameandId.Visible = false;
             // 
@@ -524,7 +524,7 @@ namespace eTrans.Forms
             this.label6.ForeColor = System.Drawing.Color.IndianRed;
             this.label6.Location = new System.Drawing.Point(106, 465);
             this.label6.Name = "label6";
-            this.label6.Size = new System.Drawing.Size(126, 13);
+            this.label6.Size = new System.Drawing.Size(159, 17);
             this.label6.TabIndex = 47;
             this.label6.Text = "Machine PerHr Rate:";
             // 
@@ -535,7 +535,7 @@ namespace eTrans.Forms
             this.lblPartName.ForeColor = System.Drawing.Color.RoyalBlue;
             this.lblPartName.Location = new System.Drawing.Point(151, 508);
             this.lblPartName.Name = "lblPartName";
-            this.lblPartName.Size = new System.Drawing.Size(81, 13);
+            this.lblPartName.Size = new System.Drawing.Size(104, 17);
             this.lblPartName.TabIndex = 52;
             this.lblPartName.Text = "OtherDetails:";
             // 

@@ -50,9 +50,9 @@ namespace eTrans.Modules
             //GeneraloCon.Open();
 
             //string connectionString = "server=localhost;database=future_tech_erp;UID=root;password=sms;integrated security=true;Convert Zero Datetime=True;ConnectionReset=True"; //Prayukti Jagannath Laptop
-            //string connectionString = "server=192.168.1.85;database=future_tech_erp;UID=root;password=root;integrated security=true;Convert Zero Datetime=True"; //Future Tech ERP System
+            string connectionString = "server=192.168.1.85;database=future_tech_erp;UID=root;password=root;integrated security=true;Convert Zero Datetime=True"; //Future Tech ERP System
             //string connectionString = "server=localhost;database=future_tech_erp;UID=root;password=root;integrated security=true;Convert Zero Datetime=True";
-            string connectionString = "server=192.168.1.85;database=test-ft;UID=root;password=root;integrated security=true;Convert Zero Datetime=True"; //Future Tech ERP System Testing DB
+            //string connectionString = "server=192.168.1.85;database=test-ft;UID=root;password=root;integrated security=true;Convert Zero Datetime=True"; //Future Tech ERP System Testing DB
             //string connectionString = "server=localhost;database=test-ft;UID=root;password=root;integrated security=true;Convert Zero Datetime=True"; //Local System Testing DB
 
             ModConnection.GeneraloCon = new MySqlConnection(connectionString);

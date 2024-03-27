@@ -1,0 +1,172 @@
+BU/D12/R3/FL45/Z3/NL50/OAL100 (for relived neck and taper neck only)
+
+@Sharath FT Cadcam As per the discussion below are the list of features to be demonstrated to @+91 93412 47825 
+1.  Customer Master
+Customer Code should be auto generated
+Email & Phone Mandatory
+Opening Balance ??
+Excise details not needed
+LST No ???
+EOU ???
+
+What is the table other than Consignee Address ?
+
+Vendor Doc Upload :
+GST Cert
+PAN
+Bank Details
+Cancelled Cheque
+MSME Cert
+Incorporation Cert
+
+
+2.  Vendor Master
+Type of vendor
+CST Number and Date not needed
+Opening Balance ?? Due Date ?
+All name fields should be enforced upper case
+Corrent In Active to Inactive (Spelling)
+What happens when Market Purchase is ticked 
+Machining Processes : All OP wise entries to be deleted / Many to be renamed to make proper semse
+Special Process : When clicked full spec should be shown in a label or text box (additional to be added on form) OR mouseover comment
+Do not permit to repeat special process (cross check by making all lower case for checking and deleting "/", " " Space, "-" etc special characters.
+Vendor Doc Upload :
+GST Cert
+PAN
+Bank Details
+Cancelled Cheque
+MSME Cert
+Incorporation Cert
+
+All processes should be in CAPS (upper case)
+Observed that process and name is same in many cases. It is wrong. Process is different from process name.
+Eg. WATER  JET CUTTING / WATER JET CUTTING has to be MACHINING / WATER JET CUTTING
+
+3.  Item Master: Here we create all the items for inventory (Part,RM,Tools…. etc)
+Part >
+Intermediate part comes only in rout card
+Customer S No. to be deleted
+Why is RM creation in Part master ??
+All items in master should be in upper case only. No lower case permitted
+OEM Dwg number to be removed.
+3D model receipt name with extension.
+3D model Receipt Date
+No need of density in part master. This is part of RM spec
+Move all extra data into more details area.
+Remove re-order level. 
+Space needed Addl & Unit
+Why is UOM needed ?
+Alt unit area is not clear. Equivalent label and area is confusing.
+What is Addl Unit addition in par master ??
+WHat is the role of machine details in Part master ??
+Name characteristics does not work. What is it for ?
+What is "Assign to Party"
+
+
+RM > Various Types
+Any form which opens as child should be always on top.
+Item name to be changed to Base Material. This should be very first selection.
+Rm Desc for Adv Licence should be a label. The value should come from the same assigned during RM Spec creation in RM Spec master.
+Lead time to be in weeks.
+Nesting should be moved to part and RM assignment stage.
+Part Qty from RM is redundant with nesting.
+Clarity needed on exchange rate in RM creation.
+Why is RM description field given ? Where does the data come from.
+Standard should be created while creating RM Spec text.
+in RM details form, RM SIze should not be permitted to be entered without selecting Part Type and Form.
+When RM details are created in child form, upon update and close the last created data should automatically be populated to main form.
+Many data which is already there when creating RM details should come automatically and not ask for reselection as this can create confusions and result in mistakes. Material / Standard / HSN / Select Material / Unit Rate / Re-Order Level / etc.
+Name characteristics does not work. What is it for ?
+Logisctics factor for RM to be default at 10%. It should be editable but default is 10%
+Assign to party is not understood.
+
+Assign component > The part list should not be displayed without selecting the customer.
+Assign to component should have nesting qty.
+Assign to fixture and Assign to Jig option to be given.
+
+In raw material form  (basic material spec creation) fields to be given.
+Standard / HSN / Name for Advance Licence 
+
+Tools :
+Part Number spec to be revised.
+
+
+
+Machines
+Consumables
+Capital items
+Inspection items
+Fixture
+
+4.  Project Master
+Assign Items to change to Assign Parts
+In Assign parts, ASM Prefix to be shown also in grid.
+
+5.  Purchase Indent : Raise indent for any items
+Good Indent :
+Project selected for the row item should be shown in child form grid.
+FT Comp ref number not coming child form grid and it should come.
+Item repeat selection should not be permitted for same project.
+Also, multi project selection should not be permitted for indent.
+
+Service Indent :
+Explain functioning of Market Purchase / Fwd to Purchase
+frmPurchaseIndentGridDetails :
+Service Description drop down should be only dropdown box and typing should not be allowed.
+Service indent child form should not display Part form , etc etc which are not part of service.
+Move Qty Required below UOM.
+
+6.  Purchaser RFQ
+Indents even after PO being shown in RFQ indent drop down. Indents should close once PO is released for demanded Qty and open again only if PO is cancelled.
+Ref CUstomer Enq No. is valid only during enquiry stage. If the RFQ is for customers prder then this field should not be shown.
+Checked only for tools and description is shown blank.
+
+service :
+Without selecting vendor the grid already values. Debug
+frmServiceRFQGridDetails : Category should move above for Part No.
+The values in For Part No. DD is not any part but service is coming.
+frmServiceRFQGridDetails should show description in a label or text box after selection of item.
+
+7.  Quote Inwards
+for MBQ Form > MBQ description hint should have bigger font and should be with sample
+When Qty is changed, MBQ rates should apply without again going into MBQ child form once the data is already in the MBQ Form.
+
+frmServiceQuotation :
+Service Code name should be changed to Service Type
+Grid details were populated without vendor selection - Debug.
+Vendor selection should automatically filter open ref RFQ Numbers.
+Kind Attn Drop down is showing some numbers which are not understood. Kind Attn should be a label and not a dropdown as it comes from vendor master.
+Explain the functionality of AMC and One time Radio buttons.
+Blank text box exists witout any label, clarify.
+QUote inward should not allow addition of any material beyond what is there on RFQ, but right now it is not the case
+More testing is needed for Item + Service combination in service Indents - Eg. Calibration is the service but item being given is some Guage or PPG. Both are part of deliverable.
+MBQ not working in service.
+
+8.  Purchase Order
+Our PO number and field next to that is editable which is wrong.
+Import PO / Local PO (radio button group) Local PO is missing now.
+Change colour and font for Cancel F10 / F11
+Why is delivery terms blank
+What is Multi Qty PO ?
+Market  Purchase should move to top in line with Open PO etc.
+What is latest Indent
+
+Service PO:
+Our PO number and field next to that is editable which is wrong.
+With and without GST needed.
+Replicate packaging prices same as goods.
+Market purchase option is needed.
+Grid and Menu items overlapping. 
+
+9. Inward Inspection :
+FT Part code should come automatically from DB
+Looks like many unrelated fields are coming.
+Batch number should be text box and should come in grid.
+Mill report only for RM, Inspection report to be mentioned for other items.
+Item details does not reflect actual items and their Qty's. Need to be revised or corrected.
+Qty Range from to is not allowed.
+Overall form needs total relook and debugging.
+RM shape and description applicable only for RM
+
+Customer WO number only applicable for JOb work RM inward. Other places its not needed.
+

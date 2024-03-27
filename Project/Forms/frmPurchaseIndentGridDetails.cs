@@ -435,7 +435,7 @@ namespace eTrans.Forms
                         else
                         {
                             int rawmaterial = General.Retrieve_Id("Select RawMaterialId from Item Where ItemId=" + cmbForPart.SelectedValue);
-                            General.Load_Combo(cmbPartNo, "select I.ItemId,(concat(R.MaterialName,R.Description,R.Specification)) as description from item I,rawmaterialspec R  where R.Id = I.RefRawMaterialSpecId and I.Active = 0 and  I.ItemId = " + rawmaterial + "");
+                            General.Load_Combo(cmbPartNo, "select I.ItemId,I.ItemCode as description from item I, ItemRmDetails R  where R.RMId = I.ItemId and I.Active = 0 and  R.RefCompId = " + cmbForPart.SelectedValue  + "");
 
                         }
 
@@ -538,9 +538,9 @@ namespace eTrans.Forms
 
         private void cmbPartNo_SelectionChangeCommitted_1(object sender, EventArgs e)
         {
-            if (Convert.ToInt32(cmbPartNo.SelectedValue) > 0)
+            if (Convert.ToInt32(cmbPartNo.SelectedValue) > 0 )
             {
-                if (General.Retrieve_Id("select RefRawMaterialSpecId from item  where itemid = (select RawMaterialId from item  where itemid = " + cmbForPart.SelectedValue + ") ") > 0)
+                if (General.Retrieve_Id("select ItemId from item where itemid = (select RMId from ItemRMDetails  where RefCompId = " + cmbForPart.SelectedValue + ")") > 0)
                 {
 
                     cmbFTCodeWithToolTip.SelectedValue = cmbPartNo.SelectedValue;

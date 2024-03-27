@@ -464,7 +464,21 @@ namespace eTrans.Forms
                 return false;
             }
 
-            if (General.Chk_Rec_Exist("select COUNT(*) from Customer where VATRegNo= '" + txtTinNo.Text + "'") == true)
+            else if (txtTelNo.Text.Trim() == "")
+            {
+                MessageBox.Show(Form.ActiveForm, "Phone number should not be empty.", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                txtAddress.Focus();
+                return false;
+            }
+
+            else if (txtEmail.Text.Trim() == "")
+            {
+                MessageBox.Show(Form.ActiveForm, "email should not be empty.", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                txtAddress.Focus();
+                return false;
+            }
+
+            if (General.Val(txtTinNo.Text) > 0 & General.Chk_Rec_Exist("select COUNT(*) from Customer where VATRegNo= '" + txtTinNo.Text + "'") == true)
             {
                 MessageBox.Show(Form.ActiveForm, "GST No already exists. !", "Message", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                 return false;

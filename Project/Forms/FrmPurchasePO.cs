@@ -613,6 +613,11 @@ namespace eTrans.Forms
                     else
                         objVPurchPO.ImportPO = false;
 
+                    if (chkIsRegularPO.Checked == true)
+                        objVPurchPO.RegularPO = true;
+                    else
+                        objVPurchPO.RegularPO = false;
+
 
                     if (txtSGST.Text.Trim() != "")
                         objVPurchPO.SGST = Convert.ToDecimal(txtSGST.Text.Trim());
@@ -1280,6 +1285,7 @@ namespace eTrans.Forms
 
                 // tot = Convert.ToDecimal(tot + (tot - Convert.ToDecimal(tot)));
                 //tot = Math.Round(tot);
+                tot = tot + Convert.ToDecimal(General.Val(txtPackingCharges.Text)) + Convert.ToDecimal(General.Val(txtTransportCharges.Text));
                 txtVal.Text = tot.ToString("0.00");
             }
             catch (Exception ee1)
@@ -1480,6 +1486,7 @@ namespace eTrans.Forms
 
                     dGridDetails.Rows[i].Cells["Amount"].Value = total.ToString("0.00");
                     Totval += Convert.ToDecimal(dGridDetails.Rows[i].Cells["Amount"].Value);
+                    Totval = Totval + Convert.ToDecimal(General.Val(txtPackingCharges.Text)) + Convert.ToDecimal(General.Val(txtTransportCharges.Text));
                     txtVal.Text = Totval.ToString("0.00");
                     txtTotalGST.Text = TotGSTVal.ToString("0.00");
                 }
@@ -1612,7 +1619,10 @@ namespace eTrans.Forms
                         else
                             chkImportPO.Checked = false;
 
-
+                        if (objVPurchPO.RegularPO == true)
+                            chkIsRegularPO.Checked = true;
+                        else
+                            chkIsRegularPO.Checked = false;
 
                         //if (objVPurchPO.ReTrkRej == true)
                         //    chkReTrkRej.Checked = true;
@@ -3005,15 +3015,32 @@ namespace eTrans.Forms
                         //}
                         //worksheet.Cells[77, 8] = "'" + CurrencySymbol + " " + Rate.ToString("N2");
 
-                        worksheet.Cells[78, 1] = (General.Retrieve_Name("Select CurrencyName from CurrencyType Where CurrencyId =" + cmbCurrency.SelectedValue) + " " + General.Write_Money_In_Words(Convert.ToDouble(TotalAmount), true, Convert.ToInt32(cmbCurrency.SelectedValue))).ToUpper();
+                        worksheet.Cells[80, 1] = (General.Retrieve_Name("Select CurrencyName from CurrencyType Where CurrencyId =" + cmbCurrency.SelectedValue) + " " + General.Write_Money_In_Words(Convert.ToDouble(TotalAmount), true, Convert.ToInt32(cmbCurrency.SelectedValue))).ToUpper();
                     }
                     else if(chkOpenPO.Checked==true)
                     {
                         worksheet.Range[worksheet.Cells[77, 1], worksheet.Cells[77, 14]].EntireRow.Hidden = true;
-                        worksheet.Range[worksheet.Cells[78, 1], worksheet.Cells[77, 14]].EntireRow.Hidden = true;
                         worksheet.Range[worksheet.Cells[80, 1], worksheet.Cells[77, 14]].EntireRow.Hidden = true;
+                        worksheet.Range[worksheet.Cells[82, 1], worksheet.Cells[77, 14]].EntireRow.Hidden = true;
                     }
 
+                    if(General.Val(txtPackingCharges.Text)>0 | General.Val(txtTransportCharges.Text) > 0)
+                    {
+                        worksheet.Range[worksheet.Cells[78, 1], worksheet.Cells[78, 14]].EntireRow.Hidden = false;
+                        worksheet.Range[worksheet.Cells[79, 1], worksheet.Cells[79, 14]].EntireRow.Hidden = false;
+                        if(General.Val(txtPackingCharges.Text) > 0)
+                        {
+                            worksheet.Cells[78, 11] = "Paking/Forwarding Charges (with tax)";
+                            worksheet.Cells[78, 14]= "'" + CurrencySymbol + " " + General.Val(txtPackingCharges.Text).ToString("N", new CultureInfo("en-IN"));
+                        }
+                        else if(General.Val(txtTransportCharges.Text) > 0)
+                        {
+                            worksheet.Cells[78, 11] = "Paking/Forwarding Charges (without tax)";
+                            worksheet.Cells[78, 14] = "'" + CurrencySymbol + " " + General.Val(txtTransportCharges.Text).ToString("N", new CultureInfo("en-IN"));
+                        }
+                        worksheet.Cells[79, 14] = "'" + CurrencySymbol + " " + General.Val(txtVal.Text).ToString("N", new CultureInfo("en-IN"));
+                        worksheet.Cells[80, 1] = (General.Retrieve_Name("Select CurrencyName from CurrencyType Where CurrencyId =" + cmbCurrency.SelectedValue) + " " + General.Write_Money_In_Words(General.Val(txtVal.Text), true, Convert.ToInt32(cmbCurrency.SelectedValue))).ToUpper();
+                    }
                     //worksheet.Cells["E15"].ColumnWidth = 100;
 
                     if (txtTerms.Text.Trim() != "")
@@ -3055,8 +3082,8 @@ namespace eTrans.Forms
                         string s2;
                         s2 = "Terms & Conditions :";
                         L = s2.Length;
-                        worksheet.Cells[83, 1] = finalStr;
-                        worksheet.Cells[83, 1].Characters(0, L).Font.FontStyle = "Bold";
+                        worksheet.Cells[85, 1] = finalStr;
+                        worksheet.Cells[85, 1].Characters(0, L).Font.FontStyle = "Bold";
                         NoOfLines = finalStr.Split(sep).Length;
                         
                         foreach (string line in finalStr.Split(sep))
@@ -3069,14 +3096,14 @@ namespace eTrans.Forms
                             //}
 
                         }
-                        worksheet.Range[worksheet.Cells[83, 1], worksheet.Cells[83, 14]].EntireRow.RowHeight = 14 * NoOfLines;
+                        worksheet.Range[worksheet.Cells[85, 1], worksheet.Cells[85, 14]].EntireRow.RowHeight = 14 * NoOfLines;
                         //End of Print Terms and Conditions
 
                     }
                     else
                     {
-                        worksheet.Cells[83, 1] = "Payment Terms :" + (txtPaymentTerms.Text != "0" ? txtPaymentTerms.Text : "") + " " + cmbDays.Text + Environment.NewLine + "Delivery Terms :" + (txtDeliveryTerms.Text == "" ? dtpDeliveryDate.Value.ToString("dd-MMM-yyyy") : txtDeliveryTerms.Text) + Environment.NewLine + "Price Terms : " + (cmbPriceTerms.Text);
-                        worksheet.Range[worksheet.Cells[83, 1], worksheet.Cells[83, 14]].EntireRow.RowHeight = 14 * 3;
+                        worksheet.Cells[85, 1] = "Payment Terms :" + (txtPaymentTerms.Text != "0" ? txtPaymentTerms.Text : "") + " " + cmbDays.Text + Environment.NewLine + "Delivery Terms :" + (txtDeliveryTerms.Text == "" ? dtpDeliveryDate.Value.ToString("dd-MMM-yyyy") : txtDeliveryTerms.Text) + Environment.NewLine + "Price Terms : " + (cmbPriceTerms.Text);
+                        worksheet.Range[worksheet.Cells[85, 1], worksheet.Cells[85, 14]].EntireRow.RowHeight = 14 * 3;
                     }
                 
 
@@ -3087,9 +3114,9 @@ namespace eTrans.Forms
                     //}
                     //worksheet.Cells[87, 1] = "Delivery Terms : " + (txtDeliveryTerms.Text == "" ? dtpDeliveryDate.Value.ToString("dd-MMM-yyyy") : txtDeliveryTerms.Text);
                     if (txtRem.Text.Length > 0)
-                        worksheet.Cells[88, 1] = "Remark : " + txtRem.Text.Trim();
+                        worksheet.Cells[90, 1] = "Remark : " + txtRem.Text.Trim();
                     else
-                        worksheet.Range[worksheet.Cells[88, 1], worksheet.Cells[88, 14]].EntireRow.Hidden=true;
+                        worksheet.Range[worksheet.Cells[90, 1], worksheet.Cells[90, 14]].EntireRow.Hidden=true;
 
 
                     if (txtNote.Text.Trim() != "")
@@ -3135,8 +3162,8 @@ namespace eTrans.Forms
                         s2 = "Note :";
                         L = s2.Length;
 
-                        worksheet.Cells[89, 1] = finalStr;
-                        worksheet.Cells[89, 1].Characters(0,L).Font.FontStyle = "Bold";
+                        worksheet.Cells[91, 1] = finalStr;
+                        worksheet.Cells[91, 1].Characters(0,L).Font.FontStyle = "Bold";
                         NoOfLines = finalStr.Split(sep).Length;
 
                         
@@ -3149,7 +3176,7 @@ namespace eTrans.Forms
                             //    NoofNewLines = line.Length / 180;
                             //}
                         }
-                         worksheet.Range[worksheet.Cells[89, 1], worksheet.Cells[89, 14]].EntireRow.RowHeight = 14 * NoOfLines;
+                         worksheet.Range[worksheet.Cells[91, 1], worksheet.Cells[91, 14]].EntireRow.RowHeight = 14 * NoOfLines;
 
                         //worksheet.Range[worksheet.Cells[88, 1], worksheet.Cells[89, 14]].EntireRow.Hide = true;
 
@@ -3161,10 +3188,10 @@ namespace eTrans.Forms
                     }
                     else    //txtNote has nothing hence hide column
                     {
-                        worksheet.Range[worksheet.Cells[89, 1], worksheet.Cells[89, 14]].EntireRow.Hidden = true;
+                        worksheet.Range[worksheet.Cells[91, 1], worksheet.Cells[91, 14]].EntireRow.Hidden = true;
                     }
 
-                    worksheet.Cells[92, 1] = "Prepared By : " + lblCreatedBy.Text.Substring(lblCreatedBy.Text.IndexOf(":") + 1)  + "       \\       " + "Reviewed By : " + cmbReviewedBy.Text.Substring(cmbReviewedBy.Text.IndexOf(":") + 1) + "      \\       " + "Approved By : " + cmbApprovedBy.Text.Substring(cmbApprovedBy.Text.IndexOf(":") + 1) ;   //General.Retrieve_Name("select UserName from user where UserId=" + objVPurchPO.CreatedBy + " ");
+                    worksheet.Cells[94, 1] = "Prepared By : " + lblCreatedBy.Text.Substring(lblCreatedBy.Text.IndexOf(":") + 1)  + "       \\       " + "Reviewed By : " + cmbReviewedBy.Text.Substring(cmbReviewedBy.Text.IndexOf(":") + 1) + "      \\       " + "Approved By : " + cmbApprovedBy.Text.Substring(cmbApprovedBy.Text.IndexOf(":") + 1) ;   //General.Retrieve_Name("select UserName from user where UserId=" + objVPurchPO.CreatedBy + " ");
                     
 
                     pagesCount = 0;

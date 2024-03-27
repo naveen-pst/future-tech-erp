@@ -10,6 +10,7 @@ namespace eTrans.ClassDomain
         public int VendorId;
         public string Address;
         public bool OpenPO;
+        public bool RegularPO;
         public bool SchedulePO;
         public bool ImportPO;
         public int POId;

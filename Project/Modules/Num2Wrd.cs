@@ -39,7 +39,7 @@ namespace eTrans
         {
 
 
-            String val = "", wholeNo = numb, points = " ", andStr = " ", pointStr = " ";
+            String val = "", wholeNo = numb, points = "", andStr = "", pointStr = "";
             String endStr = (isCurrency) ? (" Only") : ("");
 
 

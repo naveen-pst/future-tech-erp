@@ -59,7 +59,7 @@ namespace eTrans.ClassImpl
 
             tQuery = "INSERT INTO PurchPO (PONo,PODate,VendId,Remark,PurchVal,NoOfItems,RefQuoteNo,RefQuoteDate,KindAttn,body,companyId,SGST,CGST,IGST,IsOpenPO," +
                 "IsSchedulePO,CurrencyId,CreatedBy,CreatedOn,TermsId,PaymentTerms,IndentId,PackingCharges,TransportCharges,DeliveryDate,Note,MultiRMLength," + 
-                "MultiRMWidth,MultiRMThickness,MultiPartFormId,MultiRMWeigth,MultiForPartNoQty,MultiRMQty,POPrefix,VendorTypeId,ImportPO,DeliveryTerms,PriceTerms,RevisionNo) VALUES " +
+                "MultiRMWidth,MultiRMThickness,MultiPartFormId,MultiRMWeigth,MultiForPartNoQty,MultiRMQty,POPrefix,VendorTypeId,ImportPO,DeliveryTerms,PriceTerms,RevisionNo,IsRegularPO) VALUES " +
                 "('" + objVPurchPO.PONo + "','" + objVPurchPO.PODate.ToString("yyyy/MM/dd hh:mm:ss") + "'," + objVPurchPO.VendorId + ",'" + 
                 objVPurchPO.Remarks + "'," + objVPurchPO.Val + "" + "," + NoOfItems + ",'" + objVPurchPO.RefQuoteNo + "','" + 
                 objVPurchPO.RefQuoteDate.ToString("yyyy/MM/dd hh:mm:ss") + "','" + objVPurchPO.KindAttn + "','" + objVPurchPO.Terms + "'," + objVPurchPO.CompanyId + 
@@ -69,7 +69,7 @@ namespace eTrans.ClassImpl
                 ",'" + objVPurchPO.DeliveryDate.ToString("yyyy/MM/dd hh:mm:ss") + "','" + objVPurchPO.Note + "'," + objVPurchPO.MultiRMLength + "," + objVPurchPO.MultiRMWidth + "," + objVPurchPO.MultiRMThickness +
                 "," + objVPurchPO.MultiPartFormId + "," + objVPurchPO.MultiRMWeigth + "," + objVPurchPO.MultiForPartNoQty + "," + objVPurchPO.MultiRMQty + ",'" + 
                 objVPurchPO.Prefix + "',"+ objVPurchPO.VendorTypeId + "," + objVPurchPO.ImportPO + ",'"+ objVPurchPO.DeliveryTerms + "','"+ 
-                objVPurchPO.PriceTerms + "'," + objVPurchPO.RevisionNo + ")";
+                objVPurchPO.PriceTerms + "'," + objVPurchPO.RevisionNo + "," + objVPurchPO.RegularPO + ")";
       
             return (General.Execute_Query(tQuery));
         }
@@ -149,7 +149,7 @@ namespace eTrans.ClassImpl
                          ",MultiPartFormId = " + objVPurchPO.MultiPartFormId + ",MultiRMWeigth = " + objVPurchPO.MultiRMWeigth + ",MultiForPartNoQty = " + objVPurchPO.MultiForPartNoQty + 
                          ",MultiRMQty = " + objVPurchPO.MultiRMQty + ",POPrefix = '" + objVPurchPO.Prefix + "',VendorTypeId = " + objVPurchPO.VendorTypeId + 
                          ",ImportPO = " + objVPurchPO.ImportPO + ",DeliveryTerms = '" + objVPurchPO.DeliveryTerms +
-                         "',PriceTerms = '" + objVPurchPO.PriceTerms + "',RevisionNo=" + objVPurchPO.RevisionNo + " WHERE POId = " + objVPurchPO.POId + "";
+                         "',PriceTerms = '" + objVPurchPO.PriceTerms + "',RevisionNo=" + objVPurchPO.RevisionNo + ",IsRegularPO=" + objVPurchPO.RegularPO + " WHERE POId = " + objVPurchPO.POId + "";
 
             return (General.Execute_Query(tQuery));
         }
@@ -299,6 +299,9 @@ namespace eTrans.ClassImpl
 
             if (Convert.ToBoolean(table.Rows[0]["MultiForPartNoQty"]) == true)
                 objVPurchPO.MultiForPartNoQty = true;
+
+            if (Convert.ToBoolean(table.Rows[0]["IsRegularPO"]) == true)
+                objVPurchPO.RegularPO = true;
 
 
 

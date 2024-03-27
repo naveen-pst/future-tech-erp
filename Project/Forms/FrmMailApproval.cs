@@ -20,6 +20,7 @@ namespace eTrans.Forms
         public int User_Value = 0;
         public int Screen_Id = 0;
 
+
         public FrmMailApproval()
         {
             InitializeComponent();
@@ -525,7 +526,7 @@ namespace eTrans.Forms
                 foreach (object itemChecked in lstNames.CheckedItems)
                 {
                     MailMessage mail = new MailMessage();
-                    SmtpClient SmtpServer = new SmtpClient(General.Retrieve_Name("Select EmailSMTP from MiscMore"));
+                    SmtpClient SmtpClient = new SmtpClient(General.Retrieve_Name("Select EmailSMTP from MiscMore"));
 
                     mail.From = new MailAddress(General.Retrieve_Name("Select EmailFrom from MiscMore"));
                     //mail.To.Add (General.Retrieve_Name("Select Email from Customer Where CustName = '" + cmbCust.Text + "'"));
@@ -536,16 +537,17 @@ namespace eTrans.Forms
                     mail.Attachments.Add(new Attachment(filename));
                     mail.Attachments.Add(new Attachment(filename2));
 
-                    SmtpServer.Port = General.Retrieve_Id("Select EmailSMTPPort from MiscMore");
-                    SmtpServer.Credentials = new System.Net.NetworkCredential(General.Retrieve_Name("Select EmailUN from MiscMore"), General.Retrieve_Name("Select EmailPWD from MiscMore"));
-                    SmtpServer.EnableSsl = false;
+                    SmtpClient.Port = General.Retrieve_Id("Select EmailSMTPPort from MiscMore");
+                    SmtpClient.Credentials = new System.Net.NetworkCredential(General.Retrieve_Name("Select EmailUN from MiscMore"), General.Retrieve_Name("Select EmailPWD from MiscMore"));
+                    SmtpClient.EnableSsl = true;
+                    
                     DataRowView castedItem = itemChecked as DataRowView;
                     mail.To.Add(General.Retrieve_Name("Select Email from Staff Where EmpId=" + castedItem["EmpId"].ToString()));
                     mail.ReplyTo = new MailAddress(General.Retrieve_Name("Select Email from Staff S,User U Where S.EmpId=U.EmpId and U.UserId=" + Variabl.gUserId));
                     mail.Body = txtBody.Text + Environment.NewLine + Environment.NewLine + "Approval Code:" + Environment.NewLine +
                         General.Retrieve_Name("Select ApprovalCode from ApproveByMail Where ApproverId =" + castedItem["EmpId"].ToString() + " and DocumentType=" +
                         Variabl.gDocumentTypeIdForApproval + " and DocumentId=" + Variabl.gDocumentIdForApproval);
-                    SmtpServer.Send(mail);
+                    SmtpClient.Send(mail);
                 }
                 MessageBox.Show(Form.ActiveForm, "e-Mail sent successfully!", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                 //End of Send Mail to customer's email id using pdf file as an attachment
