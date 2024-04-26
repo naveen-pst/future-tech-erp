@@ -536,7 +536,7 @@ namespace eTrans
 
             Variabl.gFinacialyear = cboFinacialYear.Text;
             Variabl.gUserId = Convert.ToInt32(cboUserName.SelectedValue);
-            DateTime EndDate = new DateTime(2024, 04, 2);
+            DateTime EndDate = new DateTime(2025, 04, 2);
             DateTime ThisDate = DateTime.Now; //new DateTime(2017, 10, 14);
             try
             {
@@ -713,6 +713,11 @@ namespace eTrans
             Variabl.gCompanyId = Convert.ToInt16(cboCompany.SelectedValue);
             Variabl.gCompanyName = cboCompany.Text.Trim();
 
+            Variabl.FinYearFrom = Variabl.gFinacialyear.Substring(0,4) + "/04/01";
+            Variabl.FinYearTo = (Convert.ToInt32(Variabl.gFinacialyear.Substring(0, 4)) + 1) + "/03/31 23:59:59";
+
+            //Variabl.FinYearFrom =
+
             ToolStripProgressBar.Visible = true;
 
             if (ToolStripProgressBar.Value >= ToolStripProgressBar.Maximum)
@@ -842,7 +847,7 @@ namespace eTrans
             Execute_Query(tQuery);
             tQuery = "update DB_Years set CurrYear=true where MinYear=" + retString + " and maxYear=" + (retString + 1) + "";
             Execute_Query(tQuery);
-           
+
         }   // init_DB_ok() ends
 
 

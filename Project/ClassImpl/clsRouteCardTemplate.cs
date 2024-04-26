@@ -239,14 +239,14 @@ namespace eTrans.ClassImpl
             return (General.Execute_Query(tQuery));
         }
 
-        public bool DeleteRCTempalate(string tRCTId, DataTable tTable,string Part_Code)
+        public bool DeleteRCTempalate(string tRCTId, DataTable tTable,int Id)
         {
             //string tQuery = "";
             //string tQuery1 = "";
 
             //General.Insert_Update_Delete("delete from PurchaseRfqSpecialProces where EnquiryId = " + tRfqId);
-            General.Insert_Update_Delete("delete from RC_Summary where Part_Code = '" + Part_Code + "'");
-            General.Insert_Update_Delete("delete from RC_OP_Ref where Part_Code = '" + Part_Code + "'");
+            General.Insert_Update_Delete("delete from RC_Summary where Id = " + Id);
+            General.Insert_Update_Delete("delete from RC_OP_Ref where Id = " + Id);
             return true;
 
             //foreach (DataRow dRow in tTable.Rows)

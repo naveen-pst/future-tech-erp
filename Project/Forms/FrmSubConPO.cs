@@ -361,7 +361,9 @@ namespace eTrans.Forms
 
             txtPOId.Text = General.Get_New_Id("SubConPO", "POId");
 
-            int PONo = General.Retrieve_Id("SELECT Max(PONo) FROM (SELECT  Max(Cast(P.PONo as Unsigned)) AS PONo FROM PurchPO P UNION ALL SELECT  Max(Cast(S.PONo as Unsigned)) AS PONo FROM ServicePO S UNION ALL SELECT  Max(Cast(SC.PONo as Unsigned)) AS PONo FROM SubConPO SC) As PONo") + 1;
+            int PONo = General.Retrieve_Id("SELECT Max(PONo) FROM (SELECT  Max(Cast(P.PONo as Unsigned)) AS PONo FROM PurchPO P Where P.PODate between '" + Variabl.FinYearFrom + "' and  '" + Variabl.FinYearTo +
+                "' UNION ALL SELECT  Max(Cast(S.PONo as Unsigned)) AS PONo FROM ServicePO S Where S.PODate between '" + Variabl.FinYearFrom + "' and  '" + Variabl.FinYearTo +
+                "' UNION ALL SELECT  Max(Cast(SC.PONo as Unsigned)) AS PONo FROM SubConPO SC Where SC.PODate between '" + Variabl.FinYearFrom + "' and  '" + Variabl.FinYearTo + "') As PONo") + 1;
             txtPONo.Text = PONo.ToString();
 
             // int PONo = General.Retrieve_Id("Select distinct(PO.POmax) from  (select PP.PONo as PPNo,SP.PONo  , case when (select CONVERT(PONo, UNSIGNED) from PurchPo where POId = (select max(POId) from PurchPo) ) >= (select CONVERT(PONo, UNSIGNED) from ServicePo where POId = (select max(POId) from ServicePo))" +

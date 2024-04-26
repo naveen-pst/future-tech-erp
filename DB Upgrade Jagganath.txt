@@ -1,12 +1,5 @@
-ALTER TABLE `future_tech_erp`.`rc_op_ref` 
-ADD COLUMN `ProcessType` VARCHAR(100) NULL AFTER `InstrumentsId`;
+Update PurchaseQuoteSub Set ForPartId=4336 Where QuoteId=753
 
+UPDATE `future_tech_erp`.`Misc` SET `PrefixPO`='FT-PO/2024-25' WHERE `CompanyId`='1';
 
-
-ALTER TABLE `future_tech_erp`.`rc_op_ref` 
-ADD COLUMN `Outsourced` TINYINT(1) NULL DEFAULT 0 AFTER `ProcessType`;
-
-
-ALTER TABLE `future_tech_erp`.`purchpo` 
-ADD COLUMN `IsRegularPO` TINYINT(1) NULL DEFAULT '0' AFTER `RevisionNo`;
 

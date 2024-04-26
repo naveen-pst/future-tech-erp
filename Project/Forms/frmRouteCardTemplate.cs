@@ -489,7 +489,7 @@ public void getGvDetailsIntoTable()
                 cmbRMSpec.Focus();
                 return false;
             }
-            else if (General.Chk_Rec_Exist("Select * from RC_Summary Where ItemId=" + cmbPartNo.SelectedValue + " and RefRMId=" + cmbRMSpec.SelectedValue)==true)
+            else if (btnEdit.Text!="&Update" & General.Chk_Rec_Exist("Select * from RC_Summary Where ItemId=" + cmbPartNo.SelectedValue + " and RefRMId=" + cmbRMSpec.SelectedValue)==true)
             {
                 MessageBox.Show(Form.ActiveForm, "There is already template created for this Part and RM!", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                 return false;
@@ -1219,7 +1219,7 @@ public void getGvDetailsIntoTable()
                 if (res == DialogResult.Yes)
                 {
                     clsRouteCardTemplate objRCTempalate = new clsRouteCardTemplate();
-                    if (objRCTempalate.DeleteRCTempalate((Convert.ToInt32(txtRCTId.Text).ToString()), RouteCardTemplateGridDetails,cmbCompRefCode.Text) == true)
+                    if (objRCTempalate.DeleteRCTempalate((Convert.ToInt32(txtRCTId.Text).ToString()), RouteCardTemplateGridDetails, Convert.ToInt32(txtRCTId.Text)) == true)
                     {
 
                         MessageBox.Show(Form.ActiveForm, "Information Deleted Successfully", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
@@ -1569,7 +1569,7 @@ public void getGvDetailsIntoTable()
             dRow["OperatorId"] = chfrmRouteCardTemplateGridDetails.OperatorId;
             //dRow["Operator"] = General.Retrieve_Name("Select EmpName from Staff Where EmpId = " + chfrmRouteCardTemplateGridDetails.OperatorId);
             dRow["OPId"] = Table.Rows[0]["SprocessId"].ToString();
-            dRow["Department"] = General.Retrieve_Name("Select Department from rcdepartment Where Id = " + Table.Rows[0]["DeptId"].ToString());
+            dRow["Department"] = chfrmRouteCardTemplateGridDetails.Department; //General.Retrieve_Name("Select Department from rcdepartment Where Id = " + Table.Rows[0]["DeptId"].ToString());
             dRow["Operation"] = Table.Rows[0]["ProcessName"].ToString();
             dRow["EstimatedTime"] = chfrmRouteCardTemplateGridDetails.EstimatedTime;
             dRow["Remarks"] = chfrmRouteCardTemplateGridDetails.Remarks;

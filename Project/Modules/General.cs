@@ -663,7 +663,7 @@ namespace eTrans.Modules
             {
                 return false;
             }
-            else if (string.IsNullOrEmpty(table.Rows[0][0].ToString()) | table.Rows[0][0].ToString() == "False")
+            else if (string.IsNullOrEmpty(table.Rows[0][0].ToString()) | table.Rows[0][0].ToString() == "False" )
             {
                 return false;
             }

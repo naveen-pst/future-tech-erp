@@ -688,5 +688,8 @@ namespace eTrans.Modules
 
         public static int gRm_Desc_For_AdvLiscId;
 
+        public static string FinYearFrom = "";
+        public static string FinYearTo = "";
+
     }
 }

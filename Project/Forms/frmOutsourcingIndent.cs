@@ -2024,19 +2024,9 @@ namespace eTrans.Forms
                     int AddLineNo = 0;
                     int Lines = 0;
 
-
-
-
-
-
-
-
-
                     worksheet.Cells[3, 3] = txtIndentNo.Text.Trim();
                     worksheet.Cells[3, 8] = dtpIndentDate.Value.ToString("dd/MM/yyyy");
                     worksheet.Cells[4, 3] = cmbProject.Text;
-
-
 
                     rc = 0;
                     CurrSheet = 1;

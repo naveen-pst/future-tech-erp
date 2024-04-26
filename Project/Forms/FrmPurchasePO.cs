@@ -340,7 +340,9 @@ namespace eTrans.Forms
 
             txtPOId.Text = General.Get_New_Id("PurchPO", "POId");
 
-            int PONo = General.Retrieve_Id("SELECT Max(PONo) FROM (SELECT  Max(Cast(P.PONo as Unsigned)) AS PONo FROM PurchPO P UNION ALL SELECT  Max(Cast(S.PONo as Unsigned)) AS PONo FROM ServicePO S UNION ALL SELECT  Max(Cast(SC.PONo as Unsigned)) AS PONo FROM SubConPO SC) As PONo") + 1;
+            int PONo = General.Retrieve_Id("SELECT Max(PONo) FROM (SELECT  Max(Cast(P.PONo as Unsigned)) AS PONo FROM PurchPO P Where P.PODate between '" + Variabl.FinYearFrom + "' and  '" + Variabl.FinYearTo +
+                "' UNION ALL SELECT  Max(Cast(S.PONo as Unsigned)) AS PONo FROM ServicePO S Where S.PODate between '" + Variabl.FinYearFrom + "' and  '" + Variabl.FinYearTo +
+                "' UNION ALL SELECT  Max(Cast(SC.PONo as Unsigned)) AS PONo FROM SubConPO SC Where SC.PODate between '" + Variabl.FinYearFrom + "' and  '" + Variabl.FinYearTo + "') As PONo") + 1;
             txtPONo.Text = PONo.ToString();
 
             //  int PONo = General.Retrieve_Id("Select distinct(PO.POmax) from  (select PP.PONo as PPNo,SP.PONo  , case when (select CONVERT(PONo, UNSIGNED) from PurchPo where POId = (select max(POId) from PurchPo ) ) >= (select CONVERT(PONo, UNSIGNED) from ServicePo where POId = (select max(POId) from ServicePo))" +
@@ -1722,17 +1724,19 @@ namespace eTrans.Forms
                             if (table.Rows.Count > 0)
                             {
                                 dGridDetails.Rows[i].Cells["ItemCode"].Value = General.Retrieve_Name("Select ItemCode from Item Where ItemId = " + dGridDetails.Rows[i].Cells["ForPartId"].Value);
+                                //dGridDetails.Rows[i].Cells["ItemName"].Value = table.Rows[0]["ItemName"].ToString();
                                 if (General.Retrieve_Id("select CategoryCode from category where CategoryName = 'TOOLS' ") == General.Retrieve_Id("select CategoryCode from item where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value + " "))
                                 {
-                                    string s1 = General.Retrieve_Name("Select substring_index(ItemCode, '/',1) from Item Where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value);
+                                    //string s1 = General.Retrieve_Name("Select substring_index(ItemCode, '/',1) from Item Where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value);
 
-                                    string s2 = General.Retrieve_Name("Select substring_index(ItemCode, '/',-2) from Item Where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value);
+                                    //string s2 = General.Retrieve_Name("Select substring_index(ItemCode, '/',-2) from Item Where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value);
 
-                                    dGridDetails.Rows[i].Cells["ItemName"].Value = s2 + System.Environment.NewLine + s1 + "/" + General.Retrieve_Name("Select ItemName from Item Where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value);
+                                    //dGridDetails.Rows[i].Cells["ItemName"].Value = s1 + System.Environment.NewLine + s2; // + "/" + General.Retrieve_Name("Select ItemName from Item Where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value);
+                                    dGridDetails.Rows[i].Cells["ItemName"].Value = General.Retrieve_Name("Select ItemCode from Item Where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value);
                                 }
                                 else
                                 {
-                                    dGridDetails.Rows[i].Cells["ItemName"].Value = General.Retrieve_Name("Select ItemCode from Item Where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value) + System.Environment.NewLine + General.Retrieve_Name("Select ItemName from Item Where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value);
+                                    dGridDetails.Rows[i].Cells["ItemName"].Value = General.Retrieve_Name("Select ItemCode from Item Where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value); // + System.Environment.NewLine + General.Retrieve_Name("Select ItemName from Item Where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value);
                                 }
                                 dGridDetails.Rows[i].Cells["FTCode"].Value = "FT-I-" + Convert.ToInt64(table.Rows[0]["FTCode"]).ToString("000000");
                                 if (General.Retrieve_Boolean("Select MarketPurchase from PurchaseIndent Where IndentId =" + dGridDetails.Rows[i].Cells["IndentId"].Value) == true)
@@ -2622,17 +2626,19 @@ namespace eTrans.Forms
                         else if ((General.Retrieve_Id("select CategoryCode from category where CategoryName = 'TOOLS' ") == General.Retrieve_Id("select CategoryCode from item where ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value + " ")) ||
                             (General.Retrieve_Id("select CategoryCode from category where CategoryName = 'HAND TOOLS' ") == General.Retrieve_Id("select CategoryCode from item where ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value + " ")))
                         {
-                            AID = General.Retrieve_Name("Select AID from tools_master_list Where EnquiryItemId =" + dGridDetails.Rows[X].Cells["ItemId"].Value);
-                            MfgCode = General.Retrieve_Name("Select Mfg_Code from tools_master_list Where EnquiryItemId =" + dGridDetails.Rows[X].Cells["ItemId"].Value);
-                            if(MfgCode=="" & AID=="")
-                                worksheet.Cells[rc + a, 4] = General.Retrieve_Name("Select ItemCode from Item Where ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value).Replace("/", "");
-                            else if(MfgCode=="")
-                                worksheet.Cells[rc + a, 4] = General.Retrieve_Name("Select ItemCode from Item Where ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value).Replace(AID, "").Replace("/", "");
-                            else if(AID=="")
-                                worksheet.Cells[rc + a, 4] = MfgCode + Environment.NewLine + Environment.NewLine + General.Retrieve_Name("Select ItemCode from Item Where ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value).Replace(MfgCode, "").Replace("/", "");
-                            else
-                                worksheet.Cells[rc + a, 4] = MfgCode + Environment.NewLine + Environment.NewLine + General.Retrieve_Name("Select ItemCode from Item Where ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value).Replace(MfgCode, "").Replace(AID,"").Replace("/","");
-                              
+                            //AID = General.Retrieve_Name("Select AID from tools_master_list Where EnquiryItemId =" + dGridDetails.Rows[X].Cells["ItemId"].Value);
+                            //MfgCode = General.Retrieve_Name("Select Mfg_Code from tools_master_list Where EnquiryItemId =" + dGridDetails.Rows[X].Cells["ItemId"].Value);
+                            //if(MfgCode=="" & AID=="")
+                            //    worksheet.Cells[rc + a, 4] = General.Retrieve_Name("Select ItemCode from Item Where ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value).Replace("/", "");
+                            //else if(MfgCode=="")
+                            //    worksheet.Cells[rc + a, 4] = General.Retrieve_Name("Select ItemCode from Item Where ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value).Replace(AID, "").Replace("/", "");
+                            //else if(AID=="")
+                            //    worksheet.Cells[rc + a, 4] = MfgCode + Environment.NewLine + Environment.NewLine + General.Retrieve_Name("Select ItemCode from Item Where ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value).Replace(MfgCode, "").Replace("/", "");
+                            //else
+                            //    worksheet.Cells[rc + a, 4] = MfgCode + Environment.NewLine + Environment.NewLine + General.Retrieve_Name("Select ItemCode from Item Where ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value).Replace(MfgCode, "").Replace(AID,"").Replace("/","");
+
+                            worksheet.Cells[rc + a, 4] = dGridDetails.Rows[X].Cells["ItemName"].Value.ToString();
+
                         }
                         else
                         {
@@ -3699,11 +3705,11 @@ namespace eTrans.Forms
             //To Create Similar PO With new POId and PONo on 25/06/21
             if (SimilarDuplicate == true)
             {
-                strQuery = "select * from PurchPO where PONo='" + (SimilarPONo).Replace("'", "''") + "' and POdate between '" + CurrentYear1.ToString() + "/4/1' and '" + CurrentYear2.ToString() + "/3/31 23:59'";
+                strQuery = "select * from PurchPO where PONo='" + (SimilarPONo).Replace("'", "''") + "' and POdate between '" + CurrentYear1.ToString() + "/4/1' and '" + CurrentYear2.ToString() + "/3/31 23:59:59'";
             }
             else
             {
-                strQuery = "select * from PurchPO where PONo='" + (txtPONo.Text).Replace("'", "''") + "' and POdate between '" + CurrentYear1.ToString() + "'/4/1 and '" + CurrentYear2.ToString() + "/3/31 23:59'";
+                strQuery = "select * from PurchPO where PONo='" + (txtPONo.Text).Replace("'", "''") + "' and POdate between '" + CurrentYear1.ToString() + "/4/1' and '" + CurrentYear2.ToString() + "/3/31 23:59:59'";
             }
             //DONE FOR CONTINUOUS No. EVERY YEAR
             //strQuery = "select * from PurchPO where PONo='" + (txtPONo.Text).Replace("'", "''") + "' and PoId <>" + (txtPOId.Text);

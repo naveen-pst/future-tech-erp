@@ -1229,7 +1229,7 @@ public void getGvDetailsIntoTable()
                 if (res == DialogResult.Yes)
                 {
                     clsRouteCardTemplate objRCTempalate = new clsRouteCardTemplate();
-                    if (objRCTempalate.DeleteRCTempalate((Convert.ToInt32(txtRCTId.Text).ToString()), RouteCardTemplateGridDetails,cmbCompRefCode.Text) == true)
+                    if (objRCTempalate.DeleteRCTempalate((Convert.ToInt32(txtRCTId.Text).ToString()), RouteCardTemplateGridDetails, Convert.ToInt32( txtRCTId.Text)) == true)
                     {
 
                         MessageBox.Show(Form.ActiveForm, "Information Deleted Successfully", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
