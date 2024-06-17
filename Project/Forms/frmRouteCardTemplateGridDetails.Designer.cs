@@ -206,7 +206,7 @@
             this.label19.AutoSize = true;
             this.label19.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label19.ForeColor = System.Drawing.Color.IndianRed;
-            this.label19.Location = new System.Drawing.Point(21, 159);
+            this.label19.Location = new System.Drawing.Point(21, 149);
             this.label19.Name = "label19";
             this.label19.Size = new System.Drawing.Size(77, 17);
             this.label19.TabIndex = 360;
@@ -221,7 +221,7 @@
             "Machine Process",
             "Special Process",
             "General Process"});
-            this.cmbProcessType.Location = new System.Drawing.Point(104, 155);
+            this.cmbProcessType.Location = new System.Drawing.Point(104, 145);
             this.cmbProcessType.Name = "cmbProcessType";
             this.cmbProcessType.Size = new System.Drawing.Size(192, 24);
             this.cmbProcessType.TabIndex = 359;
@@ -231,7 +231,7 @@
             // chkVendorDepartment
             // 
             this.chkVendorDepartment.AutoSize = true;
-            this.chkVendorDepartment.Location = new System.Drawing.Point(302, 120);
+            this.chkVendorDepartment.Location = new System.Drawing.Point(302, 118);
             this.chkVendorDepartment.Name = "chkVendorDepartment";
             this.chkVendorDepartment.Size = new System.Drawing.Size(76, 21);
             this.chkVendorDepartment.TabIndex = 358;
@@ -296,7 +296,7 @@
             this.lblFixtureRev.AutoSize = true;
             this.lblFixtureRev.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblFixtureRev.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.lblFixtureRev.Location = new System.Drawing.Point(383, 233);
+            this.lblFixtureRev.Location = new System.Drawing.Point(383, 208);
             this.lblFixtureRev.Name = "lblFixtureRev";
             this.lblFixtureRev.Size = new System.Drawing.Size(41, 17);
             this.lblFixtureRev.TabIndex = 352;
@@ -518,7 +518,7 @@
             this.label14.AutoSize = true;
             this.label14.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label14.ForeColor = System.Drawing.Color.IndianRed;
-            this.label14.Location = new System.Drawing.Point(30, 230);
+            this.label14.Location = new System.Drawing.Point(30, 207);
             this.label14.Name = "label14";
             this.label14.Size = new System.Drawing.Size(71, 17);
             this.label14.TabIndex = 312;
@@ -527,7 +527,7 @@
             // cmbFixtures
             // 
             this.cmbFixtures.FormattingEnabled = true;
-            this.cmbFixtures.Location = new System.Drawing.Point(104, 226);
+            this.cmbFixtures.Location = new System.Drawing.Point(104, 203);
             this.cmbFixtures.Name = "cmbFixtures";
             this.cmbFixtures.Size = new System.Drawing.Size(277, 24);
             this.cmbFixtures.TabIndex = 311;
@@ -815,7 +815,7 @@
             // cmbDepartment
             // 
             this.cmbDepartment.FormattingEnabled = true;
-            this.cmbDepartment.Location = new System.Drawing.Point(104, 118);
+            this.cmbDepartment.Location = new System.Drawing.Point(104, 115);
             this.cmbDepartment.Name = "cmbDepartment";
             this.cmbDepartment.Size = new System.Drawing.Size(192, 24);
             this.cmbDepartment.TabIndex = 281;
@@ -926,7 +926,7 @@
             // 
             // txtOPNo
             // 
-            this.txtOPNo.Location = new System.Drawing.Point(104, 87);
+            this.txtOPNo.Location = new System.Drawing.Point(104, 85);
             this.txtOPNo.Multiline = true;
             this.txtOPNo.Name = "txtOPNo";
             this.txtOPNo.Size = new System.Drawing.Size(192, 25);
@@ -937,7 +937,7 @@
             this.lblOperation.AutoSize = true;
             this.lblOperation.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblOperation.ForeColor = System.Drawing.Color.IndianRed;
-            this.lblOperation.Location = new System.Drawing.Point(15, 203);
+            this.lblOperation.Location = new System.Drawing.Point(15, 178);
             this.lblOperation.Name = "lblOperation";
             this.lblOperation.Size = new System.Drawing.Size(86, 17);
             this.lblOperation.TabIndex = 264;
@@ -1008,7 +1008,7 @@
             this.cmbOperation.AutoCompleteMode = System.Windows.Forms.AutoCompleteMode.SuggestAppend;
             this.cmbOperation.AutoCompleteSource = System.Windows.Forms.AutoCompleteSource.ListItems;
             this.cmbOperation.FormattingEnabled = true;
-            this.cmbOperation.Location = new System.Drawing.Point(104, 199);
+            this.cmbOperation.Location = new System.Drawing.Point(104, 174);
             this.cmbOperation.Name = "cmbOperation";
             this.cmbOperation.Size = new System.Drawing.Size(277, 24);
             this.cmbOperation.TabIndex = 37;
@@ -1030,11 +1030,11 @@
             this.lblDept.AutoSize = true;
             this.lblDept.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblDept.ForeColor = System.Drawing.Color.IndianRed;
-            this.lblDept.Location = new System.Drawing.Point(3, 121);
+            this.lblDept.Location = new System.Drawing.Point(3, 118);
             this.lblDept.Name = "lblDept";
             this.lblDept.Size = new System.Drawing.Size(98, 17);
             this.lblDept.TabIndex = 48;
-            this.lblDept.Text = "*DepartMent";
+            this.lblDept.Text = "*Department";
             // 
             // lblQtyInsStock
             // 
@@ -1053,7 +1053,7 @@
             this.lblIOPNo.AutoSize = true;
             this.lblIOPNo.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblIOPNo.ForeColor = System.Drawing.Color.IndianRed;
-            this.lblIOPNo.Location = new System.Drawing.Point(45, 90);
+            this.lblIOPNo.Location = new System.Drawing.Point(45, 88);
             this.lblIOPNo.Name = "lblIOPNo";
             this.lblIOPNo.Size = new System.Drawing.Size(56, 17);
             this.lblIOPNo.TabIndex = 38;

@@ -640,7 +640,7 @@ namespace eTrans
             this.menuStrip.Location = new System.Drawing.Point(0, 0);
             this.menuStrip.Name = "menuStrip";
             this.menuStrip.Padding = new System.Windows.Forms.Padding(8, 2, 0, 2);
-            this.menuStrip.Size = new System.Drawing.Size(1148, 26);
+            this.menuStrip.Size = new System.Drawing.Size(1148, 28);
             this.menuStrip.TabIndex = 21;
             // 
             // mnuMaster
@@ -658,7 +658,7 @@ namespace eTrans
             this.mnuMaster.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.mnuMaster.Name = "mnuMaster";
             this.mnuMaster.ShortcutKeys = ((System.Windows.Forms.Keys)((System.Windows.Forms.Keys.Control | System.Windows.Forms.Keys.M)));
-            this.mnuMaster.Size = new System.Drawing.Size(72, 22);
+            this.mnuMaster.Size = new System.Drawing.Size(72, 24);
             this.mnuMaster.Text = "&Master";
             this.mnuMaster.Click += new System.EventHandler(this.mnuMaster_Click);
             // 
@@ -1139,7 +1139,7 @@ namespace eTrans
             this.toolStripSeparator22,
             this.mnuInstrumentCalibration});
             this.mnuInventory_T.Name = "mnuInventory_T";
-            this.mnuInventory_T.Size = new System.Drawing.Size(88, 22);
+            this.mnuInventory_T.Size = new System.Drawing.Size(88, 24);
             this.mnuInventory_T.Text = "&Inventory";
             // 
             // mnuStock
@@ -1192,7 +1192,7 @@ namespace eTrans
             this.recieptOfProducedMaterialsToolStripMenuItem,
             this.finishedMaterialsSCNToolStripMenuItem});
             this.productionToolStripMenuItem.Name = "productionToolStripMenuItem";
-            this.productionToolStripMenuItem.Size = new System.Drawing.Size(102, 22);
+            this.productionToolStripMenuItem.Size = new System.Drawing.Size(102, 24);
             this.productionToolStripMenuItem.Text = "Production";
             this.productionToolStripMenuItem.Click += new System.EventHandler(this.productionToolStripMenuItem_Click);
             // 
@@ -1245,7 +1245,7 @@ namespace eTrans
             this.toolStripSeparator20,
             this.mnuCrNote});
             this.mnuPurchase.Name = "mnuPurchase";
-            this.mnuPurchase.Size = new System.Drawing.Size(91, 22);
+            this.mnuPurchase.Size = new System.Drawing.Size(91, 24);
             this.mnuPurchase.Text = "&Purchase";
             this.mnuPurchase.Click += new System.EventHandler(this.mnuPurchase_Click);
             // 
@@ -1329,7 +1329,7 @@ namespace eTrans
             this.mnuServiceBillsOut});
             this.mnuSales.Name = "mnuSales";
             this.mnuSales.ShowShortcutKeys = false;
-            this.mnuSales.Size = new System.Drawing.Size(62, 22);
+            this.mnuSales.Size = new System.Drawing.Size(62, 24);
             this.mnuSales.Text = "&Sales";
             // 
             // mnuSalesEnquiry
@@ -1502,7 +1502,7 @@ namespace eTrans
             this.mnuInvSubConIn,
             this.mnuCrNote2});
             this.mnuSubContract.Name = "mnuSubContract";
-            this.mnuSubContract.Size = new System.Drawing.Size(112, 22);
+            this.mnuSubContract.Size = new System.Drawing.Size(112, 24);
             this.mnuSubContract.Text = "Outsourcing";
             // 
             // outsourcingIndentToolStripMenuItem
@@ -1570,79 +1570,81 @@ namespace eTrans
             this.serviceQuotattionToolStripMenuItem,
             this.mnuServicePO,
             this.serviceGRNToolStripMenuItem,
-            this.mnuServiceBills,
+            this.mnuSeriveBillsInward,
             this.toolStripSeparator21,
             this.mnuServiceQuote,
             this.servicePOIncomingToolStripMenuItem,
-            this.mnuSeriveBillsInward});
+            this.mnuServiceBills});
             this.mnuService.Name = "mnuService";
-            this.mnuService.Size = new System.Drawing.Size(76, 22);
+            this.mnuService.Size = new System.Drawing.Size(76, 24);
             this.mnuService.Text = "Service";
             // 
             // serviceIndentToolStripMenuItem
             // 
             this.serviceIndentToolStripMenuItem.Name = "serviceIndentToolStripMenuItem";
-            this.serviceIndentToolStripMenuItem.Size = new System.Drawing.Size(280, 26);
+            this.serviceIndentToolStripMenuItem.Size = new System.Drawing.Size(294, 26);
             this.serviceIndentToolStripMenuItem.Text = "Service Indent";
             this.serviceIndentToolStripMenuItem.Click += new System.EventHandler(this.serviceIndentToolStripMenuItem_Click);
             // 
             // serviceRFQToolStripMenuItem
             // 
             this.serviceRFQToolStripMenuItem.Name = "serviceRFQToolStripMenuItem";
-            this.serviceRFQToolStripMenuItem.Size = new System.Drawing.Size(280, 26);
-            this.serviceRFQToolStripMenuItem.Text = "ServiceRFQ";
+            this.serviceRFQToolStripMenuItem.Size = new System.Drawing.Size(294, 26);
+            this.serviceRFQToolStripMenuItem.Text = "Service RFQ";
             this.serviceRFQToolStripMenuItem.Click += new System.EventHandler(this.serviceRFQToolStripMenuItem_Click);
             // 
             // serviceQuotattionToolStripMenuItem
             // 
             this.serviceQuotattionToolStripMenuItem.Name = "serviceQuotattionToolStripMenuItem";
-            this.serviceQuotattionToolStripMenuItem.Size = new System.Drawing.Size(280, 26);
+            this.serviceQuotattionToolStripMenuItem.Size = new System.Drawing.Size(294, 26);
             this.serviceQuotattionToolStripMenuItem.Text = "Service Quotation Inwards";
             this.serviceQuotattionToolStripMenuItem.Click += new System.EventHandler(this.serviceQuotattionToolStripMenuItem_Click);
             // 
             // mnuServicePO
             // 
             this.mnuServicePO.Name = "mnuServicePO";
-            this.mnuServicePO.Size = new System.Drawing.Size(280, 26);
+            this.mnuServicePO.Size = new System.Drawing.Size(294, 26);
             this.mnuServicePO.Text = "Service PO Outwards";
             this.mnuServicePO.Click += new System.EventHandler(this.mnuServicePO_Click);
             // 
             // serviceGRNToolStripMenuItem
             // 
             this.serviceGRNToolStripMenuItem.Name = "serviceGRNToolStripMenuItem";
-            this.serviceGRNToolStripMenuItem.Size = new System.Drawing.Size(280, 26);
+            this.serviceGRNToolStripMenuItem.Size = new System.Drawing.Size(294, 26);
             this.serviceGRNToolStripMenuItem.Text = "ServiceGRN";
+            this.serviceGRNToolStripMenuItem.Visible = false;
             this.serviceGRNToolStripMenuItem.Click += new System.EventHandler(this.serviceGRNToolStripMenuItem_Click);
             // 
             // mnuServiceBills
             // 
             this.mnuServiceBills.Image = ((System.Drawing.Image)(resources.GetObject("mnuServiceBills.Image")));
             this.mnuServiceBills.Name = "mnuServiceBills";
-            this.mnuServiceBills.Size = new System.Drawing.Size(280, 26);
+            this.mnuServiceBills.Size = new System.Drawing.Size(294, 26);
             this.mnuServiceBills.Text = "&Service Bills Outwards";
+            this.mnuServiceBills.Click += new System.EventHandler(this.mnuServiceBills_Click_1);
             // 
             // toolStripSeparator21
             // 
             this.toolStripSeparator21.Name = "toolStripSeparator21";
-            this.toolStripSeparator21.Size = new System.Drawing.Size(277, 6);
+            this.toolStripSeparator21.Size = new System.Drawing.Size(291, 6);
             // 
             // mnuServiceQuote
             // 
             this.mnuServiceQuote.Name = "mnuServiceQuote";
-            this.mnuServiceQuote.Size = new System.Drawing.Size(280, 26);
-            this.mnuServiceQuote.Text = "Service Quotation Inwards";
+            this.mnuServiceQuote.Size = new System.Drawing.Size(294, 26);
+            this.mnuServiceQuote.Text = "Service Quotation Outwards";
             this.mnuServiceQuote.Click += new System.EventHandler(this.mnuServiceQuote_Click);
             // 
             // servicePOIncomingToolStripMenuItem
             // 
             this.servicePOIncomingToolStripMenuItem.Name = "servicePOIncomingToolStripMenuItem";
-            this.servicePOIncomingToolStripMenuItem.Size = new System.Drawing.Size(280, 26);
+            this.servicePOIncomingToolStripMenuItem.Size = new System.Drawing.Size(294, 26);
             this.servicePOIncomingToolStripMenuItem.Text = "Service PO Inwards";
             // 
             // mnuSeriveBillsInward
             // 
             this.mnuSeriveBillsInward.Name = "mnuSeriveBillsInward";
-            this.mnuSeriveBillsInward.Size = new System.Drawing.Size(280, 26);
+            this.mnuSeriveBillsInward.Size = new System.Drawing.Size(294, 26);
             this.mnuSeriveBillsInward.Text = "Service Bills Inwards";
             this.mnuSeriveBillsInward.Click += new System.EventHandler(this.mnuSeriveBillsInward_Click);
             // 
@@ -1652,7 +1654,7 @@ namespace eTrans
             this.mnuInwardInspection,
             this.mnuSubConInwardInspection});
             this.mnuQC.Name = "mnuQC";
-            this.mnuQC.Size = new System.Drawing.Size(133, 22);
+            this.mnuQC.Size = new System.Drawing.Size(133, 24);
             this.mnuQC.Text = "Quality Control";
             this.mnuQC.Click += new System.EventHandler(this.mnuQC_Click);
             // 
@@ -1680,7 +1682,7 @@ namespace eTrans
             this.toolStripSeparator18,
             this.toolStripMenuItem45});
             this.mnuHR.Name = "mnuHR";
-            this.mnuHR.Size = new System.Drawing.Size(151, 22);
+            this.mnuHR.Size = new System.Drawing.Size(151, 24);
             this.mnuHR.Text = "&Human Resource";
             // 
             // manPowerManagementToolStripMenuItem
@@ -1762,7 +1764,7 @@ namespace eTrans
             this.mnuBankTransactions,
             this.toolStripMenuItem50});
             this.toolStripMenuItem46.Name = "toolStripMenuItem46";
-            this.toolStripMenuItem46.Size = new System.Drawing.Size(79, 22);
+            this.toolStripMenuItem46.Size = new System.Drawing.Size(79, 24);
             this.toolStripMenuItem46.Text = "&Finance";
             // 
             // mnuPayments
@@ -1801,7 +1803,7 @@ namespace eTrans
             this.mnuGeneralReports,
             this.skillMatrixListToolStripMenuItem});
             this.mnuReports.Name = "mnuReports";
-            this.mnuReports.Size = new System.Drawing.Size(80, 22);
+            this.mnuReports.Size = new System.Drawing.Size(80, 24);
             this.mnuReports.Text = "Reports";
             this.mnuReports.Click += new System.EventHandler(this.mnuReports_Click);
             // 
@@ -1924,7 +1926,7 @@ namespace eTrans
             // 
             this.toolStripMenuItem51.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.toolStripMenuItem51.Name = "toolStripMenuItem51";
-            this.toolStripMenuItem51.Size = new System.Drawing.Size(48, 22);
+            this.toolStripMenuItem51.Size = new System.Drawing.Size(48, 24);
             this.toolStripMenuItem51.Text = "&Exit";
             this.toolStripMenuItem51.Click += new System.EventHandler(this.MmExit_Click);
             // 

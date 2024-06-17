@@ -29,62 +29,19 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmServiceGRN));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle15 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle21 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle16 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle17 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle18 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle19 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle20 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle14 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle13 = new System.Windows.Forms.DataGridViewCellStyle();
             this.grpGRN = new System.Windows.Forms.GroupBox();
             this.GroupBox2 = new System.Windows.Forms.GroupBox();
             this.btnAddRow = new System.Windows.Forms.Button();
             this.btnEditRow = new System.Windows.Forms.Button();
             this.btnDeleteRow = new System.Windows.Forms.Button();
             this.dGridDetails = new System.Windows.Forms.DataGridView();
-            this.GroupBox3 = new System.Windows.Forms.GroupBox();
-            this.cmbFromPlace = new System.Windows.Forms.ComboBox();
-            this.cmbToPlace = new System.Windows.Forms.ComboBox();
-            this.cmbTransport = new System.Windows.Forms.ComboBox();
-            this.cmbVehicleNo = new System.Windows.Forms.ComboBox();
-            this.txtRemarks = new System.Windows.Forms.TextBox();
-            this.Label14 = new System.Windows.Forms.Label();
-            this.Label4 = new System.Windows.Forms.Label();
-            this.Label9 = new System.Windows.Forms.Label();
-            this.Label12 = new System.Windows.Forms.Label();
-            this.Label13 = new System.Windows.Forms.Label();
-            this.grpVendorDetails = new System.Windows.Forms.GroupBox();
-            this.txtPrefix = new System.Windows.Forms.TextBox();
-            this.txtGRNo = new System.Windows.Forms.TextBox();
-            this.txtInvId = new System.Windows.Forms.TextBox();
-            this.cmbCustomer = new System.Windows.Forms.ComboBox();
-            this.label10 = new System.Windows.Forms.Label();
-            this.label8 = new System.Windows.Forms.Label();
-            this.label1 = new System.Windows.Forms.Label();
-            this.dtpDCNo = new System.Windows.Forms.DateTimePicker();
-            this.dtpPONo = new System.Windows.Forms.DateTimePicker();
-            this.dtpPurchaseGRNNo = new System.Windows.Forms.DateTimePicker();
-            this.Label6 = new System.Windows.Forms.Label();
-            this.Label5 = new System.Windows.Forms.Label();
-            this.Label3 = new System.Windows.Forms.Label();
-            this.txtDCNo = new System.Windows.Forms.TextBox();
-            this.cmbVendorId = new System.Windows.Forms.ComboBox();
-            this.Label2 = new System.Windows.Forms.Label();
-            this.cmbAddToStore = new System.Windows.Forms.ComboBox();
-            this.cmbPONo = new System.Windows.Forms.ComboBox();
-            this.btnQuit = new System.Windows.Forms.Button();
-            this.btnReset = new System.Windows.Forms.Button();
-            this.btnDelete = new System.Windows.Forms.Button();
-            this.btnEdit = new System.Windows.Forms.Button();
-            this.btnView = new System.Windows.Forms.Button();
-            this.btnAdd = new System.Windows.Forms.Button();
-            this.Label7 = new System.Windows.Forms.Label();
-            this.txtGRNNo = new System.Windows.Forms.TextBox();
-            this.btnWoNo = new System.Windows.Forms.Button();
-            this.lblModifiedBy = new System.Windows.Forms.Label();
-            this.lblModifiedOn = new System.Windows.Forms.Label();
-            this.lblCreatedBy = new System.Windows.Forms.Label();
-            this.lblCreatedOn = new System.Windows.Forms.Label();
             this.Selected = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.ItemSlNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.SlNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -107,6 +64,49 @@
             this.WONo = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Remarks = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.DGRN = new System.Windows.Forms.DataGridViewButtonColumn();
+            this.GroupBox3 = new System.Windows.Forms.GroupBox();
+            this.cmbFromPlace = new System.Windows.Forms.ComboBox();
+            this.cmbToPlace = new System.Windows.Forms.ComboBox();
+            this.cmbTransport = new System.Windows.Forms.ComboBox();
+            this.cmbVehicleNo = new System.Windows.Forms.ComboBox();
+            this.txtRemarks = new System.Windows.Forms.TextBox();
+            this.Label14 = new System.Windows.Forms.Label();
+            this.Label4 = new System.Windows.Forms.Label();
+            this.Label9 = new System.Windows.Forms.Label();
+            this.Label12 = new System.Windows.Forms.Label();
+            this.Label13 = new System.Windows.Forms.Label();
+            this.grpVendorDetails = new System.Windows.Forms.GroupBox();
+            this.txtPrefix = new System.Windows.Forms.TextBox();
+            this.txtGRNo = new System.Windows.Forms.TextBox();
+            this.txtInvId = new System.Windows.Forms.TextBox();
+            this.cmbCustomer = new System.Windows.Forms.ComboBox();
+            this.label10 = new System.Windows.Forms.Label();
+            this.label8 = new System.Windows.Forms.Label();
+            this.label1 = new System.Windows.Forms.Label();
+            this.dtpDCDate = new System.Windows.Forms.DateTimePicker();
+            this.dtpPODate = new System.Windows.Forms.DateTimePicker();
+            this.dtpServiceGRNNo = new System.Windows.Forms.DateTimePicker();
+            this.Label6 = new System.Windows.Forms.Label();
+            this.Label5 = new System.Windows.Forms.Label();
+            this.Label3 = new System.Windows.Forms.Label();
+            this.txtDCNo = new System.Windows.Forms.TextBox();
+            this.cmbVendorId = new System.Windows.Forms.ComboBox();
+            this.Label2 = new System.Windows.Forms.Label();
+            this.cmbAddToStore = new System.Windows.Forms.ComboBox();
+            this.cmbPONo = new System.Windows.Forms.ComboBox();
+            this.btnQuit = new System.Windows.Forms.Button();
+            this.btnReset = new System.Windows.Forms.Button();
+            this.btnDelete = new System.Windows.Forms.Button();
+            this.btnEdit = new System.Windows.Forms.Button();
+            this.btnView = new System.Windows.Forms.Button();
+            this.btnAdd = new System.Windows.Forms.Button();
+            this.Label7 = new System.Windows.Forms.Label();
+            this.txtGRNNo = new System.Windows.Forms.TextBox();
+            this.btnWoNo = new System.Windows.Forms.Button();
+            this.lblModifiedBy = new System.Windows.Forms.Label();
+            this.lblModifiedOn = new System.Windows.Forms.Label();
+            this.lblCreatedBy = new System.Windows.Forms.Label();
+            this.lblCreatedOn = new System.Windows.Forms.Label();
             this.grpGRN.SuspendLayout();
             this.GroupBox2.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dGridDetails)).BeginInit();
@@ -188,14 +188,14 @@
             this.dGridDetails.AllowUserToDeleteRows = false;
             this.dGridDetails.BackgroundColor = System.Drawing.Color.White;
             this.dGridDetails.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            dataGridViewCellStyle15.Alignment = System.Windows.Forms.DataGridViewContentAlignment.BottomCenter;
-            dataGridViewCellStyle15.BackColor = System.Drawing.Color.SteelBlue;
-            dataGridViewCellStyle15.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle15.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle15.SelectionBackColor = System.Drawing.Color.Maroon;
-            dataGridViewCellStyle15.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle15.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dGridDetails.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle15;
+            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.BottomCenter;
+            dataGridViewCellStyle8.BackColor = System.Drawing.Color.SteelBlue;
+            dataGridViewCellStyle8.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle8.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle8.SelectionBackColor = System.Drawing.Color.Maroon;
+            dataGridViewCellStyle8.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle8.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dGridDetails.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle8;
             this.dGridDetails.ColumnHeadersHeight = 40;
             this.dGridDetails.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.Selected,
@@ -220,14 +220,14 @@
             this.WONo,
             this.Remarks,
             this.DGRN});
-            dataGridViewCellStyle21.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle21.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle21.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle21.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle21.SelectionBackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle21.SelectionForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle21.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dGridDetails.DefaultCellStyle = dataGridViewCellStyle21;
+            dataGridViewCellStyle14.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle14.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle14.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle14.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle14.SelectionBackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle14.SelectionForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle14.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dGridDetails.DefaultCellStyle = dataGridViewCellStyle14;
             this.dGridDetails.EnableHeadersVisualStyles = false;
             this.dGridDetails.Location = new System.Drawing.Point(-2, 41);
             this.dGridDetails.MultiSelect = false;
@@ -240,6 +240,175 @@
             this.dGridDetails.CellValueChanged += new System.Windows.Forms.DataGridViewCellEventHandler(this.dGridDetails_CellValueChanged);
             this.dGridDetails.CurrentCellDirtyStateChanged += new System.EventHandler(this.dGridDetails_CurrentCellDirtyStateChanged);
             this.dGridDetails.RowStateChanged += new System.Windows.Forms.DataGridViewRowStateChangedEventHandler(this.dGridDetails_RowStateChanged);
+            // 
+            // Selected
+            // 
+            this.Selected.HeaderText = "";
+            this.Selected.Name = "Selected";
+            this.Selected.Width = 30;
+            // 
+            // ItemSlNo
+            // 
+            this.ItemSlNo.DataPropertyName = "ItemSlNo";
+            this.ItemSlNo.HeaderText = "ItemSlNo";
+            this.ItemSlNo.Name = "ItemSlNo";
+            this.ItemSlNo.Visible = false;
+            // 
+            // SlNo
+            // 
+            this.SlNo.DataPropertyName = "SlNo";
+            dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.SlNo.DefaultCellStyle = dataGridViewCellStyle9;
+            this.SlNo.FillWeight = 21.2467F;
+            this.SlNo.HeaderText = "SlNo";
+            this.SlNo.Name = "SlNo";
+            this.SlNo.Width = 30;
+            // 
+            // InvId
+            // 
+            this.InvId.DataPropertyName = "InvId";
+            this.InvId.HeaderText = "InvId";
+            this.InvId.Name = "InvId";
+            this.InvId.Visible = false;
+            // 
+            // GRNNo
+            // 
+            this.GRNNo.DataPropertyName = "GRNNo";
+            this.GRNNo.HeaderText = "GRNNo";
+            this.GRNNo.Name = "GRNNo";
+            this.GRNNo.Visible = false;
+            // 
+            // ServiceId
+            // 
+            this.ServiceId.DataPropertyName = "ServiceId";
+            this.ServiceId.HeaderText = "ServiceId";
+            this.ServiceId.Name = "ServiceId";
+            this.ServiceId.Visible = false;
+            // 
+            // ServiceCode
+            // 
+            this.ServiceCode.DataPropertyName = "ServiceCode";
+            dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.ServiceCode.DefaultCellStyle = dataGridViewCellStyle10;
+            this.ServiceCode.FillWeight = 290.6855F;
+            this.ServiceCode.HeaderText = "Service code";
+            this.ServiceCode.Name = "ServiceCode";
+            this.ServiceCode.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.ServiceCode.Width = 150;
+            // 
+            // ServiceName
+            // 
+            this.ServiceName.DataPropertyName = "ServiceName";
+            this.ServiceName.HeaderText = "Service Name";
+            this.ServiceName.Name = "ServiceName";
+            // 
+            // QtyDN
+            // 
+            this.QtyDN.DataPropertyName = "QtyDN";
+            this.QtyDN.HeaderText = "D.C. Qty";
+            this.QtyDN.MaxInputLength = 32790;
+            this.QtyDN.Name = "QtyDN";
+            this.QtyDN.Width = 40;
+            // 
+            // QtyRecd
+            // 
+            this.QtyRecd.DataPropertyName = "QtyRecd";
+            dataGridViewCellStyle11.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.QtyRecd.DefaultCellStyle = dataGridViewCellStyle11;
+            this.QtyRecd.HeaderText = "Qty Recd";
+            this.QtyRecd.Name = "QtyRecd";
+            this.QtyRecd.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.QtyRecd.Width = 50;
+            // 
+            // QtyToStock
+            // 
+            this.QtyToStock.DataPropertyName = "QtyToStock";
+            dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.QtyToStock.DefaultCellStyle = dataGridViewCellStyle12;
+            this.QtyToStock.FillWeight = 46.01009F;
+            this.QtyToStock.HeaderText = "Qty To Stock";
+            this.QtyToStock.Name = "QtyToStock";
+            this.QtyToStock.Resizable = System.Windows.Forms.DataGridViewTriState.True;
+            this.QtyToStock.Width = 50;
+            // 
+            // POQty
+            // 
+            this.POQty.DataPropertyName = "POQty";
+            this.POQty.HeaderText = "POQty";
+            this.POQty.Name = "POQty";
+            // 
+            // POBalQty
+            // 
+            this.POBalQty.DataPropertyName = "POBalQty";
+            this.POBalQty.HeaderText = "PO BalQty";
+            this.POBalQty.Name = "POBalQty";
+            this.POBalQty.Width = 50;
+            // 
+            // RMSize
+            // 
+            this.RMSize.DataPropertyName = "RMSize";
+            this.RMSize.HeaderText = "RM Size";
+            this.RMSize.Name = "RMSize";
+            // 
+            // Length
+            // 
+            this.Length.DataPropertyName = "Length";
+            this.Length.HeaderText = "Length";
+            this.Length.Name = "Length";
+            this.Length.Visible = false;
+            this.Length.Width = 40;
+            // 
+            // Width
+            // 
+            this.Width.DataPropertyName = "Width";
+            this.Width.HeaderText = "Width";
+            this.Width.Name = "Width";
+            this.Width.Visible = false;
+            this.Width.Width = 40;
+            // 
+            // Thickness
+            // 
+            this.Thickness.HeaderText = "Thickness";
+            this.Thickness.Name = "Thickness";
+            this.Thickness.Visible = false;
+            this.Thickness.Width = 60;
+            // 
+            // MillReport_coc
+            // 
+            this.MillReport_coc.DataPropertyName = "MillReport_coc";
+            this.MillReport_coc.HeaderText = "MillReport/COC";
+            this.MillReport_coc.Name = "MillReport_coc";
+            // 
+            // BatchNo
+            // 
+            this.BatchNo.DataPropertyName = "BatchNo";
+            this.BatchNo.HeaderText = "Batch No";
+            this.BatchNo.Name = "BatchNo";
+            // 
+            // WONo
+            // 
+            this.WONo.DataPropertyName = "WONo";
+            this.WONo.HeaderText = "WO No";
+            this.WONo.Name = "WONo";
+            this.WONo.Visible = false;
+            // 
+            // Remarks
+            // 
+            this.Remarks.DataPropertyName = "Remarks";
+            this.Remarks.HeaderText = "Remarks";
+            this.Remarks.Name = "Remarks";
+            // 
+            // DGRN
+            // 
+            dataGridViewCellStyle13.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle13.Font = new System.Drawing.Font("Arial Narrow", 6.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.DGRN.DefaultCellStyle = dataGridViewCellStyle13;
+            this.DGRN.HeaderText = "DGRN";
+            this.DGRN.Name = "DGRN";
+            this.DGRN.Text = "Devide GRN";
+            this.DGRN.UseColumnTextForButtonValue = true;
+            this.DGRN.Visible = false;
+            this.DGRN.Width = 80;
             // 
             // GroupBox3
             // 
@@ -266,7 +435,7 @@
             this.cmbFromPlace.FormattingEnabled = true;
             this.cmbFromPlace.Location = new System.Drawing.Point(523, 9);
             this.cmbFromPlace.Name = "cmbFromPlace";
-            this.cmbFromPlace.Size = new System.Drawing.Size(165, 21);
+            this.cmbFromPlace.Size = new System.Drawing.Size(165, 24);
             this.cmbFromPlace.TabIndex = 11;
             // 
             // cmbToPlace
@@ -274,7 +443,7 @@
             this.cmbToPlace.FormattingEnabled = true;
             this.cmbToPlace.Location = new System.Drawing.Point(523, 35);
             this.cmbToPlace.Name = "cmbToPlace";
-            this.cmbToPlace.Size = new System.Drawing.Size(165, 21);
+            this.cmbToPlace.Size = new System.Drawing.Size(165, 24);
             this.cmbToPlace.TabIndex = 12;
             // 
             // cmbTransport
@@ -282,7 +451,7 @@
             this.cmbTransport.FormattingEnabled = true;
             this.cmbTransport.Location = new System.Drawing.Point(125, 14);
             this.cmbTransport.Name = "cmbTransport";
-            this.cmbTransport.Size = new System.Drawing.Size(158, 21);
+            this.cmbTransport.Size = new System.Drawing.Size(158, 24);
             this.cmbTransport.TabIndex = 4;
             // 
             // cmbVehicleNo
@@ -290,7 +459,7 @@
             this.cmbVehicleNo.FormattingEnabled = true;
             this.cmbVehicleNo.Location = new System.Drawing.Point(125, 43);
             this.cmbVehicleNo.Name = "cmbVehicleNo";
-            this.cmbVehicleNo.Size = new System.Drawing.Size(158, 21);
+            this.cmbVehicleNo.Size = new System.Drawing.Size(158, 24);
             this.cmbVehicleNo.TabIndex = 5;
             // 
             // txtRemarks
@@ -366,9 +535,9 @@
             this.grpVendorDetails.Controls.Add(this.label10);
             this.grpVendorDetails.Controls.Add(this.label8);
             this.grpVendorDetails.Controls.Add(this.label1);
-            this.grpVendorDetails.Controls.Add(this.dtpDCNo);
-            this.grpVendorDetails.Controls.Add(this.dtpPONo);
-            this.grpVendorDetails.Controls.Add(this.dtpPurchaseGRNNo);
+            this.grpVendorDetails.Controls.Add(this.dtpDCDate);
+            this.grpVendorDetails.Controls.Add(this.dtpPODate);
+            this.grpVendorDetails.Controls.Add(this.dtpServiceGRNNo);
             this.grpVendorDetails.Controls.Add(this.Label6);
             this.grpVendorDetails.Controls.Add(this.Label5);
             this.grpVendorDetails.Controls.Add(this.Label3);
@@ -390,7 +559,7 @@
             this.txtPrefix.ForeColor = System.Drawing.SystemColors.InfoText;
             this.txtPrefix.Location = new System.Drawing.Point(136, 63);
             this.txtPrefix.Name = "txtPrefix";
-            this.txtPrefix.Size = new System.Drawing.Size(78, 20);
+            this.txtPrefix.Size = new System.Drawing.Size(78, 22);
             this.txtPrefix.TabIndex = 308;
             // 
             // txtGRNo
@@ -398,7 +567,7 @@
             this.txtGRNo.Location = new System.Drawing.Point(220, 63);
             this.txtGRNo.Name = "txtGRNo";
             this.txtGRNo.ReadOnly = true;
-            this.txtGRNo.Size = new System.Drawing.Size(151, 20);
+            this.txtGRNo.Size = new System.Drawing.Size(151, 22);
             this.txtGRNo.TabIndex = 289;
             // 
             // txtInvId
@@ -406,7 +575,7 @@
             this.txtInvId.Location = new System.Drawing.Point(154, -1);
             this.txtInvId.Name = "txtInvId";
             this.txtInvId.ReadOnly = true;
-            this.txtInvId.Size = new System.Drawing.Size(151, 20);
+            this.txtInvId.Size = new System.Drawing.Size(151, 22);
             this.txtInvId.TabIndex = 288;
             this.txtInvId.Visible = false;
             // 
@@ -416,7 +585,7 @@
             this.cmbCustomer.FormattingEnabled = true;
             this.cmbCustomer.Location = new System.Drawing.Point(122, 112);
             this.cmbCustomer.Name = "cmbCustomer";
-            this.cmbCustomer.Size = new System.Drawing.Size(320, 21);
+            this.cmbCustomer.Size = new System.Drawing.Size(320, 24);
             this.cmbCustomer.TabIndex = 75;
             // 
             // label10
@@ -452,30 +621,30 @@
             this.label1.TabIndex = 73;
             this.label1.Text = "ServiceGRN NO";
             // 
-            // dtpDCNo
+            // dtpDCDate
             // 
-            this.dtpDCNo.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpDCNo.Location = new System.Drawing.Point(649, 38);
-            this.dtpDCNo.Name = "dtpDCNo";
-            this.dtpDCNo.Size = new System.Drawing.Size(102, 20);
-            this.dtpDCNo.TabIndex = 7;
+            this.dtpDCDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtpDCDate.Location = new System.Drawing.Point(649, 38);
+            this.dtpDCDate.Name = "dtpDCDate";
+            this.dtpDCDate.Size = new System.Drawing.Size(102, 22);
+            this.dtpDCDate.TabIndex = 7;
             // 
-            // dtpPONo
+            // dtpPODate
             // 
-            this.dtpPONo.Format = System.Windows.Forms.DateTimePickerFormat.Short;
-            this.dtpPONo.Location = new System.Drawing.Point(649, 64);
-            this.dtpPONo.Name = "dtpPONo";
-            this.dtpPONo.Size = new System.Drawing.Size(102, 20);
-            this.dtpPONo.TabIndex = 9;
+            this.dtpPODate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
+            this.dtpPODate.Location = new System.Drawing.Point(649, 64);
+            this.dtpPODate.Name = "dtpPODate";
+            this.dtpPODate.Size = new System.Drawing.Size(102, 22);
+            this.dtpPODate.TabIndex = 9;
             // 
-            // dtpPurchaseGRNNo
+            // dtpServiceGRNNo
             // 
-            this.dtpPurchaseGRNNo.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
-            this.dtpPurchaseGRNNo.Location = new System.Drawing.Point(126, 90);
-            this.dtpPurchaseGRNNo.Name = "dtpPurchaseGRNNo";
-            this.dtpPurchaseGRNNo.Size = new System.Drawing.Size(151, 20);
-            this.dtpPurchaseGRNNo.TabIndex = 3;
-            this.dtpPurchaseGRNNo.Value = new System.DateTime(2017, 12, 29, 14, 46, 42, 0);
+            this.dtpServiceGRNNo.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
+            this.dtpServiceGRNNo.Location = new System.Drawing.Point(138, 90);
+            this.dtpServiceGRNNo.Name = "dtpServiceGRNNo";
+            this.dtpServiceGRNNo.Size = new System.Drawing.Size(151, 22);
+            this.dtpServiceGRNNo.TabIndex = 3;
+            this.dtpServiceGRNNo.Value = new System.DateTime(2017, 12, 29, 14, 46, 42, 0);
             // 
             // Label6
             // 
@@ -515,7 +684,7 @@
             // 
             this.txtDCNo.Location = new System.Drawing.Point(524, 38);
             this.txtDCNo.Name = "txtDCNo";
-            this.txtDCNo.Size = new System.Drawing.Size(121, 20);
+            this.txtDCNo.Size = new System.Drawing.Size(121, 22);
             this.txtDCNo.TabIndex = 6;
             // 
             // cmbVendorId
@@ -524,7 +693,7 @@
             this.cmbVendorId.FormattingEnabled = true;
             this.cmbVendorId.Location = new System.Drawing.Point(126, 35);
             this.cmbVendorId.Name = "cmbVendorId";
-            this.cmbVendorId.Size = new System.Drawing.Size(320, 21);
+            this.cmbVendorId.Size = new System.Drawing.Size(320, 24);
             this.cmbVendorId.TabIndex = 1;
             this.cmbVendorId.SelectionChangeCommitted += new System.EventHandler(this.cmbVendorId_SelectionChangeCommitted);
             // 
@@ -545,7 +714,7 @@
             this.cmbAddToStore.FormattingEnabled = true;
             this.cmbAddToStore.Location = new System.Drawing.Point(524, 88);
             this.cmbAddToStore.Name = "cmbAddToStore";
-            this.cmbAddToStore.Size = new System.Drawing.Size(188, 21);
+            this.cmbAddToStore.Size = new System.Drawing.Size(188, 24);
             this.cmbAddToStore.TabIndex = 10;
             // 
             // cmbPONo
@@ -553,7 +722,7 @@
             this.cmbPONo.FormattingEnabled = true;
             this.cmbPONo.Location = new System.Drawing.Point(524, 63);
             this.cmbPONo.Name = "cmbPONo";
-            this.cmbPONo.Size = new System.Drawing.Size(121, 21);
+            this.cmbPONo.Size = new System.Drawing.Size(121, 24);
             this.cmbPONo.TabIndex = 8;
             this.cmbPONo.SelectedIndexChanged += new System.EventHandler(this.cmbPONo_SelectedIndexChanged);
             this.cmbPONo.SelectionChangeCommitted += new System.EventHandler(this.cmbPONo_SelectionChangeCommitted);
@@ -664,7 +833,7 @@
             // 
             this.txtGRNNo.Location = new System.Drawing.Point(406, 12);
             this.txtGRNNo.Name = "txtGRNNo";
-            this.txtGRNNo.Size = new System.Drawing.Size(120, 20);
+            this.txtGRNNo.Size = new System.Drawing.Size(120, 22);
             this.txtGRNNo.TabIndex = 75;
             this.txtGRNNo.Visible = false;
             // 
@@ -689,7 +858,7 @@
             this.lblModifiedBy.ForeColor = System.Drawing.SystemColors.ControlDark;
             this.lblModifiedBy.Location = new System.Drawing.Point(446, 604);
             this.lblModifiedBy.Name = "lblModifiedBy";
-            this.lblModifiedBy.Size = new System.Drawing.Size(68, 15);
+            this.lblModifiedBy.Size = new System.Drawing.Size(77, 17);
             this.lblModifiedBy.TabIndex = 287;
             this.lblModifiedBy.Text = "ModifiedBy";
             this.lblModifiedBy.Click += new System.EventHandler(this.lblModifiedBy_Click);
@@ -700,7 +869,7 @@
             this.lblModifiedOn.ForeColor = System.Drawing.SystemColors.ControlDark;
             this.lblModifiedOn.Location = new System.Drawing.Point(655, 604);
             this.lblModifiedOn.Name = "lblModifiedOn";
-            this.lblModifiedOn.Size = new System.Drawing.Size(71, 15);
+            this.lblModifiedOn.Size = new System.Drawing.Size(80, 17);
             this.lblModifiedOn.TabIndex = 286;
             this.lblModifiedOn.Text = "ModifiedOn";
             // 
@@ -710,7 +879,7 @@
             this.lblCreatedBy.ForeColor = System.Drawing.SystemColors.ControlDark;
             this.lblCreatedBy.Location = new System.Drawing.Point(39, 604);
             this.lblCreatedBy.Name = "lblCreatedBy";
-            this.lblCreatedBy.Size = new System.Drawing.Size(63, 15);
+            this.lblCreatedBy.Size = new System.Drawing.Size(74, 17);
             this.lblCreatedBy.TabIndex = 285;
             this.lblCreatedBy.Text = "CreatedBy";
             // 
@@ -720,183 +889,14 @@
             this.lblCreatedOn.ForeColor = System.Drawing.SystemColors.ControlDark;
             this.lblCreatedOn.Location = new System.Drawing.Point(222, 604);
             this.lblCreatedOn.Name = "lblCreatedOn";
-            this.lblCreatedOn.Size = new System.Drawing.Size(66, 15);
+            this.lblCreatedOn.Size = new System.Drawing.Size(77, 17);
             this.lblCreatedOn.TabIndex = 284;
             this.lblCreatedOn.Text = "CreatedOn";
-            // 
-            // Selected
-            // 
-            this.Selected.HeaderText = "";
-            this.Selected.Name = "Selected";
-            this.Selected.Width = 30;
-            // 
-            // ItemSlNo
-            // 
-            this.ItemSlNo.DataPropertyName = "ItemSlNo";
-            this.ItemSlNo.HeaderText = "ItemSlNo";
-            this.ItemSlNo.Name = "ItemSlNo";
-            this.ItemSlNo.Visible = false;
-            // 
-            // SlNo
-            // 
-            this.SlNo.DataPropertyName = "SlNo";
-            dataGridViewCellStyle16.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.SlNo.DefaultCellStyle = dataGridViewCellStyle16;
-            this.SlNo.FillWeight = 21.2467F;
-            this.SlNo.HeaderText = "SlNo";
-            this.SlNo.Name = "SlNo";
-            this.SlNo.Width = 30;
-            // 
-            // InvId
-            // 
-            this.InvId.DataPropertyName = "InvId";
-            this.InvId.HeaderText = "InvId";
-            this.InvId.Name = "InvId";
-            this.InvId.Visible = false;
-            // 
-            // GRNNo
-            // 
-            this.GRNNo.DataPropertyName = "GRNNo";
-            this.GRNNo.HeaderText = "GRNNo";
-            this.GRNNo.Name = "GRNNo";
-            this.GRNNo.Visible = false;
-            // 
-            // ServiceId
-            // 
-            this.ServiceId.DataPropertyName = "ServiceId";
-            this.ServiceId.HeaderText = "ServiceId";
-            this.ServiceId.Name = "ServiceId";
-            this.ServiceId.Visible = false;
-            // 
-            // ServiceCode
-            // 
-            this.ServiceCode.DataPropertyName = "ServiceCode";
-            dataGridViewCellStyle17.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            this.ServiceCode.DefaultCellStyle = dataGridViewCellStyle17;
-            this.ServiceCode.FillWeight = 290.6855F;
-            this.ServiceCode.HeaderText = "Service code";
-            this.ServiceCode.Name = "ServiceCode";
-            this.ServiceCode.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.ServiceCode.Width = 150;
-            // 
-            // ServiceName
-            // 
-            this.ServiceName.DataPropertyName = "ServiceName";
-            this.ServiceName.HeaderText = "Service Name";
-            this.ServiceName.Name = "ServiceName";
-            // 
-            // QtyDN
-            // 
-            this.QtyDN.DataPropertyName = "QtyDN";
-            this.QtyDN.HeaderText = "D.C. Qty";
-            this.QtyDN.MaxInputLength = 32790;
-            this.QtyDN.Name = "QtyDN";
-            this.QtyDN.Width = 40;
-            // 
-            // QtyRecd
-            // 
-            this.QtyRecd.DataPropertyName = "QtyRecd";
-            dataGridViewCellStyle18.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.QtyRecd.DefaultCellStyle = dataGridViewCellStyle18;
-            this.QtyRecd.HeaderText = "Qty Recd";
-            this.QtyRecd.Name = "QtyRecd";
-            this.QtyRecd.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.QtyRecd.Width = 50;
-            // 
-            // QtyToStock
-            // 
-            this.QtyToStock.DataPropertyName = "QtyToStock";
-            dataGridViewCellStyle19.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.QtyToStock.DefaultCellStyle = dataGridViewCellStyle19;
-            this.QtyToStock.FillWeight = 46.01009F;
-            this.QtyToStock.HeaderText = "Qty To Stock";
-            this.QtyToStock.Name = "QtyToStock";
-            this.QtyToStock.Resizable = System.Windows.Forms.DataGridViewTriState.True;
-            this.QtyToStock.Width = 50;
-            // 
-            // POQty
-            // 
-            this.POQty.DataPropertyName = "POQty";
-            this.POQty.HeaderText = "POQty";
-            this.POQty.Name = "POQty";
-            // 
-            // POBalQty
-            // 
-            this.POBalQty.DataPropertyName = "POBalQty";
-            this.POBalQty.HeaderText = "PO BalQty";
-            this.POBalQty.Name = "POBalQty";
-            this.POBalQty.Width = 50;
-            // 
-            // RMSize
-            // 
-            this.RMSize.DataPropertyName = "RMSize";
-            this.RMSize.HeaderText = "RM Size";
-            this.RMSize.Name = "RMSize";
-            // 
-            // Length
-            // 
-            this.Length.DataPropertyName = "Length";
-            this.Length.HeaderText = "Length";
-            this.Length.Name = "Length";
-            this.Length.Visible = false;
-            this.Length.Width = 40;
-            // 
-            // Width
-            // 
-            this.Width.DataPropertyName = "Width";
-            this.Width.HeaderText = "Width";
-            this.Width.Name = "Width";
-            this.Width.Visible = false;
-            this.Width.Width = 40;
-            // 
-            // Thickness
-            // 
-            this.Thickness.HeaderText = "Thickness";
-            this.Thickness.Name = "Thickness";
-            this.Thickness.Visible = false;
-            this.Thickness.Width = 60;
-            // 
-            // MillReport_coc
-            // 
-            this.MillReport_coc.DataPropertyName = "MillReport_coc";
-            this.MillReport_coc.HeaderText = "MillReport/COC";
-            this.MillReport_coc.Name = "MillReport_coc";
-            // 
-            // BatchNo
-            // 
-            this.BatchNo.DataPropertyName = "BatchNo";
-            this.BatchNo.HeaderText = "Batch No";
-            this.BatchNo.Name = "BatchNo";
-            // 
-            // WONo
-            // 
-            this.WONo.DataPropertyName = "WONo";
-            this.WONo.HeaderText = "WO No";
-            this.WONo.Name = "WONo";
-            this.WONo.Visible = false;
-            // 
-            // Remarks
-            // 
-            this.Remarks.DataPropertyName = "Remarks";
-            this.Remarks.HeaderText = "Remarks";
-            this.Remarks.Name = "Remarks";
-            // 
-            // DGRN
-            // 
-            dataGridViewCellStyle20.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle20.Font = new System.Drawing.Font("Arial Narrow", 6.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.DGRN.DefaultCellStyle = dataGridViewCellStyle20;
-            this.DGRN.HeaderText = "DGRN";
-            this.DGRN.Name = "DGRN";
-            this.DGRN.Text = "Devide GRN";
-            this.DGRN.UseColumnTextForButtonValue = true;
-            this.DGRN.Visible = false;
-            this.DGRN.Width = 80;
             // 
             // frmServiceGRN
             // 
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None;
-            this.ClientSize = new System.Drawing.Size(906, 626);
+            this.ClientSize = new System.Drawing.Size(901, 626);
             this.Controls.Add(this.lblModifiedBy);
             this.Controls.Add(this.lblModifiedOn);
             this.Controls.Add(this.lblCreatedBy);
@@ -912,7 +912,7 @@
             this.Controls.Add(this.Label7);
             this.Controls.Add(this.txtGRNNo);
             this.Name = "frmServiceGRN";
-            this.Text = "frmServiceGRN";
+            this.Text = "Service GRN";
             this.Load += new System.EventHandler(this.frmPurchaseGRN_Load);
             this.grpGRN.ResumeLayout(false);
             this.GroupBox2.ResumeLayout(false);
@@ -955,9 +955,9 @@
         internal System.Windows.Forms.GroupBox grpVendorDetails;
         internal System.Windows.Forms.Label label1;
         internal System.Windows.Forms.TextBox ktxtInvId;
-        internal System.Windows.Forms.DateTimePicker dtpDCNo;
-        internal System.Windows.Forms.DateTimePicker dtpPONo;
-        internal System.Windows.Forms.DateTimePicker dtpPurchaseGRNNo;
+        internal System.Windows.Forms.DateTimePicker dtpDCDate;
+        internal System.Windows.Forms.DateTimePicker dtpPODate;
+        internal System.Windows.Forms.DateTimePicker dtpServiceGRNNo;
         internal System.Windows.Forms.Label Label6;
         internal System.Windows.Forms.Label Label5;
         internal System.Windows.Forms.Label Label3;

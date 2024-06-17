@@ -102,6 +102,8 @@ namespace eTrans.Forms
         {
             try
             {
+                if (btnAdd.Text == "&Save")
+                    GenerateSlNo();
                 if (isvalid() == true)
                 {
                     clsItem objItem = new clsItem();
@@ -216,6 +218,7 @@ namespace eTrans.Forms
 
                     if (btnAdd.Text == "&Save")
                     {
+                        
                         DialogResult res = MessageBox.Show(Form.ActiveForm, "Do you want to save the information? ", "e-Trans", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
 
                         if (res == DialogResult.Yes)
@@ -341,15 +344,24 @@ namespace eTrans.Forms
            
             else if (btnAdd.Text == "&Save")
             {
+                double RangeMin = General.Val(txtRangeMin.Text);
+                double LeastCount = General.Val(cmbLeastCount.Text);
+                double RangeFrom = General.Val(txtRangeFrom.Text);
+                double RangeTo = General.Val(txtRangeTo.Text);
+                double TotalRange = General.Val(txtTotalRange.Text);
+                int DisplayTypeId = Convert.ToInt32(cmbDisplayType.SelectedValue);
+                string MeasuringUnit = cmbUnits.Text;
+
                 if (General.Chk_Rec_Exist("Select * from  Item where ItemCode='" + txtInstrumentCode.Text + "'") == true)
                 {
                     MessageBox.Show(Form.ActiveForm, "Instrument Already Exist", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                     return false;
                 }
-                else if(General.Chk_Rec_Exist("Select * from  Instrument_Details where LeastCount=" + cmbLeastCount.Text + " and RangeFrom=" + txtRangeFrom.Text + 
-                    " and RangeTo =" + txtRangeTo.Text + " and DisplayTypeId=" + cmbDisplayType.SelectedValue) == true)
+                else if (General.Chk_Rec_Exist("Select ID.ItemId from Instrument_Details ID,Item I Where I.ItemId=ID.ItemId and I.DrawingUnit='" + MeasuringUnit +
+                    "' and ID.DisplayTypeId=" + cmbDisplayType.SelectedValue + " and ID.InstrumentTypeId=" + cmbInstrumentType.SelectedValue + " and RangeMin=" + RangeMin +
+                    " and LeastCount=" + LeastCount + " and RangeFrom=" + RangeFrom + " and RangeTo=" + RangeTo + " and TotalRange=" + TotalRange) == true)
                 {
-                    MessageBox.Show(Form.ActiveForm, "Range,Leastcount and Display Type already exists for one of the prevous Instrument. Please try with different parameters!", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                    MessageBox.Show(Form.ActiveForm, "Range,Leastcount,Total Range, Instrument Type, Measuring Unit and Display Type already exists for one of the prevous Instrument. Please try with different parameters!", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                     return false;
                 }
 
@@ -376,21 +388,7 @@ namespace eTrans.Forms
 
         private void cmbInstrumentType_SelectionChangeCommitted(object sender, EventArgs e)
         {
-            if (Convert.ToInt32(cmbInstrumentType.SelectedValue)>0 & btnAdd.Text == "&Save")
-            {
-                InstrumentSlNo = 0;
-                string TypeCode = General.Retrieve_Name("Select Code from Instrument_Type Where Id =" + cmbInstrumentType.SelectedValue);
-                InstrumentSlNo = General.Retrieve_Id("Select Max(SlNo) from Instrument_Details Where InstrumentTypeId=" + cmbInstrumentType.SelectedValue);
-                if (InstrumentSlNo == 0)
-                    InstrumentSlNo = 1;
-                else
-                    InstrumentSlNo = InstrumentSlNo + 1;
-
-                txtInstrumentCode.Text = TypeCode + "(" + InstrumentSlNo + ")";
-                    //+ "-" +  InstrumentSlNo.ToString("000") ;
-                lblSlNo.Text = InstrumentSlNo.ToString();
-                
-            }
+            
         }
 
         private void txtRangeMin_MouseHover(object sender, EventArgs e)
@@ -448,6 +446,27 @@ namespace eTrans.Forms
         private void cmbLeastCount_SelectionChangeCommitted(object sender, EventArgs e)
         {
             TotalRangeCal();
+        }
+
+        private void GenerateSlNo()
+        {
+            if (Convert.ToInt32(cmbInstrumentType.SelectedValue) > 0 & btnAdd.Text == "&Save")
+            {
+                InstrumentSlNo = 0;
+                string TypeCode = General.Retrieve_Name("Select Code from Instrument_Type Where Id =" + cmbInstrumentType.SelectedValue);
+                
+                InstrumentSlNo = General.Retrieve_Id("Select Max(SlNo) from Instrument_Details Where InstrumentTypeId=" + cmbInstrumentType.SelectedValue);
+                if (InstrumentSlNo == 0)
+                    InstrumentSlNo = 1;
+                else
+                    InstrumentSlNo = InstrumentSlNo + 1;
+
+                txtInstrumentCode.Text = TypeCode + "(" + InstrumentSlNo + ")";
+                //+ "-" +  InstrumentSlNo.ToString("000") ;
+                lblSlNo.Text = InstrumentSlNo.ToString();
+                
+
+            }
         }
     }
 }

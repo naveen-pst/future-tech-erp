@@ -145,7 +145,7 @@ namespace eTrans.Modules
         public static string gEmpName;
         public static string gInvNo;
         public static string gViewValueInvNo;
-        public static bool gServiceBillsIn;
+        public static bool gServiceBillsIn; //Used to determine whether service bill is inwards
         public static int EXCISE_INV_PRINT;
         public static int gCustId;  // Used in Proforma Inv screen
         public static string gPOId;  // Used to Pass selected POId from Podetails screen to Proforma Inv Screen

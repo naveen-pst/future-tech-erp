@@ -96,7 +96,6 @@ namespace eTrans.ClassImpl
             string tQuery = "";
             foreach (DataRow dRow in tTable.Rows)
             {
-                
                 tQuery = "INSERT INTO RC_OP_Ref (OPId,OP_Num,Operation,Department,Nesting_Qty,Job_Setup_Time,OP_Setup_Time,Verification,EstimatedTime,TotEstTime,ToolSetupTime," +
                     "Remarks,Part_Code,ItemId,InstructionsIDs,Instructions2,SPInstructions, refFixtureId,Loading_Condition,RefRCSummaryId,In_Process_Inspection,Job_Unloading_Time," +
                     "Fixture_Unloading_Time,LoadAllMachines,RefMachineId,EstLeadDays,PoType,CMMNestingQTY,RefDepartment,IntermediatePartId,Instructions1,InstrumentsId,ProcessType,Outsourced) VALUES " +
@@ -112,7 +111,7 @@ namespace eTrans.ClassImpl
                       "," + (dRow["LoadAllMachines"].ToString() == "" ? 0 : dRow["LoadAllMachines"]) + "," + (dRow["RefMachineId"].ToString() == "" ? 0 : dRow["RefMachineId"]) +
                       ",'" + (dRow["EstLeadDays"].ToString() == "" ? 0 : dRow["EstLeadDays"]) + "','" + (dRow["PoType"].ToString() == "" ? 0 : dRow["PoType"]) + "'," + (dRow["CMMNestingQTY"].ToString() == "" ? 0 : dRow["CMMNestingQTY"]) + "," + (dRow["RefDepartment"].ToString() == "" ? 0 : dRow["RefDepartment"])
                       + "," + (dRow["IntermediatePartId"].ToString() == "" ? 0 : dRow["IntermediatePartId"]) + ",'" + dRow["Instructions1"] +"','" + dRow["InstrumentsId"] + "','" +
-                      dRow["ProcessType"] + "'," + (Convert.IsDBNull(dRow["Outsourced"])?0:Convert.ToInt32(dRow["Outsourced"].ToString())) + " )";
+                      dRow["ProcessType"] + "'," + General.Val(dRow["Outsourced"].ToString()) + " )";
                 General.Execute_Query(tQuery);
             }
                // General.Execute_Query(tQuery);

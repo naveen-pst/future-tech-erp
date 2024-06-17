@@ -2406,7 +2406,7 @@ namespace eTrans.Forms
                 //    cbCell.ValueMember = "ItemId";
                 //}
 
-                //General.Load_GridCombo(InstrumentUsed, "select I.ItemId,I.ItemCode from Item I,Instrument_SlNo_Details ISD  where I.Hide=false and I.ItemId=ISD.ItemId order by ItemCode");
+                //General.Load_GridCombo(InstrumentSlNo, "select I.ItemId,I.ItemCode from Item I,Instrument_SlNo_Details ISD  where I.Hide=false and I.ItemId=ISD.ItemId order by ItemCode");
                 for (int i = 0; i < dGridDetails.Rows.Count; i++)
                 {
                     if(dGridDetails.Rows[i].Cells["InstrumentId"].Value != null && dGridDetails.Rows[i].Cells["InstrumentId"].Value.ToString() != "")

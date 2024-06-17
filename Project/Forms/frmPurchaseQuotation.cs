@@ -630,10 +630,13 @@ namespace eTrans.Forms
                         txtQuoteId.Text = objVPurchquote.QuoteId.ToString();
                         txtPurchaseQuoteNo.Text = objVPurchquote.QuoteNo.ToString();
                         dtpPurchaseQuoteDate.Value = Convert.ToDateTime(objVPurchquote.PurchaseQuoteDate);
-                        cmbVendorId.Text = General.Retrieve_Name("select VendName from Vendor where VendId = " + objVPurchquote.VendorId + "");
+                        //cmbVendorId.Text = General.Retrieve_Name("select VendName from Vendor where VendId = " + objVPurchquote.VendorId + "");
+                        cmbVendorId.SelectedValue = objVPurchquote.VendorId;
+                        cmbVendorId_SelectionChangeCommitted(null, null);
                         cmbVendorType.SelectedValue = General.Retrieve_Id("Select CategoryId from VendorPurchaseDetails Where VendorId=" + objVPurchquote.VendorId + "");
-                        cmbVendorRFQNo.Text = General.Retrieve_Name("select RfqNo from purchaserfq where RfqId = '" + objVPurchquote.VendorRFQNo +"'");
-
+                        //cmbVendorRFQNo.Text = General.Retrieve_Name("select RfqNo from purchaserfq where RfqId = '" + objVPurchquote.VendorRFQNo +"'");
+                        cmbVendorRFQNo.SelectedValue = objVPurchquote.VendorRFQNo;
+                        
                         cmbKindAttn.Text = objVPurchquote.KindAttn;
                         txtTerms.Text = objVPurchquote.Terms.ToString();
                         txtNote.Text = objVPurchquote.Note.ToString();

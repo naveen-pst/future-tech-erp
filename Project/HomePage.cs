@@ -2749,6 +2749,7 @@ namespace eTrans
         FrmServiceBills chFrmServiceBill = new FrmServiceBills();
         private void mnuSeriveBillsInward_Click(object sender, EventArgs e)
         {
+            Variabl.gServiceBillsIn = true;
             if (chFrmServiceBill.Visible == false)
             {
                 this.Cursor = Cursors.WaitCursor;
@@ -3144,6 +3145,11 @@ namespace eTrans
                 chfrmAdvanceLicense.BringToFront();
                 chfrmAdvanceLicense.WindowState = FormWindowState.Normal;
             }
+        }
+
+        private void mnuServiceBills_Click_1(object sender, EventArgs e)
+        {
+
         }
     }
 }

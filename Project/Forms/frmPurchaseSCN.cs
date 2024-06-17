@@ -377,7 +377,7 @@ namespace eTrans.Forms
                             }
 
 
-                            objPurchaseSCN.UpdateGridSCN(dGridDetails, cmbSelectPurchaceGRNNo.SelectedValue.ToString(),Convert.ToInt32 (txtSCNPurchaseId.Text),new_flag, btnAdd);
+                            objPurchaseSCN.UpdateGridSCN(dGridDetails, cmbSelectPurchaceGRNNo.SelectedValue.ToString(),Convert.ToInt32 (txtSCNPurchaseId.Text),new_flag, btnAdd, objVPurchaseSCN);
                             new_flag = false;
                             MessageBox.Show(Form.ActiveForm, "Information Saved Successfully", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                             SetFormState(Convert.ToInt16(Enum_SetFormState.eSave), Convert.ToInt16(User_Value));

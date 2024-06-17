@@ -307,7 +307,8 @@ namespace eTrans.Forms
                         }
                     }
                     cmbProcessType.Text = OPRefTable.Rows[0]["ProcessType"].ToString();
-                    if (Convert.ToInt16(OPRefTable.Rows[0]["ProcessType"]) == 1)
+
+                    if (Convert.ToInt16(OPRefTable.Rows[0]["Outsourced"]) == 1)
                         chkVendorDepartment.Checked = true;
                     else
                         chkVendorDepartment.Checked = false;
@@ -1002,15 +1003,17 @@ namespace eTrans.Forms
         {
             if (cmbProcessType.Text == "Special Process")
             {
-                General.Load_Combo(cmbOperation, "Select SP.SProcessid,CONCAT(P.ProcName,':',SP.ProcessName) As ProcessName from SpecialProcess SP,Process P Where P.ProcId=SP.MainProcessId and SP.DeptId = " + cmbDepartment.SelectedValue + " order by ProcessName");
+                General.Load_Combo(cmbOperation, "Select SP.SProcessid,CONCAT(P.ProcName,':',SP.ProcessName) As ProcessName from SpecialProcess SP,Process P Where P.ProcId=SP.MainProcessId and P.ProcessType=0 order by ProcessName");
             }
             else if (cmbProcessType.Text == "Machine Process")
             {
-                General.Load_Combo(cmbOperation, "Select ProcID,ProcName from Process Where ProcessType=1 order by ProcName");
+                //General.Load_Combo(cmbOperation, "Select ProcID,ProcName from Process Where ProcessType=1 order by ProcName");
+                General.Load_Combo(cmbOperation, "Select SP.SProcessid,CONCAT(P.ProcName,':',SP.ProcessName) As ProcessName from SpecialProcess SP,Process P Where P.ProcId=SP.MainProcessId and P.ProcessType=1 order by ProcessName");
             }
             else if (cmbProcessType.Text == "General Process")
             {
-                General.Load_Combo(cmbOperation, "Select ProcID,ProcName from Process Where ProcessType=2 order by ProcName");
+                //General.Load_Combo(cmbOperation, "Select ProcID,ProcName from Process Where ProcessType=2 order by ProcName");
+                General.Load_Combo(cmbOperation, "Select SP.SProcessid,CONCAT(P.ProcName,':',SP.ProcessName) As ProcessName from SpecialProcess SP,Process P Where P.ProcId=SP.MainProcessId and P.ProcessType=2 order by ProcessName");
             }
         }
 

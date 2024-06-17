@@ -42,6 +42,8 @@ namespace eTrans.Forms
 
         public void SetFormState(int eFlag, int User_Value)
         {
+            btnReview.Enabled = false;
+            btnApprove.Enabled = false;
             switch (eFlag)
             {
                 case 0: //Clear  
@@ -112,6 +114,8 @@ namespace eTrans.Forms
                     btnDelete.Enabled = false;
                     btnReset.Enabled = true;
                     btnPrint.Enabled = false;
+                    btnReview.Enabled = true;
+                    btnApprove.Enabled = true;
                     groupBox1.Enabled = true;
 
                     break;
@@ -259,18 +263,19 @@ namespace eTrans.Forms
 
         public void LoadDefaults()
         {
-            if (rdbInBill.Checked == true)
-                General.Load_Combo(cmbPartyName, "select * from ServiceCustomer where IsVend=true Order by CustName");
+            if (Variabl.gServiceBillsIn == true)
+            {
+                rdbInBill.Checked = true;
+                General.Load_Combo(cmbPartyName, "select Distinct V.VendId,V.VendName from Vendor V,ServicePo PQ Where V.VendId=PQ.VendId  Order by V.VendName");
+            }
             else
                 //  General.Load_Combo(cmbPartyName, "select * from ServiceCustomer where IsCust=true Order by CustName");
-
                 //loading the cmbpartname according to previous form given data.sunil//31/08/2021.
-              
-                General.Load_Combo(cmbPartyName, "select Distinct V.VendId,V.VendName from Vendor V,ServicePo PQ Where V.VendId=PQ.VendId  Order by V.VendName");
-           
-            
-               //to get the value of 'RoffPurch' from table Misc and to decide whether the bill has to be rounded off or not?
-               IsRoundoff = Convert.ToBoolean(General.Retrieve_Name("select RoffPurch from Misc"));//select RoffPurch from Misc
+                General.Load_Combo(cmbPartyName, "select * from ServiceCustomer where IsVend=true Order by CustName");
+
+
+            //to get the value of 'RoffPurch' from table Misc and to decide whether the bill has to be rounded off or not?
+            IsRoundoff = Convert.ToBoolean(General.Retrieve_Name("select RoffPurch from Misc"));//select RoffPurch from Misc
         }
 
         public void reset_buttons()
@@ -300,10 +305,11 @@ namespace eTrans.Forms
 
         private void cmbPartyName_SelectionChangeCommitted(object sender, EventArgs e)
         {
-
-            txtCustAddr.Text = General.Retrieve_Name("Select VendAddr From vendor where VendId= " + cmbPartyName.SelectedValue + " ");
-            General.Load_Combo(cmbPONo,"Select POId,PONo from ServicePo where VendId= " + cmbPartyName.SelectedValue + " ");
-
+            if (rdbInBill.Checked == true)
+            {
+                txtCustAddr.Text = General.Retrieve_Name("Select VendAddr From vendor where VendId= " + cmbPartyName.SelectedValue + " ");
+                General.Load_Combo(cmbPONo, "Select POId,PONo from ServicePo where VendId= " + cmbPartyName.SelectedValue + " ");
+            }
 
 
             //DataRowView row = (DataRowView)cmbPartyName.SelectedItem;            
@@ -337,23 +343,23 @@ namespace eTrans.Forms
             clsVServiceBills objVServiceBills = new clsVServiceBills();
             if (General.Chk_Rec_Exist("Select Count(*) from ServiceCustomer where CustName='" + cmbPartyName.Text.Replace("'", " ") + "'") == true)
             {
-                int CustId = General.Retrieve_Id("Select CustId from ServiceCustomer where CustName='" + cmbPartyName.Text.Replace("'", " ") + "'");
-                objVServiceBills = objServiceBills.GetCustomerDetails(CustId);
-                txtDiscAmt.Text = objVServiceBills.DiscAmt.ToString();
-                txtDiscPer.Text = objVServiceBills.DiscPerc.ToString();
-                txtPFAmt.Text = objVServiceBills.PFAmt.ToString();
-                txtPFPerc.Text = objVServiceBills.PFPerc.ToString();
-                txtServTax.Text = objVServiceBills.ServTax.ToString();
-                txtCessOnServTax.Text = objVServiceBills.CessOnServTax.ToString();
-                txtHighCessOnServTax.Text = objVServiceBills.HighCessOnServTax.ToString();
-                txtVATPerc.Text = objVServiceBills.KVAT.ToString();
-                txtLabAmtForKVAT.Text = objVServiceBills.KVATTaxableAmt.ToString();
-                txtOtherChrgs.Text = objVServiceBills.AnyOtherChrg.ToString();
-                if (objVServiceBills.InvRem != null)
-                    txtRemarks.Text = objVServiceBills.InvRem.ToString();
-                else
-                    txtRemarks.Text = "";
-                txtCustAddr.Text = objVServiceBills.CustAddr.ToString();
+                //int CustId = General.Retrieve_Id("Select CustId from ServiceCustomer where CustName='" + cmbPartyName.Text.Replace("'", " ") + "'");
+                //objVServiceBills = objServiceBills.GetCustomerDetails(CustId);
+                //txtDiscAmt.Text = objVServiceBills.DiscAmt.ToString();
+                //txtDiscPer.Text = objVServiceBills.DiscPerc.ToString();
+                //txtPFAmt.Text = objVServiceBills.PFAmt.ToString();
+                //txtPFPerc.Text = objVServiceBills.PFPerc.ToString();
+                //txtServTax.Text = objVServiceBills.ServTax.ToString();
+                //txtCessOnServTax.Text = objVServiceBills.CessOnServTax.ToString();
+                //txtHighCessOnServTax.Text = objVServiceBills.HighCessOnServTax.ToString();
+                //txtVATPerc.Text = objVServiceBills.KVAT.ToString();
+                //txtLabAmtForKVAT.Text = objVServiceBills.KVATTaxableAmt.ToString();
+                //txtOtherChrgs.Text = objVServiceBills.AnyOtherChrg.ToString();
+                //if (objVServiceBills.InvRem != null)
+                //    txtRemarks.Text = objVServiceBills.InvRem.ToString();
+                //else
+                //    txtRemarks.Text = "";
+                //txtCustAddr.Text = objVServiceBills.CustAddr.ToString();
             }
             btnAddRecord.Enabled = true;
             unfreeze_controls(true);
@@ -365,7 +371,7 @@ namespace eTrans.Forms
             clsVServiceBills objVServiceBills = new clsVServiceBills();
             if (cmbPartyName.Text == "")
             {
-                MessageBox.Show(Form.ActiveForm, "Please select From Customer...!", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1 );
+                MessageBox.Show(Form.ActiveForm, "Please select Customer...!", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1 );
                 cmbPartyName.Focus();
             }
             if (CheckblankRow() == false)
@@ -783,24 +789,24 @@ namespace eTrans.Forms
                 }
                 return false;
             }
-            else if (General.Chk_Rec_Exist("select count(*) from ServiceCustomer where Custname='" + cmbPartyName.Text.Replace("'", "''") + "'") == false)
-            {
-                DialogResult res = MessageBox.Show(Form.ActiveForm, "Customer does not exist ... Do you want to create? ", "eTrans", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1 );
-                if (res == DialogResult.Yes)
-                {
-                    int CustId = General.Retrieve_Id("Select max(CustId) from ServiceCustomer") + 1;
-                    string tQuery = "";
+            //else if (General.Chk_Rec_Exist("select count(*) from ServiceCustomer where Custname='" + cmbPartyName.Text.Replace("'", "''") + "'") == false)
+            //{
+            //    DialogResult res = MessageBox.Show(Form.ActiveForm, "Customer does not exist ... Do you want to create? ", "eTrans", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1 );
+            //    if (res == DialogResult.Yes)
+            //    {
+            //        int CustId = General.Retrieve_Id("Select max(CustId) from ServiceCustomer") + 1;
+            //        string tQuery = "";
 
-                    if (rdbOutBill.Checked == true)
-                        tQuery = "INSERT INTO [ServiceCustomer] ([CustId],[CustName],[CustAddr],[IsCust],[IsVend]) VALUES " +
-                           "(" + CustId + ",'" + cmbPartyName.Text + "','" + txtCustAddr.Text + "','" + true + "','" + false + "')";
-                    else
-                        tQuery = "INSERT INTO [ServiceCustomer] ([CustId],[CustName],[CustAddr],[IsCust],[IsVend]) VALUES " +
-                         "(" + CustId + ",'" + cmbPartyName.Text + "','" + txtCustAddr.Text + "','" + false + "','" + true + "')";
+            //        if (rdbOutBill.Checked == true)
+            //            tQuery = "INSERT INTO [ServiceCustomer] ([CustId],[CustName],[CustAddr],[IsCust],[IsVend]) VALUES " +
+            //               "(" + CustId + ",'" + cmbPartyName.Text + "','" + txtCustAddr.Text + "','" + true + "','" + false + "')";
+            //        else
+            //            tQuery = "INSERT INTO [ServiceCustomer] ([CustId],[CustName],[CustAddr],[IsCust],[IsVend]) VALUES " +
+            //             "(" + CustId + ",'" + cmbPartyName.Text + "','" + txtCustAddr.Text + "','" + false + "','" + true + "')";
 
-                    General.Execute_Query(tQuery);
-                }
-            }
+            //        General.Execute_Query(tQuery);
+            //    }
+            //}
             else if (txtTotVal.Text == "" || txtTotVal.Text == "0")
             {
                 MessageBox.Show(Form.ActiveForm, "Enter a Valid  Invoice Value .....", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1 );
@@ -983,6 +989,9 @@ namespace eTrans.Forms
                         else
                             objVServiceBills.TotVal = 0;
 
+                        objVServiceBills.ReviewedBy = Convert.ToInt32(cmbReviewedBy.SelectedValue);
+                        objVServiceBills.ApprovedBy = Convert.ToInt32(cmbApprovedBy.SelectedValue);
+
                         objVServiceBills.CompanyId = Variabl.gCompanyId;
                         objVServiceBills.CreatedBy = Variabl.gUserId;
                         DialogResult res;
@@ -1070,6 +1079,12 @@ namespace eTrans.Forms
         private void funEdit()
         {
             SetFormState(Convert.ToInt16(Enum_SetFormState.eEdit), Convert.ToInt16(User_Value));
+            if (cmbApprovedBy.Text == "")
+                cmbApprovedBy.Enabled = true;
+            if (btnEdit.Text == "&Edit")
+                lblApprovalRequest.Enabled = true;
+            else
+                lblApprovalRequest.Enabled = false;
         }
 
 
@@ -1087,6 +1102,7 @@ namespace eTrans.Forms
 
         private void btnQuit_Click(object sender, EventArgs e)
         {
+            Variabl.gServiceBillsIn = false;
             General.CloseForm(this);
         }
 
@@ -1133,6 +1149,7 @@ namespace eTrans.Forms
         {
             ViewFunction();
             reset_buttons();
+            lblApprovalRequest.Enabled = true;
         }
 
         private void ViewFunction()
@@ -1436,7 +1453,7 @@ namespace eTrans.Forms
             //General.Get_DBRec_BindGrid(dGridDetails, "Select S.POId,S.ItemId,S.UOM as UOM ,S.Qty as Qty,S.Rate as Rate,S.Discount as Discount from ServicepoSub where S.POId =" + cmbPartyName.SelectedValue + " ");
 
 
-            General.Get_DBRec_BindGrid(dGridDetails, "select sp.POId as POId,ss.Id as ItemId, ss.ServiceCode as ItemCode ,ss.ServiceDescn as ItemName,s.Qty as Qty,s.Rate as Rate,s.Discount as Discount from serviceposub s,servicequotation sq,servicepo sp,services ss where s.POId = sp.POId and s.QuoteId = sq.Id and ss.Id = s.ItemId and sp.POId = " + cmbPONo.SelectedValue + " ");
+            General.Get_DBRec_BindGrid(dGridDetails, "select sp.POId as POId,ss.Id as ItemId, ss.ServiceCode as ItemCode ,ss.ServiceDescn as ItemName,s.Qty as Qty,s.Rate as Rate,s.Discount as Discount from serviceposub s,servicequotation sq,servicepo sp,services ss where s.POId = sp.POId and s.QuoteId = sq.QuoteId and ss.Id = s.ItemId and sp.POId = " + cmbPONo.SelectedValue + " ");
 
             for (int i = 0; i <= dGridDetails.Rows.Count - 1; i++)
             {
@@ -1478,6 +1495,35 @@ namespace eTrans.Forms
         private void txtTotVal_Click(object sender, EventArgs e)
         {
             FunCalculate();
+        }
+
+        private void btnReview_Click(object sender, EventArgs e)
+        {
+            cmbReviewedBy.SelectedValue = Variabl.gUserId;
+        }
+
+        private void btnApprove_Click(object sender, EventArgs e)
+        {
+            if (General.Retrieve_Id("Select UserPermission from User Where UserId=" + Variabl.gUserId) == 1)
+                cmbApprovedBy.SelectedValue = Variabl.gUserId;
+            else if (cmbApprovedBy.Text != "")
+            {
+                if (General.Chk_Rec_Exist("Select * from ApproveByMail Where ApprovalCode='" + cmbApprovedBy.Text + "' and DocumentType=4" + " and DocumentId=" + txtServiceId.Text) == true)
+                {
+                    int EmpId = General.Retrieve_Id("Select ApproverId from ApproveByMail Where ApprovalCode='" + cmbApprovedBy.Text + "' and DocumentType=4" + " and DocumentId=" + txtServiceId.Text);
+                    cmbApprovedBy.SelectedValue = General.Retrieve_Id("Select * from User Where EmpId=" + EmpId);
+                    General.Insert_Update_Delete("Update ServiceInv Set ApprovedBy=" + cmbApprovedBy.SelectedValue + "  WHERE POId = " + txtServiceId.Text);
+                    //SendMail = true;
+                    //btnPrint_Click(sender, e);
+                    //SendApprovalMail();
+                    reset_buttons();
+                }
+            }
+            else
+            {
+                MessageBox.Show(Form.ActiveForm, "You do not have permission to Approve Invoice! ", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                return;
+            }
         }
     }
     }

@@ -260,7 +260,7 @@ namespace eTrans.Forms
 
             SetFormState(Convert.ToInt16(Enum_SetFormState.eAdd), Convert.ToInt16(User_Value));
             txtInvId.Text = "";
-            txtInvId.Text = General.Get_New_Id("Purchaseinvoice", "InvId");
+            txtInvId.Text = General.Get_New_Id("PurchaseInvoice", "InvId");
             txtSGST.Text = "0";
             txtSGSTValue.Text = "0";
             txtCGST.Text = "0";
@@ -274,7 +274,7 @@ namespace eTrans.Forms
             }
             else
             {
-                txtInvself.Text = (Convert.ToInt32(General.Retrieve_Name("select IndentNo from purchaseindent where IndentId = (select max(IndentId) from purchaseindent where IndentDate between '" + General.get_FinYear(dtpInvDateSelf.Value) + "/1/4' and '" + (General.get_FinYear(dtpInvDateSelf.Value) + 1) + "/3/31 23:59')")) + 1).ToString();
+                txtInvself.Text = (Convert.ToInt32(General.Retrieve_Name("select IndentNo from purchaseindent where IndentId = (select max(IndentId) from purchaseindent where IndentDate between '" + General.get_FinYear(dtpInvDateSelf.Value) + "/4/1' and '" + (General.get_FinYear(dtpInvDateSelf.Value) + 1) + "/3/31 23:59')")) + 1).ToString();
             }
             txtPrefix.Text = General.GetPfx_FrmMaster("Misc", "PrefixPO");
 

@@ -1175,9 +1175,9 @@
             this.btnDelete.ForeColor = System.Drawing.Color.RoyalBlue;
             this.btnDelete.Image = ((System.Drawing.Image)(resources.GetObject("btnDelete.Image")));
             this.btnDelete.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnDelete.Location = new System.Drawing.Point(399, 659);
+            this.btnDelete.Location = new System.Drawing.Point(396, 659);
             this.btnDelete.Name = "btnDelete";
-            this.btnDelete.Size = new System.Drawing.Size(62, 38);
+            this.btnDelete.Size = new System.Drawing.Size(64, 38);
             this.btnDelete.TabIndex = 18;
             this.btnDelete.Text = "&Delete";
             this.btnDelete.TextAlign = System.Drawing.ContentAlignment.BottomCenter;

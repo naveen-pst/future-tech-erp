@@ -35,12 +35,12 @@
             this.cmbInstrumentType = new System.Windows.Forms.ComboBox();
             this.label2 = new System.Windows.Forms.Label();
             this.dGridDetails = new System.Windows.Forms.DataGridView();
+            this.btnQuit = new System.Windows.Forms.Button();
+            this.btnPrint = new System.Windows.Forms.Button();
             this.InstrumentCode = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.InstrumentSlNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Description = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.InstrumentType = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.btnQuit = new System.Windows.Forms.Button();
-            this.btnPrint = new System.Windows.Forms.Button();
             this.groupBox1.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dGridDetails)).BeginInit();
             this.SuspendLayout();
@@ -65,7 +65,7 @@
             this.cmbInstrumentType.FormattingEnabled = true;
             this.cmbInstrumentType.Location = new System.Drawing.Point(121, 21);
             this.cmbInstrumentType.Name = "cmbInstrumentType";
-            this.cmbInstrumentType.Size = new System.Drawing.Size(309, 22);
+            this.cmbInstrumentType.Size = new System.Drawing.Size(309, 26);
             this.cmbInstrumentType.TabIndex = 189;
             this.cmbInstrumentType.SelectionChangeCommitted += new System.EventHandler(this.cmbInstrumentType_SelectionChangeCommitted);
             // 
@@ -74,9 +74,9 @@
             this.label2.AutoSize = true;
             this.label2.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label2.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label2.Location = new System.Drawing.Point(45, 26);
+            this.label2.Location = new System.Drawing.Point(27, 25);
             this.label2.Name = "label2";
-            this.label2.Size = new System.Drawing.Size(70, 13);
+            this.label2.Size = new System.Drawing.Size(89, 17);
             this.label2.TabIndex = 190;
             this.label2.Text = "Instrument:";
             // 
@@ -114,33 +114,6 @@
             this.dGridDetails.Size = new System.Drawing.Size(858, 389);
             this.dGridDetails.TabIndex = 188;
             // 
-            // InstrumentCode
-            // 
-            this.InstrumentCode.DataPropertyName = "InstrumentCode";
-            this.InstrumentCode.HeaderText = "Instrument Code";
-            this.InstrumentCode.Name = "InstrumentCode";
-            this.InstrumentCode.Width = 150;
-            // 
-            // InstrumentSlNo
-            // 
-            this.InstrumentSlNo.DataPropertyName = "SlNo";
-            this.InstrumentSlNo.HeaderText = "Instrument SlNo";
-            this.InstrumentSlNo.Name = "InstrumentSlNo";
-            // 
-            // Description
-            // 
-            this.Description.DataPropertyName = "Description";
-            this.Description.HeaderText = "Descripteion";
-            this.Description.Name = "Description";
-            this.Description.Width = 200;
-            // 
-            // InstrumentType
-            // 
-            this.InstrumentType.DataPropertyName = "InstrumentType";
-            this.InstrumentType.HeaderText = "Instrument Type";
-            this.InstrumentType.Name = "InstrumentType";
-            this.InstrumentType.Width = 300;
-            // 
             // btnQuit
             // 
             this.btnQuit.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
@@ -170,6 +143,33 @@
             this.btnPrint.TextAlign = System.Drawing.ContentAlignment.BottomCenter;
             this.btnPrint.UseVisualStyleBackColor = true;
             this.btnPrint.Click += new System.EventHandler(this.btnPrint_Click);
+            // 
+            // InstrumentCode
+            // 
+            this.InstrumentCode.DataPropertyName = "InstrumentCode";
+            this.InstrumentCode.HeaderText = "Instrument Code";
+            this.InstrumentCode.Name = "InstrumentCode";
+            this.InstrumentCode.Width = 150;
+            // 
+            // InstrumentSlNo
+            // 
+            this.InstrumentSlNo.DataPropertyName = "SlNo";
+            this.InstrumentSlNo.HeaderText = "Instrument SlNo";
+            this.InstrumentSlNo.Name = "InstrumentSlNo";
+            // 
+            // Description
+            // 
+            this.Description.DataPropertyName = "Description";
+            this.Description.HeaderText = "Description";
+            this.Description.Name = "Description";
+            this.Description.Width = 200;
+            // 
+            // InstrumentType
+            // 
+            this.InstrumentType.DataPropertyName = "InstrumentType";
+            this.InstrumentType.HeaderText = "Instrument Type";
+            this.InstrumentType.Name = "InstrumentType";
+            this.InstrumentType.Width = 300;
             // 
             // FrmInstrumentList
             // 

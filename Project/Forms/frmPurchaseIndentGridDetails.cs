@@ -540,8 +540,8 @@ namespace eTrans.Forms
         {
             if (Convert.ToInt32(cmbPartNo.SelectedValue) > 0 )
             {
-                if (General.Retrieve_Id("select ItemId from item where itemid = (select RMId from ItemRMDetails  where RefCompId = " + cmbForPart.SelectedValue + ")") > 0)
-                {
+                //if ( General.Retrieve_Id("select ItemId from item where itemid = (select RMId from ItemRMDetails  where RefCompId = " + cmbForPart.SelectedValue + ")") > 0)
+                //{
 
                     cmbFTCodeWithToolTip.SelectedValue = cmbPartNo.SelectedValue;
                     int MainStoreId = 0;
@@ -571,7 +571,7 @@ namespace eTrans.Forms
                     //    change_Part_Enovolope_lables();
                     //}
 
-                    if (Convert.ToInt32(cmbForPart.SelectedValue) > 0)
+                    if (Convert.ToInt32(cmbForPart.SelectedValue) > 0 & Convert.ToInt32(cmbCategory.SelectedValue)==1)
                     {
                         //txtItemName.Text = General.Retrieve_Name("Select ItemName from Item Where ItemId  = " + cmbForPart.SelectedValue);
                         if (General.Retrieve_Id("Select RawMaterialId from Item Where ItemId=" + cmbForPart.SelectedValue) > 0)
@@ -634,13 +634,13 @@ namespace eTrans.Forms
                     lblMeasureUnit.Text = "Measuring Unit:" + General.Retrieve_Name("Select DrawingUnit from Item Where ItemId =" + cmbPartNo.SelectedValue);
                     change_Part_Enovolope_lables();
 
-                  }
-                else
-                {
-                    MessageBox.Show(Form.ActiveForm, "  Add RawMaterial to the COMPONENT ", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                //  }
+                //else
+                //{
+                //    MessageBox.Show(Form.ActiveForm, "  Add RawMaterial to the COMPONENT ", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
 
 
-                }
+                //}
             }
 
         }

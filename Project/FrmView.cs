@@ -518,11 +518,21 @@ namespace eTrans
                     //    rdbInBill.Checked = true;
                     //else
                     //    //rdbOutBill.Checked = true;
-                    tQuery = "select SI.ServiceId as SlNo,SI.ServiceId as ServiceId,SI.InvNo as InvNo,Format(InvDate ,'dd/mm/yyyy') as InvDate, SI.InBill as ServiceInBill," +
+                    tQuery = "select SI.ServiceId as SlNo,SI.ServiceId as ServiceId,SI.InvNo as InvNoOut,SI.InvNoIn as InvNo,Format(InvDate ,'dd/mm/yyyy') as InvDate, SI.InBill as ServiceInBill," +
                     "(select VM.VendName from Vendor VM where VM.VendId = SI.CustId) as VendName,TotVal as TotVal " +
                     "from  ServiceInv SI where CompanyId =  " + Variabl.gCompanyId + " order by ServiceId";
                     General.Get_DBRec_BindGrid(dGridView, tQuery);
                     dGridView.Columns["ServiceId"].Visible = false;
+                    if (Variabl.gServiceBillsIn == true)
+                    {
+                        dGridView.Columns["InvNoOut"].Visible = false;
+                        dGridView.Columns["InvNo"].Visible = true;
+                    }
+                    else
+                    {
+                        dGridView.Columns["InvNoOut"].Visible = true;
+                        dGridView.Columns["InvNo"].Visible = false;
+                    }
                     break;
                                 
 

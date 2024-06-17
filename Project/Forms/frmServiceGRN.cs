@@ -425,14 +425,14 @@ namespace eTrans.Forms
             new_flag = true;
             ClearFields();
             LoadDefaults();
-            txtInvId.Text = General.Get_New_Id("Purchase", "InvId");
-            if (General.Retrieve_Id("select InvId from Purchase where GRNDate between '" + General.get_FinYear(dtpPurchaseGRNNo.Value) + "/4/1' and '" + (General.get_FinYear(dtpPurchaseGRNNo.Value) + 1) + "/3/31 23:59'").ToString() == "0")
+            txtInvId.Text = General.Get_New_Id("ServiceInv", "ServiceId");
+            if (General.Retrieve_Id("select ServiceId from ServiceInv where DcDate between '" + General.get_FinYear(dtpServiceGRNNo.Value) + "/4/1' and '" + (General.get_FinYear(dtpServiceGRNNo.Value) + 1) + "/3/31 23:59'").ToString() == "0")
             {
                 txtGRNo.Text = "1";
             }
             else
             {
-                txtGRNo.Text = (Convert.ToInt32(General.Retrieve_Name("select GRNNo from Purchase where InvId = (select max(InvId) from Purchase where GRNDate between '" + General.get_FinYear(dtpPurchaseGRNNo.Value) + "/1/4' and '" + (General.get_FinYear(dtpPurchaseGRNNo.Value) + 1) + "/3/31 23:59')")) + 1).ToString();
+                txtGRNo.Text = (Convert.ToInt32(General.Retrieve_Name("select GRNNo from ServiceInv where ServiceId = (select max(ServiceId) from ServiceInv where DcDate between '" + General.get_FinYear(dtpServiceGRNNo.Value) + "/1/4' and '" + (General.get_FinYear(dtpServiceGRNNo.Value) + 1) + "/3/31 23:59')")) + 1).ToString();
             }
             txtPrefix.Text = General.GetPfx_FrmMaster("Misc", "PrefixPO");
 
@@ -452,9 +452,9 @@ namespace eTrans.Forms
                     clsVServiceGRN objVPurchaseGRN = new clsVServiceGRN();
                     clsServiceGRN objPurchaseGRN = new clsServiceGRN();
                     int NoOfItems;
-                    objVPurchaseGRN.dtpPurchaseGRNNo = dtpPurchaseGRNNo.Value;
+                    objVPurchaseGRN.dtpPurchaseGRNNo = dtpServiceGRNNo.Value;
                     objVPurchaseGRN.DCNo = (txtDCNo.Text).ToString();
-                    objVPurchaseGRN.dtpDCNo = dtpDCNo.Value;
+                    objVPurchaseGRN.dtpDCNo = dtpDCDate.Value;
                     objVPurchaseGRN.PONo = Convert.ToInt32(cmbPONo.SelectedValue).ToString();
                     objVPurchaseGRN.Prefix = txtPrefix.Text.Trim();
 
@@ -463,7 +463,7 @@ namespace eTrans.Forms
                     Variabl.gGrngridchildInvId = Convert.ToInt32(txtInvId.Text);
                     Variabl.gGrngridchildDcNo = (txtDCNo.Text).Trim();
                     Variabl.gVendId = Convert.ToInt32(cmbVendorId.SelectedValue.ToString());
-                    objVPurchaseGRN.dtpPONo = dtpPONo.Value;
+                    objVPurchaseGRN.dtpPONo = dtpPODate.Value;
                     objVPurchaseGRN.VendorId = Convert.ToInt32(cmbVendorId.SelectedValue.ToString());
                     Variabl.VendId = Convert.ToInt32(cmbVendorId.SelectedValue);
                     objVPurchaseGRN.VendorId = Variabl.VendId;
@@ -821,7 +821,7 @@ namespace eTrans.Forms
             int CurrentYear1 = 0;
             int CurrentYear2 = 0;
             int CustId = 0;
-            CurrentYear1 = General.get_FinYear(dtpPurchaseGRNNo.Value);
+            CurrentYear1 = General.get_FinYear(dtpServiceGRNNo.Value);
             CurrentYear2 = CurrentYear1 + 1;
             CustId = Variabl.gVendId;
             if (General.Chk_Rec_Exist("select count(*) from Purchase where InvId='" + txtInvId.Text.Replace("'", "''") + "'   and   VendId= " + Variabl.gVendId + " and  GRNDate between '4/1/" + CurrentYear1.ToString() + "' and '3/31/" + CurrentYear2.ToString() + " 23:59'") == true)
@@ -909,10 +909,10 @@ namespace eTrans.Forms
                         General.Load_Combo(cmbVendorId, "select distinct(V.VendId),V.VendName from Vendor V,PurchPO PO,purchposub POS where PO.VendId = V.VendId and PO.POId = POS.POId  ");
 
                         //cmbPONo.Text = objVPurchaseGRN.PONo.ToString();
-                        dtpPONo.Text = objVPurchaseGRN.dtpPONo.ToString();
+                        dtpPODate.Text = objVPurchaseGRN.dtpPONo.ToString();
                         txtDCNo.Text = objVPurchaseGRN.DCNo.ToString();
-                        dtpDCNo.Text = objVPurchaseGRN.dtpDCNo.ToString();
-                        dtpPurchaseGRNNo.Text = objVPurchaseGRN.dtpPurchaseGRNNo.ToString();
+                        dtpDCDate.Text = objVPurchaseGRN.dtpDCNo.ToString();
+                        dtpServiceGRNNo.Text = objVPurchaseGRN.dtpPurchaseGRNNo.ToString();
                         txtRemarks.Text = objVPurchaseGRN.Remarks.ToString();
                         cmbAddToStore.Text = objVPurchaseGRN.AdToStore.ToString();
                         cmbAddToStore.Text = General.Retrieve_Name("select StoreName from stores where Id=" + objVPurchaseGRN.AdToStore + "");
@@ -1266,7 +1266,7 @@ namespace eTrans.Forms
             //string PONo = row["PONo"].ToString();
             //Variabl.gPoNo = (Convert.ToInt32(row["PONo"]));
             
-            dtpPONo.Value = Convert.ToDateTime(General.Retrieve_Name("select PODate from servicepo where POId=" + Convert.ToInt32(cmbPONo.SelectedValue) + ""));
+            dtpPODate.Value = Convert.ToDateTime(General.Retrieve_Name("select PODate from servicepo where POId=" + Convert.ToInt32(cmbPONo.SelectedValue) + ""));
             //Load items to Grid from PurchasePO
             //General.Get_DBRec_BindGrid(dGridDetails, "Select Distinct PO.POId as PoId,POS.ItemId as ItemId,POS.ForPartId as ForPartId,POS.QtyToReci as QtyDN, POS.QtyToReci as QtyRecd,POS.QtyToReci as QtyToStock, " +
             //    "POS.QtyToReci as POBalQty from PurchPO PO, PurchPOSub POS Where POS.POId = PO.POId and POS.QtyToReci>0 and PO.POId = " + cmbPONo.SelectedValue);

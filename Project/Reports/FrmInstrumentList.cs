@@ -25,13 +25,7 @@ namespace eTrans.Forms
 
         
 
-
-        
-        
-
-
-
-        
+      
 
        
 
@@ -144,13 +138,13 @@ namespace eTrans.Forms
         {
             if (Convert.ToInt32(cmbInstrumentType.SelectedValue) > 0)
             {
-                General.Get_DBRec_BindGrid(dGridDetails, "Select I.ItemCode as InstrumentCode,I.ItemName as Description, ISD.SlNo, IT.Description as InstrumentType from Item I, Instrument_SlNo_Details ISD," +
-                    " Instrument_Type IT Where I.ItemId=ISD.ItemId and ISD.InstrumentTypeId=IT.Id and ISD.InstrumentTypeId=" + cmbInstrumentType.SelectedValue);
+                General.Get_DBRec_BindGrid(dGridDetails, "Select I.ItemCode as InstrumentCode,I.ItemName as Description, ISD.SlNo, IT.Description as InstrumentType, PS.PurchSCNNo as SCN_No,PS.SCNPurchaseDate as SCN_Date from Item I, Instrument_SlNo_Details ISD," +
+                    " Instrument_Type IT,PurchaseSCN PS, PurchaseSCNSub PSS Where I.ItemId=ISD.ItemId and ISD.InstrumentTypeId=IT.Id and and PS.SCNPurchaseId=PSS.SCNPurchaseId and PSS.ItemId=ISD.ItemId and ISD.InstrumentTypeId=" + cmbInstrumentType.SelectedValue);
             }
             else if (Convert.ToInt32(cmbInstrumentType.SelectedValue) == 0)
             {
-                General.Get_DBRec_BindGrid(dGridDetails, "Select I.ItemCode as InstrumentCode,I.ItemName as Description, ISD.SlNo, IT.Description as InstrumentType from Item I, Instrument_SlNo_Details ISD," +
-                    " Instrument_Type IT Where I.ItemId=ISD.ItemId and ISD.InstrumentTypeId=IT.Id" );
+                General.Get_DBRec_BindGrid(dGridDetails, "Select I.ItemCode as InstrumentCode,I.ItemName as Description, ISD.SlNo, IT.Description as InstrumentType, PS.PurchSCNNo as SCN_No,PS.SCNPurchaseDate as SCN_Date from Item I, Instrument_SlNo_Details ISD," +
+                    " Instrument_Type IT,PurchaseSCN PS, PurchaseSCNSub PSS Where I.ItemId=ISD.ItemId and ISD.InstrumentTypeId=IT.Id and PS.SCNPurchaseId=PSS.SCNPurchaseId and PSS.ItemId=ISD.ItemId");
             }
         }
 

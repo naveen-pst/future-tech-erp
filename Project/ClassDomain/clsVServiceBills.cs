@@ -50,5 +50,7 @@ namespace eTrans.ClassDomain
         public DateTime CreatedOn;
         public int ModifiedBy;
         public DateTime ModifiedOn;
+        public int ReviewedBy;
+        public int ApprovedBy;
     }
 }

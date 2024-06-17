@@ -68,18 +68,35 @@ namespace eTrans.ClassImpl
             if (btnAdd.Text == "&Save")
             {
                 tQuery = "INSERT INTO ServiceInv (ServiceId,InvNo,InvNoIn,InvDate,CustId,CustAddr,RefPOId,PODate,DcNo,DcDate,Transport,Vehicleno" +
-                        ",CSTno,TINno,PayTerm,InvRem,OutBill,InBill,DiscPerc,DiscAmt,PFPerc,PFAmt,ServTax,CessOnServTax,HighCessOnServTax,KVAT,KVATTaxableAmt,AnyOtherChrg,TotVal,Balance,CompanyId,NoOfItems,CreatedBy,CreatedOn) VALUES " +
-                        "(" + objVServiceBills.ServiceId + ",'" + objVServiceBills.InvNo + "','" + objVServiceBills.InvNoIn + "','" + objVServiceBills.InvDate.ToString("yyyy/MM/dd hh:mm:ss") + "'," + objVServiceBills.CustomerId + ",'" + objVServiceBills.CustAddr + "','"+ objVServiceBills.PoNo +"','" + objVServiceBills.PoDate.ToShortDateString() + 
-                        "','" + objVServiceBills.DcNo + "','" + objVServiceBills.DcDate.ToShortDateString() + "','" + objVServiceBills.Transport + "','" + objVServiceBills.VehicleNo + "'" +",'" + objVServiceBills.CSTno + "','" + objVServiceBills.TINno + "','" + objVServiceBills.PayTerm + "','" + objVServiceBills.InvRem + "'," + objVServiceBills.OutBill + "," + objVServiceBills.InBill + 
-                        "," + objVServiceBills.DiscPerc + "," + objVServiceBills.DiscAmt + "," + objVServiceBills.PFPerc + "," + objVServiceBills.PFAmt + "," + objVServiceBills.ServTax + " ," + objVServiceBills.CessOnServTax + "," + objVServiceBills.HighCessOnServTax + "," + objVServiceBills.KVAT + "," + objVServiceBills.KVATTaxableAmt + "," + objVServiceBills.AnyOtherChrg + "," + objVServiceBills.TotVal +
-                        "," + objVServiceBills.TotVal + "," + objVServiceBills.CompanyId + "," + NoOfItems + "," + Variabl.gUserId + ",'" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") + "')";
+                        ",CSTno,TINno,PayTerm,InvRem,OutBill,InBill,DiscPerc,DiscAmt,PFPerc,PFAmt,ServTax,CessOnServTax,HighCessOnServTax,KVAT,KVATTaxableAmt,AnyOtherChrg,TotVal," + 
+                        "Balance,CompanyId,NoOfItems,CreatedBy,CreatedOn) VALUES " +
+                        "(" + objVServiceBills.ServiceId + ",'" + objVServiceBills.InvNo + "','" + objVServiceBills.InvNoIn + "','" + 
+                        objVServiceBills.InvDate.ToString("yyyy/MM/dd hh:mm:ss") + "'," + objVServiceBills.CustomerId + ",'" + objVServiceBills.CustAddr + "','"+ 
+                        objVServiceBills.PoNo +"','" + objVServiceBills.PoDate.ToShortDateString() + 
+                        "','" + objVServiceBills.DcNo + "','" + objVServiceBills.DcDate.ToShortDateString() + "','" + objVServiceBills.Transport + "','" + 
+                        objVServiceBills.VehicleNo + "'" +",'" + objVServiceBills.CSTno + "','" + objVServiceBills.TINno + "','" + objVServiceBills.PayTerm + "','" + 
+                        objVServiceBills.InvRem + "'," + objVServiceBills.OutBill + "," + objVServiceBills.InBill + 
+                        "," + objVServiceBills.DiscPerc + "," + objVServiceBills.DiscAmt + "," + objVServiceBills.PFPerc + "," + objVServiceBills.PFAmt + "," + 
+                        objVServiceBills.ServTax + " ," + objVServiceBills.CessOnServTax + "," + objVServiceBills.HighCessOnServTax + "," + objVServiceBills.KVAT + "," + 
+                        objVServiceBills.KVATTaxableAmt + "," + objVServiceBills.AnyOtherChrg + "," + objVServiceBills.TotVal +
+                        "," + objVServiceBills.TotVal + "," + objVServiceBills.CompanyId + "," + NoOfItems + "," + Variabl.gUserId + ",'" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") + 
+                        "')";
             }
             else
             {
-                tQuery = "UPDATE ServiceInv set ServiceId=" + objVServiceBills.ServiceId + ",InvNo='" + objVServiceBills.InvNo + "',InvNoIn='" + objVServiceBills.InvNoIn + "',InvDate='" + objVServiceBills.InvDate.ToString("yyyy/MM/dd hh:mm:ss") + "',CustId=" + objVServiceBills.CustomerId + ",CustAddr='" + objVServiceBills.CustAddr + "',RefPOId='" + objVServiceBills.PoNo + "',PODate='" + objVServiceBills.PoDate.ToShortDateString() + 
-                    "',DcNo='" + objVServiceBills.DcNo + "',DcDate='" + objVServiceBills.DcDate.ToShortDateString() + "',Transport='" + objVServiceBills.Transport + "',Vehicleno='" + objVServiceBills.VehicleNo + "'" +",CSTno='" + objVServiceBills.CSTno + "',TINno='" + objVServiceBills.TINno + "',PayTerm='" + objVServiceBills.PayTerm + "',InvRem='" + objVServiceBills.InvRem + "',OutBill=" + objVServiceBills.OutBill + 
-                    ",InBill=" + objVServiceBills.InBill + ",DiscPerc=" + objVServiceBills.DiscPerc + ",DiscAmt=" + objVServiceBills.DiscAmt + ",PFPerc=" + objVServiceBills.PFPerc + ",PFAmt=" + objVServiceBills.PFAmt + ",ServTax=" + objVServiceBills.ServTax + ",CessOnServTax=" + objVServiceBills.CessOnServTax + ",HighCessOnServTax=" + objVServiceBills.HighCessOnServTax + ",KVAT=" + objVServiceBills.KVAT +
-                    ",KVATTaxableAmt=" + objVServiceBills.KVATTaxableAmt + ",AnyOtherChrg=" + objVServiceBills.AnyOtherChrg + ",TotVal=" + objVServiceBills.TotVal + ",Balance=" + objVServiceBills.TotVal + ",CompanyId=" + objVServiceBills.CompanyId + ",NoOfItems=" + NoOfItems + ",ModifiedBy=" + Variabl.gUserId + ",ModifiedOn = '" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") + "' WHERE ServiceId = " + objVServiceBills.ServiceId + "";
+                tQuery = "UPDATE ServiceInv set ServiceId=" + objVServiceBills.ServiceId + ",InvNo='" + objVServiceBills.InvNo + "',InvNoIn='" + objVServiceBills.InvNoIn + 
+                    "',InvDate='" + objVServiceBills.InvDate.ToString("yyyy/MM/dd hh:mm:ss") + "',CustId=" + objVServiceBills.CustomerId + ",CustAddr='" + objVServiceBills.CustAddr + 
+                    "',RefPOId='" + objVServiceBills.PoNo + "',PODate='" + objVServiceBills.PoDate.ToShortDateString() + 
+                    "',DcNo='" + objVServiceBills.DcNo + "',DcDate='" + objVServiceBills.DcDate.ToShortDateString() + "',Transport='" + objVServiceBills.Transport + 
+                    "',Vehicleno='" + objVServiceBills.VehicleNo + "'" +",CSTno='" + objVServiceBills.CSTno + "',TINno='" + objVServiceBills.TINno + 
+                    "',PayTerm='" + objVServiceBills.PayTerm + "',InvRem='" + objVServiceBills.InvRem + "',OutBill=" + objVServiceBills.OutBill + 
+                    ",InBill=" + objVServiceBills.InBill + ",DiscPerc=" + objVServiceBills.DiscPerc + ",DiscAmt=" + objVServiceBills.DiscAmt + 
+                    ",PFPerc=" + objVServiceBills.PFPerc + ",PFAmt=" + objVServiceBills.PFAmt + ",ServTax=" + objVServiceBills.ServTax + 
+                    ",CessOnServTax=" + objVServiceBills.CessOnServTax + ",HighCessOnServTax=" + objVServiceBills.HighCessOnServTax + ",KVAT=" + objVServiceBills.KVAT +
+                    ",KVATTaxableAmt=" + objVServiceBills.KVATTaxableAmt + ",AnyOtherChrg=" + objVServiceBills.AnyOtherChrg + ",TotVal=" + objVServiceBills.TotVal + 
+                    ",Balance=" + objVServiceBills.TotVal + ",CompanyId=" + objVServiceBills.CompanyId + ",NoOfItems=" + NoOfItems + ",ModifiedBy=" + Variabl.gUserId + 
+                    ",ModifiedOn = '" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") + "',ReviewedBy=" + objVServiceBills.ReviewedBy + ",ApprovedBy=" + objVServiceBills.ApprovedBy + 
+                    " WHERE ServiceId = " + objVServiceBills.ServiceId + "";
             }
             return (General.Execute_Query(tQuery));
         }

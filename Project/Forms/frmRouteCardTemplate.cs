@@ -1569,7 +1569,7 @@ public void getGvDetailsIntoTable()
             dRow["OperatorId"] = chfrmRouteCardTemplateGridDetails.OperatorId;
             //dRow["Operator"] = General.Retrieve_Name("Select EmpName from Staff Where EmpId = " + chfrmRouteCardTemplateGridDetails.OperatorId);
             dRow["OPId"] = Table.Rows[0]["SprocessId"].ToString();
-            dRow["Department"] = chfrmRouteCardTemplateGridDetails.Department; //General.Retrieve_Name("Select Department from rcdepartment Where Id = " + Table.Rows[0]["DeptId"].ToString());
+            dRow["Department"] = General.Retrieve_Name("Select Department from rcdepartment Where Id = " + chfrmRouteCardTemplateGridDetails.Department);
             dRow["Operation"] = Table.Rows[0]["ProcessName"].ToString();
             dRow["EstimatedTime"] = chfrmRouteCardTemplateGridDetails.EstimatedTime;
             dRow["Remarks"] = chfrmRouteCardTemplateGridDetails.Remarks;
@@ -1584,7 +1584,6 @@ public void getGvDetailsIntoTable()
             dRow["EstLeadDays"] = chfrmRouteCardTemplateGridDetails.EstLeadDays.ToString();
             dRow["PoType"] = chfrmRouteCardTemplateGridDetails.PoType;
             dRow["CMMNestingQTY"] = chfrmRouteCardTemplateGridDetails.CMMNestingQty;
-            dRow["RefDepartment"] = Table.Rows[0]["DeptId"].ToString();
             dRow["RefDepartment"] = Table.Rows[0]["DeptId"].ToString();
             dRow["IntermediatePartId"] = chfrmRouteCardTemplateGridDetails.IntermediatePartId;
             dRow["IntermediatePartCode"] = General.Retrieve_Name(" select ItemCode from item where ItemId = "+ chfrmRouteCardTemplateGridDetails.IntermediatePartId + "");

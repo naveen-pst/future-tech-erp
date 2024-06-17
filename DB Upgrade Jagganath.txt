@@ -1,5 +1,0 @@
-Update PurchaseQuoteSub Set ForPartId=4336 Where QuoteId=753
-
-UPDATE `future_tech_erp`.`Misc` SET `PrefixPO`='FT-PO/2024-25' WHERE `CompanyId`='1';
-
-

@@ -610,6 +610,11 @@ namespace eTrans.Forms
                     else
                         objVPurchPO.SchedulePO = false;
 
+                    if (chkIsRegularPO.Checked == true)
+                        objVPurchPO.RegularPO = true;
+                    else
+                        objVPurchPO.RegularPO = false;
+
                     if (chkImportPO.Checked == true)
                         objVPurchPO.ImportPO = true;
                     else
@@ -881,7 +886,7 @@ namespace eTrans.Forms
 
             //    return false;
             //}
-            else if (chkOpenPO.Checked == false & chkScheduledPO.Checked == false)
+            else if (chkOpenPO.Checked == false & chkScheduledPO.Checked == false & chkIsRegularPO.Checked == false)
             {
                 MessageBox.Show(Form.ActiveForm, "Please Select the PO Type.", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
 
@@ -1659,9 +1664,9 @@ namespace eTrans.Forms
                             cancelled.Text = "cancelled";
                         }
 
-                        if (objVPurchPO.Terms.Contains("All prices are in")==false)
-                            txtTerms.Text = "All prices are in " + cmbCurrency.Text + Environment.NewLine + objVPurchPO.Terms;
-                        else
+                        //if (objVPurchPO.Terms.Contains("All prices are in")==false)
+                        //    txtTerms.Text = "All prices are in " + cmbCurrency.Text + Environment.NewLine + objVPurchPO.Terms;
+                        //else
                             txtTerms.Text = objVPurchPO.Terms;
 
                         txtNote.Text = objVPurchPO.Note;
@@ -2472,6 +2477,8 @@ namespace eTrans.Forms
                         worksheet.Cells[6, 13] = "PO Type: Open";
                     else if (chkScheduledPO.Checked == true)
                         worksheet.Cells[6, 13] = "PO Type: Scheduled";
+                    else if (chkIsRegularPO.Checked == true)
+                        worksheet.Cells[6, 13] = "PO Type: Regular";
 
                     worksheet.Cells[12, 1] = "Ref:Your Quotation No: " + General.Retrieve_Name("Select PQ.QuoteNo from PurchaseQuote PQ, PurchPOSub PPS Where PQ.QuoteId=PPS.QuoteId and PPS.POId =" + txtPOId.Text) +
                         " Dt: " + General.Retrieve_Date(" Select PQ.QuoteDate from PurchaseQuote PQ, PurchPOSub PPS Where PQ.QuoteId=PPS.QuoteId and PPS.POId =" + txtPOId.Text).ToString("dd-MMM-yyyy");
@@ -3083,7 +3090,7 @@ namespace eTrans.Forms
                             }
                         }
                         
-                        finalStr = "Terms & Conditions : "+ Environment.NewLine + TermsNConditions   + Environment.NewLine + "Payment Terms :" + (txtPaymentTerms.Text != "0" ? txtPaymentTerms.Text : "") + " " + cmbDays.Text + Environment.NewLine  + "Delivery Terms :" + (txtDeliveryTerms.Text == "" ? dtpDeliveryDate.Value.ToString("dd-MMM-yyyy") : txtDeliveryTerms.Text) + Environment.NewLine + "Price Terms : "  + (cmbPriceTerms.Text) ;
+                        finalStr = "Terms & Conditions : "+ Environment.NewLine + TermsNConditions   + (txtPaymentTerms.Text != "" & txtPaymentTerms.Text != "0" ? Environment.NewLine + "Payment Terms :" +  txtPaymentTerms.Text + " " + cmbDays.Text: Environment.NewLine + "Payment Terms :" + cmbDays.Text) + (txtDeliveryTerms.Text == "" ? Environment.NewLine  + "Delivery Terms :" +  dtpDeliveryDate.Value.ToString("dd-MMM-yyyy") : txtDeliveryTerms.Text) + (cmbPriceTerms.Text != "" ?   Environment.NewLine + "Price Terms : " + cmbPriceTerms.Text : "");
                         int L;
                         string s2;
                         s2 = "Terms & Conditions :";
@@ -3108,7 +3115,7 @@ namespace eTrans.Forms
                     }
                     else
                     {
-                        worksheet.Cells[85, 1] = "Payment Terms :" + (txtPaymentTerms.Text != "0" ? txtPaymentTerms.Text : "") + " " + cmbDays.Text + Environment.NewLine + "Delivery Terms :" + (txtDeliveryTerms.Text == "" ? dtpDeliveryDate.Value.ToString("dd-MMM-yyyy") : txtDeliveryTerms.Text) + Environment.NewLine + "Price Terms : " + (cmbPriceTerms.Text);
+                        worksheet.Cells[85, 1] = (txtPaymentTerms.Text != "" & txtPaymentTerms.Text != "0" ? Environment.NewLine + "Payment Terms :" + txtPaymentTerms.Text + " " + cmbDays.Text : Environment.NewLine + "Payment Terms :" + cmbDays.Text) + (txtDeliveryTerms.Text == "" ? Environment.NewLine + "Delivery Terms :" +  dtpDeliveryDate.Value.ToString("dd-MMM-yyyy") : txtDeliveryTerms.Text) + (cmbPriceTerms.Text!=""? Environment.NewLine +  "Price Terms : " + cmbPriceTerms.Text: "");
                         worksheet.Range[worksheet.Cells[85, 1], worksheet.Cells[85, 14]].EntireRow.RowHeight = 14 * 3;
                     }
                 

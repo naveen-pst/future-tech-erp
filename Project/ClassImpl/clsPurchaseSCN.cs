@@ -186,7 +186,7 @@ namespace eTrans.ClassImpl
                 //tQuery = "INSERT INTO Purchase (SCNPurchaseId,SCNPurchaseDate,EmpId,StoreAddId,Remark) VALUES " +
                 //   "(" + objVPurchaseSCN.StoreCreditNo + ",'" + objVPurchaseSCN.StoreCreditDate.ToString("yyyy/MM/dd hh:mm:ss") + "','" + objVPurchaseSCN.EmpId + "','" + objVPurchaseSCN.AddToStore + 
                 //   "','" + objVPurchaseSCN.Remarks + "' WHERE GRNNo = " + objVPurchaseSCN.GRNNo + ")";
-                tQuery = "INSERT INTO Purchasescn (InvId,SCNPurchaseDate,EmpId,StoreId,Remark,Createdby,CreatedOn,TmpStoreId,PurchSCNNo,SCNPrefix,TrackRej_Rew) VALUES " +
+                tQuery = "INSERT INTO PurchaseSCN (InvId,SCNPurchaseDate,EmpId,StoreId,Remark,Createdby,CreatedOn,TmpStoreId,PurchSCNNo,SCNPrefix,TrackRej_Rew) VALUES " +
                    "(" + objVPurchaseSCN.GRNNo + ",'" + objVPurchaseSCN.StoreCreditDate.ToString("yyyy/MM/dd hh:mm:ss") + "','" + objVPurchaseSCN.EmpId + "','" + objVPurchaseSCN.AddToStore +
                    "','" + objVPurchaseSCN.Remarks + "'," + Variabl.gUserId + ",'" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") + "',"+ objVPurchaseSCN.IssueFromStore + "," + objVPurchaseSCN.PurchSCNNo + ",'" + objVPurchaseSCN.Prefix + "'," + objVPurchaseSCN.TrackRej_Rew + " )";
 
@@ -223,10 +223,29 @@ namespace eTrans.ClassImpl
                       "," + dRow.Cells["Remarks"].Value + ")";
                 //,'" +  (Convert.ToDateTime(dRow.Cells["DueDate"].Value)).ToString("yyyy/MM/dd hh:mm:ss") + "'
                 General.Execute_Query(tQuery);
+
+                // Jangannath 11/06/2024
+                //if ItemId is under Instrument category need to generate SlNo for instrumnet in table instrument_SlNo_Details
+                int CategoryCode = General.Retrieve_Id("Select CategoryCode from Item Where ItemId = " + dRow.Cells["ItemId"].Value);
+                if (CategoryCode == General.Retrieve_Id("Select CategoryCode from Category Where CategoryName Like '%INSTRUMENTS%'"))
+                {
+                    int InstrumentTypeId = General.Retrieve_Id("Select InstrumentTypeId from Instrument_Details Where ItemId = " + dRow.Cells["ItemId"].Value);
+                    int SlNo = General.Retrieve_Id("Select Max(SlNo) from Instrument_SlNo_Details Where ItemId=" + dRow.Cells["ItemId"].Value +
+                                                    " and InstrumentTypeId =" + InstrumentTypeId);
+                    if (General.Val(SlNo.ToString()) == 0)
+                        SlNo = 1;
+                    else
+                        SlNo = SlNo + 1;
+
+                    General.Insert_Update_Delete("Insert into instrument_SlNo_Details (ItemId,InstrumentTypeId,SlNo,RefSCNId) Values (" + dRow.Cells["ItemId"].Value +
+                        "," + InstrumentTypeId + "," + SlNo + "," + tSCNId + ")");
+
+                }
+                // End of Jangannath 11/06/2024
             }
         }
 
-        public void  UpdateGridSCN(DataGridView tTable, string tGRNNo, int tSCNId,bool new_flag,Button btnAdd)
+        public void  UpdateGridSCN(DataGridView tTable, string tGRNNo, int tSCNId,bool new_flag,Button btnAdd, clsVPurchaseSCN objVPurchaseSCN)
         {
             string tQuery = "";
             foreach (DataGridViewRow dRow in tTable.Rows)
@@ -264,7 +283,7 @@ namespace eTrans.ClassImpl
                 
                 
             }
-            update_stk_in_StoreAddSub_StoreIss(tTable, tSCNId, new_flag);
+            update_stk_in_StoreAddSub_StoreIss(tTable, tSCNId, new_flag,objVPurchaseSCN);
             Create_stk_in_StoreAdd(tTable, tSCNId, new_flag);
             //chk_for_POId_for_completion_of_work(tSCNId);
         }
@@ -565,7 +584,7 @@ namespace eTrans.ClassImpl
            
         }
 
-        private void update_stk_in_StoreAddSub_StoreIss(DataGridView tTable,int tSCNId,bool new_flag)
+        private void update_stk_in_StoreAddSub_StoreIss(DataGridView tTable,int tSCNId,bool new_flag, clsVPurchaseSCN objVPurchaseSCN)
         {
    
             //    '============================================================================================
@@ -587,7 +606,7 @@ namespace eTrans.ClassImpl
             int tmpStoreAddId = 0;
             double CurrQty = 0 ;
             string IDsStr = "";
-            clsVPurchaseSCN objVPurchaseSCN  = new clsVPurchaseSCN();
+            //clsVPurchaseSCN objVPurchaseSCN  = new clsVPurchaseSCN();
             
 
             //    'NOTE: THE TRACK OF UPDATING OR REDUCING THE QTY IN StoreAddSub is stored in 2 places as follows (i.e StoreAddId and QTY)
@@ -707,7 +726,7 @@ namespace eTrans.ClassImpl
           
              REC_NO = add_rec_to_Tabl_AutoCITI();
             tQuery = "Insert into StoreIss (Id, DOI,TI,StoreIssId,IssNo) values (" + REC_NO + 
-                      ",'" + objVPurchaseSCN.StoreCreditDate +"', 10," + objVPurchaseSCN.IssueFromStore + "," + objVPurchaseSCN.SCNPurchaseId + ")";
+                      ",'" + objVPurchaseSCN.StoreCreditDate.ToString("yyyy/MM/dd hh:mm:ss") + "', 10," + objVPurchaseSCN.IssueFromStore + "," + objVPurchaseSCN.SCNPurchaseId + ")";
 
 
             General.Execute_Query(tQuery);

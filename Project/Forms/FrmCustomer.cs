@@ -478,7 +478,7 @@ namespace eTrans.Forms
                 return false;
             }
 
-            if (General.Val(txtTinNo.Text) > 0 & General.Chk_Rec_Exist("select COUNT(*) from Customer where VATRegNo= '" + txtTinNo.Text + "'") == true)
+            if (btnAdd.Text=="&Save" & General.Val(txtTinNo.Text) > 0 & General.Chk_Rec_Exist("select COUNT(*) from Customer where VATRegNo= '" + txtTinNo.Text + "'") == true)
             {
                 MessageBox.Show(Form.ActiveForm, "GST No already exists. !", "Message", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                 return false;

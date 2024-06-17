@@ -28,7 +28,7 @@ namespace eTrans.ClassImpl
         {
             // General.Load_Combo1(cmbRefCustEnqNo, "select EnquiryId from enquirysales order by EnquiryId");
             General.Load_ComboBox_DispNValue("select Distinct V.VendId, V.VendName from Vendor V,VendorPurchaseDetails VPD where V.VendId=VPD.VendorId and  V.IsActive=false and V.CompanyId = " + Variabl.gCompanyId + " order by V.VendName", cmbVendorId, "VendName", "VendId");
-            General.Load_ComboBox_DispNValue("Select * from PurchaseRfq order by RfqNo", cmbVendorRFQNo, "RfqNo", "RfqId");
+            //General.Load_ComboBox_DispNValue("Select * from PurchaseRfq order by RfqNo", cmbVendorRFQNo, "RfqNo", "RfqId");
             General.Load_ComboBox_DispNValue("select Distinct V.VendId, V.VendName from Vendor V,VendorPurchaseDetails VPD where V.VendId=VPD.VendorId and  V.IsActive=false and V.CompanyId = " + Variabl.gCompanyId + " order by V.VendName", cmbKindAttn, "Contact", "VendId");
             //General.Load_Combo(cmbCurrency, "select CurrencyId,CurrencyName from Currencytype Order by CurrencyName");
             //General.Load_Combo(cmbKindAttn, "select VendId,Contact from Vendor Order by VendName");

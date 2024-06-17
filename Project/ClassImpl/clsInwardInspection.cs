@@ -111,11 +111,11 @@ namespace eTrans.ClassImpl
 
 
                 //// Jangannath 17/11/2020
-                ////if ItemId is under Instrument category need to generate SlNo for instrumnet in table instrument_details
+                ////if ItemId is under Instrument category need to generate SlNo for instrumnet in table instrument_SlNo_Details
                 //for (int i = 1; i <= objVInspection.AcceptedQty; i++)
                 //{
                 //    int CategoryCode = General.Retrieve_Id("Select CategoryCode from Item Where ItemId = " + objVInspection.ItemId);
-                //    if (CategoryCode == 18)
+                //    if (CategoryCode == General.Retrieve_Id("Select CategoryCode from Category Where CategoryName Like '%INSTRUMENTS%'"))
                 //    {
                 //        int InstrumentTypeId = General.Retrieve_Id("Select InstrumentTypeId from Instrument_Details Where ItemId = " + objVInspection.ItemId);
                 //        int SlNo = General.Retrieve_Id("Select Max(SlNo) from Instrument_SlNo_Details Where ItemId=" + objVInspection.ItemId +
@@ -125,8 +125,8 @@ namespace eTrans.ClassImpl
                 //        else
                 //            SlNo = SlNo + 1;
 
-                //        General.Insert_Update_Delete("Insert into instrument_SlNo_Details (ItemId,InstrumentTypeId,SlNo) Values (" + objVInspection.ItemId +
-                //            "," + InstrumentTypeId + "," + SlNo + ")");
+                //        General.Insert_Update_Delete("Insert into instrument_SlNo_Details (ItemId,InstrumentTypeId,SlNo,RefSCNId) Values (" + objVInspection.ItemId +
+                //            "," + InstrumentTypeId + "," + SlNo +  ")");
 
                 //    }
                 //}

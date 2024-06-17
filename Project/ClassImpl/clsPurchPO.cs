@@ -149,7 +149,8 @@ namespace eTrans.ClassImpl
                          ",MultiPartFormId = " + objVPurchPO.MultiPartFormId + ",MultiRMWeigth = " + objVPurchPO.MultiRMWeigth + ",MultiForPartNoQty = " + objVPurchPO.MultiForPartNoQty + 
                          ",MultiRMQty = " + objVPurchPO.MultiRMQty + ",POPrefix = '" + objVPurchPO.Prefix + "',VendorTypeId = " + objVPurchPO.VendorTypeId + 
                          ",ImportPO = " + objVPurchPO.ImportPO + ",DeliveryTerms = '" + objVPurchPO.DeliveryTerms +
-                         "',PriceTerms = '" + objVPurchPO.PriceTerms + "',RevisionNo=" + objVPurchPO.RevisionNo + ",IsRegularPO=" + objVPurchPO.RegularPO + " WHERE POId = " + objVPurchPO.POId + "";
+                         "',PriceTerms = '" + objVPurchPO.PriceTerms + "',RevisionNo=" + objVPurchPO.RevisionNo + ",IsRegularPO=" + objVPurchPO.RegularPO +
+                         ",IsSchedulePO=" + objVPurchPO.SchedulePO + ",IsOpenPO=" + objVPurchPO.OpenPO + " WHERE POId = " + objVPurchPO.POId + "";
 
             return (General.Execute_Query(tQuery));
         }

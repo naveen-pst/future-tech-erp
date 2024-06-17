@@ -60,14 +60,14 @@ namespace eTrans.ClassImpl
         public void Load_Combobox(ComboBox cmbVendor, ComboBox cmbAltVendor)
         {
             //General.Load_Combo(cmbVendor, "select Distinct V.VendId,V.VendName from Vendor V, Purchase P Where P.VendId=V.VendId and P.InvNo is Null and SCNPurchaseId>0 Order by VendName");
-            General.Load_Combo(cmbVendor, "select Distinct V.VendId,V.VendName from Vendor V,Purchase P,Purchasescn PSCN where P.VendId=V.VendId and PSCN.InvId = P.InvId and PSCN.Invoiceid = 0");
+            General.Load_Combo(cmbVendor, "select Distinct V.VendId,V.VendName from Vendor V,Purchase P,Purchasescn PSCN where P.VendId=V.VendId and PSCN.InvId = P.InvId and PSCN.InvId = 0");
             General.Load_Combo(cmbAltVendor, "select VendId,AltVendName from VendorIndirect Order by AltVendName");
            
         }
         public bool SavePurchase(clsVPurchase objVPurchase, int NoOfItems)
         {
             string tQuery = "";
-            tQuery = tQuery = "INSERT INTO Purchaseinvoice (VendId,InvNo,InvDate,PONo,PODate,eSugamNo,eSugamDate,Transport,Remark,VehicleNo,PayTerm,TransChrgs,SGST,CGST,IGST,OtherChrgs,TotVal,Balance,IsFormC,CompanyId,NoOfItems,AltVendorCode,ModifiedBy,ModifiedOn,Prefix,InvNoself,InvSelfDate) values " + 
+            tQuery = tQuery = "INSERT INTO PurchaseInvoice (VendId,InvNo,InvDate,PONo,PODate,eSugamNo,eSugamDate,Transport,Remark,VehicleNo,PayTerm,TransChrgs,SGST,CGST,IGST,OtherChrgs,TotVal,Balance,IsFormC,CompanyId,NoOfItems,AltVendorCode,ModifiedBy,ModifiedOn,Prefix,InvNoself,InvSelfDate) values " + 
                 "(" + objVPurchase.VendorId + ",'" + objVPurchase.InvNo + "','" + objVPurchase.InvDate.ToString("yyyy/MM/dd hh:mm:ss") + "','" + objVPurchase.PONo + "','" + objVPurchase.PODate.ToString("yyyy/MM/dd hh:mm:ss") + "','" + objVPurchase.eSugam + "','" +
                 objVPurchase.eSugamDate.ToString("yyyy/MM/dd hh:mm:ss") + "','" + objVPurchase.Transport + "','" + objVPurchase.Remarks + "','" + objVPurchase.VehicleNo + "','" + objVPurchase.PayTerm + "'," + objVPurchase.TransChrgs + "," + objVPurchase.SGST + "," + 
                 objVPurchase.CGST + "," + objVPurchase.IGST + "," + objVPurchase.OtherChrgs + "," + objVPurchase.TotVal + "," + objVPurchase.TotVal + "," + objVPurchase.IsFormC + ", " + objVPurchase.CompanyId + ", " + NoOfItems + ", " + objVPurchase.AltVendorConsignee + ","

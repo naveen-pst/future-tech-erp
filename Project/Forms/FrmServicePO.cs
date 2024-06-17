@@ -2523,7 +2523,10 @@ namespace eTrans.Forms
                             //}
                         }
                     }
-                    worksheet.Cells[77, 13] = "'" + CurrencySymbol + " " + CGSTTotal.ToString("N2");
+                    if (dGridDetails.Columns["CGST"].Visible == true)
+                        worksheet.Cells[77, 13] = "'" + CurrencySymbol + " " + CGSTTotal.ToString("N2");
+                    else
+                        worksheet.Cells[77, 13] = "";
 
 
                     double sum = 0;
@@ -2539,11 +2542,11 @@ namespace eTrans.Forms
 
 
                     double Qty = 0;
-                    for (int j = 0; j < dGridDetails.Rows.Count; j++)
-                    {
-                        Qty += Convert.ToDouble(dGridDetails.Rows[j].Cells["Qty"].Value);
-                    }
-                    worksheet.Cells[77, 6] = Qty.ToString("N2");
+                    //for (int j = 0; j < dGridDetails.Rows.Count; j++)
+                    //{
+                    //    Qty += Convert.ToDouble(dGridDetails.Rows[j].Cells["Qty"].Value);
+                    //}
+                    //worksheet.Cells[77, 6] = Qty.ToString("N2");
 
                     double Rate = 0;
                     for (int j = 0; j < dGridDetails.Rows.Count; j++)
