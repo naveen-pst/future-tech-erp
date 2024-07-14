@@ -10,8 +10,8 @@ Namespace Modules
         End Sub
 
         Public Sub DBStartOpenConnection()
-            Dim connectionString As String = "server=localhost;database=future_tech_db_start;UID=root;password=root;integrated security=true"
-            'Dim connectionString As String = "server=192.168.1.6;database=future_tech_db_start;UID=root;password=root;integrated security=true"
+            'Dim connectionString As String = "server=localhost;database=future_tech_db_start;UID=root;password=root;integrated security=true"
+            Dim connectionString As String = "server=192.168.1.85;database=future_tech_db_start;UID=root;password=root;integrated security=true"
             ModConnection.DBStartoCon = New MySqlConnection(connectionString)
             ModConnection.DBStartoCon.Open()
         End Sub
@@ -21,8 +21,8 @@ Namespace Modules
         End Sub
 
         Public Sub GeneralOpenConnection()
-            Dim connectionString As String = "server=localhost;database=future_tech_erp;UID=root;password=root;integrated security=true;Convert Zero Datetime=True"
-            'Dim connectionString As String = "server=192.168.1.6;database=future_tech_erp;UID=root;password=root;integrated security=true;Convert Zero Datetime=True"
+            'Dim connectionString As String = "server=localhost;database=future_tech_erp;UID=root;password=root;integrated security=true;Convert Zero Datetime=True"
+            Dim connectionString As String = "server=192.168.1.85;database=future_tech_erp;UID=root;password=root;integrated security=true;Convert Zero Datetime=True"
             ModConnection.GeneraloCon = New MySqlConnection(connectionString)
             ModConnection.GeneraloCon.Open()
         End Sub

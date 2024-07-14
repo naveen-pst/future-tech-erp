@@ -1370,7 +1370,6 @@ namespace eTrans.Forms
                         txtPartEnvelope_W.Text = "0";
                         txtPartEnvelope_T.Text = "0";
 
-
                         GroupBox1.Enabled = false;
                     }
                 }

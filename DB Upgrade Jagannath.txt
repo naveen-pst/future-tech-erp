@@ -1,14 +1,1 @@
-ALTER TABLE `macro_erp`.`instrument_slno_details` 
-ADD COLUMN `RefSCNId` INT NULL DEFAULT 0 AFTER `InstrumentTypeId`;
 
-
-ALTER TABLE `future_tech_erp`.`approvebymail` 
-CHANGE COLUMN `DocumentType` `DocumentType` INT(1) NULL DEFAULT '0' COMMENT '1-Purchase PO\n2-Service PO\n3-Outsourcing PO\n4-Service Invoice' ;
-
-
-
-
-
-ALTER TABLE `future_tech_erp`.`serviceinv` 
-ADD COLUMN `ReviewedBy` INT(5) NULL DEFAULT '0' AFTER `ModifiedOn`,
-ADD COLUMN `ApprovedBy` INT(5) NULL DEFAULT '0' AFTER `ReviewedBy`;

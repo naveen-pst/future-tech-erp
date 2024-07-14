@@ -16,8 +16,8 @@ Public Class New_Tool_Form
     Dim Holder_Elements As Integer
     Dim Collet_Chuck As Integer
 
-    Dim Server_Name As String = "localhost" 'MAKE CODE TO READ THIS FROM XML OR TEXT FILE
-    'Dim Server_Name As String = "192.168.1.85"
+    'Dim Server_Name As String = "localhost" 'MAKE CODE TO READ THIS FROM XML OR TEXT FILE
+    Dim Server_Name As String = "192.168.1.85"
     'Dim DB As String = "ft_tools_inv" 'DATABASE DEFINE
     'Dim DB As String = "future_tech_erp" 'DATABASE DEFINE
     Dim DB As String = "future_tech_erp" 'DATABASE DEFINE
@@ -2721,12 +2721,12 @@ Public Class New_Tool_Form
             End If
 
             '*WARNING FOR NOT HAVING CORRESPONDING ITEM
-            If Me.Type_SNo.Text = 30 AndAlso Me.Cutter_List.Items.Count() < 1 Then
-                MsgBox("THERE IS NO BORING HEAD CREATED IN THE MASTER DB FOR THE SELECTED MAKE WHICH CAN RECEIVE THE BORING BAR BEING CREATED !" & vbCrLf & vbCrLf &
-                           "IT IS NOT PERMITTED TO ADD ANY BORING BAR INTO MASTER DB WITHOUT HAVING CORRESPONDING BORING HEAD ALREADY PRESENT IN IT !", vbCritical, "ERROR")
-                Me.Make.Text = ""
-                Exit Sub
-            ElseIf (Me.Type_SNo.Text = 33 Or Me.Type_SNo.Text = 34) AndAlso Me.Cutter_List.Items.Count() < 1 Then  'Commented as per Prashant 23/08/2020 Jagannath
+            'If Me.Type_SNo.Text = 30 AndAlso Me.Cutter_List.Items.Count() < 1 Then
+            '    MsgBox("THERE IS NO BORING HEAD CREATED IN THE MASTER DB FOR THE SELECTED MAKE WHICH CAN RECEIVE THE BORING BAR BEING CREATED !" & vbCrLf & vbCrLf &
+            '               "IT IS NOT PERMITTED TO ADD ANY BORING BAR INTO MASTER DB WITHOUT HAVING CORRESPONDING BORING HEAD ALREADY PRESENT IN IT !", vbCritical, "ERROR")
+            '    Me.Make.Text = ""
+            '    Exit Sub
+            If (Me.Type_SNo.Text = 33 Or Me.Type_SNo.Text = 34) AndAlso Me.Cutter_List.Items.Count() < 1 Then  'Commented as per Prashant 23/08/2020 Jagannath
                 MsgBox("THERE IS NO CORRESPONDING CUTTER OR SHANK IN THE MASTER DB FOR THE SELECTED MAKE WHICH CAN RECEIVE THE INSERT BEING CREATED !" & vbCrLf & vbCrLf &
                            "IT IS NOT PERMITTED TO ADD ANY INSERT INTO MASTER DB WITHOUT A CORRESPONDING CUTTER OR SHANK ALREADY PRESENT IN IT !", vbCritical, "ERROR")
                 Me.Make.Text = ""
@@ -3404,9 +3404,12 @@ Public Class New_Tool_Form
         If Me.Cutter_List.Visible = True AndAlso Me.Cutter_List.Enabled = True AndAlso Me.Cutter_List.Text = "" Then
             '***MAKE CODE TO IDENTIFY CUTTER OR SCREW NOT SELECTED FROM THE LIST AND RAISE ALARM
             If Me.Type_SNo.Text = 30 AndAlso Me.Cutter_List.SelectedItem = "" Then
-                MsgBox("BORING TOOLS SUITABLE FOR THE BORING BAR HAS NOT BEEN SELECTED", vbCritical, "SELECTION NOT DONE")
-                Me.Cutter_List.Focus()
-                Exit Sub
+                Select Case MessageBox.Show("BORING TOOLS SUITABLE FOR THE BORING BAR HAS NOT BEEN SELECTED. DO YOU CONTINUE?", "Confirm", MessageBoxButtons.YesNo, MessageBoxIcon.Question)
+                    Case Windows.Forms.DialogResult.No
+                        Me.Cutter_List.Focus()
+                        Exit Sub
+                End Select
+
             ElseIf (Me.Type_SNo.Text = 33 Or Me.Type_SNo.Text = 34) AndAlso Me.Cutter_List.SelectedItem = "" Then
                 MsgBox("SUITABLE CUTTER / SHANK FOR THE INSERT HAS NOT BEEN SELECTED", vbCritical, "SELECTION NOT DONE")
                 Me.Cutter_List.Focus()

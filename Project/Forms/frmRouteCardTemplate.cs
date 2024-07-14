@@ -799,7 +799,12 @@ public void getGvDetailsIntoTable()
                             //string TableName = "";
                             //for (int a = 0; a < RouteCardTemplateGridDetails.Rows.Count; i++)
                             //{
-                            dGridDetails.Rows[i].Cells["Fixture"].Value = General.Retrieve_Name(" select ItemCode from item where ItemId = " + RouteCardTemplateGridDetails.Rows[i]["refFixtureId"] + " ");
+
+                            if (RouteCardTemplateGridDetails.Rows[i]["refFixtureId"].ToString() == "0")
+                                dGridDetails.Rows[i].Cells["Fixture"].Value = "";
+                            else
+                                dGridDetails.Rows[i].Cells["Fixture"].Value = General.Retrieve_Name("select ItemCode from item where ItemId = " + RouteCardTemplateGridDetails.Rows[i]["refFixtureId"] + " ");
+
                             dGridDetails.Rows[i].Cells["Machine"].Value = General.Retrieve_Name("Select MachineSerialNumber from Machine Where MachId=" + RouteCardTemplateGridDetails.Rows[i]["RefMachineId"]);
 
                             //    string text = RouteCardTemplateGridDetails.Rows[i]["InstructionsIds"].ToString(); //General.Retrieve_Name(" select R.InstructionsIDs from RC_OP_Ref R Where R.OPId = " + RouteCardTemplateGridDetails.Rows[i]["OPId"] + " ");
@@ -1584,7 +1589,7 @@ public void getGvDetailsIntoTable()
             dRow["EstLeadDays"] = chfrmRouteCardTemplateGridDetails.EstLeadDays.ToString();
             dRow["PoType"] = chfrmRouteCardTemplateGridDetails.PoType;
             dRow["CMMNestingQTY"] = chfrmRouteCardTemplateGridDetails.CMMNestingQty;
-            dRow["RefDepartment"] = Table.Rows[0]["DeptId"].ToString();
+            dRow["RefDepartment"] = chfrmRouteCardTemplateGridDetails.Department; //Table.Rows[0]["DeptId"].ToString();
             dRow["IntermediatePartId"] = chfrmRouteCardTemplateGridDetails.IntermediatePartId;
             dRow["IntermediatePartCode"] = General.Retrieve_Name(" select ItemCode from item where ItemId = "+ chfrmRouteCardTemplateGridDetails.IntermediatePartId + "");
 
@@ -1594,7 +1599,7 @@ public void getGvDetailsIntoTable()
 
                 dRow["Fixture"] = General.Retrieve_Name("Select ItemCode from item Where ItemId = " + chfrmRouteCardTemplateGridDetails.FixtureItemId);
             else
-                dRow["Fixture"] = "0";
+                dRow["Fixture"] = "";
             dRow["Loading_Condition"] = chfrmRouteCardTemplateGridDetails.StatusValue;
             dRow["In_Process_Inspection"] = chfrmRouteCardTemplateGridDetails.EstIPTime;
             dRow["Job_Unloading_Time"] = chfrmRouteCardTemplateGridDetails.EstJobUnload;
@@ -1688,7 +1693,6 @@ public void getGvDetailsIntoTable()
                         break;
                     }
                 }
-
             }
 
             for (int i = dGridDetails.CurrentRow.Index-1; i >= 0; i--)
@@ -1698,7 +1702,6 @@ public void getGvDetailsIntoTable()
                     Variabl.gPreviousFixtureId = Convert.ToInt32(dGridDetails.Rows[i].Cells["refFixtureId"].Value.ToString());
                     break;
                 }
-
             }
 
             Variabl.gGridAddOrUpdate = false; //Only Updating Row
@@ -1752,18 +1755,20 @@ public void getGvDetailsIntoTable()
                 //Add_Or_Update_Row_Grid((DataTable)dGridDetails.DataSource);
                 Add_Or_Update_Row_Grid(General.Grid_to_Table(dGridDetails));
                 Variabl.Tabdata.Clear();
-                for (int i = 0; i < dGridDetails.Rows.Count; i++)
-                {
-                    string tOpId = dGridDetails.Rows[i].Cells["OPId"].Value.ToString();
-                    DataTable table = new DataTable();
-                    table = objRouteCardTemplate.LoadDrwCodeDescriptionDetls(tOpId);
 
-                    if (table.Rows.Count > 0)
-                    {
-                        dGridDetails.Rows[i].Cells["Department"].Value = General.Retrieve_Name("Select DeptName from Department Where Id = " + table.Rows[0]["DeptId"].ToString());
-                        //dGridDetails.Rows[i].Cells["ItemName"].Value = table.Rows[0]["ItemName"].ToString();
-                    }
-                }
+                //for (int i = 0; i < dGridDetails.Rows.Count; i++)
+                //{
+                //    string tOpId = dGridDetails.Rows[i].Cells["OPId"].Value.ToString();
+                //    DataTable table = new DataTable();
+                //    table = objRouteCardTemplate.LoadDrwCodeDescriptionDetls(tOpId);
+
+                //    //if (table.Rows.Count > 0)
+                //    //{
+                //        //dGridDetails.Rows[i].Cells["Department"].Value = General.Retrieve_Name("Select Department from RCDepartment Where Id = " + table.Rows[0]["DeptId"].ToString());
+                //        dGridDetails.Rows[i].Cells["Department"].Value = General.Retrieve_Name("Select Department from RCDepartment Where Id = " + dGridDetails.Rows[i].Cells["RefDepartment"].Value.ToString());
+                //        //dGridDetails.Rows[i].Cells["ItemName"].Value = table.Rows[0]["ItemName"].ToString();
+                //    //}
+                //}
             }
         }
         private void Refresh_Grid()
@@ -2468,7 +2473,7 @@ public void getGvDetailsIntoTable()
                     //dRsow["OperatorId"] = chfrmRouteCardTemplateGridDetails.OperatorId;
                     //dRow["Operator"] = General.Retrieve_Name("Select EmpName from Staff Where EmpId = " + chfrmRouteCardTemplateGridDetails.OperatorId);
                     dRow["OPId"] = Table.Rows[i]["SprocessId"].ToString();
-                    dRow["Department"] = General.Retrieve_Name("Select DeptName as Department from Department Where Id = " + Table.Rows[i]["DeptId"].ToString());
+                    dRow["Department"] = General.Retrieve_Name("Select Department from RCDepartment Where Id = " + Table.Rows[i]["DeptId"].ToString());
                     dRow["Operation"] = Table.Rows[i]["ProcessName"].ToString();
                     //dRow["EstimatedTime"] = chfrmRouteCardTemplateGridDetails.EstimatedTime;
                     //dRow["Remarks"] = chfrmRouteCardTemplateGridDetails.Remarks;

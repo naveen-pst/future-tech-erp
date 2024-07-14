@@ -3043,12 +3043,12 @@ namespace eTrans.Forms
                         worksheet.Range[worksheet.Cells[79, 1], worksheet.Cells[79, 14]].EntireRow.Hidden = false;
                         if(General.Val(txtPackingCharges.Text) > 0)
                         {
-                            worksheet.Cells[78, 11] = "Paking/Forwarding Charges (with tax)";
+                            worksheet.Cells[78, 11] = "Packing/Forwarding Charges (with tax)";
                             worksheet.Cells[78, 14]= "'" + CurrencySymbol + " " + General.Val(txtPackingCharges.Text).ToString("N", new CultureInfo("en-IN"));
                         }
                         else if(General.Val(txtTransportCharges.Text) > 0)
                         {
-                            worksheet.Cells[78, 11] = "Paking/Forwarding Charges (without tax)";
+                            worksheet.Cells[78, 11] = "Packing/Forwarding Charges (without tax)";
                             worksheet.Cells[78, 14] = "'" + CurrencySymbol + " " + General.Val(txtTransportCharges.Text).ToString("N", new CultureInfo("en-IN"));
                         }
                         worksheet.Cells[79, 14] = "'" + CurrencySymbol + " " + General.Val(txtVal.Text).ToString("N", new CultureInfo("en-IN"));

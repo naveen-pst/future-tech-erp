@@ -547,6 +547,7 @@ namespace eTrans.Forms
                     txtCMMnNestingQty.Enabled = false;
                     txtCMMnNestingQty.Text = "0";
                 }
+
                 //string OPDetailsId;
                 //string FixtureId = General.Retrieve_Name("select FixtureId from fixtureitemdetails where PartId = " + Variabl.gRCItemIdId + " ");
 
@@ -694,35 +695,37 @@ namespace eTrans.Forms
         public  bool OPS()
         {
 
-            if (Variabl.OPValidations.Contains(5) == false && Convert.ToInt32(txtOPNo.Text) < 5 && Convert.ToInt32(cmbDepartment.SelectedValue) == 3)
+            //if (Variabl.OPValidations.Contains(5) == false && Convert.ToInt32(txtOPNo.Text) < 5 && Convert.ToInt32(cmbDepartment.SelectedValue) == 3)
+            if (Convert.ToInt32(txtOPNo.Text) < 5 && Convert.ToInt32(cmbDepartment.SelectedValue) == 3)
             {
-                MessageBox.Show(Form.ActiveForm, "Machining OP Cannot Be selected before OP-05.....", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                MessageBox.Show(Form.ActiveForm, "Machining OP can not Be selected before OP-05.", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                 txtOPNo.Text = "";
                 return false;
 
             }
-            else if (Variabl.OPValidations.Contains(10) == true &&
-                (General.Retrieve_Id("select SProcessid from specialprocess where ProcessName = 'Deburr & Polish'") == Convert.ToInt32(cmbOperation.SelectedValue) ||
+
+            else if (General.Retrieve_Id("select SProcessid from specialprocess where ProcessName = 'Deburr & Polish'") == Convert.ToInt32(cmbOperation.SelectedValue) ||
                 General.Retrieve_Id("select SProcessid from specialprocess where ProcessName = 'Deburring'") == Convert.ToInt32(cmbOperation.SelectedValue) ||
                 General.Retrieve_Id("select SProcessid from specialprocess where ProcessName = 'Visual Inspection'") == Convert.ToInt32(cmbOperation.SelectedValue) ||
-                General.Retrieve_Id("select SProcessid from specialprocess where ProcessName = 'STAGE INSPECTION'") == Convert.ToInt32(cmbOperation.SelectedValue)))
+                General.Retrieve_Id("select SProcessid from specialprocess where ProcessName = 'STAGE INSPECTION'") == Convert.ToInt32(cmbOperation.SelectedValue))
+            {
                 if (Convert.ToInt32(txtOPNo.Text) % 10 == 0 || Convert.ToInt32(txtOPNo.Text) % 5 == 0)
                 {
                     return true;
                 }
                 else
                 {
-                    MessageBox.Show(Form.ActiveForm, "OP No  should be divisible by 5 or 10.....", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                    MessageBox.Show(Form.ActiveForm, "OP No  should be divisible by 5 or 10.", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                     txtOPNo.Text = "";
                     return false;
                 }
-            
-            else if(Variabl.OPValidations.Contains(10) == true && Convert.ToInt32(txtOPNo.Text) >= 10 && Convert.ToInt32(txtOPNo.Text) % 10 != 0)
+            }
+
+            else if (Convert.ToInt32(txtOPNo.Text) >= 10 && Convert.ToInt32(txtOPNo.Text) % 10 != 0)
             {
-                MessageBox.Show(Form.ActiveForm, "OP No should be divisible by 10.....", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                MessageBox.Show(Form.ActiveForm, "OP No should be divisible by 10.", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                 txtOPNo.Text = "";
                 return false;
-
             }
             else
             {

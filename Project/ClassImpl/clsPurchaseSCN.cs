@@ -224,24 +224,24 @@ namespace eTrans.ClassImpl
                 //,'" +  (Convert.ToDateTime(dRow.Cells["DueDate"].Value)).ToString("yyyy/MM/dd hh:mm:ss") + "'
                 General.Execute_Query(tQuery);
 
-                // Jangannath 11/06/2024
-                //if ItemId is under Instrument category need to generate SlNo for instrumnet in table instrument_SlNo_Details
-                int CategoryCode = General.Retrieve_Id("Select CategoryCode from Item Where ItemId = " + dRow.Cells["ItemId"].Value);
-                if (CategoryCode == General.Retrieve_Id("Select CategoryCode from Category Where CategoryName Like '%INSTRUMENTS%'"))
-                {
-                    int InstrumentTypeId = General.Retrieve_Id("Select InstrumentTypeId from Instrument_Details Where ItemId = " + dRow.Cells["ItemId"].Value);
-                    int SlNo = General.Retrieve_Id("Select Max(SlNo) from Instrument_SlNo_Details Where ItemId=" + dRow.Cells["ItemId"].Value +
-                                                    " and InstrumentTypeId =" + InstrumentTypeId);
-                    if (General.Val(SlNo.ToString()) == 0)
-                        SlNo = 1;
-                    else
-                        SlNo = SlNo + 1;
+                //// Jangannath 11/06/2024
+                ////if ItemId is under Instrument category need to generate SlNo for instrumnet in table instrument_SlNo_Details
+                //int CategoryCode = General.Retrieve_Id("Select CategoryCode from Item Where ItemId = " + dRow.Cells["ItemId"].Value);
+                //if (CategoryCode == General.Retrieve_Id("Select CategoryCode from Category Where CategoryName Like '%INSTRUMENTS%'"))
+                //{
+                //    int InstrumentTypeId = General.Retrieve_Id("Select InstrumentTypeId from Instrument_Details Where ItemId = " + dRow.Cells["ItemId"].Value);
+                //    int SlNo = General.Retrieve_Id("Select Max(SlNo) from Instrument_SlNo_Details Where ItemId=" + dRow.Cells["ItemId"].Value +
+                //                                    " and InstrumentTypeId =" + InstrumentTypeId);
+                //    if (General.Val(SlNo.ToString()) == 0)
+                //        SlNo = 1;
+                //    else
+                //        SlNo = SlNo + 1;
 
-                    General.Insert_Update_Delete("Insert into instrument_SlNo_Details (ItemId,InstrumentTypeId,SlNo,RefSCNId) Values (" + dRow.Cells["ItemId"].Value +
-                        "," + InstrumentTypeId + "," + SlNo + "," + tSCNId + ")");
+                //    General.Insert_Update_Delete("Insert into instrument_SlNo_Details (ItemId,InstrumentTypeId,SlNo,RefSCNId) Values (" + dRow.Cells["ItemId"].Value +
+                //        "," + InstrumentTypeId + "," + SlNo + "," + tSCNId + ")");
 
-                }
-                // End of Jangannath 11/06/2024
+                //}
+                //// End of Jangannath 11/06/2024
             }
         }
 
@@ -260,6 +260,25 @@ namespace eTrans.ClassImpl
                 {
                     tQuery = "INSERT INTO purchasescnsub(InvId,SlNo,ItemId,SCNPurchaseId,BatchNo,InspectionNo,NRCNo,DebitNote,QtyAcc,QtyRej,QtyRew,StkQty,QtyRecd,QtyDN,Remarks,RackNo,SubLocation,QtyToStock,ForPartId) VALUES " +
                           "(" + Convert.ToInt32(tGRNNo) + "," + dRow.Cells["SlNo"].Value + "," + dRow.Cells["ItemId"].Value + ",LAST_INSERT_ID(),'" + dRow.Cells["BatchNo"].Value + "','" + dRow.Cells["InspectionNo"].Value + "',' " + dRow.Cells["NRCNo"].Value + "','" + dRow.Cells["DebitNote"].Value + "'," + dRow.Cells["QtyAcc"].Value + "," + dRow.Cells["QtyRej"].Value + "," + dRow.Cells["QtyRew"].Value + "," + dRow.Cells["StkQty"].Value + "," + dRow.Cells["QtyToStock"].Value + "," + dRow.Cells["QtyToStock"].Value + ",'" + dRow.Cells["Remarks"].Value + "','" + dRow.Cells["RackNo"].Value + "','" + dRow.Cells["SubLocation"].Value + "'," + dRow.Cells["QtyToStock"].Value + "," + dRow.Cells["ForPartId"].Value + " )";
+
+                    // Jangannath 11/06/2024
+                    //if ItemId is under Instrument category need to generate SlNo for instrumnet in table instrument_SlNo_Details
+                    int CategoryCode = General.Retrieve_Id("Select CategoryCode from Item Where ItemId = " + dRow.Cells["ItemId"].Value);
+                    if (CategoryCode == General.Retrieve_Id("Select CategoryCode from Category Where CategoryName Like '%INSTRUMENTS%'"))
+                    {
+                        int InstrumentTypeId = General.Retrieve_Id("Select InstrumentTypeId from Instrument_Details Where ItemId = " + dRow.Cells["ItemId"].Value);
+                        int SlNo = General.Retrieve_Id("Select Max(SlNo) from Instrument_SlNo_Details Where ItemId=" + dRow.Cells["ItemId"].Value +
+                                                        " and InstrumentTypeId =" + InstrumentTypeId);
+                        if (General.Val(SlNo.ToString()) == 0)
+                            SlNo = 1;
+                        else
+                            SlNo = SlNo + 1;
+
+                        General.Insert_Update_Delete("Insert into instrument_SlNo_Details (ItemId,InstrumentTypeId,SlNo,RefSCNId) Values (" + dRow.Cells["ItemId"].Value +
+                            "," + InstrumentTypeId + "," + SlNo + "," + tSCNId + ")");
+
+                    }
+                    // End of Jangannath 11/06/2024
                 }
                 else
                 {

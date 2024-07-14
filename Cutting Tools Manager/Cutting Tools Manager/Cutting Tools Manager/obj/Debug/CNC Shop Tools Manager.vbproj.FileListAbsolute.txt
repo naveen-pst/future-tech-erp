@@ -177,3 +177,7 @@ E:\Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_
 E:\Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting_Tools_Manager.Tools_Return.resources
 E:\Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\CNC Shop Tools Manager.vbproj.GenerateResource.Cache
 E:\Projects\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.exe.licenses
+F:\Projects\future-tech-erp\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\bin\Debug\Cutting Tools Manager.exe.config
+F:\Projects\future-tech-erp\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.exe
+F:\Projects\future-tech-erp\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.xml
+F:\Projects\future-tech-erp\Cutting Tools Manager\Cutting Tools Manager\Cutting Tools Manager\obj\Debug\Cutting Tools Manager.pdb
