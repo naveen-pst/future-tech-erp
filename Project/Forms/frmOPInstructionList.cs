@@ -59,18 +59,21 @@ namespace eTrans.Forms
             //{
 
                 //btnAdd.Text = "&Add";
-                General.Load_List(lstInstructions,"select OPInstructionId,InstructEnglish from opinstructions");
-                //DataTable Tbl = General.Get_DBRec_Details("select OPInstructionId,InstructEnglish from opinstructions ");
+                if(Variabl.gOPInstructionPurpose == "OP-Instructions")
+                    General.Load_List(lstInstructions,"select OPInstructionId,InstructEnglish from opinstructions");
+                else if (Variabl.gOPInstructionPurpose == "SpecialProcess")
+                    General.Load_List(lstInstructions, "select SP.SProcessid As OPInstructionId,SP.ProcessName As InstructEnglish from SpecialProcess SP, SpecialProcessDetails SD Where SP.SProcessid = SD.SProcessid and ItemId=" + Variabl.gRCItemIdId);
+            //DataTable Tbl = General.Get_DBRec_Details("select OPInstructionId,InstructEnglish from opinstructions ");
 
 
-                //for (int i = 0; i < Tbl.Rows.Count; i++)
-                //{
-                //    lstInstructions.Items.Add(Tbl.Rows[i]["InstructEnglish"]  Tbl.Rows[i]["OPInstructionId"]); 
+            //for (int i = 0; i < Tbl.Rows.Count; i++)
+            //{
+            //    lstInstructions.Items.Add(Tbl.Rows[i]["InstructEnglish"]  Tbl.Rows[i]["OPInstructionId"]); 
 
-                //}
-               
+            //}
 
-               
+
+
 
             //}
 

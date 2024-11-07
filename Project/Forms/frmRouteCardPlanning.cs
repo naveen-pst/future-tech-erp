@@ -513,6 +513,7 @@ namespace eTrans.Forms
                     
                     objVRootCardPlanning.CompanyId = Variabl.gCompanyId;
                     objVRootCardPlanning.CreatedBy = Variabl.gUserId;
+
                     
                     DialogResult res = MessageBox.Show(Form.ActiveForm, "Do you want to save the information? ", "e-Trans", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
                     if (res == DialogResult.Yes)
@@ -546,7 +547,7 @@ namespace eTrans.Forms
                         if (objRootCardPlanning.SaveRootCardPlanning(objVRootCardPlanning, NoOfItems) == true)
                         {
                             objRootCardPlanning.SaveGridRootCardPlan(ppcresourcestracker, new_flag,objVRootCardPlanning,RootCardPlanningGridDetails, RCPMainPrimaryMCDetails, RCPMainAddOnMCDetails, RCPDaysDetails, Asm_series,(Convert.ToInt32(txtRCPlanId.Text).ToString()));
-                            Variabl.gEDC_OP_Details[Variabl.gEDCCurrentRowNo].Clear();
+                            //Variabl.gEDC_OP_Details[Variabl.gEDCCurrentRowNo].Clear();
                             MessageBox.Show(Form.ActiveForm, "Information Saved Successfully", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                             SetFormState(Convert.ToInt16(Enum_SetFormState.eSave), Convert.ToInt16(User_Value));
                            
@@ -2543,6 +2544,12 @@ namespace eTrans.Forms
                 cmbCompRefCode.SelectedValue = cmbPartNo.SelectedValue;
                 txtDrawingNo.Text = General.Retrieve_Name("Select DrawingNo from Item Where ItemId = " + cmbPartNo.SelectedValue);
                 txtRouteCardTemNo.Text = General.Retrieve_Id("select ID from rc_summary where ItemId = " + cmbPartNo.SelectedValue +"  and  RC_Rev = (select max(RC_Rev)from rc_summary where ItemId = " + cmbPartNo.SelectedValue + " )  ").ToString();
+                DataTable OPTable = General.Get_DBRec_Details("select RefDepartment,OP_Num,RefMachineId,Operation from rc_op_ref where RefRCSummaryId = " + txtRouteCardTemNo.Text + "");
+                if (OPTable.Rows.Count == 0)
+                {
+                    MessageBox.Show(Form.ActiveForm, "Route Card Template does not exists for this part. Please create and try again!", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                    return;
+                }
 
                 //General.Load_Combo(cmbCustWo, "select DC.DcId,DS.CustomerWONo from dcincomingsub DS, dcincoming DC where DS.ForPartId = " + Convert.ToBase64CharArrayint(cmbPartNo.SelectedValue) + " and QtyIN > 0 and DS.SCNLabId > 0 and DC.DcId = DS.DcId and DC.CustId = "++" ");
 
@@ -3032,12 +3039,10 @@ namespace eTrans.Forms
                         RemaingRefQty = General.Retrieve_Id("select (RefQty % AsnShipSetQty) from ppcasmtraker where Id = " + IdForAsmTracker + " ");
 
                     }
-
-
                 }
 
 
-                    if (IdForAsmTracker > 0)
+                if (IdForAsmTracker > 0)
                 {
                     //TrackerSlno = General.Retrieve_Id("select max(Slno) from ppcasmtrakersub where Id = " + IdForAsmTracker + " ");
                     //RemaingRefQty = General.Retrieve_Id("select (RefQty % AsnShipSetQty) from ppcasmtraker where Id = " + IdForAsmTracker + " ");
@@ -3066,12 +3071,10 @@ namespace eTrans.Forms
 
                         for (PartQty = PartQty; PartQty >= QPA; PartQty = PartQty - QPA)
                         {
-
                             dr = Asm_series.NewRow();
                             dr["Slno"] = TrackerSlno;
                             Asm_series.Rows.Add(dr);
                             CustomerAssemblyNo.Append(AsmPrefix + "-" + TrackerSlno++ + ":" + QPA.ToString() + ",");
-
 
                             double ifPartQtyLess = PartQty - QPA;
                             if (ifPartQtyLess < QPA && ifPartQtyLess != 0)
@@ -3081,7 +3084,6 @@ namespace eTrans.Forms
                                 Asm_series.Rows.Add(dr);
 
                                 CustomerAssemblyNo.Append(AsmPrefix + "-" + TrackerSlno++ + ":" + ifPartQtyLess.ToString() + ",");
-
                             }
 
                         }

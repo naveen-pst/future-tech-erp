@@ -1644,14 +1644,15 @@ public void getGvDetailsIntoTable()
            // dRow["Instructions1"] = General.Retrieve_Name("select InstructEnglish from OpInstructions Where OPInstructionId = " +  chfrmRouteCardTemplateGridDetails.OPInstructionIdsGrid + " "); 
             dRow["Instructions2"] = chfrmRouteCardTemplateGridDetails.Instruction2;
             dRow["Instructions1"] = chfrmRouteCardTemplateGridDetails.Instruction1;
-            if (General.Retrieve_Id("Select P.ProcessType from Process P,SpecialProcess SP Where P.ProcId=SP.MainProcessId and SP.SProcessid=" + Table.Rows[0]["SprocessId"].ToString()) == 0)
-            {
-                dRow["SPInstructions"] = Table.Rows[0]["Instructions1"].ToString();
-            }
+            //if (General.Retrieve_Id("Select P.ProcessType from Process P,SpecialProcess SP Where P.ProcId=SP.MainProcessId and SP.SProcessid=" + Table.Rows[0]["SprocessId"].ToString()) == 0)
+            //{
+            //    dRow["SPInstructions"] = Table.Rows[0]["Instructions1"].ToString();
+            //}
 
+            dRow["SPInstructions"] = SPInstructions;
             dRow["InstrumentsId"] = chfrmRouteCardTemplateGridDetails.InstrumentsId;
+            dRow["Outsourced"] = chfrmRouteCardTemplateGridDetails.Outsourced;
 
-         
             //AddGrid(dGridDetails,Variabl.OPValidations.IndexOf(Convert.ToDouble(chfrmRouteCardTemplateGridDetails.OPNo)), dRow);
 
             if (Variabl.gGridAddOrUpdate == true)
@@ -2615,49 +2616,50 @@ public void getGvDetailsIntoTable()
 
         private void button1_Click(object sender, EventArgs e)
         {
-            if((btnEdit.Enabled == true) && (btnEdit.Text == "&Update") )
-            {
+            //if((btnEdit.Enabled == true) && (btnEdit.Text == "&Update") )
+            //{
 
-                SimilarTemp(Convert.ToInt32(txtRCTNo.Text), Convert.ToInt32(cmbPartNo.SelectedValue));
-                txtRCTNo.Text = "";
-                cmbPartNo.Text = "";
-                txtPartName.Text = "";
-                cmbCompRefCode.Text = "";
-                txtDrawingNo.Text = "";
-                txtRMSize.Text = "";
-                cmbRMSpec.Text = "";
-                txtDrawingRevNo.Text = "";
-                txtIspectionPlanRefNo.Text = "";
-                txtMachiningPlanRefNo.Text = "";
-                txtPartRevNo.Text = "";
-                txtRCTId.Text = "";
-                cmbReviewedBy.Text = "";
-                cmbApprovedBy.Text = "";
-                lblCreatedBy.Text = "";
-                lblCreatedOn.Text = "";
-                lblModifiedBy.Text = "";
-                lblModifiedOn.Text = "";
-                txtControlPlanRef.Text = "";
-                txtRevNo.Text = "";
-                txtRCTId.Text = General.Get_New_Id("rc_summary", "ID");
-                txtRCTNo.Text = General.Get_New_Id("rc_summary", "ID");
-                btnAdd.Enabled = true;
-                btnAdd.Text = "&Save";
-                txtReviseNote.Text = "";
-            }
-            else
-            {
+            //    SimilarTemp(Convert.ToInt32(txtRCTNo.Text), Convert.ToInt32(cmbPartNo.SelectedValue));
+            //    txtRCTNo.Text = "";
+            //    cmbPartNo.Text = "";
+            //    txtPartName.Text = "";
+            //    cmbCompRefCode.Text = "";
+            //    txtDrawingNo.Text = "";
+            //    txtRMSize.Text = "";
+            //    cmbRMSpec.Text = "";
+            //    txtDrawingRevNo.Text = "";
+            //    txtIspectionPlanRefNo.Text = "";
+            //    txtMachiningPlanRefNo.Text = "";
+            //    txtPartRevNo.Text = "";
+            //    txtRCTId.Text = "";
+            //    cmbReviewedBy.Text = "";
+            //    cmbApprovedBy.Text = "";
+            //    lblCreatedBy.Text = "";
+            //    lblCreatedOn.Text = "";
+            //    lblModifiedBy.Text = "";
+            //    lblModifiedOn.Text = "";
+            //    txtControlPlanRef.Text = "";
+            //    txtRevNo.Text = "";
+            //    txtRCTId.Text = General.Get_New_Id("rc_summary", "ID");
+            //    txtRCTNo.Text = General.Get_New_Id("rc_summary", "ID");
+            //    btnAdd.Enabled = true;
+            //    btnAdd.Text = "&Save";
+            //    txtReviseNote.Text = "";
+            //}
+            //else
+            //{
+                Variabl.gRCItemIdId = Convert.ToInt32(cmbCompRefCode.SelectedValue);
                 chfrmSimilarTemplate.StartPosition = FormStartPosition.CenterParent;
-
+                
                 chfrmSimilarTemplate.ShowDialog(this);
 
-                if(chfrmSimilarTemplate.RCTNO != 0 && chfrmSimilarTemplate.ItemID != 0)
+                if(chfrmSimilarTemplate.ItemID != 0)
                 {
-                    SimilarTemp(chfrmSimilarTemplate.RCTNO, chfrmSimilarTemplate.ItemID);
+                    SimilarTemp(chfrmSimilarTemplate.RCTNO, Variabl.gRCItemIdId);
                 }
 
                
-            }
+            //}
             
 
             //LoadNewDefault();
@@ -2677,29 +2679,29 @@ public void getGvDetailsIntoTable()
 
 
 
+                LoadNewDefault();
 
-
-                txtRCTNo.Text = "";
-                cmbPartNo.Text = "";
-                txtPartName.Text = "";
-                cmbCompRefCode.Text = "";
-                txtDrawingNo.Text = "";
-                txtRMSize.Text = "";
-                //txtRMSpe.Text = "";
-                txtDrawingRevNo.Text = "";
-                txtIspectionPlanRefNo.Text = "";
-                txtMachiningPlanRefNo.Text = "";
-                txtPartRevNo.Text = "";
-                txtRCTId.Text = "";
+                txtRCTId.Text = General.Get_New_Id("rc_summary", "ID");
+                txtRCTNo.Text = General.Get_New_Id("rc_summary", "ID");
+                cmbPartNo.SelectedValue = chfrmSimilarTemplate.ItemID;
+                //txtPartName.Text = "";
+                //cmbCompRefCode.Text = "";
+                //txtDrawingNo.Text = "";
+                //txtRMSize.Text = "";
+                ////txtRMSpe.Text = "";
+                //txtDrawingRevNo.Text = "";
+                //txtIspectionPlanRefNo.Text = "";
+                //txtMachiningPlanRefNo.Text = "";
+                //txtPartRevNo.Text = "";
                 cmbReviewedBy.Text = "";
                 cmbApprovedBy.Text = "";
                 lblCreatedBy.Text = "";
                 lblCreatedOn.Text = "";
                 lblModifiedBy.Text = "";
                 lblModifiedOn.Text = "";
-                txtControlPlanRef.Text = "";
-                txtRevNo.Text = "";
-                txtReviseNote.Text = "";
+                //txtControlPlanRef.Text = "";
+                //txtRevNo.Text = "";
+                //txtReviseNote.Text = "";
 
 
 
@@ -2808,24 +2810,24 @@ public void getGvDetailsIntoTable()
                     //}
                 }
 
-               // LoadNewDefault();
+                // LoadNewDefault();
 
                 //FunAmount();
 
-                //SetFormState(Convert.ToInt16(Enum_SetFormState.eBrows), Convert.ToInt16(User_Value));
+                SetFormState(Convert.ToInt16(Enum_SetFormState.eAdd), Convert.ToInt16(User_Value));
 
-                int a = 0;
-                if (a == 0)
-                {
-                    btnEdit.Enabled = false;
-                    btnDelete.Enabled = false;
-                }
+                //int a = 0;
+                //if (a == 0)
+                //{
+                //    btnEdit.Enabled = false;
+                //    btnDelete.Enabled = false;
+                //}
 
 
-                else
-                {
-                    MessageBox.Show(Form.ActiveForm, "There is no record in the table.", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
-                }
+                //else
+                //{
+                //    MessageBox.Show(Form.ActiveForm, "There is no record in the table.", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                //}
 
             }
 
@@ -2901,6 +2903,11 @@ public void getGvDetailsIntoTable()
             }
             txtRMSize.Text = General.Retrieve_Name("Select CONCAT(RawMaterialSize_L,'X',RawMaterialSize_W,'X',RawMaterialSize_T) from Item where ItemId=" + cmbRMSpec.SelectedValue);
             lblRMUnit.Text = General.Retrieve_Name("Select MeasureUnit from Item where ItemId=" + cmbRMSpec.SelectedValue);
+        }
+
+        private void txtSpecialProcess_TextChanged(object sender, EventArgs e)
+        {
+
         }
 
 

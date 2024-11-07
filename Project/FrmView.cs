@@ -177,7 +177,7 @@ namespace eTrans
 
                 case "frmSpecialprocess":
                     tQuery = "select SProcessid as SlNo,SProcessid as Id,(select ProcName from Process where ProcID=MainProcessId) as ProcessName," +
-                             " ProcessName as SpecialProcessName from specialprocess where CompanyId = " + Variabl.gCompanyId + " and ProcessType=0 ";
+                             " ProcessName as SpecialProcessName from specialprocess where CompanyId = " + Variabl.gCompanyId + "  ";
 
                     General.Get_DBRec_BindGrid(dGridView, tQuery);
                     dGridView.Columns["Id"].Visible = false;
@@ -1702,13 +1702,13 @@ namespace eTrans
 
 
                             tQuery = "select SProcessid as SlNo,SProcessid as Id,ProcessName as SpecialProcessName, ProcessSpecification" +
-                                     " from specialprocess where ProcessName like '%" + tSelectedTex + "%' and  CompanyId = " + Variabl.gCompanyId + " and ProcessType=0 ";
+                                     " from specialprocess where ProcessName like '%" + tSelectedTex + "%' and  CompanyId = " + Variabl.gCompanyId + "  ";
                             dGridView.Columns["Id"].Visible = false;
                             break;
 
                         case "ProcessSpecification":
                             tQuery = "select SProcessid as SlNo,SProcessid as Id,ProcessName as SpecialProcessName, ProcessSpecification" +
-                                      " from specialprocess where  ProcessSpecification like '%" + tSelectedTex + "%' and  CompanyId = " + Variabl.gCompanyId + " and ProcessType=0 ";
+                                      " from specialprocess where  ProcessSpecification like '%" + tSelectedTex + "%' and  CompanyId = " + Variabl.gCompanyId + " ";
                             dGridView.Columns["Id"].Visible = false;
                             break;
                     }

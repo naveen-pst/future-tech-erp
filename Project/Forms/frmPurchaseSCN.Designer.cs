@@ -29,11 +29,11 @@
         private void InitializeComponent()
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmPurchaseSCN));
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle6 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle5 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
             this.groupBox1 = new System.Windows.Forms.GroupBox();
             this.label1 = new System.Windows.Forms.Label();
             this.txtSCNPurchaseId = new System.Windows.Forms.TextBox();
@@ -183,7 +183,7 @@
             this.chkRetrackRej_ReW.ForeColor = System.Drawing.Color.RoyalBlue;
             this.chkRetrackRej_ReW.Location = new System.Drawing.Point(422, 102);
             this.chkRetrackRej_ReW.Name = "chkRetrackRej_ReW";
-            this.chkRetrackRej_ReW.Size = new System.Drawing.Size(185, 19);
+            this.chkRetrackRej_ReW.Size = new System.Drawing.Size(212, 21);
             this.chkRetrackRej_ReW.TabIndex = 276;
             this.chkRetrackRej_ReW.Text = "Track Rejection and ReWork";
             this.chkRetrackRej_ReW.UseVisualStyleBackColor = true;
@@ -194,7 +194,7 @@
             this.txtPrefix.ForeColor = System.Drawing.SystemColors.InfoText;
             this.txtPrefix.Location = new System.Drawing.Point(447, 24);
             this.txtPrefix.Name = "txtPrefix";
-            this.txtPrefix.Size = new System.Drawing.Size(78, 20);
+            this.txtPrefix.Size = new System.Drawing.Size(78, 22);
             this.txtPrefix.TabIndex = 309;
             // 
             // label2
@@ -215,7 +215,7 @@
             this.cmbInspectionNo.FormattingEnabled = true;
             this.cmbInspectionNo.Location = new System.Drawing.Point(112, 141);
             this.cmbInspectionNo.Name = "cmbInspectionNo";
-            this.cmbInspectionNo.Size = new System.Drawing.Size(163, 21);
+            this.cmbInspectionNo.Size = new System.Drawing.Size(163, 24);
             this.cmbInspectionNo.TabIndex = 145;
             this.cmbInspectionNo.Visible = false;
             this.cmbInspectionNo.SelectionChangeCommitted += new System.EventHandler(this.cmbInspectionNo_SelectionChangeCommitted);
@@ -226,7 +226,7 @@
             this.cmbIssueFromStore.FormattingEnabled = true;
             this.cmbIssueFromStore.Location = new System.Drawing.Point(420, 48);
             this.cmbIssueFromStore.Name = "cmbIssueFromStore";
-            this.cmbIssueFromStore.Size = new System.Drawing.Size(284, 21);
+            this.cmbIssueFromStore.Size = new System.Drawing.Size(284, 24);
             this.cmbIssueFromStore.TabIndex = 8;
             // 
             // cmbAddToStore
@@ -234,7 +234,7 @@
             this.cmbAddToStore.FormattingEnabled = true;
             this.cmbAddToStore.Location = new System.Drawing.Point(420, 75);
             this.cmbAddToStore.Name = "cmbAddToStore";
-            this.cmbAddToStore.Size = new System.Drawing.Size(284, 21);
+            this.cmbAddToStore.Size = new System.Drawing.Size(284, 24);
             this.cmbAddToStore.TabIndex = 9;
             // 
             // Label25
@@ -265,7 +265,7 @@
             this.dtpDCDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.dtpDCDate.Location = new System.Drawing.Point(112, 116);
             this.dtpDCDate.Name = "dtpDCDate";
-            this.dtpDCDate.Size = new System.Drawing.Size(163, 20);
+            this.dtpDCDate.Size = new System.Drawing.Size(163, 22);
             this.dtpDCDate.TabIndex = 5;
             // 
             // txtDCNo
@@ -292,7 +292,7 @@
             this.dtpGRNDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.dtpGRNDate.Location = new System.Drawing.Point(112, 42);
             this.dtpGRNDate.Name = "dtpGRNDate";
-            this.dtpGRNDate.Size = new System.Drawing.Size(163, 20);
+            this.dtpGRNDate.Size = new System.Drawing.Size(163, 22);
             this.dtpGRNDate.TabIndex = 2;
             // 
             // Label28
@@ -356,7 +356,7 @@
             this.dtpStoreCreditDate.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.dtpStoreCreditDate.Location = new System.Drawing.Point(726, 21);
             this.dtpStoreCreditDate.Name = "dtpStoreCreditDate";
-            this.dtpStoreCreditDate.Size = new System.Drawing.Size(85, 20);
+            this.dtpStoreCreditDate.Size = new System.Drawing.Size(120, 22);
             this.dtpStoreCreditDate.TabIndex = 7;
             // 
             // txtStoreCreditNoteNo
@@ -384,7 +384,7 @@
             this.cmbSelectPurchaceGRNNo.FormattingEnabled = true;
             this.cmbSelectPurchaceGRNNo.Location = new System.Drawing.Point(112, 16);
             this.cmbSelectPurchaceGRNNo.Name = "cmbSelectPurchaceGRNNo";
-            this.cmbSelectPurchaceGRNNo.Size = new System.Drawing.Size(163, 21);
+            this.cmbSelectPurchaceGRNNo.Size = new System.Drawing.Size(163, 24);
             this.cmbSelectPurchaceGRNNo.TabIndex = 1;
             this.cmbSelectPurchaceGRNNo.SelectedIndexChanged += new System.EventHandler(this.cmbSelectPurchaceGRNNo_SelectedIndexChanged);
             this.cmbSelectPurchaceGRNNo.SelectionChangeCommitted += new System.EventHandler(this.cmbSelectPurchaceGRNNo_SelectionChangeCommitted);
@@ -461,14 +461,14 @@
             this.dGridDetails.AllowUserToDeleteRows = false;
             this.dGridDetails.BackgroundColor = System.Drawing.Color.White;
             this.dGridDetails.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            dataGridViewCellStyle6.Alignment = System.Windows.Forms.DataGridViewContentAlignment.BottomCenter;
-            dataGridViewCellStyle6.BackColor = System.Drawing.Color.SteelBlue;
-            dataGridViewCellStyle6.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle6.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle6.SelectionBackColor = System.Drawing.Color.Maroon;
-            dataGridViewCellStyle6.SelectionForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle6.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dGridDetails.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle6;
+            dataGridViewCellStyle1.Alignment = System.Windows.Forms.DataGridViewContentAlignment.BottomCenter;
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.SteelBlue;
+            dataGridViewCellStyle1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle1.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle1.SelectionBackColor = System.Drawing.Color.Maroon;
+            dataGridViewCellStyle1.SelectionForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle1.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dGridDetails.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle1;
             this.dGridDetails.ColumnHeadersHeight = 70;
             this.dGridDetails.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.SlNo,
@@ -494,14 +494,14 @@
             this.InspectionID,
             this.NRCNo,
             this.DebitNote});
-            dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            dataGridViewCellStyle10.BackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle10.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle10.ForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle10.SelectionBackColor = System.Drawing.Color.White;
-            dataGridViewCellStyle10.SelectionForeColor = System.Drawing.SystemColors.ControlText;
-            dataGridViewCellStyle10.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dGridDetails.DefaultCellStyle = dataGridViewCellStyle10;
+            dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            dataGridViewCellStyle5.BackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle5.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle5.ForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle5.SelectionBackColor = System.Drawing.Color.White;
+            dataGridViewCellStyle5.SelectionForeColor = System.Drawing.SystemColors.ControlText;
+            dataGridViewCellStyle5.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dGridDetails.DefaultCellStyle = dataGridViewCellStyle5;
             this.dGridDetails.EnableHeadersVisualStyles = false;
             this.dGridDetails.Location = new System.Drawing.Point(9, 35);
             this.dGridDetails.MultiSelect = false;
@@ -516,8 +516,8 @@
             // SlNo
             // 
             this.SlNo.DataPropertyName = "SlNo";
-            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.SlNo.DefaultCellStyle = dataGridViewCellStyle7;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.SlNo.DefaultCellStyle = dataGridViewCellStyle2;
             this.SlNo.FillWeight = 21.2467F;
             this.SlNo.HeaderText = "SlNo";
             this.SlNo.Name = "SlNo";
@@ -566,8 +566,8 @@
             // ItemcodePartNo
             // 
             this.ItemcodePartNo.DataPropertyName = "ItemcodePartNo";
-            dataGridViewCellStyle8.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            this.ItemcodePartNo.DefaultCellStyle = dataGridViewCellStyle8;
+            dataGridViewCellStyle3.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            this.ItemcodePartNo.DefaultCellStyle = dataGridViewCellStyle3;
             this.ItemcodePartNo.FillWeight = 290.6855F;
             this.ItemcodePartNo.HeaderText = "Item code/Part No";
             this.ItemcodePartNo.Name = "ItemcodePartNo";
@@ -594,8 +594,8 @@
             // QtyRecd
             // 
             this.QtyRecd.DataPropertyName = "QtyRecd";
-            dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
-            this.QtyRecd.DefaultCellStyle = dataGridViewCellStyle9;
+            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
+            this.QtyRecd.DefaultCellStyle = dataGridViewCellStyle4;
             this.QtyRecd.HeaderText = "Qty Recd";
             this.QtyRecd.Name = "QtyRecd";
             this.QtyRecd.ReadOnly = true;
@@ -770,7 +770,7 @@
             this.cmbEmpId.FormattingEnabled = true;
             this.cmbEmpId.Location = new System.Drawing.Point(142, 15);
             this.cmbEmpId.Name = "cmbEmpId";
-            this.cmbEmpId.Size = new System.Drawing.Size(133, 21);
+            this.cmbEmpId.Size = new System.Drawing.Size(133, 24);
             this.cmbEmpId.TabIndex = 10;
             this.cmbEmpId.SelectedIndexChanged += new System.EventHandler(this.cmbEmpId_SelectedIndexChanged);
             this.cmbEmpId.SelectionChangeCommitted += new System.EventHandler(this.cmbEmpId_SelectionChangeCommitted);
@@ -871,7 +871,7 @@
             this.lblModifiedBy.ForeColor = System.Drawing.SystemColors.ControlDark;
             this.lblModifiedBy.Location = new System.Drawing.Point(477, 628);
             this.lblModifiedBy.Name = "lblModifiedBy";
-            this.lblModifiedBy.Size = new System.Drawing.Size(68, 15);
+            this.lblModifiedBy.Size = new System.Drawing.Size(77, 17);
             this.lblModifiedBy.TabIndex = 275;
             this.lblModifiedBy.Text = "ModifiedBy";
             // 
@@ -881,7 +881,7 @@
             this.lblModifiedOn.ForeColor = System.Drawing.SystemColors.ControlDark;
             this.lblModifiedOn.Location = new System.Drawing.Point(687, 628);
             this.lblModifiedOn.Name = "lblModifiedOn";
-            this.lblModifiedOn.Size = new System.Drawing.Size(71, 15);
+            this.lblModifiedOn.Size = new System.Drawing.Size(80, 17);
             this.lblModifiedOn.TabIndex = 274;
             this.lblModifiedOn.Text = "ModifiedOn";
             // 
@@ -891,7 +891,7 @@
             this.lblCreatedBy.ForeColor = System.Drawing.SystemColors.ControlDark;
             this.lblCreatedBy.Location = new System.Drawing.Point(7, 628);
             this.lblCreatedBy.Name = "lblCreatedBy";
-            this.lblCreatedBy.Size = new System.Drawing.Size(63, 15);
+            this.lblCreatedBy.Size = new System.Drawing.Size(74, 17);
             this.lblCreatedBy.TabIndex = 273;
             this.lblCreatedBy.Text = "CreatedBy";
             // 
@@ -901,7 +901,7 @@
             this.lblCreatedOn.ForeColor = System.Drawing.SystemColors.ControlDark;
             this.lblCreatedOn.Location = new System.Drawing.Point(233, 628);
             this.lblCreatedOn.Name = "lblCreatedOn";
-            this.lblCreatedOn.Size = new System.Drawing.Size(66, 15);
+            this.lblCreatedOn.Size = new System.Drawing.Size(77, 17);
             this.lblCreatedOn.TabIndex = 272;
             this.lblCreatedOn.Text = "CreatedOn";
             // 

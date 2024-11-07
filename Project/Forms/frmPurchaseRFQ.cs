@@ -561,7 +561,7 @@ namespace eTrans.Forms
             for (int i = 0; i <= dGridDetails.Rows.Count - 1; i++)
             {
 
-                if (Convert.ToBoolean(dGridDetails.Rows[i].Cells["Selected"].Value.ToString()) == false)
+                if (Convert.ToBoolean(dGridDetails.Rows[i].Cells["Selected"].Value) == false)
                 {
                     NoneSelected = true;
                 }

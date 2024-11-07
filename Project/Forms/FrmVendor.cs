@@ -834,7 +834,7 @@ namespace eTrans.Forms
                 return false;
             }
 
-            if ((txtGSTNo.Text!="" | txtGSTNo.Text!=null) &  General.Chk_Rec_Exist("select * from Vendor where GSTNo= '" + txtGSTNo.Text + "'") == true & btnAdd.Enabled == true)
+            if ((txtGSTNo.Text!="" ) &  General.Chk_Rec_Exist("select * from Vendor where GSTNo= '" + txtGSTNo.Text + "'") == true & btnAdd.Enabled == true)
             {
                 MessageBox.Show(Form.ActiveForm, "GST No already exists !", "Message", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                 return false;

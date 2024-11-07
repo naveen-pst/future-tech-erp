@@ -382,7 +382,8 @@ namespace eTrans.Forms
             //if (!string.IsNullOrEmpty(cmbItemCode.Text) && cmbItemCode.SelectedIndex > -1 && cmbItemCode.Text != "System.Data.DataRowView")
             {
 
-                if ((btnAdd.Text == "&Add" ? (General.Retrieve_Id("select RefRawMaterialSpecId from item  where itemid = (select RawMaterialId from EnquiryItem  where itemid = " + cmbItemCode.SelectedValue + " )")) : (General.Retrieve_Id("select RefRawMaterialSpecId from item  where itemid = (select RawMaterialId from item  where itemid = " + cmbItemCode.SelectedValue + " )"))) > 0)
+                //if ((btnAdd.Text == "&Add" ? (General.Retrieve_Id("select RefRawMaterialSpecId from item  where itemid = (select RawMaterialId from EnquiryItem  where itemid = " + cmbItemCode.SelectedValue + " )")) : (General.Retrieve_Id("select RefRawMaterialSpecId from item  where itemid = (select RawMaterialId from item  where itemid = " + cmbItemCode.SelectedValue + " )"))) > 0)
+                if ((btnAdd.Text == "&Add" ? General.Retrieve_Id("select ItemId from item  where itemid = (select RawMaterialId from EnquiryItem  where itemid = " + cmbItemCode.SelectedValue + " )") : General.Retrieve_Id("select RMId from ItemRMDetails  where RefCompId = " + cmbItemCode.SelectedValue)) > 0)
                 {
 
                     if (btnAdd.Text == "&Add")

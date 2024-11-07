@@ -335,7 +335,7 @@ namespace eTrans.Forms
                           SLNO = Convert.ToInt32(txtSlNo.Text);
 
                           ForPartId = Convert.ToInt32(cmbItemCodeIN.SelectedValue);
-                          ItemIdIn = General.Retrieve_Id("select RawMaterialId from item where ItemId =" + Convert.ToInt32(cmbItemCodeIN.SelectedValue) + " ");
+                          ItemIdIn = General.Retrieve_Id("select RMId from ItemRMDetails where RefCompId =" + Convert.ToInt32(cmbItemCodeIN.SelectedValue) + " ");
                           BatchNo = (txtBatchNo.Text).ToString();
                           QtyIn = Convert.ToInt32(txtQtyIn.Text);
                           RawMaterial = txtRawMaterial.Text.Trim();

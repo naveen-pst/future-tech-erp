@@ -551,7 +551,6 @@ namespace eTrans.Forms
                                 dGridDetails.Rows[i].Cells["ForPartNo"].Value = General.Retrieve_Name("select ItemCode from item  where ItemId = " + dGridDetails.Rows[i].Cells["ForPartId"].Value + " ");
                                 dGridDetails.Rows[i].Cells["SCNId"].Value = txtSCNPurchaseId.Text;
 
-
                             }
 
                         }
@@ -599,7 +598,7 @@ namespace eTrans.Forms
 
                     //str_PO = General.Retrieve_Name("Select PONo from Purchase where InvId =" + Convert.ToInt32(cmbSelectPurchaceGRNNo.Text) );
                     //l_poid = General.Retrieve_Id("Select POId from PurchPo where IsOpenPO=0 and PONo='" + str_PO + "'");
-                    l_poid = Convert.ToInt32(General.Retrieve_Name("Select PONo from Purchase where InvId =" + Convert.ToInt32(cmbSelectPurchaceGRNNo.Text)));
+                    l_poid = Convert.ToInt32(General.Retrieve_Name("Select PONo from Purchase where GRNNo =" + Convert.ToInt32(cmbSelectPurchaceGRNNo.Text)));
                     if (l_poid != 0)
                     {
                         //checking for the record whether there are Rejected Qty in this Record
@@ -616,7 +615,6 @@ namespace eTrans.Forms
                     }
                     if (objPurchaseSCN.DeletePurchaseSCN(txtSCNPurchaseId.Text.Trim(), dGridDetails, Convert.ToInt32(cmbSelectPurchaceGRNNo.SelectedValue)) == true)
                     {
-                        
                         MessageBox.Show(Form.ActiveForm, "Information Deleted Successfully", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                         funClear();
                     }

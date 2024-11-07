@@ -260,7 +260,7 @@ namespace eTrans.ClassImpl
                 {
                     tQuery = "INSERT INTO purchasescnsub(InvId,SlNo,ItemId,SCNPurchaseId,BatchNo,InspectionNo,NRCNo,DebitNote,QtyAcc,QtyRej,QtyRew,StkQty,QtyRecd,QtyDN,Remarks,RackNo,SubLocation,QtyToStock,ForPartId) VALUES " +
                           "(" + Convert.ToInt32(tGRNNo) + "," + dRow.Cells["SlNo"].Value + "," + dRow.Cells["ItemId"].Value + ",LAST_INSERT_ID(),'" + dRow.Cells["BatchNo"].Value + "','" + dRow.Cells["InspectionNo"].Value + "',' " + dRow.Cells["NRCNo"].Value + "','" + dRow.Cells["DebitNote"].Value + "'," + dRow.Cells["QtyAcc"].Value + "," + dRow.Cells["QtyRej"].Value + "," + dRow.Cells["QtyRew"].Value + "," + dRow.Cells["StkQty"].Value + "," + dRow.Cells["QtyToStock"].Value + "," + dRow.Cells["QtyToStock"].Value + ",'" + dRow.Cells["Remarks"].Value + "','" + dRow.Cells["RackNo"].Value + "','" + dRow.Cells["SubLocation"].Value + "'," + dRow.Cells["QtyToStock"].Value + "," + dRow.Cells["ForPartId"].Value + " )";
-
+                    General.Execute_Query(tQuery);
                     // Jangannath 11/06/2024
                     //if ItemId is under Instrument category need to generate SlNo for instrumnet in table instrument_SlNo_Details
                     int CategoryCode = General.Retrieve_Id("Select CategoryCode from Item Where ItemId = " + dRow.Cells["ItemId"].Value);
@@ -284,7 +284,7 @@ namespace eTrans.ClassImpl
                 {
                     tQuery = "INSERT INTO purchasescnsub(InvId,SlNo,ItemId,SCNPurchaseId,BatchNo,InspectionNo,NRCNo,DebitNote,QtyAcc,QtyRej,QtyRew,StkQty,QtyRecd,QtyDN,Remarks,RackNo,SubLocation,QtyToStock,ForPartId) VALUES " +
                                              "(" + Convert.ToInt32(tGRNNo) + "," + dRow.Cells["SlNo"].Value + "," + dRow.Cells["ItemId"].Value + "," + tSCNId + ",'" + dRow.Cells["BatchNo"].Value + "','" + dRow.Cells["InspectionNo"].Value + "',' " + dRow.Cells["NRCNo"].Value + "','" + dRow.Cells["DebitNote"].Value + "'," + dRow.Cells["QtyAcc"].Value + "," + dRow.Cells["QtyRej"].Value + "," + dRow.Cells["QtyRew"].Value + "," + dRow.Cells["StkQty"].Value + "," + dRow.Cells["QtyToStock"].Value + "," + dRow.Cells["QtyToStock"].Value + ",'" + dRow.Cells["Remarks"].Value + "','" + dRow.Cells["RackNo"].Value + "','" + dRow.Cells["SubLocation"].Value + "'," + dRow.Cells["QtyToStock"].Value + "," + dRow.Cells["ForPartId"].Value + " )";
-                
+                    General.Execute_Query(tQuery);
                 }
                 //tQuery = "UPDATE purchasescnsub set SCNPurchaseId = " + dRow.Cells["SCNId"].Value + ",BatchNo ='" + dRow.Cells["BatchNo"].Value + "',InspectionNo='" + dRow.Cells["InspectionNo"].Value +
                 //        "', NRCNo = ' " + dRow.Cells["NRCNo"].Value + "', DebitNote='" + dRow.Cells["DebitNote"].Value + "',AccQty= " + dRow.Cells["QtyAcc"].Value +
@@ -295,8 +295,8 @@ namespace eTrans.ClassImpl
 
               // update_in_StoreAddSub_StoreIss(int tSCNId);
 
-                General.Execute_Query(tQuery);
-                tSCNId = Convert.ToInt32(General.Get_New_Id("purchasescn", "SCNPurchaseId"))-1;
+                //General.Execute_Query(tQuery);
+                tSCNId = Convert.ToInt32(General.Get_New_Id("purchasescn", "SCNPurchaseId")) - 1;
 
                 General.Insert_Update_Delete("UPDATE purchasesub set SCNPurchaseId = " + tSCNId + " where InvId = " + Convert.ToInt32(tGRNNo) + " and ForPartId = "+ dRow.Cells["ForPartId"].Value + " and ItemId = " + dRow.Cells["ItemId"].Value + " and BatchNo ='" + dRow.Cells["BatchNo"].Value + "'");
                 

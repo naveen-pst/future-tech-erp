@@ -312,6 +312,7 @@
             this.label13.Size = new System.Drawing.Size(213, 17);
             this.label13.TabIndex = 311;
             this.label13.Text = "Special Process Instructions";
+            this.label13.Click += new System.EventHandler(this.label13_Click);
             // 
             // chkEditInstruction
             // 

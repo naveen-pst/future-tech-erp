@@ -1,1 +1,9 @@
+ALTER TABLE `future_tech_erp`.`dcincomingsub` 
+CHANGE COLUMN `DcId` `DcId` INT(11) NOT NULL DEFAULT '0' ,
+CHANGE COLUMN `SlNo` `SlNo` DECIMAL(10,2) NOT NULL DEFAULT '0.00' ;
 
+
+
+
+
+UPDATE `future_tech_erp`.`rcdepartment` SET `DeptWorkingHrs`='8', `Factor`='0.2', `AvailableResources`='1', `TotalAvailableResources`='8' WHERE `Id`='4';

@@ -4310,8 +4310,12 @@ namespace eTrans.Forms
                 txtVendorId.Text = objVPurchPO.VendorId.ToString();
                 cmbVendor.Text = General.Retrieve_Name("select VendName from Vendor where VendId=" + objVPurchPO.VendorId + "");
                 cmbVendorType.SelectedValue = General.Retrieve_Id("Select CategoryId from VendorPurchaseDetails Where VendorId=" + objVPurchPO.VendorId + "");
-                General.Load_Combo(cmbIndentNo, "Select IndentId,IndentNo from  PurchaseIndent Where IndentId = " + objVPurchPO.RefIndentId);
+                General.Load_Combo(cmbIndentNo, "Select IndentId,IndentNo from PurchaseIndent Where  IndentId = " + objVPurchPO.RefIndentId);
                 cmbIndentNo.SelectedValue = objVPurchPO.RefIndentId;
+                if (General.Retrieve_Boolean("Select MarketPurchase from PurchaseIndent Where  IndentId = " + objVPurchPO.RefIndentId) == true)
+                    chkMarketPurchase.Checked = true;
+                else
+                    chkMarketPurchase.Checked = false;
                 //cmbIndentNo_SelectionChangeCommitted(null, null);
                 // txtAddr.Text = General.Retrieve_Name("select VendAddr from [Vendor] where VendId=" + objVPurchPO.VendorId + "");
                 //dtpValidFrom.Value = objVPurchPO.ValidFrom;
@@ -4345,6 +4349,16 @@ namespace eTrans.Forms
                 else
                     chkScheduledPO.Checked = false;
 
+                if (objVPurchPO.ImportPO == true)
+                    chkImportPO.Checked = true;
+                else
+                    chkImportPO.Checked = false;
+
+                if (objVPurchPO.RegularPO == true)
+                    chkIsRegularPO.Checked = true;
+                else
+                    chkIsRegularPO.Checked = false;
+
                 txtTerms.Text = objVPurchPO.Terms;
                 txtNote.Text = objVPurchPO.Note;
                 if (objVPurchPO.DeliveryDate == null)
@@ -4353,6 +4367,17 @@ namespace eTrans.Forms
                 {
                     dtpDeliveryDate.Checked = true;
                     dtpDeliveryDate.Value = Convert.ToDateTime(objVPurchPO.DeliveryDate);
+                }
+                if (General.Retrieve_Boolean("select PORejectedbyVendor from PurchPO where  PORejectedbyVendor = " + txtPOId.Text + " ") == true)
+                {
+
+                    cancelled.Visible = true;
+                    cancelled.Text = "Rejected";
+                }
+                else
+                {
+                    cancelled.Visible = false;
+                    cancelled.Text = "cancelled";
                 }
                 if (General.Retrieve_Id("Select Count(*) from ApproveByMail Where DocumentType=1 and DocumentId=" + txtPOId.Text) ==
                   General.Retrieve_Id("Select Count(*) from User where UserPermission=1"))
@@ -4373,11 +4398,38 @@ namespace eTrans.Forms
                     DataTable table = new DataTable();
                     table = objPurchPO.LoadItemCodeName(tItemId);
 
-                    dGridDetails.Rows[i].Cells["POBalQty"].Value = General.Retrieve_Double("Select QtyToBeProcured from purchaseindentsub Where IndentId =" + dGridDetails.Rows[i].Cells["IndentId"].Value + " and ForPartNoId = " + dGridDetails.Rows[i].Cells["ForPartId"].Value);
+                    //dGridDetails.Rows[i].Cells["POBalQty"].Value = General.Retrieve_Double("Select QtyToBeProcured from purchaseindentsub Where IndentId =" + dGridDetails.Rows[i].Cells["IndentId"].Value + " and ForPartNoId = " + dGridDetails.Rows[i].Cells["ForPartId"].Value + " and ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value + " ");
+
+                    dGridDetails.Rows[i].Cells["POBalQty"].Value = General.Retrieve_Double("Select POBalQty from purchaseindentsub Where IndentId =" + dGridDetails.Rows[i].Cells["IndentId"].Value + " and ForPartNoId = " + dGridDetails.Rows[i].Cells["ForPartId"].Value + " and ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value + " ");
+
+                    dGridDetails.Rows[i].Cells["AltUOM"].Value = General.Retrieve_Name("select MeasureUnit from item where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value);
+                    dGridDetails.Rows[i].Cells["UOM"].Value = General.Retrieve_Name("select AltMeasureUnit from item where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value);
+
+
+                    if (General.Retrieve_Name("select AltMeasureUnit from item where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value) == "")
+                    {
+                        dGridDetails.Rows[i].Cells["UOM"].Value = General.Retrieve_Name("select MeasureUnit from item where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value);
+                        dGridDetails.Rows[i].Cells["AltUOM"].Value = General.Retrieve_Name("select AltMeasureUnit from item where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value);
+                    }
+                    double Qty = General.Retrieve_Double("select QtyToBeProcured from purchaseindentsub where IndentId = " + cmbIndentNo.SelectedValue + " and ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value + " and ForPartNoId=  " + dGridDetails.Rows[i].Cells["ForPartId"].Value + "");
+                    dGridDetails.Rows[i].Cells["AltQty"].Value = General.Retrieve_Double("select UnitConvert from Item where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value);
                     if (table.Rows.Count > 0)
                     {
                         dGridDetails.Rows[i].Cells["ItemCode"].Value = General.Retrieve_Name("Select ItemCode from Item Where ItemId = " + dGridDetails.Rows[i].Cells["ForPartId"].Value);
-                        dGridDetails.Rows[i].Cells["ItemName"].Value = General.Retrieve_Name("Select ItemCode from Item Where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value);
+                        //dGridDetails.Rows[i].Cells["ItemName"].Value = table.Rows[0]["ItemName"].ToString();
+                        if (General.Retrieve_Id("select CategoryCode from category where CategoryName = 'TOOLS' ") == General.Retrieve_Id("select CategoryCode from item where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value + " "))
+                        {
+                            //string s1 = General.Retrieve_Name("Select substring_index(ItemCode, '/',1) from Item Where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value);
+
+                            //string s2 = General.Retrieve_Name("Select substring_index(ItemCode, '/',-2) from Item Where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value);
+
+                            //dGridDetails.Rows[i].Cells["ItemName"].Value = s1 + System.Environment.NewLine + s2; // + "/" + General.Retrieve_Name("Select ItemName from Item Where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value);
+                            dGridDetails.Rows[i].Cells["ItemName"].Value = General.Retrieve_Name("Select ItemCode from Item Where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value);
+                        }
+                        else
+                        {
+                            dGridDetails.Rows[i].Cells["ItemName"].Value = General.Retrieve_Name("Select ItemCode from Item Where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value); // + System.Environment.NewLine + General.Retrieve_Name("Select ItemName from Item Where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value);
+                        }
                         dGridDetails.Rows[i].Cells["FTCode"].Value = "FT-I-" + Convert.ToInt64(table.Rows[0]["FTCode"]).ToString("000000");
                         if (General.Retrieve_Boolean("Select MarketPurchase from PurchaseIndent Where IndentId =" + dGridDetails.Rows[i].Cells["IndentId"].Value) == true)
                         {
@@ -4392,14 +4444,18 @@ namespace eTrans.Forms
                         }
                         dGridDetails.Rows[i].Cells["IndentNo"].Value = General.Retrieve_Name("Select IndentNo from purchaseIndent Where IndentId=" + dGridDetails.Rows[i].Cells["IndentId"].Value);
 
-                        int getforpartid =Convert.ToInt32 (dGridDetails.Rows[i].Cells["ForPartId"].Value);
+
+
+
+
+                        int getforpartid = Convert.ToInt32(dGridDetails.Rows[i].Cells["ForPartId"].Value);
                         if (getforpartid == 0)
                         {
                             int CatgoryIdForRM = General.Retrieve_Id("Select CategoryCode from Category Where CategoryName = 'RAW MATERIAL'");
                             if (General.Retrieve_Id("Select CategoryCode from Item Where ItemId = " + tItemId) == CatgoryIdForRM)
                             {
-                                //int PartFormId = General.Retrieve_Id("Select PartFormId from Item Where ItemId = " + tItemId);
-                                //string PartShape = General.Retrieve_Name("Select PShape from PartShape Where Id = " + PartFormId);
+                                int PartFormId = General.Retrieve_Id("Select PartFormId from Item Where ItemId = " + tItemId);
+                                string PartShape = General.Retrieve_Name("Select PShape from PartShape Where Id = " + PartFormId);
 
                                 //if (PartShape == "Cuboid")
                                 //{
@@ -4413,7 +4469,7 @@ namespace eTrans.Forms
                                 //    dGridDetails.Columns["Width"].HeaderText = "OD";
                                 //    dGridDetails.Columns["Thickness"].HeaderText = "";
 
-                                ////}
+                                //}
                                 //else if (PartShape == "Tube")
                                 //{
                                 //    dGridDetails.Columns["Length"].HeaderText = "Length";
@@ -4430,8 +4486,8 @@ namespace eTrans.Forms
                             }
                             else
                             {
-                                //dGridDetails.Columns["Length"].Visible = false;
-                                //dGridDetails.Columns["Width"].Visible = false;
+                                dGridDetails.Columns["ItemCode"].HeaderText = "For Part No";
+                                dGridDetails.Columns["ItemName"].HeaderText = "Description";
                                 //dGridDetails.Columns["Thickness"].Visible = false;
                                 //dGridDetails.Rows[i].Cells["Length"].Value = "0";
                                 //dGridDetails.Rows[i].Cells["Width"].Value = "0";
@@ -4440,62 +4496,124 @@ namespace eTrans.Forms
                         }
                         else
                         {
-
                             int CatgoryIdForRM = General.Retrieve_Id("Select CategoryCode from Category Where CategoryName = 'RAW MATERIAL'");
                             if (General.Retrieve_Id("Select CategoryCode from Item Where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value) == CatgoryIdForRM)
                             {
                                 dGridDetails.Columns["RMSize"].Visible = true;
                                 dGridDetails.Columns["FTCode"].Visible = false;
 
+
                                 int PartShapeId = 0;
-                                PartShapeId = General.Retrieve_Id("Select  PartFormId from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ForPartId"].Value);
+                                PartShapeId = General.Retrieve_Id("Select  PartFormId from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ItemId"].Value);
 
                                 if (PartShapeId == 0)
                                 {
-                                    dGridDetails.Rows[i].Cells["RMSize"].Value = General.Retrieve_Name("Select CONCAT(RawMaterialSize_L,'X',RawMaterialSize_W,'X',RawMaterialSize_T) from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ForPartId"].Value).ToString();
+                                    dGridDetails.Rows[i].Cells["RMSize"].Value = General.Retrieve_Name("Select CONCAT(RawMaterialSize_L,'X',RawMaterialSize_W,'X',RawMaterialSize_T) from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ItemId"].Value).ToString();
                                 }
 
                                 else if (General.Retrieve_Name("Select PShape from PartShape where Id =" + PartShapeId) == "Cuboid")
                                 {
-                                    int CheckVAlues = General.Retrieve_Id("Select CheckValue from Item Where ItemId = '" + dGridDetails.Rows[i].Cells["ForPartId"].Value + "'");
+                                    int CheckVAlues = General.Retrieve_Id("Select CheckValue from Item Where ItemId = '" + dGridDetails.Rows[i].Cells["ItemId"].Value + "'");
                                     if (CheckVAlues == 1)
                                     {
-                                        dGridDetails.Rows[i].Cells["RMSize"].Value = General.Retrieve_Name("Select CONCAT('L ','',RawMaterialSize_L,'(L) ','X','W ','',RawMaterialSize_W,'(LT) ','X','T ','',RawMaterialSize_T,'(ST) ') from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ForPartId"].Value).ToString();
+                                        dGridDetails.Rows[i].Cells["RMSize"].Value = General.Retrieve_Name("Select CONCAT('L ','',RawMaterialSize_L,'(L) ','X','W ','',RawMaterialSize_W,'(LT) ','X','T ','',RawMaterialSize_T,'(ST) ') from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ItemId"].Value).ToString();
                                     }
                                     else
                                     {
-                                        dGridDetails.Rows[i].Cells["RMSize"].Value = General.Retrieve_Name("Select CONCAT('L ',RawMaterialSize_L,'X','W ',RawMaterialSize_W,'X','T ',RawMaterialSize_T) from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ForPartId"].Value).ToString();
+                                        dGridDetails.Rows[i].Cells["RMSize"].Value = General.Retrieve_Name("Select CONCAT('L ',RawMaterialSize_L,'X','W ',RawMaterialSize_W,'X','T ',RawMaterialSize_T) from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ItemId"].Value).ToString();
                                     }
 
                                     //dGridDetails.Rows[i].Cells["Size"].Value = General.Retrieve_Name("Select CONCAT('L ',RawMaterialSize_L,'X','W ',RawMaterialSize_W,'X','T ',RawMaterialSize_T) from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ForPartId"].Value).ToString();
                                 }
                                 else if (General.Retrieve_Name("Select PShape from PartShape where Id =" + PartShapeId) == "Cylinder")
                                 {
-                                    dGridDetails.Rows[i].Cells["RMSize"].Value = General.Retrieve_Name("Select CONCAT('OD ',RawMaterialSize_W,'X','L ',RawMaterialSize_L,'X','T ',RawMaterialSize_T) from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ForPartId"].Value).ToString();
+                                    dGridDetails.Rows[i].Cells["RMSize"].Value = General.Retrieve_Name("Select CONCAT('OD ',RawMaterialSize_W,'X','L ',RawMaterialSize_L,'X','T ',RawMaterialSize_T) from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ItemId"].Value).ToString();
                                 }
                                 else if (General.Retrieve_Name("Select PShape from PartShape where Id =" + PartShapeId) == "Tube")
                                 {
-                                    dGridDetails.Rows[i].Cells["RMSize"].Value = General.Retrieve_Name("Select CONCAT('OD ',RawMaterialSize_W,'X','ID ',RawMaterialSize_T,'X','L ',RawMaterialSize_L) from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ForPartId"].Value).ToString();
+                                    dGridDetails.Rows[i].Cells["RMSize"].Value = General.Retrieve_Name("Select CONCAT('OD ',RawMaterialSize_W,'X','ID ',RawMaterialSize_T,'X','L ',RawMaterialSize_L) from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ItemId"].Value).ToString();
                                 }
-                                dGridDetails.Rows[i].Cells["RMSize"].Value = dGridDetails.Rows[i].Cells["RMSize"].Value + Environment.NewLine + "Unit:" +
-                                             General.Retrieve_Name("Select DrawingUnit from Item Where ItemId=" + dGridDetails.Rows[i].Cells["ItemId"].Value);
+                                else
+                                {
+                                    dGridDetails.Rows[i].Cells["RMSize"].Value = General.Retrieve_Name("Select RMDescription from Item Where ItemId =" + dGridDetails.Rows[i].Cells["ItemId"].Value).ToString();
+                                }
 
-
+                                if (dGridDetails.Rows[i].Cells["RMSize"].Value != null | dGridDetails.Rows[i].Cells["RMSize"].Value.ToString() != "")
+                                {
+                                    dGridDetails.Rows[i].Cells["RMSize"].Value = dGridDetails.Rows[i].Cells["RMSize"].Value + Environment.NewLine + "Unit:" +
+                                                 General.Retrieve_Name("Select DrawingUnit from Item Where ItemId=" + dGridDetails.Rows[i].Cells["ItemId"].Value);
+                                }
                             }
                             else
                             {
                                 dGridDetails.Columns["RMSize"].Visible = false;
                                 dGridDetails.Columns["FTCode"].Visible = true;
-
                                 dGridDetails.Rows[i].Cells["RMSize"].Value = "0";
-                               
-                            }
+                                dGridDetails.Columns["ItemCode"].HeaderText = "For Part No";
+                                dGridDetails.Columns["ItemName"].HeaderText = "Description";
 
+                            }
 
 
                         }
                     }
-                   
+
+
+                    //Dispaly HSN Code & GST
+                    DataTable HSN = General.Get_DBRec_Details("Select * from hsn_number where HSNId = (select HSNCode from item where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value + ") ");
+                    bool LocalGST = false;
+                    string GSTNo = General.Retrieve_Name("Select GSTNo from Vendor Where VendId=" + cmbVendor.SelectedValue);
+                    if (GSTNo.Length > 2 && GSTNo.Substring(0, 2) == "29")
+                        LocalGST = true;
+                    else
+                        LocalGST = false;
+                    if (HSN.Rows.Count > 0)
+                    {
+                        dGridDetails.Rows[i].Cells["HSNCode"].Value = HSN.Rows[0]["HSN_Number"].ToString() == "" ? 0 : HSN.Rows[0]["HSN_Number"];
+                        dGridDetails.Rows[i].Cells["HSNId"].Value = HSN.Rows[0]["HSNId"].ToString() == "" ? 0 : HSN.Rows[0]["HSNId"];
+                        if (objVPurchPO.ImportPO == false)
+                        {
+                            if (LocalGST == true)
+                            {
+                                dGridDetails.Columns["SGST"].Visible = true;
+                                dGridDetails.Columns["CGST"].Visible = true;
+                                dGridDetails.Columns["IGST"].Visible = false;
+                                dGridDetails.Rows[i].Cells["SGST"].Value = HSN.Rows[0]["SGST"].ToString() == "" ? 0 : HSN.Rows[0]["SGST"];
+                                dGridDetails.Rows[i].Cells["CGST"].Value = HSN.Rows[0]["CGST"].ToString() == "" ? 0 : HSN.Rows[0]["CGST"];
+                                dGridDetails.Rows[i].Cells["IGST"].Value = 0;
+                            }
+                            else if (LocalGST == false)
+                            {
+                                dGridDetails.Columns["IGST"].Visible = true;
+                                dGridDetails.Columns["SGST"].Visible = false;
+                                dGridDetails.Columns["CGST"].Visible = false;
+                                dGridDetails.Rows[i].Cells["IGST"].Value = HSN.Rows[0]["IGST"].ToString() == "" ? 0 : HSN.Rows[0]["IGST"];
+                                dGridDetails.Rows[i].Cells["SGST"].Value = 0;
+                                dGridDetails.Rows[i].Cells["CGST"].Value = 0;
+                            }
+                            //dGridDetails.Rows[i].Cells["BCD"].Value = HSN.Rows[0]["BCD"].ToString() == "" ? 0 : HSN.Rows[0]["BCD"];
+                            //dGridDetails.Rows[i].Cells["CustomsCess_Surcharge"].Value = HSN.Rows[0]["CustomsCess_Surcharge"].ToString() == "" ? 0 : HSN.Rows[0]["CustomsCess_Surcharge"];
+
+                        }
+                        else
+                        {
+                            dGridDetails.Rows[i].Cells["SGST"].Value = 0;
+                            dGridDetails.Rows[i].Cells["CGST"].Value = 0;
+                            dGridDetails.Rows[i].Cells["IGST"].Value = 0;
+                            dGridDetails.Rows[i].Cells["BCD"].Value = 0;
+                            dGridDetails.Rows[i].Cells["CustomsCess_Surcharge"].Value = 0;
+                        }
+                    }
+
+                    //End of Display HSN Code & GST
+
+
+                    if (chkImportPO.Checked == true && chkMarketPurchase.Checked == false)
+                    {
+                        Import_Calc(Convert.ToDouble(dGridDetails.Rows[i].Cells["Rate"].Value.ToString() == "" ? 0 : dGridDetails.Rows[i].Cells["Rate"].Value), Convert.ToDouble(dGridDetails.Rows[i].Cells["Qty"].Value.ToString() == "" ? 0 : dGridDetails.Rows[i].Cells["Qty"].Value), Convert.ToDouble(dGridDetails.Rows[i].Cells["IGST"].Value.ToString() == "" ? 0 : dGridDetails.Rows[i].Cells["IGST"].Value), Convert.ToDouble(dGridDetails.Rows[i].Cells["BCD"].Value.ToString() == "" ? 0 : dGridDetails.Rows[i].Cells["BCD"].Value), Convert.ToDouble(dGridDetails.Rows[i].Cells["CustomsCess_Surcharge"].Value.ToString() == "" ? 0 : dGridDetails.Rows[i].Cells["CustomsCess_Surcharge"].Value));
+
+                    }
+
                 }
                 calc_row_amt();
                 FunCalculate();
@@ -4919,6 +5037,16 @@ namespace eTrans.Forms
                         objVPurchPO.SchedulePO = true;
                     else
                         objVPurchPO.SchedulePO = false;
+
+                    if (chkIsRegularPO.Checked == true)
+                        objVPurchPO.RegularPO = true;
+                    else
+                        objVPurchPO.RegularPO = false;
+
+                    if (chkImportPO.Checked == true)
+                        objVPurchPO.ImportPO = true;
+                    else
+                        objVPurchPO.ImportPO = false;
 
 
                     if (txtSGST.Text.Trim() != "")

@@ -51,6 +51,22 @@
             this.btnDeleteRow = new System.Windows.Forms.Button();
             this.Re = new System.Windows.Forms.GroupBox();
             this.dGridForResource = new System.Windows.Forms.DataGridView();
+            this.OP_Num = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.MachineId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.MachineName = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.SelectMachine = new System.Windows.Forms.DataGridViewButtonColumn();
+            this.Department = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Operation = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.DepartmentId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.EstimatedTimeInMins = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.TotEstTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.TotalResource = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.ResourceAllocation = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.NoEmpBooked = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.BalanceHrs = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.BookedFrom = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.BookedTill = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.OperationDays = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.btnAddRow = new System.Windows.Forms.Button();
             this.dtpForStInS_2 = new System.Windows.Forms.DateTimePicker();
             this.dtpForCMM = new System.Windows.Forms.DateTimePicker();
@@ -155,22 +171,6 @@
             this.chkManualEDC = new System.Windows.Forms.CheckBox();
             this.label8 = new System.Windows.Forms.Label();
             this.dtpCustReqDate = new System.Windows.Forms.DateTimePicker();
-            this.OP_Num = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.MachineId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.MachineName = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.SelectMachine = new System.Windows.Forms.DataGridViewButtonColumn();
-            this.Department = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Operation = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.DepartmentId = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.EstimatedTimeInMins = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.TotEstTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.TotalResource = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.ResourceAllocation = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.NoEmpBooked = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.BalanceHrs = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.BookedFrom = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.BookedTill = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.OperationDays = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.grpMain.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.Re.SuspendLayout();
@@ -386,6 +386,116 @@
             this.dGridForResource.CellLeave += new System.Windows.Forms.DataGridViewCellEventHandler(this.dGridForResource_CellLeave);
             this.dGridForResource.Scroll += new System.Windows.Forms.ScrollEventHandler(this.dGridForResource_Scroll);
             this.dGridForResource.Leave += new System.EventHandler(this.dGridForResource_Leave);
+            // 
+            // OP_Num
+            // 
+            this.OP_Num.DataPropertyName = "OP_Num";
+            this.OP_Num.HeaderText = "OPNo";
+            this.OP_Num.Name = "OP_Num";
+            this.OP_Num.Width = 50;
+            // 
+            // MachineId
+            // 
+            this.MachineId.DataPropertyName = "MachineId";
+            this.MachineId.HeaderText = "MachineId";
+            this.MachineId.Name = "MachineId";
+            this.MachineId.Visible = false;
+            // 
+            // MachineName
+            // 
+            this.MachineName.DataPropertyName = "MachineName";
+            this.MachineName.HeaderText = "Machine Name";
+            this.MachineName.Name = "MachineName";
+            this.MachineName.Width = 70;
+            // 
+            // SelectMachine
+            // 
+            this.SelectMachine.DataPropertyName = "SelectMachine";
+            this.SelectMachine.HeaderText = "Select Machine";
+            this.SelectMachine.Name = "SelectMachine";
+            this.SelectMachine.Text = "...";
+            this.SelectMachine.Width = 50;
+            // 
+            // Department
+            // 
+            this.Department.DataPropertyName = "Department";
+            this.Department.HeaderText = "Department";
+            this.Department.Name = "Department";
+            this.Department.Width = 75;
+            // 
+            // Operation
+            // 
+            this.Operation.DataPropertyName = "Operation";
+            this.Operation.HeaderText = "Operation";
+            this.Operation.Name = "Operation";
+            this.Operation.Width = 200;
+            // 
+            // DepartmentId
+            // 
+            this.DepartmentId.DataPropertyName = "DepartmentId";
+            this.DepartmentId.HeaderText = "DepartmentId";
+            this.DepartmentId.Name = "DepartmentId";
+            this.DepartmentId.Visible = false;
+            // 
+            // EstimatedTimeInMins
+            // 
+            this.EstimatedTimeInMins.DataPropertyName = "EstimatedTimeInMins";
+            this.EstimatedTimeInMins.HeaderText = "Estimated Time (Min/Unit)";
+            this.EstimatedTimeInMins.Name = "EstimatedTimeInMins";
+            // 
+            // TotEstTime
+            // 
+            this.TotEstTime.DataPropertyName = "TotEstTime";
+            this.TotEstTime.HeaderText = "Tot. Est. Time(Hrs)";
+            this.TotEstTime.Name = "TotEstTime";
+            this.TotEstTime.Width = 70;
+            // 
+            // TotalResource
+            // 
+            this.TotalResource.DataPropertyName = "TotalResource";
+            this.TotalResource.HeaderText = "Total Resource Available (in Hrs)";
+            this.TotalResource.Name = "TotalResource";
+            this.TotalResource.Width = 70;
+            // 
+            // ResourceAllocation
+            // 
+            this.ResourceAllocation.DataPropertyName = "ResourceAllocation";
+            this.ResourceAllocation.HeaderText = "Employees Allocation";
+            this.ResourceAllocation.Name = "ResourceAllocation";
+            this.ResourceAllocation.Width = 70;
+            // 
+            // NoEmpBooked
+            // 
+            this.NoEmpBooked.DataPropertyName = "NoEmpBooked";
+            this.NoEmpBooked.HeaderText = "No. of Emp/Mc Booked";
+            this.NoEmpBooked.Name = "NoEmpBooked";
+            this.NoEmpBooked.Visible = false;
+            this.NoEmpBooked.Width = 70;
+            // 
+            // BalanceHrs
+            // 
+            this.BalanceHrs.DataPropertyName = "BalanceHrs";
+            this.BalanceHrs.HeaderText = "Balance Hrs";
+            this.BalanceHrs.Name = "BalanceHrs";
+            // 
+            // BookedFrom
+            // 
+            this.BookedFrom.DataPropertyName = "BookedFrom";
+            this.BookedFrom.HeaderText = "Booked From";
+            this.BookedFrom.Name = "BookedFrom";
+            // 
+            // BookedTill
+            // 
+            this.BookedTill.DataPropertyName = "BookedTill";
+            this.BookedTill.HeaderText = "Booked Till";
+            this.BookedTill.Name = "BookedTill";
+            // 
+            // OperationDays
+            // 
+            this.OperationDays.DataPropertyName = "OperationDays";
+            this.OperationDays.HeaderText = "Operation Days";
+            this.OperationDays.Name = "OperationDays";
+            this.OperationDays.Width = 70;
             // 
             // btnAddRow
             // 
@@ -824,9 +934,9 @@
             // 
             // txtCustomerAssemblyNo
             // 
-            this.txtCustomerAssemblyNo.Location = new System.Drawing.Point(626, 150);
+            this.txtCustomerAssemblyNo.Location = new System.Drawing.Point(798, 150);
             this.txtCustomerAssemblyNo.Name = "txtCustomerAssemblyNo";
-            this.txtCustomerAssemblyNo.Size = new System.Drawing.Size(293, 22);
+            this.txtCustomerAssemblyNo.Size = new System.Drawing.Size(121, 22);
             this.txtCustomerAssemblyNo.TabIndex = 421;
             // 
             // lblAsm
@@ -846,7 +956,7 @@
             this.txtProjectAssemblyNo.Location = new System.Drawing.Point(537, 149);
             this.txtProjectAssemblyNo.Name = "txtProjectAssemblyNo";
             this.txtProjectAssemblyNo.ReadOnly = true;
-            this.txtProjectAssemblyNo.Size = new System.Drawing.Size(85, 22);
+            this.txtProjectAssemblyNo.Size = new System.Drawing.Size(255, 22);
             this.txtProjectAssemblyNo.TabIndex = 419;
             // 
             // label6
@@ -1474,116 +1584,6 @@
             this.dtpCustReqDate.Name = "dtpCustReqDate";
             this.dtpCustReqDate.Size = new System.Drawing.Size(95, 23);
             this.dtpCustReqDate.TabIndex = 436;
-            // 
-            // OP_Num
-            // 
-            this.OP_Num.DataPropertyName = "OP_Num";
-            this.OP_Num.HeaderText = "OPNo";
-            this.OP_Num.Name = "OP_Num";
-            this.OP_Num.Width = 50;
-            // 
-            // MachineId
-            // 
-            this.MachineId.DataPropertyName = "MachineId";
-            this.MachineId.HeaderText = "MachineId";
-            this.MachineId.Name = "MachineId";
-            this.MachineId.Visible = false;
-            // 
-            // MachineName
-            // 
-            this.MachineName.DataPropertyName = "MachineName";
-            this.MachineName.HeaderText = "Machine Name";
-            this.MachineName.Name = "MachineName";
-            this.MachineName.Width = 70;
-            // 
-            // SelectMachine
-            // 
-            this.SelectMachine.DataPropertyName = "SelectMachine";
-            this.SelectMachine.HeaderText = "Select Machine";
-            this.SelectMachine.Name = "SelectMachine";
-            this.SelectMachine.Text = "...";
-            this.SelectMachine.Width = 50;
-            // 
-            // Department
-            // 
-            this.Department.DataPropertyName = "Department";
-            this.Department.HeaderText = "Department";
-            this.Department.Name = "Department";
-            this.Department.Width = 75;
-            // 
-            // Operation
-            // 
-            this.Operation.DataPropertyName = "Operation";
-            this.Operation.HeaderText = "Operation";
-            this.Operation.Name = "Operation";
-            this.Operation.Width = 200;
-            // 
-            // DepartmentId
-            // 
-            this.DepartmentId.DataPropertyName = "DepartmentId";
-            this.DepartmentId.HeaderText = "DepartmentId";
-            this.DepartmentId.Name = "DepartmentId";
-            this.DepartmentId.Visible = false;
-            // 
-            // EstimatedTimeInMins
-            // 
-            this.EstimatedTimeInMins.DataPropertyName = "EstimatedTimeInMins";
-            this.EstimatedTimeInMins.HeaderText = "Estimated Time (Min/Unit)";
-            this.EstimatedTimeInMins.Name = "EstimatedTimeInMins";
-            // 
-            // TotEstTime
-            // 
-            this.TotEstTime.DataPropertyName = "TotEstTime";
-            this.TotEstTime.HeaderText = "Tot. Est. Time(Hrs)";
-            this.TotEstTime.Name = "TotEstTime";
-            this.TotEstTime.Width = 70;
-            // 
-            // TotalResource
-            // 
-            this.TotalResource.DataPropertyName = "TotalResource";
-            this.TotalResource.HeaderText = "Total Resource Available (in Hrs)";
-            this.TotalResource.Name = "TotalResource";
-            this.TotalResource.Width = 70;
-            // 
-            // ResourceAllocation
-            // 
-            this.ResourceAllocation.DataPropertyName = "ResourceAllocation";
-            this.ResourceAllocation.HeaderText = "Employees Allocation";
-            this.ResourceAllocation.Name = "ResourceAllocation";
-            this.ResourceAllocation.Width = 70;
-            // 
-            // NoEmpBooked
-            // 
-            this.NoEmpBooked.DataPropertyName = "NoEmpBooked";
-            this.NoEmpBooked.HeaderText = "No. of Emp/Mc Booked";
-            this.NoEmpBooked.Name = "NoEmpBooked";
-            this.NoEmpBooked.Visible = false;
-            this.NoEmpBooked.Width = 70;
-            // 
-            // BalanceHrs
-            // 
-            this.BalanceHrs.DataPropertyName = "BalanceHrs";
-            this.BalanceHrs.HeaderText = "Balance Hrs";
-            this.BalanceHrs.Name = "BalanceHrs";
-            // 
-            // BookedFrom
-            // 
-            this.BookedFrom.DataPropertyName = "BookedFrom";
-            this.BookedFrom.HeaderText = "Booked From";
-            this.BookedFrom.Name = "BookedFrom";
-            // 
-            // BookedTill
-            // 
-            this.BookedTill.DataPropertyName = "BookedTill";
-            this.BookedTill.HeaderText = "Booked Till";
-            this.BookedTill.Name = "BookedTill";
-            // 
-            // OperationDays
-            // 
-            this.OperationDays.DataPropertyName = "OperationDays";
-            this.OperationDays.HeaderText = "Operation Days";
-            this.OperationDays.Name = "OperationDays";
-            this.OperationDays.Width = 70;
             // 
             // frmEDC
             // 

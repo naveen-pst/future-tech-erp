@@ -509,6 +509,7 @@ namespace eTrans.Modules
         public static int gIntermediatePartId;
         public static String gRCTFetchMoreDetails;
         public static int gRCTRefRC_SummaryId;
+        public static string gOPInstructionPurpose;
 
 
 

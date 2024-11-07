@@ -109,7 +109,8 @@ namespace eTrans.ClassImpl
                       "," + (dRow["Job_Unloading_Time"].ToString() == "" ? 0 : dRow["Job_Unloading_Time"]) +
                       "," + (dRow["Fixture_Unloading_Time"].ToString() == "" ? 0 : dRow["Fixture_Unloading_Time"]) +
                       "," + (dRow["LoadAllMachines"].ToString() == "" ? 0 : dRow["LoadAllMachines"]) + "," + (dRow["RefMachineId"].ToString() == "" ? 0 : dRow["RefMachineId"]) +
-                      ",'" + (dRow["EstLeadDays"].ToString() == "" ? 0 : dRow["EstLeadDays"]) + "','" + (dRow["PoType"].ToString() == "" ? 0 : dRow["PoType"]) + "'," + (dRow["CMMNestingQTY"].ToString() == "" ? 0 : dRow["CMMNestingQTY"]) + "," + (dRow["RefDepartment"].ToString() == "" ? 0 : dRow["RefDepartment"])
+                      ",'" + (dRow["EstLeadDays"].ToString() == "" ? 0 : dRow["EstLeadDays"]) + "','" + (dRow["PoType"].ToString() == "" ? 0 : dRow["PoType"]) + "'," + 
+                      (dRow["CMMNestingQTY"].ToString() == "" ? 0 : dRow["CMMNestingQTY"]) + "," + (dRow["RefDepartment"].ToString() == "" ? 0 : dRow["RefDepartment"])
                       + "," + (dRow["IntermediatePartId"].ToString() == "" ? 0 : dRow["IntermediatePartId"]) + ",'" + dRow["Instructions1"] +"','" + dRow["InstrumentsId"] + "','" +
                       dRow["ProcessType"] + "'," + General.Val(dRow["Outsourced"].ToString()) + " )";
                 General.Execute_Query(tQuery);
@@ -191,7 +192,7 @@ namespace eTrans.ClassImpl
         {
             string tQuery = "";
             //tQuery = "select * from rc_OP_Ref where ItemId= " + ItemId + " order by ID";
-            tQuery = "select * from rc_OP_Ref where RefRCSummaryId= " + tRCTId + " order by OP_Num";
+            tQuery = "select * from rc_OP_Ref where ItemId= " + ItemId + " order by OP_Num";
             MySqlDataAdapter adapter = new MySqlDataAdapter(tQuery, ModConnection.GeneraloCon);
             DataTable table = new DataTable();
 

@@ -1054,14 +1054,17 @@ namespace eTrans.Forms
                 }
 
 
-                if (Table.Rows.Count > 1)
+                //if (Table.Rows.Count > 1)
                 //{
                 //    General.Load_Combo(cmbPartNo, "Select * from EnquiryItem Where DrawingNo = '" + cmbDrawingNo.Text + "'");
                 //}
                 //else
                 //{
-                    if(cmbPartNo.SelectedText=="")
+                    if (cmbPartNo.SelectedText == "")
+                    {
                         cmbPartNo.SelectedValue = Table.Rows[0]["ItemId"];
+                        cmbPartNo_SelectionChangeCommitted(sender, e);
+                    }
                     cmbPartName.Text = Table.Rows[0]["ItemName"].ToString();
                     cmbCompRefCode.SelectedValue = Table.Rows[0]["ItemId"];
                     cmbUOM.Text = Table.Rows[0]["MeasureUnit"].ToString();
@@ -1102,13 +1105,18 @@ namespace eTrans.Forms
 
         private void cmbRMSpecification_SelectionChangeCommitted(object sender, EventArgs e)
         {
-            //int ItemId = General.Retrieve_Id("Select ItemId from Item where ItemId = " + cmbRMSpecification.SelectedValue+ "");
-            //if (!string.IsNullOrEmpty(cmbRMSpecification.Text) && cmbRMSpecification.SelectedIndex > -1 && cmbRMSpecification.Text != "System.Data.DataRowView")
-            //{
+            if (Convert.ToInt32(cmbRMSpecification.SelectedValue) > 0)
+            {
 
-            //    DataTable Table = General.Get_DBRec_Details("Select * from Item Where ItemId = " + ItemId + "");
-            //    cmbdrawingUnit.Text = Table.Rows[0]["DrawingUnit"].ToString();
-            //}
+                DataTable RMTable = new DataTable();
+                RMTable = General.Get_DBRec_Details("Select * from Item Where ItemId = " + cmbRMSpecification.SelectedValue);
+                cmbPartType.SelectedValue = RMTable.Rows[0]["PartTypeId"].ToString();
+                cmbPartForm.SelectedValue = RMTable.Rows[0]["PartFormId"].ToString();
+                //cmbRMSpecification.SelectedValue = RMTable.Rows[0]["RawMaterialId"];
+                txtPartEnvelope_L.Text = RMTable.Rows[0]["RawMaterialSize_L"].ToString();
+                txtPartEnvelope_W.Text = RMTable.Rows[0]["RawMaterialSize_W"].ToString();
+                txtPartEnvelope_T.Text = RMTable.Rows[0]["RawMaterialSize_T"].ToString();
+            }
         }
 
         private void txtYearlyQty_KeyPress(object sender, KeyPressEventArgs e)
@@ -1348,20 +1356,41 @@ namespace eTrans.Forms
         {
             if (!string.IsNullOrEmpty(cmbPartNo.Text) && cmbPartNo.SelectedIndex > -1 && cmbPartNo.Text != "System.Data.DataRowView")
             {
+                DataTable Table = new DataTable();
 
-                DataTable Table = General.Get_DBRec_Details("Select * from EnquiryItem Where ItemCode = '" + cmbPartNo.Text + "'");
+                if (rdbExistingComp.Checked==true | rdbExistingAssy.Checked==true)
+                    Table = General.Get_DBRec_Details("Select * from Item Where ItemId = '" + cmbPartNo.SelectedValue + "'");
+                else
+                    Table = General.Get_DBRec_Details("Select * from EnquiryItem Where ItemCode = '" + cmbPartNo.Text + "'");
+
                 //DataTable Table = General.Get_DBRec_Details("Select * from Item Where ItemCode = '" + cmbPartNo.Text + "'");
                 if (Table.Rows.Count > 0)
                 {
                     //cmbDrawingNo.SelectedValue = Table.Rows[0]["ItemId"];
                     cmbPartName.Text = Table.Rows[0]["ItemName"].ToString();
                     cmbUOM.Text = Table.Rows[0]["MeasureUnit"].ToString();
-                    cmbPartType.SelectedValue = Table.Rows[0]["PartTypeId"].ToString();
-                    cmbPartForm.SelectedValue = Table.Rows[0]["PartFormId"].ToString();
-                    cmbRMSpecification.SelectedValue = Table.Rows[0]["RawMaterialId"];
-                    txtPartEnvelope_L.Text = Table.Rows[0]["RawMaterialSize_L"].ToString();
-                    txtPartEnvelope_W.Text = Table.Rows[0]["RawMaterialSize_W"].ToString();
-                    txtPartEnvelope_T.Text = Table.Rows[0]["RawMaterialSize_T"].ToString();
+                    if (rdbNewAssy.Checked == true || rdbNewComp.Checked == true)
+                    {
+                        cmbPartType.SelectedValue = Table.Rows[0]["PartTypeId"].ToString();
+                        cmbPartForm.SelectedValue = Table.Rows[0]["PartFormId"].ToString();
+                        cmbRMSpecification.SelectedValue = Table.Rows[0]["RawMaterialId"];
+                        txtPartEnvelope_L.Text = Table.Rows[0]["RawMaterialSize_L"].ToString();
+                        txtPartEnvelope_W.Text = Table.Rows[0]["RawMaterialSize_W"].ToString();
+                        txtPartEnvelope_T.Text = Table.Rows[0]["RawMaterialSize_T"].ToString();
+                    }
+                    else
+                    {
+                        General.Load_Combo(cmbRMSpecification, "Select I.ItemId,I.ItemCode from Item I, ItemRMDetails RM Where I.ItemId = RM.RMId and RM.RefCompId=" + cmbPartNo.SelectedValue);
+                        cmbRMSpecification.Enabled = true;
+                        //DataTable RMTable = new DataTable();
+                        //RMTable = General.Get_DBRec_Details("Select * from Item Where ItemId = (Select RMId from ItemRMDetails Where RefCompId=" + cmbCompRefCode.SelectedValue + ")");
+                        //cmbPartType.SelectedValue = RMTable.Rows[0]["PartTypeId"].ToString();
+                        //cmbPartForm.SelectedValue = RMTable.Rows[0]["PartFormId"].ToString();
+                        //cmbRMSpecification.SelectedValue = RMTable.Rows[0]["RawMaterialId"];
+                        //txtPartEnvelope_L.Text = RMTable.Rows[0]["RawMaterialSize_L"].ToString();
+                        //txtPartEnvelope_W.Text = RMTable.Rows[0]["RawMaterialSize_W"].ToString();
+                        //txtPartEnvelope_T.Text = RMTable.Rows[0]["RawMaterialSize_T"].ToString();
+                    }
                     cmbdrawingUnit.Text = Table.Rows[0]["DrawingUnit"].ToString();
 
                     if (Convert.ToInt32(cmbPartType.SelectedValue) == General.Retrieve_Id("Select Id from PartType where PartType = 'Bought Out' "))

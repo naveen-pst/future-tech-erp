@@ -25,7 +25,7 @@ namespace eTrans.Forms
         public int SLNO { get; set; }
         public int OPId { get; set; }
         public string ProcessType{ get; set; }
-        public int Outsourced { get; set; }
+        public bool Outsourced { get; set; }
         public int OperatorId { get; set; }
         public string OPNo { get; set; }
         public string EstimatedTime { get; set; }
@@ -38,6 +38,7 @@ namespace eTrans.Forms
         public string Remarks { get; set; }
         public string Instruction2 { get; set; }
         public string Instruction1 { get; set; }
+        public string SPInstructions { get; set; }
 
         public int IntermediatePartId { get; set; }
 
@@ -175,6 +176,14 @@ namespace eTrans.Forms
                 //cmbOperation.Text = General.Retrieve_Name("Select ItemCode from Item Where ItemId = " + Variabl.gPGridRowItemId + " ");
                 cmbDepartment.SelectedValue = Variabl.gDepartmentId;
                 cmbDepartment_SelectionChangeCommitted(null, null);
+                int ProcessType = General.Retrieve_Id("Select P.ProcessType from Process P, SpecialProcess SP Where SP.SProcessid=" + Variabl.gOperationId + " and SP.MainProcessId=P.ProcID");
+                if (ProcessType == 0)
+                    cmbProcessType.Text = "Special Process";
+                else if (ProcessType == 1)
+                    cmbProcessType.Text = "Machine Process";
+                else if (ProcessType == 2)
+                    cmbProcessType.Text = "General Process";
+                cmbProcessType_SelectedIndexChanged(null, null);
                 cmbOperation.SelectedValue = Variabl.gOperationId;
                 cmbOperation_SelectionChangeCommitted(null, null);
                 cmbFixtures.SelectedValue = Variabl.gFixtureItemId;
@@ -331,9 +340,9 @@ namespace eTrans.Forms
                         OPId = Convert.ToInt32(cmbOperation.SelectedValue);
                         ProcessType = cmbProcessType.Text;
                         if (chkVendorDepartment.Checked == true)
-                            Outsourced = 1;
+                            Outsourced = true;
                         else
-                            Outsourced = 0;
+                            Outsourced = false;
                         OperatorId = Convert.ToInt32(cmbOperator.SelectedValue);
                         OPNo = txtOPNo.Text;
                         EstimatedTime = txtEstimatedTime.Text;
@@ -346,6 +355,7 @@ namespace eTrans.Forms
                         Remarks = txtRemarks.Text;
                         Instruction2 = txtInstructions2.Text;
                         Instruction1 = txtInstructions1.Text;
+                        SPInstructions = txtSPInstructions.Text;
                         FixtureItemId = Convert.ToInt32(cmbFixtures.SelectedValue == null ? 0 : cmbFixtures.SelectedValue);
                         EstLeadDays = Convert.ToDouble(txtEstLeaddays.Text);
                         CMMNestingQty = Convert.ToInt32(txtCMMnNestingQty.Text);
@@ -521,10 +531,10 @@ namespace eTrans.Forms
         {
             if (Convert.ToInt32(cmbOperation.SelectedValue) > 0)
             {
-                if (General.Retrieve_Id("Select P.ProcessType from Process P,SpecialProcess SP Where P.ProcId=SP.MainProcessId and SP.SProcessid=" + cmbOperation.SelectedValue) == 0)
-                {
-                    txtSPInstructions.Text = General.Retrieve_Name("Select Instructions1 from SpecialProcess Where SProcessId = " + cmbOperation.SelectedValue);
-                }
+                //if (General.Retrieve_Id("Select P.ProcessType from Process P,SpecialProcess SP Where P.ProcId=SP.MainProcessId and SP.SProcessid=" + cmbOperation.SelectedValue) == 0)
+                //{
+                //    txtSPInstructions.Text = General.Retrieve_Name("Select Instructions1 from SpecialProcess Where SProcessId = " + cmbOperation.SelectedValue);
+                //}
                 //txtInstructions1.Text = Load_Instructions(Convert.ToInt32(cmbOperation.SelectedValue), "Instructions1");
                 // txtInstructions1.Text = General.Retrieve_Name("Select Instructions1 from SpecialProcess Where SProcessId = " + cmbOperation.SelectedValue).Replace("  ",Environment.NewLine);
                 //txtInstructions2.Text = General.Retrieve_Name("Select Instructions2 from SpecialProcess Where SProcessId = " + cmbOperation.SelectedValue);
@@ -813,6 +823,7 @@ namespace eTrans.Forms
                 Variabl.gInsturctionInEnglish = false;
             }
 
+            Variabl.gOPInstructionPurpose = "OP-Instructions";
             chfrmOPInstructionList.StartPosition = FormStartPosition.CenterParent;
             chfrmOPInstructionList.ShowDialog(this);
             
@@ -821,6 +832,7 @@ namespace eTrans.Forms
             OPInstructionIdsGrid = chfrmOPInstructionList.OPInstructionIds;
 
 
+            Variabl.gOPInstructionPurpose = "";
             //for (int i = 0; i < chfrmOPInstructionList.OPTable.Rows.Count; i++)
             //{
 
@@ -828,9 +840,9 @@ namespace eTrans.Forms
 
             //    txtInstructions1.Text = Instruction; 
             //}
-            
-            
-            }
+
+
+        }
 
         private void txtEstimatedTime_TextChanged(object sender, EventArgs e)
         {
@@ -965,7 +977,7 @@ namespace eTrans.Forms
                 }
                 else
                 {
-                    MessageBox.Show(Form.ActiveForm, "Cannot select LOAD & UNLOAD  because previous MachinigOP loading condition is " + (Variabl.gPreviousLoadStatus == "L" ? "Load" : (Variabl.gPreviousLoadStatus == "M"?"MidOP": "Load & Unload")) + "! .....", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                    MessageBox.Show(Form.ActiveForm, "Can not select LOAD & UNLOAD  because previous MachinigOP loading condition is " + (Variabl.gPreviousLoadStatus == "L" ? "Load" : (Variabl.gPreviousLoadStatus == "M"?"MidOP": "Load & Unload")) + "! .....", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
 
                     rdbLoadUnload.Checked = false;
                 }
@@ -1039,6 +1051,19 @@ namespace eTrans.Forms
         private void cmbFixtures_DropDownClosed(object sender, EventArgs e)
         {
             toolTip1.Hide(cmbFixtures);
+        }
+
+        private void label13_Click(object sender, EventArgs e)
+        {
+            Variabl.gOPInstructionPurpose = "SpecialProcess";
+            txtSPInstructions.Text = "";
+            chfrmOPInstructionList.StartPosition = FormStartPosition.CenterParent;
+            chfrmOPInstructionList.ShowDialog(this);
+
+            txtSPInstructions.Text = chfrmOPInstructionList.Gap;
+
+            Variabl.gOPInstructionPurpose = "";
+
         }
     }
     

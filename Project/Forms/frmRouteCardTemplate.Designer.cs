@@ -65,14 +65,17 @@
             this.LoadAllMachines = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.OPNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Department = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Operation = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.OperatorId = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.InstructionsIDs = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Instructions1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Instructions2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
+            this.Fixture = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Outsourced = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.RefDepartment = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.EstimatedTime = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Fixture = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Machine = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.ProcessType = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Operation = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.OperatorId = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Operator = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.OP_Setup_Time = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Job_Setup_Time = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -87,9 +90,6 @@
             this.Nesting_Qty = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.CMMNestingQTY = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Inspector = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Instructions1 = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.InstructionsIDs = new System.Windows.Forms.DataGridViewTextBoxColumn();
-            this.Instructions2 = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Verification = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Remarks = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Loading_Condition = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -432,14 +432,17 @@
             this.LoadAllMachines,
             this.OPNo,
             this.Department,
+            this.Operation,
+            this.OperatorId,
+            this.InstructionsIDs,
+            this.Instructions1,
+            this.Instructions2,
+            this.Fixture,
             this.Outsourced,
             this.RefDepartment,
             this.EstimatedTime,
-            this.Fixture,
             this.Machine,
             this.ProcessType,
-            this.Operation,
-            this.OperatorId,
             this.Operator,
             this.OP_Setup_Time,
             this.Job_Setup_Time,
@@ -454,9 +457,6 @@
             this.Nesting_Qty,
             this.CMMNestingQTY,
             this.Inspector,
-            this.Instructions1,
-            this.InstructionsIDs,
-            this.Instructions2,
             this.Verification,
             this.Remarks,
             this.Loading_Condition,
@@ -499,6 +499,7 @@
             this.IntermediatePartCode.HeaderText = "IntermediatePartCode";
             this.IntermediatePartCode.Name = "IntermediatePartCode";
             this.IntermediatePartCode.ReadOnly = true;
+            this.IntermediatePartCode.Visible = false;
             this.IntermediatePartCode.Width = 200;
             // 
             // PoType
@@ -572,6 +573,51 @@
             this.Department.Name = "Department";
             this.Department.ReadOnly = true;
             // 
+            // Operation
+            // 
+            this.Operation.DataPropertyName = "Operation";
+            this.Operation.HeaderText = "Operation";
+            this.Operation.Name = "Operation";
+            this.Operation.ReadOnly = true;
+            this.Operation.Width = 150;
+            // 
+            // OperatorId
+            // 
+            this.OperatorId.DataPropertyName = "OperatorId";
+            this.OperatorId.HeaderText = "OperatorId";
+            this.OperatorId.Name = "OperatorId";
+            this.OperatorId.ReadOnly = true;
+            this.OperatorId.Visible = false;
+            // 
+            // InstructionsIDs
+            // 
+            this.InstructionsIDs.DataPropertyName = "InstructionsIDs";
+            this.InstructionsIDs.HeaderText = "InstructionsIDs";
+            this.InstructionsIDs.Name = "InstructionsIDs";
+            this.InstructionsIDs.ReadOnly = true;
+            this.InstructionsIDs.Visible = false;
+            // 
+            // Instructions1
+            // 
+            this.Instructions1.DataPropertyName = "Instructions1";
+            this.Instructions1.HeaderText = "Instructions1";
+            this.Instructions1.Name = "Instructions1";
+            this.Instructions1.ReadOnly = true;
+            // 
+            // Instructions2
+            // 
+            this.Instructions2.DataPropertyName = "Instructions2";
+            this.Instructions2.HeaderText = "Instructions2";
+            this.Instructions2.Name = "Instructions2";
+            this.Instructions2.ReadOnly = true;
+            // 
+            // Fixture
+            // 
+            this.Fixture.DataPropertyName = "Fixture";
+            this.Fixture.HeaderText = "Fixture";
+            this.Fixture.Name = "Fixture";
+            this.Fixture.ReadOnly = true;
+            // 
             // Outsourced
             // 
             this.Outsourced.DataPropertyName = "Outsourced";
@@ -599,13 +645,6 @@
             this.EstimatedTime.Visible = false;
             this.EstimatedTime.Width = 75;
             // 
-            // Fixture
-            // 
-            this.Fixture.DataPropertyName = "Fixture";
-            this.Fixture.HeaderText = "Fixture";
-            this.Fixture.Name = "Fixture";
-            this.Fixture.ReadOnly = true;
-            // 
             // Machine
             // 
             this.Machine.DataPropertyName = "Machine";
@@ -620,28 +659,13 @@
             this.ProcessType.Name = "ProcessType";
             this.ProcessType.ReadOnly = true;
             // 
-            // Operation
-            // 
-            this.Operation.DataPropertyName = "Operation";
-            this.Operation.HeaderText = "Operation";
-            this.Operation.Name = "Operation";
-            this.Operation.ReadOnly = true;
-            this.Operation.Width = 150;
-            // 
-            // OperatorId
-            // 
-            this.OperatorId.DataPropertyName = "OperatorId";
-            this.OperatorId.HeaderText = "OperatorId";
-            this.OperatorId.Name = "OperatorId";
-            this.OperatorId.ReadOnly = true;
-            this.OperatorId.Visible = false;
-            // 
             // Operator
             // 
             this.Operator.DataPropertyName = "Operator";
             this.Operator.HeaderText = "Operator";
             this.Operator.Name = "Operator";
             this.Operator.ReadOnly = true;
+            this.Operator.Visible = false;
             // 
             // OP_Setup_Time
             // 
@@ -752,28 +776,7 @@
             this.Inspector.HeaderText = "Inspector";
             this.Inspector.Name = "Inspector";
             this.Inspector.ReadOnly = true;
-            // 
-            // Instructions1
-            // 
-            this.Instructions1.DataPropertyName = "Instructions1";
-            this.Instructions1.HeaderText = "Instructions1";
-            this.Instructions1.Name = "Instructions1";
-            this.Instructions1.ReadOnly = true;
-            // 
-            // InstructionsIDs
-            // 
-            this.InstructionsIDs.DataPropertyName = "InstructionsIDs";
-            this.InstructionsIDs.HeaderText = "InstructionsIDs";
-            this.InstructionsIDs.Name = "InstructionsIDs";
-            this.InstructionsIDs.ReadOnly = true;
-            this.InstructionsIDs.Visible = false;
-            // 
-            // Instructions2
-            // 
-            this.Instructions2.DataPropertyName = "Instructions2";
-            this.Instructions2.HeaderText = "Instructions2";
-            this.Instructions2.Name = "Instructions2";
-            this.Instructions2.ReadOnly = true;
+            this.Inspector.Visible = false;
             // 
             // Verification
             // 
@@ -804,6 +807,7 @@
             this.SPInstructions.HeaderText = "SP Instructions";
             this.SPInstructions.Name = "SPInstructions";
             this.SPInstructions.ReadOnly = true;
+            this.SPInstructions.Visible = false;
             // 
             // IntermediatePartId
             // 
@@ -973,12 +977,11 @@
             this.button1.Font = new System.Drawing.Font("Microsoft Sans Serif", 9F, System.Drawing.FontStyle.Bold);
             this.button1.ForeColor = System.Drawing.Color.RoyalBlue;
             this.button1.ImageAlign = System.Drawing.ContentAlignment.MiddleRight;
-            this.button1.Location = new System.Drawing.Point(656, 233);
+            this.button1.Location = new System.Drawing.Point(649, 233);
             this.button1.Name = "button1";
-            this.button1.Size = new System.Drawing.Size(203, 34);
+            this.button1.Size = new System.Drawing.Size(210, 34);
             this.button1.TabIndex = 273;
             this.button1.Text = "Create Similar Template";
-            this.button1.TextAlign = System.Drawing.ContentAlignment.MiddleLeft;
             this.button1.UseVisualStyleBackColor = true;
             this.button1.Click += new System.EventHandler(this.button1_Click);
             // 
@@ -1029,6 +1032,7 @@
             this.txtSpecialProcess.Name = "txtSpecialProcess";
             this.txtSpecialProcess.Size = new System.Drawing.Size(248, 43);
             this.txtSpecialProcess.TabIndex = 270;
+            this.txtSpecialProcess.TextChanged += new System.EventHandler(this.txtSpecialProcess_TextChanged);
             // 
             // label14
             // 
@@ -1423,14 +1427,17 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn LoadAllMachines;
         private System.Windows.Forms.DataGridViewTextBoxColumn OPNo;
         private System.Windows.Forms.DataGridViewTextBoxColumn Department;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Operation;
+        private System.Windows.Forms.DataGridViewTextBoxColumn OperatorId;
+        private System.Windows.Forms.DataGridViewTextBoxColumn InstructionsIDs;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Instructions1;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Instructions2;
+        private System.Windows.Forms.DataGridViewTextBoxColumn Fixture;
         private System.Windows.Forms.DataGridViewCheckBoxColumn Outsourced;
         private System.Windows.Forms.DataGridViewTextBoxColumn RefDepartment;
         private System.Windows.Forms.DataGridViewTextBoxColumn EstimatedTime;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Fixture;
         private System.Windows.Forms.DataGridViewTextBoxColumn Machine;
         private System.Windows.Forms.DataGridViewTextBoxColumn ProcessType;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Operation;
-        private System.Windows.Forms.DataGridViewTextBoxColumn OperatorId;
         private System.Windows.Forms.DataGridViewTextBoxColumn Operator;
         private System.Windows.Forms.DataGridViewTextBoxColumn OP_Setup_Time;
         private System.Windows.Forms.DataGridViewTextBoxColumn Job_Setup_Time;
@@ -1445,9 +1452,6 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Nesting_Qty;
         private System.Windows.Forms.DataGridViewTextBoxColumn CMMNestingQTY;
         private System.Windows.Forms.DataGridViewTextBoxColumn Inspector;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Instructions1;
-        private System.Windows.Forms.DataGridViewTextBoxColumn InstructionsIDs;
-        private System.Windows.Forms.DataGridViewTextBoxColumn Instructions2;
         private System.Windows.Forms.DataGridViewTextBoxColumn Verification;
         private System.Windows.Forms.DataGridViewTextBoxColumn Remarks;
         private System.Windows.Forms.DataGridViewTextBoxColumn Loading_Condition;

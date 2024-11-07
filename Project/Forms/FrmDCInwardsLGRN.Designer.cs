@@ -174,7 +174,7 @@
             this.chkOutSourcing.ForeColor = System.Drawing.Color.RoyalBlue;
             this.chkOutSourcing.Location = new System.Drawing.Point(403, 15);
             this.chkOutSourcing.Name = "chkOutSourcing";
-            this.chkOutSourcing.Size = new System.Drawing.Size(96, 17);
+            this.chkOutSourcing.Size = new System.Drawing.Size(120, 21);
             this.chkOutSourcing.TabIndex = 17;
             this.chkOutSourcing.Text = "OutSourcing";
             this.chkOutSourcing.UseVisualStyleBackColor = true;
@@ -196,7 +196,7 @@
             this.label24.ForeColor = System.Drawing.Color.RoyalBlue;
             this.label24.Location = new System.Drawing.Point(300, 42);
             this.label24.Name = "label24";
-            this.label24.Size = new System.Drawing.Size(60, 13);
+            this.label24.Size = new System.Drawing.Size(76, 17);
             this.label24.TabIndex = 83;
             this.label24.Text = "Remarks:";
             // 
@@ -205,7 +205,7 @@
             this.dtpCadModel.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.dtpCadModel.Location = new System.Drawing.Point(276, 15);
             this.dtpCadModel.Name = "dtpCadModel";
-            this.dtpCadModel.Size = new System.Drawing.Size(102, 20);
+            this.dtpCadModel.Size = new System.Drawing.Size(102, 22);
             this.dtpCadModel.TabIndex = 82;
             // 
             // label23
@@ -215,7 +215,7 @@
             this.label23.ForeColor = System.Drawing.Color.RoyalBlue;
             this.label23.Location = new System.Drawing.Point(5, 98);
             this.label23.Name = "label23";
-            this.label23.Size = new System.Drawing.Size(110, 13);
+            this.label23.Size = new System.Drawing.Size(138, 17);
             this.label23.TabIndex = 81;
             this.label23.Text = "CAD Model Name:";
             this.label23.Visible = false;
@@ -224,7 +224,7 @@
             // 
             this.txtCADModelName.Location = new System.Drawing.Point(119, 95);
             this.txtCADModelName.Name = "txtCADModelName";
-            this.txtCADModelName.Size = new System.Drawing.Size(151, 20);
+            this.txtCADModelName.Size = new System.Drawing.Size(151, 22);
             this.txtCADModelName.TabIndex = 16;
             this.txtCADModelName.Visible = false;
             // 
@@ -235,7 +235,7 @@
             this.label22.ForeColor = System.Drawing.Color.RoyalBlue;
             this.label22.Location = new System.Drawing.Point(11, 70);
             this.label22.Name = "label22";
-            this.label22.Size = new System.Drawing.Size(104, 13);
+            this.label22.Size = new System.Drawing.Size(129, 17);
             this.label22.TabIndex = 79;
             this.label22.Text = "Drawing Rev No:";
             this.label22.Visible = false;
@@ -244,7 +244,7 @@
             // 
             this.txtDrawingRevNo.Location = new System.Drawing.Point(119, 67);
             this.txtDrawingRevNo.Name = "txtDrawingRevNo";
-            this.txtDrawingRevNo.Size = new System.Drawing.Size(151, 20);
+            this.txtDrawingRevNo.Size = new System.Drawing.Size(151, 22);
             this.txtDrawingRevNo.TabIndex = 15;
             this.txtDrawingRevNo.Visible = false;
             // 
@@ -255,7 +255,7 @@
             this.label21.ForeColor = System.Drawing.Color.RoyalBlue;
             this.label21.Location = new System.Drawing.Point(22, 44);
             this.label21.Name = "label21";
-            this.label21.Size = new System.Drawing.Size(93, 13);
+            this.label21.Size = new System.Drawing.Size(117, 17);
             this.label21.TabIndex = 77;
             this.label21.Text = "Drawing Name:";
             this.label21.Visible = false;
@@ -264,7 +264,7 @@
             // 
             this.txtDrawingName.Location = new System.Drawing.Point(119, 41);
             this.txtDrawingName.Name = "txtDrawingName";
-            this.txtDrawingName.Size = new System.Drawing.Size(151, 20);
+            this.txtDrawingName.Size = new System.Drawing.Size(151, 22);
             this.txtDrawingName.TabIndex = 14;
             this.txtDrawingName.Visible = false;
             // 
@@ -275,7 +275,7 @@
             this.label18.ForeColor = System.Drawing.Color.RoyalBlue;
             this.label18.Location = new System.Drawing.Point(50, 18);
             this.label18.Name = "label18";
-            this.label18.Size = new System.Drawing.Size(65, 13);
+            this.label18.Size = new System.Drawing.Size(83, 17);
             this.label18.TabIndex = 75;
             this.label18.Text = "GatePass:";
             // 
@@ -283,7 +283,7 @@
             // 
             this.txtGatePass.Location = new System.Drawing.Point(119, 15);
             this.txtGatePass.Name = "txtGatePass";
-            this.txtGatePass.Size = new System.Drawing.Size(151, 20);
+            this.txtGatePass.Size = new System.Drawing.Size(151, 22);
             this.txtGatePass.TabIndex = 13;
             // 
             // groupBox1
@@ -304,7 +304,7 @@
             this.chkScheduledPO.ForeColor = System.Drawing.Color.IndianRed;
             this.chkScheduledPO.Location = new System.Drawing.Point(99, 15);
             this.chkScheduledPO.Name = "chkScheduledPO";
-            this.chkScheduledPO.Size = new System.Drawing.Size(107, 17);
+            this.chkScheduledPO.Size = new System.Drawing.Size(133, 21);
             this.chkScheduledPO.TabIndex = 2;
             this.chkScheduledPO.Text = "Scheduled PO";
             this.chkScheduledPO.UseVisualStyleBackColor = true;
@@ -317,7 +317,7 @@
             this.chkOpenPO.ForeColor = System.Drawing.Color.IndianRed;
             this.chkOpenPO.Location = new System.Drawing.Point(13, 15);
             this.chkOpenPO.Name = "chkOpenPO";
-            this.chkOpenPO.Size = new System.Drawing.Size(77, 17);
+            this.chkOpenPO.Size = new System.Drawing.Size(96, 21);
             this.chkOpenPO.TabIndex = 1;
             this.chkOpenPO.Text = "Open PO";
             this.chkOpenPO.UseVisualStyleBackColor = true;
@@ -330,7 +330,7 @@
             this.txtDcId.MaxLength = 250;
             this.txtDcId.Name = "txtDcId";
             this.txtDcId.ReadOnly = true;
-            this.txtDcId.Size = new System.Drawing.Size(52, 20);
+            this.txtDcId.Size = new System.Drawing.Size(52, 23);
             this.txtDcId.TabIndex = 98;
             this.txtDcId.Text = "<New>";
             this.txtDcId.Visible = false;
@@ -343,7 +343,7 @@
             this.lblInvId.ForeColor = System.Drawing.Color.IndianRed;
             this.lblInvId.Location = new System.Drawing.Point(422, 22);
             this.lblInvId.Name = "lblInvId";
-            this.lblInvId.Size = new System.Drawing.Size(58, 13);
+            this.lblInvId.Size = new System.Drawing.Size(72, 17);
             this.lblInvId.TabIndex = 100;
             this.lblInvId.Text = "GRN No:";
             // 
@@ -702,7 +702,7 @@
             this.txtGRNo.Location = new System.Drawing.Point(482, 19);
             this.txtGRNo.Name = "txtGRNo";
             this.txtGRNo.ReadOnly = true;
-            this.txtGRNo.Size = new System.Drawing.Size(61, 20);
+            this.txtGRNo.Size = new System.Drawing.Size(61, 23);
             this.txtGRNo.TabIndex = 99;
             // 
             // GroupBox3
@@ -739,7 +739,7 @@
             this.cmbFromPlace.FormattingEnabled = true;
             this.cmbFromPlace.Location = new System.Drawing.Point(349, 13);
             this.cmbFromPlace.Name = "cmbFromPlace";
-            this.cmbFromPlace.Size = new System.Drawing.Size(213, 21);
+            this.cmbFromPlace.Size = new System.Drawing.Size(213, 24);
             this.cmbFromPlace.TabIndex = 10;
             this.cmbFromPlace.Visible = false;
             // 
@@ -748,7 +748,7 @@
             this.cmbToPlace.FormattingEnabled = true;
             this.cmbToPlace.Location = new System.Drawing.Point(349, 39);
             this.cmbToPlace.Name = "cmbToPlace";
-            this.cmbToPlace.Size = new System.Drawing.Size(213, 21);
+            this.cmbToPlace.Size = new System.Drawing.Size(213, 24);
             this.cmbToPlace.TabIndex = 11;
             this.cmbToPlace.Visible = false;
             // 
@@ -757,7 +757,7 @@
             this.cmbTransport.FormattingEnabled = true;
             this.cmbTransport.Location = new System.Drawing.Point(125, 14);
             this.cmbTransport.Name = "cmbTransport";
-            this.cmbTransport.Size = new System.Drawing.Size(151, 21);
+            this.cmbTransport.Size = new System.Drawing.Size(151, 24);
             this.cmbTransport.TabIndex = 8;
             // 
             // cmbVehicleNo
@@ -765,14 +765,14 @@
             this.cmbVehicleNo.FormattingEnabled = true;
             this.cmbVehicleNo.Location = new System.Drawing.Point(125, 43);
             this.cmbVehicleNo.Name = "cmbVehicleNo";
-            this.cmbVehicleNo.Size = new System.Drawing.Size(151, 21);
+            this.cmbVehicleNo.Size = new System.Drawing.Size(151, 24);
             this.cmbVehicleNo.TabIndex = 9;
             // 
             // txtRemarks
             // 
             this.txtRemarks.Location = new System.Drawing.Point(348, 68);
             this.txtRemarks.Name = "txtRemarks";
-            this.txtRemarks.Size = new System.Drawing.Size(214, 20);
+            this.txtRemarks.Size = new System.Drawing.Size(214, 22);
             this.txtRemarks.TabIndex = 12;
             this.txtRemarks.Visible = false;
             // 
@@ -783,7 +783,7 @@
             this.Label14.ForeColor = System.Drawing.Color.RoyalBlue;
             this.Label14.Location = new System.Drawing.Point(309, 42);
             this.Label14.Name = "Label14";
-            this.Label14.Size = new System.Drawing.Size(26, 13);
+            this.Label14.Size = new System.Drawing.Size(32, 17);
             this.Label14.TabIndex = 56;
             this.Label14.Text = "To:";
             this.Label14.Visible = false;
@@ -795,7 +795,7 @@
             this.Label4.ForeColor = System.Drawing.Color.RoyalBlue;
             this.Label4.Location = new System.Drawing.Point(287, 68);
             this.Label4.Name = "Label4";
-            this.Label4.Size = new System.Drawing.Size(60, 13);
+            this.Label4.Size = new System.Drawing.Size(76, 17);
             this.Label4.TabIndex = 50;
             this.Label4.Text = "Remarks:";
             this.Label4.Visible = false;
@@ -807,7 +807,7 @@
             this.Label9.ForeColor = System.Drawing.Color.RoyalBlue;
             this.Label9.Location = new System.Drawing.Point(309, 16);
             this.Label9.Name = "Label9";
-            this.Label9.Size = new System.Drawing.Size(38, 13);
+            this.Label9.Size = new System.Drawing.Size(49, 17);
             this.Label9.TabIndex = 51;
             this.Label9.Text = "From:";
             this.Label9.Visible = false;
@@ -819,7 +819,7 @@
             this.Label12.ForeColor = System.Drawing.Color.RoyalBlue;
             this.Label12.Location = new System.Drawing.Point(50, 43);
             this.Label12.Name = "Label12";
-            this.Label12.Size = new System.Drawing.Size(73, 13);
+            this.Label12.Size = new System.Drawing.Size(91, 17);
             this.Label12.TabIndex = 44;
             this.Label12.Text = "Vehicle No:";
             // 
@@ -830,9 +830,9 @@
             this.Label13.ForeColor = System.Drawing.Color.RoyalBlue;
             this.Label13.Location = new System.Drawing.Point(6, 16);
             this.Label13.Name = "Label13";
-            this.Label13.Size = new System.Drawing.Size(117, 13);
+            this.Label13.Size = new System.Drawing.Size(150, 17);
             this.Label13.TabIndex = 43;
-            this.Label13.Text = "Made Of Transport:";
+            this.Label13.Text = "Mode Of Transport:";
             // 
             // grpVendorDetails
             // 
@@ -863,7 +863,7 @@
             this.CmbOperations.ImeMode = System.Windows.Forms.ImeMode.NoControl;
             this.CmbOperations.Location = new System.Drawing.Point(100, 46);
             this.CmbOperations.Name = "CmbOperations";
-            this.CmbOperations.Size = new System.Drawing.Size(279, 23);
+            this.CmbOperations.Size = new System.Drawing.Size(279, 26);
             this.CmbOperations.TabIndex = 4;
             // 
             // label25
@@ -873,7 +873,7 @@
             this.label25.ForeColor = System.Drawing.Color.RoyalBlue;
             this.label25.Location = new System.Drawing.Point(18, 50);
             this.label25.Name = "label25";
-            this.label25.Size = new System.Drawing.Size(72, 13);
+            this.label25.Size = new System.Drawing.Size(93, 17);
             this.label25.TabIndex = 382;
             this.label25.Text = "Operations:";
             // 
@@ -882,7 +882,7 @@
             this.dtpDCNo.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.dtpDCNo.Location = new System.Drawing.Point(750, 16);
             this.dtpDCNo.Name = "dtpDCNo";
-            this.dtpDCNo.Size = new System.Drawing.Size(102, 20);
+            this.dtpDCNo.Size = new System.Drawing.Size(102, 22);
             this.dtpDCNo.TabIndex = 54;
             // 
             // dtpPONo
@@ -890,7 +890,7 @@
             this.dtpPONo.Format = System.Windows.Forms.DateTimePickerFormat.Short;
             this.dtpPONo.Location = new System.Drawing.Point(750, 42);
             this.dtpPONo.Name = "dtpPONo";
-            this.dtpPONo.Size = new System.Drawing.Size(102, 20);
+            this.dtpPONo.Size = new System.Drawing.Size(102, 22);
             this.dtpPONo.TabIndex = 53;
             // 
             // Label6
@@ -900,7 +900,7 @@
             this.Label6.ForeColor = System.Drawing.Color.IndianRed;
             this.Label6.Location = new System.Drawing.Point(406, 19);
             this.Label6.Name = "Label6";
-            this.Label6.Size = new System.Drawing.Size(72, 13);
+            this.Label6.Size = new System.Drawing.Size(85, 17);
             this.Label6.TabIndex = 52;
             this.Label6.Text = "DC/Inv No:";
             // 
@@ -911,7 +911,7 @@
             this.Label5.ForeColor = System.Drawing.Color.RoyalBlue;
             this.Label5.Location = new System.Drawing.Point(425, 44);
             this.Label5.Name = "Label5";
-            this.Label5.Size = new System.Drawing.Size(52, 13);
+            this.Label5.Size = new System.Drawing.Size(65, 17);
             this.Label5.TabIndex = 51;
             this.Label5.Text = "P.O No.";
             // 
@@ -922,7 +922,7 @@
             this.Label3.ForeColor = System.Drawing.Color.IndianRed;
             this.Label3.Location = new System.Drawing.Point(395, 72);
             this.Label3.Name = "Label3";
-            this.Label3.Size = new System.Drawing.Size(86, 13);
+            this.Label3.Size = new System.Drawing.Size(109, 17);
             this.Label3.TabIndex = 49;
             this.Label3.Text = "Add To Store:";
             // 
@@ -930,7 +930,7 @@
             // 
             this.txtDCNo.Location = new System.Drawing.Point(483, 16);
             this.txtDCNo.Name = "txtDCNo";
-            this.txtDCNo.Size = new System.Drawing.Size(261, 20);
+            this.txtDCNo.Size = new System.Drawing.Size(261, 22);
             this.txtDCNo.TabIndex = 5;
             // 
             // cmbCustId
@@ -939,7 +939,7 @@
             this.cmbCustId.FormattingEnabled = true;
             this.cmbCustId.Location = new System.Drawing.Point(99, 19);
             this.cmbCustId.Name = "cmbCustId";
-            this.cmbCustId.Size = new System.Drawing.Size(280, 21);
+            this.cmbCustId.Size = new System.Drawing.Size(280, 24);
             this.cmbCustId.TabIndex = 3;
             this.cmbCustId.SelectedIndexChanged += new System.EventHandler(this.cmbCustId_SelectedIndexChanged);
             this.cmbCustId.SelectionChangeCommitted += new System.EventHandler(this.cmbCustId_SelectionChangeCommitted);
@@ -951,7 +951,7 @@
             this.Label2.ForeColor = System.Drawing.Color.IndianRed;
             this.Label2.Location = new System.Drawing.Point(24, 19);
             this.Label2.Name = "Label2";
-            this.Label2.Size = new System.Drawing.Size(68, 13);
+            this.Label2.Size = new System.Drawing.Size(87, 17);
             this.Label2.TabIndex = 43;
             this.Label2.Text = "*Customer:";
             // 
@@ -960,7 +960,7 @@
             this.cmbAddToStore.FormattingEnabled = true;
             this.cmbAddToStore.Location = new System.Drawing.Point(482, 68);
             this.cmbAddToStore.Name = "cmbAddToStore";
-            this.cmbAddToStore.Size = new System.Drawing.Size(262, 21);
+            this.cmbAddToStore.Size = new System.Drawing.Size(262, 24);
             this.cmbAddToStore.TabIndex = 7;
             // 
             // cmbPONo
@@ -968,7 +968,7 @@
             this.cmbPONo.FormattingEnabled = true;
             this.cmbPONo.Location = new System.Drawing.Point(483, 41);
             this.cmbPONo.Name = "cmbPONo";
-            this.cmbPONo.Size = new System.Drawing.Size(261, 21);
+            this.cmbPONo.Size = new System.Drawing.Size(261, 24);
             this.cmbPONo.TabIndex = 6;
             this.cmbPONo.SelectedIndexChanged += new System.EventHandler(this.cmbPONo_SelectedIndexChanged);
             this.cmbPONo.SelectionChangeCommitted += new System.EventHandler(this.cmbPONo_SelectionChangeCommitted);
@@ -1084,7 +1084,7 @@
             this.lblModifiedBy.ForeColor = System.Drawing.SystemColors.ControlDark;
             this.lblModifiedBy.Location = new System.Drawing.Point(631, 642);
             this.lblModifiedBy.Name = "lblModifiedBy";
-            this.lblModifiedBy.Size = new System.Drawing.Size(59, 13);
+            this.lblModifiedBy.Size = new System.Drawing.Size(77, 17);
             this.lblModifiedBy.TabIndex = 283;
             this.lblModifiedBy.Text = "ModifiedBy";
             // 
@@ -1094,7 +1094,7 @@
             this.lblModifiedOn.ForeColor = System.Drawing.SystemColors.ControlDark;
             this.lblModifiedOn.Location = new System.Drawing.Point(881, 642);
             this.lblModifiedOn.Name = "lblModifiedOn";
-            this.lblModifiedOn.Size = new System.Drawing.Size(61, 13);
+            this.lblModifiedOn.Size = new System.Drawing.Size(80, 17);
             this.lblModifiedOn.TabIndex = 282;
             this.lblModifiedOn.Text = "ModifiedOn";
             // 
@@ -1104,7 +1104,7 @@
             this.lblCreatedBy.ForeColor = System.Drawing.SystemColors.ControlDark;
             this.lblCreatedBy.Location = new System.Drawing.Point(107, 642);
             this.lblCreatedBy.Name = "lblCreatedBy";
-            this.lblCreatedBy.Size = new System.Drawing.Size(56, 13);
+            this.lblCreatedBy.Size = new System.Drawing.Size(74, 17);
             this.lblCreatedBy.TabIndex = 281;
             this.lblCreatedBy.Text = "CreatedBy";
             // 
@@ -1114,7 +1114,7 @@
             this.lblCreatedOn.ForeColor = System.Drawing.SystemColors.ControlDark;
             this.lblCreatedOn.Location = new System.Drawing.Point(359, 642);
             this.lblCreatedOn.Name = "lblCreatedOn";
-            this.lblCreatedOn.Size = new System.Drawing.Size(58, 13);
+            this.lblCreatedOn.Size = new System.Drawing.Size(77, 17);
             this.lblCreatedOn.TabIndex = 280;
             this.lblCreatedOn.Text = "CreatedOn";
             // 

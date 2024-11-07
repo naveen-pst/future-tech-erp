@@ -130,6 +130,12 @@ namespace eTrans.Forms
                 txtAsmPrefix.Focus();
                 return false;
             }
+            else if (General.Val(txtQPA.Text)==0)
+            {
+                MessageBox.Show(Form.ActiveForm, "Please enter QPA!", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                txtAsmPrefix.Focus();
+                return false;
+            }
             //else if (string.IsNullOrEmpty(txtCurrentAsmNo.Text))
             //{
             //    MessageBox.Show(Form.ActiveForm, "Please enter Current Assembly No!", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);

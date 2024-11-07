@@ -1,4 +1,4 @@
-﻿ using System;
+﻿using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
@@ -7,7 +7,6 @@ using MySql.Data.MySqlClient;
 using System.Text;
 using System.Windows.Forms;
 using Word = Microsoft.Office.Interop.Word;
-
 using Excel = Microsoft.Office.Interop.Excel;
 using eTrans.Modules;
 using eTrans.ClassDomain;

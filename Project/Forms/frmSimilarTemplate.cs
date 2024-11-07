@@ -39,15 +39,12 @@ namespace eTrans.Forms
 
         public void LoadDefaults()
         {
-            General.Load_Combo(cmbPartNo, "Select I.ItemId,I.ItemCode from Item I,rc_summary RCTS Where I.ItemId = RCTS.ItemId  order by ItemCode ");
+            General.Load_Combo(cmbPartNo, "Select Distinct(I.ItemId),I.ItemCode from Item I,rc_summary RCTS Where I.ItemId <> RCTS.ItemId and CompRefNo<>''   order by CompRefNo ");
+            General.Load_Combo(cmbFTCode, "Select Distinct(I.ItemId),I.CompRefNo from Item I,rc_summary RCTS Where I.ItemId <> RCTS.ItemId and CompRefNo<>''  order by ItemCode ");
 
-            General.Load_Combo(cmbRtCardTemp, "Select I.ItemId,RCTS.ID from Item I,rc_summary RCTS Where I.ItemId = RCTS.ItemId  order by ItemCode ");
-
-
-
+            //General.Load_Combo(cmbRtCardTemp, "Select I.ItemId,RCTS.ID from Item I,rc_summary RCTS Where I.ItemId = RCTS.ItemId  order by ItemCode ");
 
             btnAdd.Text = "&Add";
-
 
         }
         public void ClearFields()
@@ -86,7 +83,7 @@ namespace eTrans.Forms
                 if (PageValid() == true)
                 {
 
-                    RCTNO = Convert.ToInt32(cmbRtCardTemp.Text);
+                    //RCTNO = Convert.ToInt32(cmbRtCardTemp.Text);
                    
                     ItemID = Convert.ToInt32(cmbPartNo.SelectedValue);
                    
@@ -131,12 +128,20 @@ namespace eTrans.Forms
         private void cmbPartNo_SelectionChangeCommitted(object sender, EventArgs e)
         {
             //cmbRtCardTemp.SelectedValue = General.Retrieve_Id("select ID from rc_summary where ItemId = "+ Convert.ToInt32(cmbRtCardTemp.SelectedValue ) +" ").ToString();
-            cmbRtCardTemp.SelectedValue = General.Retrieve_Id("select ItemId from rc_summary where ItemId = " + Convert.ToInt32(cmbPartNo.SelectedValue) + " "); 
+            //cmbRtCardTemp.SelectedValue = General.Retrieve_Id("select ItemId from rc_summary where ItemId = " + Convert.ToInt32(cmbPartNo.SelectedValue) + " "); 
+            if(Convert.ToInt32(cmbPartNo.SelectedValue)>0)
+                cmbFTCode.SelectedValue = cmbPartNo.SelectedValue;
         }
 
         private void cmbRtCardTemp_SelectionChangeCommitted(object sender, EventArgs e)
         {
-            cmbPartNo.SelectedValue = General.Retrieve_Id("select ItemId from rc_summary where ItemId = " + Convert.ToInt32(cmbRtCardTemp.SelectedValue) + " "); 
+            //cmbPartNo.SelectedValue = General.Retrieve_Id("select ItemId from rc_summary where ItemId = " + Convert.ToInt32(cmbRtCardTemp.SelectedValue) + " "); 
+        }
+
+        private void cmbFTCode_SelectionChangeCommitted(object sender, EventArgs e)
+        {
+            if (Convert.ToInt32(cmbFTCode.SelectedValue) > 0)
+                cmbPartNo.SelectedValue = cmbFTCode.SelectedValue;
         }
     }
 }
