@@ -307,45 +307,91 @@ namespace eTrans.Forms
             string tmp="";
             int tmp1;
 
-            VendorRef = General.Retrieve_Name("select Max(VendorRef) from Vendor").Trim();
+            VendorRef = General.Retrieve_Name("select VendorRef from vendor Where VendId=(Select Max(VendId) from Vendor)").Trim();
             if (VendorRef != "" )
             {
-                tmp = VendorRef.Substring(2, 1);
-                tmp1 = Convert.ToInt32(VendorRef.Substring(3, 1));
-                if (tmp1 == 9) 
-                {
-                    tmp1 = 1;
-                    if (tmp == "Z")
-                    {
-                        char c='A';
-                        tmp =Convert.ToString((char)(int)c);
-                    }
-                    else
-                    {
-                        char[] c= tmp.ToCharArray();
-                        tmp = Char.ConvertFromUtf32(c[0] + 1);
-                       
-                        //tmp = Convert.ToString((char)(int)c[0] + 1);
+                tmp = VendorRef.Substring(VendorRef.LastIndexOf('-') + 1);
+                //tmp1 = Convert.ToInt32(VendorRef.Substring(3, 2));
+                //if (tmp1 == 99) 
+                //{
+                //    tmp1 = 1;
+                //    if (tmp == "Z")
+                //    {
+                //        char c='A';
+                //        tmp =Convert.ToString((char)(int)c);
+                //    }
+                //    else
+                //    {
+                //        char[] c= tmp.ToCharArray();
+                //        tmp = Char.ConvertFromUtf32(c[0] + 1);
 
-                    }
-                    
+                //        //tmp = Convert.ToString((char)(int)c[0] + 1);
+
+                //    }
+
+                //}
+                //else
+                //{
+                //    tmp1 = tmp1 + 1;
+                //}
+
+                //txtVendorCode.Text = "S-" + tmp + tmp1;
+
+                int i = 0;
+                while (i < tmp.Length && char.IsLetter(tmp[i]))
+                {
+                    i++;
+                }
+
+                string alphabeticPart = tmp.Substring(0, i);
+                string numericPart = tmp.Substring(i);
+
+                // Parse the numeric part and increment it
+                int number = int.Parse(numericPart);
+                if (number < 9)
+                {
+                    number++;
                 }
                 else
                 {
-                    tmp1 = tmp1 + 1;
+                    // Reset number to 1 and increment the alphabetic part
+                    number = 1;
+                    alphabeticPart = IncrementAlphabeticPart(alphabeticPart);
                 }
-                
-                txtVendorCode.Text = "S-" + tmp + tmp1;
+
+                txtVendorCode.Text="S-" + alphabeticPart + number.ToString();
             }
             else
                 txtVendorCode.Text = "S-A1";
             
-
             //End of Creation of vendor Ref Code
 
             SetFormState(Convert.ToInt16(Enum_SetFormState.eAdd), Convert.ToInt16(User_Value));
            
             txtVendorName.Focus();
+        }
+
+        private string IncrementAlphabeticPart(string alphabeticPart)
+        {
+            char[] chars = alphabeticPart.ToCharArray();
+            int length = chars.Length;
+
+            // Traverse from the last character to the first
+            for (int i = length - 1; i >= 0; i--)
+            {
+                if (chars[i] < 'Z')
+                {
+                    chars[i]++;
+                    return new string(chars);
+                }
+                else
+                {
+                    chars[i] = 'A'; // Reset to 'A'
+                }
+            }
+
+            // If all characters were 'Z', add a new 'A' at the front
+            return "A" + new string(chars);
         }
 
         private void funSave()

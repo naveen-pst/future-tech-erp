@@ -220,9 +220,9 @@ namespace eTrans.Forms
                        
                 
                 //txtVerification.Text = Convert.ToString(Table.Rows[0]["Ve"].ToString());
-                txtInstructions2.Text = General.Retrieve_Name(" select Instructions2 from RC_OP_Ref Where OPId = " + Variabl.gOperationId + " and ItemId=" + Variabl.gRCItemIdId);
-                txtInstructions1.Text = General.Retrieve_Name(" select Instructions1 from RC_OP_Ref Where OPId = " + Variabl.gOperationId + " and ItemId=" + Variabl.gRCItemIdId);
-                txtSPInstructions.Text = General.Retrieve_Name(" select SPInstructions from RC_OP_Ref Where OPId = " + Variabl.gOperationId + " and ItemId=" + Variabl.gRCItemIdId);
+                txtInstructions2.Text = General.Retrieve_Name(" select Instructions2 from RC_OP_Ref Where OP_Num = " + Variabl.gOPNo.Remove(0, 3) + " and ItemId=" + Variabl.gRCItemIdId);
+                txtInstructions1.Text = General.Retrieve_Name(" select Instructions1 from RC_OP_Ref Where OP_Num = " + Variabl.gOPNo.Remove(0, 3) + " and ItemId=" + Variabl.gRCItemIdId);
+                txtSPInstructions.Text = General.Retrieve_Name(" select SPInstructions from RC_OP_Ref Where OP_Num = " + Variabl.gOPNo.Remove(0, 3) + " and ItemId=" + Variabl.gRCItemIdId);
                 txtEstimatedTime.Text = Variabl.gRCTEstMctime;
                 txtOPSetupTime.Text = Variabl.gRCTEstOptime;
                 txtToolSetupTime.Text = Variabl.gRCTEstTooltime;
@@ -332,7 +332,6 @@ namespace eTrans.Forms
             {
                 if (isvalid() == true)
                 {
-
 
                     if (!string.IsNullOrEmpty(cmbOperation.Text))
                     {
@@ -546,7 +545,8 @@ namespace eTrans.Forms
                     txtCMMnNestingQty.Enabled = true;
                     txtCMMnNestingQty.Text = "1";
                 }
-                if (Convert.ToInt32(cmbOperation.SelectedValue)==84)
+                //if (Convert.ToInt32(cmbOperation.SelectedValue)==84)
+                if (cmbOperation.Text.Contains("RM Verification")==true)
                 {
                     label18.Visible = true;
                     chklstInstruments.Visible = true;

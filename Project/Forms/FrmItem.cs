@@ -501,7 +501,8 @@ namespace eTrans.Forms
                     int CategoryCode = General.Retrieve_Id("Select CategoryCode from Category Where CategoryName='COMPONENT'");
                     string Ref = General.Retrieve_Name("Select CustReff from Customer where CustId = " + cmbCustomer.SelectedValue.ToString() + "");
                     //string CompRef = General.Retrieve_Name("Select CompRefCode from ItemSub where NameId = " + cmbCustomer.SelectedValue.ToString() + " and ClassId = 1 order by ItemId Desc");
-                    CompRef = General.Retrieve_Name("Select CompRefNo from Item where CategoryCode=" + CategoryCode + " and CustId = " + cmbCustomer.SelectedValue.ToString() + " order by ItemId Desc");
+                    //CompRef = General.Retrieve_Name("Select CompRefNo from Item where CategoryCode=" + CategoryCode + " and CustId = " + cmbCustomer.SelectedValue.ToString() + " order by ItemId Desc");
+                    CompRef = General.Retrieve_Name("Select CompRefNo from Item where CategoryCode=" + CategoryCode + " and CompRefNo like '" + Ref + "%' order by ItemId Desc");
                     bool OneOff = General.Retrieve_Boolean("Select Oneoff from Item Where ItemId = " + txtItemId.Text);
 
                     

@@ -1,1 +1,3 @@
-Delete from rc_Op_ref Where ItemId=228
+ALTER TABLE `future_tech_erp`.`specialprocess` 
+ADD COLUMN `HSNCode` VARCHAR(45) NULL AFTER `Standards`;
+

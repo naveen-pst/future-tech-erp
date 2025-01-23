@@ -2026,8 +2026,6 @@ F:\Projects\future-tech-erp\Project\obj\Debug\eTrans.Forms.FrmSubConPOProcessDet
 F:\Projects\future-tech-erp\Project\obj\Debug\eTrans.Forms.FrmSubConPOOPDetails.resources
 E:\Projects\future-tech-erp\Project\bin\Debug\eTrans.exe.config
 E:\Projects\future-tech-erp\Project\obj\Debug\Interop.Microsoft.Office.Core.dll
-E:\Projects\future-tech-erp\Project\obj\Debug\Interop.Microsoft.Office.Interop.Word.dll
-E:\Projects\future-tech-erp\Project\obj\Debug\Interop.VBIDE.dll
 E:\Projects\future-tech-erp\Project\obj\Debug\eTrans.csproj.ResolveComReference.cache
 E:\Projects\future-tech-erp\Project\obj\Debug\eTrans.exe
 E:\Projects\future-tech-erp\Project\obj\Debug\eTrans.pdb
@@ -2504,3 +2502,4 @@ C:\Users\Dell\Desktop\future-tech-erp\Project\obj\Debug\eTrans.Forms.FrmSkillMat
 C:\Users\Dell\Desktop\future-tech-erp\Project\obj\Debug\eTrans.Forms.FrmSpecialPermission.resources
 C:\Users\Dell\Desktop\future-tech-erp\Project\obj\Debug\eTrans.Reports.FrmViewPOPendg.resources
 C:\Users\Dell\Desktop\future-tech-erp\Project\obj\Debug\eTrans.csproj.GenerateResource.Cache
+E:\Projects\future-tech-erp\Project\obj\Debug\Interop.VBIDE.dll

@@ -431,7 +431,7 @@ namespace eTrans.Modules
         public static int gSubConPOForPartId;
         public static int gSubConPOSlNo;
         public static bool checkstring;
-        public static DataTable[] gSubConPOProcessDetails = new DataTable[50];  //Array of Tables to Store temporary data untill saved  'Jagannath 04012024
+        public static DataTable[] gSubConPOProcessDetails = new DataTable[500];  //Array of Tables to Store temporary data untill saved  'Jagannath 04012024
 
         public static bool Manufacture;
         public static bool Labour;

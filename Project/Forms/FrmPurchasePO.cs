@@ -2467,11 +2467,12 @@ namespace eTrans.Forms
                     if (cmbKindAttn.Text != "")
                         worksheet.Cells[9, 1] = "Attn. " + cmbKindAttn.Text.Trim();
 
-                    if(Convert.ToInt32(txtRevNo.Text)>0)
-                        worksheet.Cells[4, 13] = "PO NO.: " + Convert.ToInt32(txtPONo.Text).ToString("000") + "(Rev No: " + txtRevNo.Text  + ")/" + txtPrefix.Text.Trim();
+                    if (Convert.ToInt32(txtRevNo.Text) > 0)
+                        worksheet.Cells[4, 13] = "PO NO.: " + Convert.ToInt32(txtPONo.Text).ToString("000") + "(Rev No: " + txtRevNo.Text + ")/" + txtPrefix.Text.Trim();
                     else
                         worksheet.Cells[4, 13] = "PO NO.: " + Convert.ToInt32(txtPONo.Text).ToString("000") + "/" + txtPrefix.Text.Trim();
                     worksheet.Cells[5, 13] = "PO Dt. " + dtpPODate.Value.ToString("dd-MMM-yyyy");
+
 
                     if (chkOpenPO.Checked == true)
                         worksheet.Cells[6, 13] = "PO Type: Open";
@@ -2577,7 +2578,7 @@ namespace eTrans.Forms
                     ((Excel.Worksheet)app.ActiveWorkbook.Sheets[CurrSheet]).Activate();
                     worksheet = (Excel.Worksheet)excelSheets.get_Item(CurrSheet);
 
-                    
+
                     double SubTotal = 0;
                     string MfgCode = "";
                     String AID = "";
@@ -2588,16 +2589,16 @@ namespace eTrans.Forms
                         if (X > 0)
                         {
                             // following code is for inserting new row
-                            //Excel.Range RngToCopy = (Excel.Range)worksheet.Rows[rc + a - 1];
-                            //Excel.Range RngToInsert = (Excel.Range)worksheet.Rows[rc + a];
-                            //RngToInsert.Insert(Microsoft.Office.Interop.Excel.XlInsertShiftDirection.xlShiftDown, RngToCopy.Copy(Type.Missing));
+                            Excel.Range RngToCopy = (Excel.Range)worksheet.Rows[rc + a - 1];
+                            Excel.Range RngToInsert = (Excel.Range)worksheet.Rows[rc + a];
+                            RngToInsert.Insert(Microsoft.Office.Interop.Excel.XlInsertShiftDirection.xlShiftDown, RngToCopy.Copy(Type.Missing));
 
-                            worksheet.Range[worksheet.Cells[rc + a, 1], worksheet.Cells[rc + a, 14]].EntireRow.Hidden = false;
+                            //worksheet.Range[worksheet.Cells[rc + a, 1], worksheet.Cells[rc + a, 14]].EntireRow.Hidden = false;
                         }
                         worksheet.Cells[rc + a, 1] = dGridDetails.Rows[X].Cells["SlNo"].Value.ToString();
                         worksheet.Cells[rc + a, 2] = dGridDetails.Rows[X].Cells["FTCode"].Value.ToString();
 
-                        
+
                         //Ends here 
                         CategoryCode = General.Retrieve_Id("Select CategoryCode from Category Where CategoryName= 'RAW MATERIAL'");
                         if (General.Retrieve_Id("Select CategoryCode from Item Where ItemId=" + dGridDetails.Rows[0].Cells["ItemId"].Value.ToString()) == CategoryCode)
@@ -2613,10 +2614,10 @@ namespace eTrans.Forms
                             {
                                 RMSize = dGridDetails.Rows[X].Cells["RMSize"].Value.ToString();
                             }
-                            
+
                             if (General.Retrieve_Name("select ItemNameForAnnexure from item where ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value + "  ").ToString() != "")
                             {
-                                if(chkPrintPart.Checked==true)
+                                if (chkPrintPart.Checked == true)
                                     worksheet.Cells[rc + a, 4] = General.Retrieve_Name("Select concat(RS.Description,' ',RS.Specification) from  rawmaterialspec RS,Item I where RS.Id = I.RefRawMaterialSpecId and I.ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value.ToString() + " ") + " / " + RMSize + Environment.NewLine + "(For Part: " + dGridDetails.Rows[X].Cells["ItemCode"].Value.ToString() + ")";
                                 else
                                     worksheet.Cells[rc + a, 4] = General.Retrieve_Name("Select concat(RS.Description,' ',RS.Specification) from  rawmaterialspec RS,Item I where RS.Id = I.RefRawMaterialSpecId and I.ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value.ToString() + " ") + " / " + RMSize + " ";
@@ -2688,7 +2689,7 @@ namespace eTrans.Forms
                             else
                                 DrawingUnitSymbol = "mm";
 
-                            worksheet.Cells[rc + a, 5] =  dGridDetails.Rows[X].Cells["HSNCode"].Value.ToString() ;
+                            worksheet.Cells[rc + a, 5] = dGridDetails.Rows[X].Cells["HSNCode"].Value.ToString();
 
                             //if (chkMultiForPartNoQty.Checked == true)
                             //{
@@ -2712,7 +2713,7 @@ namespace eTrans.Forms
                         }
                         else
                         {
-                            worksheet.Cells[rc + a, 6] = dGridDetails.Rows[X].Cells["Qty"].Value.ToString() + " " + (Convert.ToDouble(dGridDetails.Rows[X].Cells["Qty"].Value.ToString())==1? UOMSingular : dGridDetails.Rows[X].Cells["UOM"].Value.ToString());
+                            worksheet.Cells[rc + a, 6] = dGridDetails.Rows[X].Cells["Qty"].Value.ToString() + " " + (Convert.ToDouble(dGridDetails.Rows[X].Cells["Qty"].Value.ToString()) == 1 ? UOMSingular : dGridDetails.Rows[X].Cells["UOM"].Value.ToString());
                         }
 
                         //Only for Raw Material
@@ -2851,7 +2852,7 @@ namespace eTrans.Forms
                             worksheet.Cells[rc + a, 10] = "-";
                             //if (dGridDetails.Rows[X].Cells["AltQty"].Value.ToString() == "0.00")
                             //{
-                                worksheet.Cells[rc + a, 11] = "-"; //+ CurrencySymbol + " " + (Convert.ToDecimal(Convert.ToDouble(dGridDetails.Rows[X].Cells["Rate"].Value) * Convert.ToDouble(dGridDetails.Rows[X].Cells["Qty"].Value))) * (Convert.ToDecimal(dGridDetails.Rows[X].Cells["IGST"].Value) / 100);
+                            worksheet.Cells[rc + a, 11] = "-"; //+ CurrencySymbol + " " + (Convert.ToDecimal(Convert.ToDouble(dGridDetails.Rows[X].Cells["Rate"].Value) * Convert.ToDouble(dGridDetails.Rows[X].Cells["Qty"].Value))) * (Convert.ToDecimal(dGridDetails.Rows[X].Cells["IGST"].Value) / 100);
                             //}
                             //else
                             //{
@@ -2921,9 +2922,9 @@ namespace eTrans.Forms
                             }
                         }
                         if (CurrencySymbol == "₹")
-                            worksheet.Cells[77, 9] = "'" + CurrencySymbol + " " + TaxableTotal.ToString("N", new CultureInfo("en-IN"));
+                            worksheet.Cells[rc + a + 0, 9] = "'" + CurrencySymbol + " " + TaxableTotal.ToString("N", new CultureInfo("en-IN"));
                         else
-                            worksheet.Cells[77, 9] = "'" + CurrencySymbol + " " + TaxableTotal.ToString("N", new CultureInfo("en-US"));
+                            worksheet.Cells[rc + a + 0, 9] = "'" + CurrencySymbol + " " + TaxableTotal.ToString("N", new CultureInfo("en-US"));
 
 
 
@@ -2960,12 +2961,12 @@ namespace eTrans.Forms
                         if (SGSTTotal > 0)
                         {
                             if (CurrencySymbol == "₹")
-                                worksheet.Cells[77, 11] = "'" + CurrencySymbol + " " + SGSTTotal.ToString("N", new CultureInfo("en-IN"));
+                                worksheet.Cells[rc + a + 0, 11] = "'" + CurrencySymbol + " " + SGSTTotal.ToString("N", new CultureInfo("en-IN"));
                             else
-                                worksheet.Cells[77, 11] = "'" + CurrencySymbol + " " + SGSTTotal.ToString("N", new CultureInfo("en-US"));
+                                worksheet.Cells[rc + a + 0, 11] = "'" + CurrencySymbol + " " + SGSTTotal.ToString("N", new CultureInfo("en-US"));
                         }
                         else
-                            worksheet.Cells[77, 11] = "-";
+                            worksheet.Cells[rc + a + 0, 11] = "-";
 
 
 
@@ -2990,13 +2991,13 @@ namespace eTrans.Forms
                         if (dGridDetails.Columns["SGST"].Visible == true)
                         {
                             if (CurrencySymbol == "₹")
-                                worksheet.Cells[77, 13] = "'" + CurrencySymbol + " " + CGSTTotal.ToString("N", new CultureInfo("en-IN"));
+                                worksheet.Cells[rc + a + 0, 13] = "'" + CurrencySymbol + " " + CGSTTotal.ToString("N", new CultureInfo("en-IN"));
                             else
-                                worksheet.Cells[77, 13] = "'" + CurrencySymbol + " " + CGSTTotal.ToString("N", new CultureInfo("en-US"));
+                                worksheet.Cells[rc + a + 0, 13] = "'" + CurrencySymbol + " " + CGSTTotal.ToString("N", new CultureInfo("en-US"));
                         }
                         else
                         {
-                            worksheet.Cells[77, 13] = "-";
+                            worksheet.Cells[rc + a + 0, 13] = "-";
                         }
 
 
@@ -3007,9 +3008,9 @@ namespace eTrans.Forms
                         }
 
                         if (CurrencySymbol == "₹")
-                            worksheet.Cells[77, 14] = "'" + CurrencySymbol + " " + sum.ToString("N", new CultureInfo("en-IN"));
+                            worksheet.Cells[rc + a + 0, 14] = "'" + CurrencySymbol + " " + sum.ToString("N", new CultureInfo("en-IN"));
                         else
-                            worksheet.Cells[77, 14] = "'" + CurrencySymbol + " " + sum.ToString("N", new CultureInfo("en-US"));
+                            worksheet.Cells[rc + a + 0, 14] = "'" + CurrencySymbol + " " + sum.ToString("N", new CultureInfo("en-US"));
 
                         string TotalAmount = sum.ToString();
 
@@ -3028,31 +3029,32 @@ namespace eTrans.Forms
                         //}
                         //worksheet.Cells[77, 8] = "'" + CurrencySymbol + " " + Rate.ToString("N2");
 
-                        worksheet.Cells[80, 1] = (General.Retrieve_Name("Select CurrencyName from CurrencyType Where CurrencyId =" + cmbCurrency.SelectedValue) + " " + General.Write_Money_In_Words(Convert.ToDouble(TotalAmount), true, Convert.ToInt32(cmbCurrency.SelectedValue))).ToUpper();
+                        worksheet.Cells[rc + a + 3, 1] = (General.Retrieve_Name("Select CurrencyName from CurrencyType Where CurrencyId =" + cmbCurrency.SelectedValue) + " " + General.Write_Money_In_Words(Convert.ToDouble(TotalAmount), true, Convert.ToInt32(cmbCurrency.SelectedValue))).ToUpper();
+                        worksheet.Range[worksheet.Cells[rc + a + 3, 1], worksheet.Cells[rc + a + 3, 14]].HorizontalAlignment = Microsoft.Office.Interop.Excel.XlHAlign.xlHAlignCenter;
                     }
-                    else if(chkOpenPO.Checked==true)
+                    else if (chkOpenPO.Checked == true)
                     {
-                        worksheet.Range[worksheet.Cells[77, 1], worksheet.Cells[77, 14]].EntireRow.Hidden = true;
-                        worksheet.Range[worksheet.Cells[80, 1], worksheet.Cells[77, 14]].EntireRow.Hidden = true;
-                        worksheet.Range[worksheet.Cells[82, 1], worksheet.Cells[77, 14]].EntireRow.Hidden = true;
+                        worksheet.Range[worksheet.Cells[rc + a + 0, 1], worksheet.Cells[rc + a + 0, 14]].EntireRow.Hidden = true;
+                        worksheet.Range[worksheet.Cells[rc + a + 3, 1], worksheet.Cells[rc + a + 3, 14]].EntireRow.Hidden = true;
+                        worksheet.Range[worksheet.Cells[rc + a + 5, 1], worksheet.Cells[rc + a + 5, 14]].EntireRow.Hidden = true;
                     }
 
-                    if(General.Val(txtPackingCharges.Text)>0 | General.Val(txtTransportCharges.Text) > 0)
+                    if (General.Val(txtPackingCharges.Text) > 0 | General.Val(txtTransportCharges.Text) > 0)
                     {
-                        worksheet.Range[worksheet.Cells[78, 1], worksheet.Cells[78, 14]].EntireRow.Hidden = false;
-                        worksheet.Range[worksheet.Cells[79, 1], worksheet.Cells[79, 14]].EntireRow.Hidden = false;
-                        if(General.Val(txtPackingCharges.Text) > 0)
+                        worksheet.Range[worksheet.Cells[rc + a + 1, 1], worksheet.Cells[rc + a + 1, 14]].EntireRow.Hidden = false;
+                        worksheet.Range[worksheet.Cells[rc + a + 2, 1], worksheet.Cells[rc + a + 2, 14]].EntireRow.Hidden = false;
+                        if (General.Val(txtPackingCharges.Text) > 0)
                         {
-                            worksheet.Cells[78, 11] = "Packing/Forwarding Charges (with tax)";
-                            worksheet.Cells[78, 14]= "'" + CurrencySymbol + " " + General.Val(txtPackingCharges.Text).ToString("N", new CultureInfo("en-IN"));
+                            worksheet.Cells[rc + a + 1, 11] = "Packing/Forwarding Charges (with tax)";
+                            worksheet.Cells[rc + a + 1, 14] = "'" + CurrencySymbol + " " + General.Val(txtPackingCharges.Text).ToString("N", new CultureInfo("en-IN"));
                         }
-                        else if(General.Val(txtTransportCharges.Text) > 0)
+                        else if (General.Val(txtTransportCharges.Text) > 0)
                         {
-                            worksheet.Cells[78, 11] = "Packing/Forwarding Charges (without tax)";
-                            worksheet.Cells[78, 14] = "'" + CurrencySymbol + " " + General.Val(txtTransportCharges.Text).ToString("N", new CultureInfo("en-IN"));
+                            worksheet.Cells[rc + a + 2, 11] = "Packing/Forwarding Charges (without tax)";
+                            worksheet.Cells[rc + a + 2, 14] = "'" + CurrencySymbol + " " + General.Val(txtTransportCharges.Text).ToString("N", new CultureInfo("en-IN"));
                         }
-                        worksheet.Cells[79, 14] = "'" + CurrencySymbol + " " + General.Val(txtVal.Text).ToString("N", new CultureInfo("en-IN"));
-                        worksheet.Cells[80, 1] = (General.Retrieve_Name("Select CurrencyName from CurrencyType Where CurrencyId =" + cmbCurrency.SelectedValue) + " " + General.Write_Money_In_Words(General.Val(txtVal.Text), true, Convert.ToInt32(cmbCurrency.SelectedValue))).ToUpper();
+                        worksheet.Cells[rc + a + 3, 14] = "'" + CurrencySymbol + " " + General.Val(txtVal.Text).ToString("N", new CultureInfo("en-IN"));
+                        worksheet.Cells[rc + a + 4, 1] = (General.Retrieve_Name("Select CurrencyName from CurrencyType Where CurrencyId =" + cmbCurrency.SelectedValue) + " " + General.Write_Money_In_Words(General.Val(txtVal.Text), true, Convert.ToInt32(cmbCurrency.SelectedValue))).ToUpper();
                     }
                     //worksheet.Cells["E15"].ColumnWidth = 100;
 
@@ -3076,7 +3078,7 @@ namespace eTrans.Forms
                             if ((tmp2.Length) > 1)
                             {
                                 //worksheet.Range[worksheet.Cells[83, 1], worksheet.Cells[83, 14]].EntireRow.RowHeight = 22.6 + (i * 10);
-                                TermsNConditions = TermsNConditions + tmp2.Substring(1)+ Environment.NewLine  ;
+                                TermsNConditions = TermsNConditions + tmp2.Substring(1) + Environment.NewLine;
                             }
                             else
                             {
@@ -3089,16 +3091,16 @@ namespace eTrans.Forms
 
                             }
                         }
-                        
-                        finalStr = "Terms & Conditions : "+ Environment.NewLine + TermsNConditions   + (txtPaymentTerms.Text != "" & txtPaymentTerms.Text != "0" ? Environment.NewLine + "Payment Terms :" +  txtPaymentTerms.Text + " " + cmbDays.Text: Environment.NewLine + "Payment Terms :" + cmbDays.Text) + (txtDeliveryTerms.Text == "" ? Environment.NewLine  + "Delivery Terms :" +  dtpDeliveryDate.Value.ToString("dd-MMM-yyyy") : txtDeliveryTerms.Text) + (cmbPriceTerms.Text != "" ?   Environment.NewLine + "Price Terms : " + cmbPriceTerms.Text : "");
+
+                        finalStr = "Terms & Conditions : " + Environment.NewLine + TermsNConditions + (txtPaymentTerms.Text != "" & txtPaymentTerms.Text != "0" ? Environment.NewLine + "Payment Terms :" + txtPaymentTerms.Text + " " + cmbDays.Text : Environment.NewLine + "Payment Terms :" + cmbDays.Text) + (txtDeliveryTerms.Text == "" ? Environment.NewLine + "Delivery Terms :" + dtpDeliveryDate.Value.ToString("dd-MMM-yyyy") : txtDeliveryTerms.Text) + (cmbPriceTerms.Text != "" ? Environment.NewLine + "Price Terms : " + cmbPriceTerms.Text : "");
                         int L;
                         string s2;
                         s2 = "Terms & Conditions :";
                         L = s2.Length;
-                        worksheet.Cells[85, 1] = finalStr;
-                        worksheet.Cells[85, 1].Characters(0, L).Font.FontStyle = "Bold";
+                        worksheet.Cells[rc + a + 5, 1] = finalStr;
+                        worksheet.Cells[rc + a + 5, 1].Characters(0, L).Font.FontStyle = "Bold";
                         NoOfLines = finalStr.Split(sep).Length;
-                        
+
                         foreach (string line in finalStr.Split(sep))
                         {
                             //(number % 2 == 0) ? true : false
@@ -3109,16 +3111,17 @@ namespace eTrans.Forms
                             //}
 
                         }
-                        worksheet.Range[worksheet.Cells[85, 1], worksheet.Cells[85, 14]].EntireRow.RowHeight = 14 * NoOfLines;
+                        worksheet.Range[worksheet.Cells[rc + a + 5, 1], worksheet.Cells[rc + a + 5, 14]].EntireRow.RowHeight = 15 * NoOfLines+1;
                         //End of Print Terms and Conditions
 
                     }
                     else
                     {
-                        worksheet.Cells[85, 1] = (txtPaymentTerms.Text != "" & txtPaymentTerms.Text != "0" ? Environment.NewLine + "Payment Terms :" + txtPaymentTerms.Text + " " + cmbDays.Text : Environment.NewLine + "Payment Terms :" + cmbDays.Text) + (txtDeliveryTerms.Text == "" ? Environment.NewLine + "Delivery Terms :" +  dtpDeliveryDate.Value.ToString("dd-MMM-yyyy") : txtDeliveryTerms.Text) + (cmbPriceTerms.Text!=""? Environment.NewLine +  "Price Terms : " + cmbPriceTerms.Text: "");
-                        worksheet.Range[worksheet.Cells[85, 1], worksheet.Cells[85, 14]].EntireRow.RowHeight = 14 * 3;
+                        worksheet.Cells[rc + a + 5, 1] = (txtPaymentTerms.Text != "" & txtPaymentTerms.Text != "0" ? Environment.NewLine + "Payment Terms :" + txtPaymentTerms.Text + " " + cmbDays.Text : Environment.NewLine + "Payment Terms :" + cmbDays.Text) + (txtDeliveryTerms.Text == "" ? Environment.NewLine + "Delivery Terms :" + dtpDeliveryDate.Value.ToString("dd-MMM-yyyy") : txtDeliveryTerms.Text) + (cmbPriceTerms.Text != "" ? Environment.NewLine + "Price Terms : " + cmbPriceTerms.Text : "");
+                        worksheet.Range[worksheet.Cells[rc + a + 5, 1], worksheet.Cells[rc + a + 5, 14]].EntireRow.RowHeight = 15 * 4;
+                        worksheet.Range[worksheet.Cells[rc + a + 5, 1], worksheet.Cells[rc + a + 5, 14]].HorizontalAlignment = Microsoft.Office.Interop.Excel.XlHAlign.xlHAlignLeft;
                     }
-                
+
 
                     //worksheet.Cells[85, 1] = "Payment Terms : " + (txtPaymentTerms.Text != "0" ? txtPaymentTerms.Text : "") + " " + cmbDays.Text;
                     //if (cmbPriceTerms.Text != "")
@@ -3127,9 +3130,9 @@ namespace eTrans.Forms
                     //}
                     //worksheet.Cells[87, 1] = "Delivery Terms : " + (txtDeliveryTerms.Text == "" ? dtpDeliveryDate.Value.ToString("dd-MMM-yyyy") : txtDeliveryTerms.Text);
                     if (txtRem.Text.Length > 0)
-                        worksheet.Cells[90, 1] = "Remark : " + txtRem.Text.Trim();
+                        worksheet.Cells[rc + a + 6, 1] = "Remark : " + txtRem.Text.Trim();
                     else
-                        worksheet.Range[worksheet.Cells[90, 1], worksheet.Cells[90, 14]].EntireRow.Hidden=true;
+                        worksheet.Range[worksheet.Cells[rc + a + 6, 1], worksheet.Cells[rc + a + 6, 14]].EntireRow.Hidden=true;
 
 
                     if (txtNote.Text.Trim() != "")
@@ -3175,8 +3178,8 @@ namespace eTrans.Forms
                         s2 = "Note :";
                         L = s2.Length;
 
-                        worksheet.Cells[91, 1] = finalStr;
-                        worksheet.Cells[91, 1].Characters(0,L).Font.FontStyle = "Bold";
+                        worksheet.Cells[rc + a + 8, 1] = finalStr;
+                        worksheet.Cells[rc + a + 8, 1].Characters(0,L).Font.FontStyle = "Bold";
                         NoOfLines = finalStr.Split(sep).Length;
 
                         
@@ -3189,7 +3192,8 @@ namespace eTrans.Forms
                             //    NoofNewLines = line.Length / 180;
                             //}
                         }
-                         worksheet.Range[worksheet.Cells[91, 1], worksheet.Cells[91, 14]].EntireRow.RowHeight = 14 * NoOfLines;
+                        worksheet.Range[worksheet.Cells[rc + a + 8, 1], worksheet.Cells[rc + a + 8, 14]].EntireRow.RowHeight = 15 * NoOfLines;
+                        worksheet.Range[worksheet.Cells[rc + a + 8, 1], worksheet.Cells[rc + a + 10, 14]].HorizontalAlignment = Microsoft.Office.Interop.Excel.XlHAlign.xlHAlignLeft;
 
                         //worksheet.Range[worksheet.Cells[88, 1], worksheet.Cells[89, 14]].EntireRow.Hide = true;
 
@@ -3201,11 +3205,12 @@ namespace eTrans.Forms
                     }
                     else    //txtNote has nothing hence hide column
                     {
-                        worksheet.Range[worksheet.Cells[91, 1], worksheet.Cells[91, 14]].EntireRow.Hidden = true;
+                        worksheet.Range[worksheet.Cells[rc + a + 8, 1], worksheet.Cells[rc + a + 7, 14]].EntireRow.Hidden = true;
                     }
 
-                    worksheet.Cells[94, 1] = "Prepared By : " + lblCreatedBy.Text.Substring(lblCreatedBy.Text.IndexOf(":") + 1)  + "       \\       " + "Reviewed By : " + cmbReviewedBy.Text.Substring(cmbReviewedBy.Text.IndexOf(":") + 1) + "      \\       " + "Approved By : " + cmbApprovedBy.Text.Substring(cmbApprovedBy.Text.IndexOf(":") + 1) ;   //General.Retrieve_Name("select UserName from user where UserId=" + objVPurchPO.CreatedBy + " ");
-                    
+                    worksheet.Cells[rc + a + 10, 1] = "Prepared By : " + lblCreatedBy.Text.Substring(lblCreatedBy.Text.IndexOf(":") + 1)  + "       \\       " + "Reviewed By : " + cmbReviewedBy.Text.Substring(cmbReviewedBy.Text.IndexOf(":") + 1) + "      \\       " + "Approved By : " + cmbApprovedBy.Text.Substring(cmbApprovedBy.Text.IndexOf(":") + 1) ;   //General.Retrieve_Name("select UserName from user where UserId=" + objVPurchPO.CreatedBy + " ");
+                    worksheet.Range[worksheet.Cells[rc + a + 10, 1], worksheet.Cells[rc + a + 10, 14]].HorizontalAlignment = Microsoft.Office.Interop.Excel.XlHAlign.xlHAlignCenter;
+
 
                     pagesCount = 0;
 

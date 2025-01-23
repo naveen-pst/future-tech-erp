@@ -42,11 +42,12 @@ namespace eTrans.ClassImpl
             string tQuery = "";
 
             tQuery = "INSERT INTO SpecialProcess (SProcessid,ProcessName,ProcessSpecification,ProcessCost,CompanyId,MainProcessId,UOM,AltUOM,UnitConvert,FTCode," + 
-                "Instructions1,Instructions2,DeptId) VALUES " +
+                "Instructions1,Instructions2,DeptId,Standards,HSNCode) VALUES " +
                 " (" + objVSpecialProcess.SProcessId + ",'" + objVSpecialProcess.ProcessShortName +
                 "','" + objVSpecialProcess.ProcessSpecification + "'," + objVSpecialProcess.ProcessCost + ", " + Variabl.gCompanyId + "," + 
                 objVSpecialProcess.MainProcessId + ",'" + objVSpecialProcess.UOM + "','" + objVSpecialProcess.AltUOM + "'," + objVSpecialProcess.UnitConvert + "," +
-                objVSpecialProcess.FTCode + ",'" + objVSpecialProcess.Instruction1  + "','"  +  objVSpecialProcess.Instruction2 + "'," + objVSpecialProcess.DeptId + " )";
+                objVSpecialProcess.FTCode + ",'" + objVSpecialProcess.Instruction1  + "','"  +  objVSpecialProcess.Instruction2 + "'," + objVSpecialProcess.DeptId + ",'" + objVSpecialProcess.Standards + 
+                "','" + objVSpecialProcess.HSNCode + "' )";
 
             return (General.Execute_Query(tQuery));
         }
@@ -58,7 +59,8 @@ namespace eTrans.ClassImpl
                 "',ProcessSpecification='" + objVSpecialProcess.ProcessSpecification + "',ProcessCost=" + objVSpecialProcess.ProcessCost  +
                 ",MainProcessId=" + objVSpecialProcess.MainProcessId + ",UOM='" + objVSpecialProcess.UOM + "',AltUOM='" + objVSpecialProcess.AltUOM + "',UnitConvert=" + objVSpecialProcess.UnitConvert +
                 " , CompanyId = " + Variabl.gCompanyId + " , FTCode = " + objVSpecialProcess.FTCode + " , Instructions1 = '" + objVSpecialProcess.Instruction1  + 
-                "',Instructions2='" + objVSpecialProcess.Instruction2  + "',DeptId=" + objVSpecialProcess.DeptId + " where SProcessid=" + objVSpecialProcess.SProcessId + " ";
+                "',Instructions2='" + objVSpecialProcess.Instruction2  + "',DeptId=" + objVSpecialProcess.DeptId + ",Standards='" + objVSpecialProcess.Standards + 
+                "',HSNCode='" + objVSpecialProcess.HSNCode + "' where SProcessid=" + objVSpecialProcess.SProcessId + " ";
             return (General.Execute_Query(tQuery));
         }
 
@@ -94,6 +96,8 @@ namespace eTrans.ClassImpl
             objVSpecialProcess.Instruction1 = table.Rows[0]["Instructions1"].ToString();
             objVSpecialProcess.Instruction2 = table.Rows[0]["Instructions2"].ToString();
             objVSpecialProcess.DeptId = Convert.ToInt32(table.Rows[0]["DeptId"].ToString());
+            objVSpecialProcess.Standards= table.Rows[0]["Standards"].ToString();
+            objVSpecialProcess.HSNCode = table.Rows[0]["HSNCode"].ToString();
 
 
             return objVSpecialProcess;

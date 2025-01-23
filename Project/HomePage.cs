@@ -3151,6 +3151,65 @@ namespace eTrans
         {
 
         }
+
+        private Timer _shutdownTimer;
+        private DateTime? CloseTime = null;
+
+
+        private void InitializeShutdownChecker()
+        {
+            _shutdownTimer = new Timer();
+            _shutdownTimer.Interval = 5000; // Check every 5 seconds
+            _shutdownTimer.Tick += CheckForShutdownCommand;
+            _shutdownTimer.Start();
+        }
+
+        private void CheckForShutdownCommand(object sender, EventArgs e)
+        {
+            string shutdownFilePath = System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location) + "\\Close\\ShutDown.txt"; // Path to the shared file
+
+            try
+            {
+                if (File.Exists(shutdownFilePath))
+                {
+                    string fileContent = File.ReadAllText(shutdownFilePath).Trim();
+
+                    // Check if content is a valid number
+                    if (fileContent!=null | fileContent !="")
+                    {
+                        // Calculate the shutdown time only if not already set
+
+                        CloseTime = DateTime.Now.AddMinutes(Convert.ToInt32(fileContent));
+                        MessageBox.Show("The application will close in {shutdownMinutes} minutes. Please save unsaved data", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                    }
+
+                    // Check if it's time to close the application
+                    if (DateTime.Now >= CloseTime)
+                    {
+                        ForceCloseApplication();
+                    }
+                }
+                
+            }
+            catch (Exception ex)
+            {
+                // Handle any exceptions (e.g., file access issues)
+                Console.WriteLine($"Error checking shutdown file: {ex.Message}");
+            }
+        }
+
+
+        private void ForceCloseApplication()
+        {
+            MessageBox.Show("The application is closing now.", "Shutdown", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+
+            Application.Exit();
+
+            // Optionally force close (if necessary)
+            Environment.Exit(0);
+        }
+
+
     }
 }
 

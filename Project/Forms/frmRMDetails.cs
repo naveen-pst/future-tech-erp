@@ -670,7 +670,7 @@ namespace eTrans.Forms
         {
             if (Convert.ToInt32(cmbRawMaterial.SelectedValue) > 0)
             {
-                txtCode.Text = General.Retrieve_Name("Select concat(Description ,Specification) from rawmaterialspec where id = " + cmbRawMaterial.SelectedValue + " ") + "-" + General.Val(txtRMLength.Text) + "X" + General.Val(txtRMWidth.Text) + "X" + General.Val(txtRMThickness.Text) + "(" + cmbdrawingUnit.Text + ")" + "-" + cmbPartForm.Text;
+                txtCode.Text = General.Retrieve_Name("Select concat(Description ,Specification) from rawmaterialspec where id = " + cmbRawMaterial.SelectedValue + " ") + " - (" + lblL.Text + ")" + General.Val(txtRMLength.Text) + "X (" + lblLT.Text + ")" + General.Val(txtRMWidth.Text) + " X (" + lblST.Text + ")" + General.Val(txtRMThickness.Text) + "(" + cmbdrawingUnit.Text + ")" + "-" + cmbPartForm.Text;
             }
         }
 

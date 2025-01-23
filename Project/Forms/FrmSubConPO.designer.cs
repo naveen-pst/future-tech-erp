@@ -1597,6 +1597,7 @@
             this.HSNCode.HeaderText = "HSN Code";
             this.HSNCode.Name = "HSNCode";
             this.HSNCode.ReadOnly = true;
+            this.HSNCode.Visible = false;
             // 
             // POId
             // 

@@ -722,6 +722,12 @@ namespace eTrans.Forms
                 cmbPONo.Focus();
                 return false;
             }
+            else if (Convert.ToInt32(cmbCustomer.SelectedValue) ==0)
+            {
+                MessageBox.Show(Form.ActiveForm, "Please select Customer!", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                cmbPONo.Focus();
+                return false;
+            }
 
 
             //else if (cmbTransport.Text== "")

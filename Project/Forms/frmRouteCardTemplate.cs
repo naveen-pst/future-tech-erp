@@ -13,7 +13,7 @@ using eTrans.ClassDomain;
 using eTrans.ClassImpl;
 //using Excel.Microsoft.Office.Interop.Excel;
 using MySql.Data.MySqlClient;
-
+ 
 namespace eTrans.Forms
 {
     public partial class frmRouteCardTemplate : Form
@@ -366,6 +366,7 @@ namespace eTrans.Forms
                     objVRouteCardTemplate.MachiningPlan = txtMachiningPlanRefNo.Text;
                     objVRouteCardTemplate.PartRevNo = txtPartRevNo.Text;
                     objVRouteCardTemplate.PartNo = cmbPartNo.Text;
+                    objVRouteCardTemplate.Instructions = txtInstructions.Text.Trim();
 
                   
 
@@ -743,6 +744,7 @@ public void getGvDetailsIntoTable()
                         cmbCompRefCode_SelectionChangeCommitted(null, null);
                         txtDrawingNo.Text = objVRouteCardTemplate.DrawingNo;
                         cmbRMSpec.SelectedValue = objVRouteCardTemplate.RMId;
+                        txtInstructions.Text = objVRouteCardTemplate.Instructions;
                         //txtRMSize.Text = objVRouteCardTemplate.MatSize;
                         //txtRMSpec.Text = objVRouteCardTemplate.MatSpec;
                         txtDrawingRevNo.Text = General.Retrieve_Name("Select DrawingRevNo from Item where ItemId=" + objVRouteCardTemplate.ItemId).ToString();
@@ -1153,8 +1155,9 @@ public void getGvDetailsIntoTable()
                     objVRouteCardTemplate.InspectionPlan = txtIspectionPlanRefNo.Text;
                     objVRouteCardTemplate.MachiningPlan = txtMachiningPlanRefNo.Text;
                     objVRouteCardTemplate.PartRevNo = txtPartRevNo.Text;
+                    objVRouteCardTemplate.Instructions = txtInstructions.Text.Trim();
 
-                   int RVRev = General.Retrieve_Id("Select RC_Rev from rc_summary where ID = " + Convert.ToInt32(txtRCTNo.Text) + "");
+                    int RVRev = General.Retrieve_Id("Select RC_Rev from rc_summary where ID = " + Convert.ToInt32(txtRCTNo.Text) + "");
                     if(RVRev > 0)
                     {
                         objVRouteCardTemplate.RCTReviseNote = txtReviseNote.Text;
@@ -1649,7 +1652,7 @@ public void getGvDetailsIntoTable()
             //    dRow["SPInstructions"] = Table.Rows[0]["Instructions1"].ToString();
             //}
 
-            dRow["SPInstructions"] = SPInstructions;
+            dRow["SPInstructions"] = chfrmRouteCardTemplateGridDetails.SPInstructions;
             dRow["InstrumentsId"] = chfrmRouteCardTemplateGridDetails.InstrumentsId;
             dRow["Outsourced"] = chfrmRouteCardTemplateGridDetails.Outsourced;
 

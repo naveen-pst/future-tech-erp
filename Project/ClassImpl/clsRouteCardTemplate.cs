@@ -83,9 +83,9 @@ namespace eTrans.ClassImpl
         {
             string tQuery = "";
 
-            tQuery = "INSERT INTO RC_Summary (ID,RC_Rev,Template_Date_Time,Part_Code,Part_Number,ItemId,Drawing_Number,RefRMId,Material_Size_and_Grain_Direction,CreatedBy,CreatedOn,CompanyId) VALUES " +
+            tQuery = "INSERT INTO RC_Summary (ID,RC_Rev,Template_Date_Time,Part_Code,Part_Number,ItemId,Drawing_Number,RefRMId,Material_Size_and_Grain_Direction,CreatedBy,CreatedOn,CompanyId,Instructions) VALUES " +
                     "(" + objVRouteCardTemplate.RCTId + ",0,'" + objVRouteCardTemplate.DtpRCTDate.ToString("yyyy/MM/dd hh:mm:ss") + "','" + objVRouteCardTemplate.PartCode + "','" + objVRouteCardTemplate.PartNo + "'," + objVRouteCardTemplate.ItemId + ",'" + objVRouteCardTemplate.DrawingNo + "'," + objVRouteCardTemplate.RMId +
-                    ",'" + objVRouteCardTemplate.MatSize + "'," + Variabl.gUserId + ",'" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") + "'," + Variabl.gCompanyId + ")";
+                    ",'" + objVRouteCardTemplate.MatSize + "'," + Variabl.gUserId + ",'" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") + "'," + Variabl.gCompanyId + ",'" + objVRouteCardTemplate.Instructions + "')";
 
             return (General.Execute_Query(tQuery));
         }
@@ -181,6 +181,7 @@ namespace eTrans.ClassImpl
                 objVRouteCardTemplate.ModifiedBy = Convert.ToInt16(table.Rows[0]["ModifiedBy"].ToString());
                 objVRouteCardTemplate.ModifiedOn = Convert.ToDateTime(table.Rows[0]["ModifiedOn"].ToString());
             }
+            objVRouteCardTemplate.Instructions = table.Rows[0]["Instructions"].ToString();
 
             return objVRouteCardTemplate;
 
@@ -234,7 +235,7 @@ namespace eTrans.ClassImpl
                 "',Part_Code='" + objVRouteCardTemplate.PartCode + "',Part_Number='" + objVRouteCardTemplate.PartNo + "',ItemId=" + objVRouteCardTemplate.ItemId +
                 ",Drawing_Number='" + objVRouteCardTemplate.DrawingNo + "',RefRMId=" + objVRouteCardTemplate.RMId +
                 ",Material_Size_and_Grain_Direction='" + objVRouteCardTemplate.MatSize + "',CreatedBy=" + Variabl.gUserId + ",CreatedOn='" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") +
-                "',CompanyId=" + Variabl.gCompanyId + ",ReviseNote = '"+ objVRouteCardTemplate.RCTReviseNote + "' Where ID=" + objVRouteCardTemplate.RCTId;
+                "',CompanyId=" + Variabl.gCompanyId + ",ReviseNote = '"+ objVRouteCardTemplate.RCTReviseNote + "',Instructions='" + objVRouteCardTemplate.Instructions + "' Where ID=" + objVRouteCardTemplate.RCTId;
 
             return (General.Execute_Query(tQuery));
         }

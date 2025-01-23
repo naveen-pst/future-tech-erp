@@ -233,12 +233,14 @@ namespace eTrans.Forms
                     objVSpecialProcess.MainProcessId = Convert.ToInt32(cmbProcess.SelectedValue);
                     objVSpecialProcess.ProcessShortName = (txtProcessShortName.Text).ToString();
                     objVSpecialProcess.ProcessSpecification = (txtProcessSpecification.Text).ToString();
+                    objVSpecialProcess.Standards = txtStandards.Text;
                     objVSpecialProcess.ProcessCost =string.IsNullOrEmpty(txtProcessCost.Text)?0: Convert.ToDouble(txtProcessCost.Text);
                     objVSpecialProcess.UOM = cmbUOM.Text;
                     objVSpecialProcess.AltUOM = cmbAltUnit.Text;
                     objVSpecialProcess.Instruction1 = txtInstructions1.Text;
                     objVSpecialProcess.Instruction2 = txtInstructions2.Text;
                     objVSpecialProcess.DeptId=Convert.ToInt32(cmbDepartment.SelectedValue);
+                    objVSpecialProcess.HSNCode = (cmbHSNCode.SelectedValue == null ? 0 : Convert.ToInt32(cmbHSNCode.SelectedValue)).ToString();
 
                     if (General.Val(txtEquate.Text) == 0)
                         objVSpecialProcess.UnitConvert = 1;
@@ -350,6 +352,7 @@ namespace eTrans.Forms
                          cmbProcess.SelectedValue = objVSpecialProcess.MainProcessId;
                          txtProcessShortName.Text = objVSpecialProcess.ProcessShortName.ToString();
                          txtProcessSpecification.Text = objVSpecialProcess.ProcessSpecification.ToString();
+                         txtStandards.Text= objVSpecialProcess.Standards;
                          txtProcessCost.Text  = objVSpecialProcess.ProcessCost.ToString();
                          SetFormState(Convert.ToInt16(Enum_SetFormState.eBrows), Convert.ToInt16(User_Value));
                          cmbUOM.SelectedValue = General.Retrieve_Id("Select MeasureCode from Measurement Where MeasureName='" + objVSpecialProcess.UOM + "'");
@@ -361,6 +364,7 @@ namespace eTrans.Forms
                          txtInstructions1.Text = objVSpecialProcess.Instruction1;
                          txtInstructions2.Text = objVSpecialProcess.Instruction2;
                          cmbDepartment.SelectedValue = objVSpecialProcess.DeptId;
+                         cmbHSNCode.SelectedValue = Convert.ToInt32(objVSpecialProcess.HSNCode);
 
                     }
                 }
@@ -411,6 +415,7 @@ namespace eTrans.Forms
                     objVSpecialProcess.MainProcessId = Convert.ToInt32(cmbProcess.SelectedValue);
                     objVSpecialProcess.ProcessShortName = txtProcessShortName.Text;
                     objVSpecialProcess.ProcessSpecification = txtProcessSpecification.Text;
+                    objVSpecialProcess.Standards = txtStandards.Text;
                     objVSpecialProcess.ProcessCost = string.IsNullOrEmpty(txtProcessCost.Text) ? 0 : Convert.ToDouble(txtProcessCost.Text);
                     objVSpecialProcess.UOM = cmbUOM.Text;
                     objVSpecialProcess.AltUOM = cmbAltUnit.Text;
@@ -424,6 +429,7 @@ namespace eTrans.Forms
 
                     if (txtFTCode.Text.Length > 5)
                         objVSpecialProcess.FTCode = Convert.ToInt32(txtFTCode.Text.Substring(5, txtFTCode.Text.Length - 5));  //To eliminate first three characters i.e "FT-S-"
+                    objVSpecialProcess.HSNCode = (cmbHSNCode.SelectedValue == null ? 0 : Convert.ToInt32(cmbHSNCode.SelectedValue)).ToString();
 
                     DialogResult res = MessageBox.Show(Form.ActiveForm, "Do you want to Update the information? ", "e-Trans", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
 
@@ -517,8 +523,9 @@ namespace eTrans.Forms
             General.Load_Combo(cmbUOM, "Select MeasureCode,MeasureName from Measurement Order by MeasureName");
             General.Load_Combo(cmbAltUnit, "Select MeasureCode,MeasureName from Measurement Order by MeasureName");
             General.Load_Combo(cmbDepartment, "Select Id,Department from rcdepartment Order by Department");
+            General.Load_Combo(cmbHSNCode, "Select HSNId,HSN_Number from hsn_number Order by HSN_Number");
             //LoadDefaults();
-          
+
 
         }
 

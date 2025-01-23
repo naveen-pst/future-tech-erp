@@ -20,5 +20,7 @@ namespace eTrans.ClassDomain
         public string Instruction1;
         public string Instruction2;
         public int DeptId;
+        public string Standards;
+        public string HSNCode;
     }
 }

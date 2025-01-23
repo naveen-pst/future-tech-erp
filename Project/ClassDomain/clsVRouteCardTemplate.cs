@@ -28,13 +28,8 @@ namespace eTrans.ClassDomain
         public string MachiningPlan;
         public int RevNo;
         public string RCTReviseNote;
-
-
-
-
-
-
-
+        public string Instructions;
+        
         public int ApprovedBy;
         public int ReviewdBy;
         public string Remarks;

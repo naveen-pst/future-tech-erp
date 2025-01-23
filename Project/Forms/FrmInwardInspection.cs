@@ -1006,9 +1006,9 @@ namespace eTrans.Forms
                                     DataTable SlNoTable = General.Get_DBRec_Details("select I.ItemId as ItemId,I.ItemCode as ItemCode from instrument_details ID,Item I  where ID.ItemId = I.ItemId and ID.InstrumentTypeId = " +
                                     Convert.ToInt32(dGridDetails.Rows[i].Cells["InstrumentId"].Value) + " order by I.ItemCode");
 
-                                    cbCell.DataSource = SlNoTable;
-                                    cbCell.DisplayMember = "ItemCode";
-                                    cbCell.ValueMember = "ItemId";
+                                    //cbCell.DataSource = SlNoTable;
+                                    //cbCell.DisplayMember = "ItemCode";
+                                    //cbCell.ValueMember = "ItemId";
                                     //dGridDetails.Rows[i].Cells["InstrumentSlNo"].Value = General.Retrieve_Name("select I.ItemCode from Item I where I.ItemId = " + Convert.ToInt32(dGridDetails.Rows[i].Cells["InstrumentSlNoId"].Value + "  ") );
                                     //dGridDetails.Rows[i].Cells["InstrumentType"].Value = General.Retrieve_Name("Select ItemName from Item Where ItemId = " + Convert.ToInt32(dGridDetails.Rows[i].Cells["InstrumentSlNoId"].Value));
 
@@ -1082,21 +1082,21 @@ namespace eTrans.Forms
 
                             }
                         }
-                        if (Convert.ToInt32(cmbSource.SelectedIndex) == 0)
-                        {
-                            if (txtCategory.Text == "COMPONENT" | txtCategory.Text == "RAW MATERIAL")
-                            {
-                                dGridDetails.Rows[0].Cells["Characteristics"].Value = General.Retrieve_Name("Select itemcode from item where itemid = (select RawMaterialId from Item Where ItemId = " + cmbPartNo.SelectedValue + ")");
+                        //if (Convert.ToInt32(cmbSource.SelectedIndex) == 0)
+                        //{
+                        //    if (txtCategory.Text == "COMPONENT" | txtCategory.Text == "RAW MATERIAL")
+                        //    {
+                        //        dGridDetails.Rows[0].Cells["Characteristics"].Value = General.Retrieve_Name("Select itemcode from item where itemid = (select RawMaterialId from Item Where ItemId = " + cmbPartNo.SelectedValue + ")");
 
-                            }
-                        }
-                        if (Convert.ToInt32(cmbSource.SelectedIndex) == 1)
-                        {
-                            if (txtCategory.Text == "COMPONENT" | txtCategory.Text == "RAW MATERIAL")
-                            {
-                                dGridDetails.Rows[0].Cells["Characteristics"].Value = General.Retrieve_Name("Select itemcode from item where itemid = (select RawMaterialId from Item Where ItemId = " + cmbPartNo.SelectedValue + ")");
-                            }
-                        }
+                        //    }
+                        //}
+                        //if (Convert.ToInt32(cmbSource.SelectedIndex) == 1)
+                        //{
+                        //    if (txtCategory.Text == "COMPONENT" | txtCategory.Text == "RAW MATERIAL")
+                        //    {
+                        //        dGridDetails.Rows[0].Cells["Characteristics"].Value = General.Retrieve_Name("Select itemcode from item where itemid = (select RawMaterialId from Item Where ItemId = " + cmbPartNo.SelectedValue + ")");
+                        //    }
+                        //}
 
                         gridvarifecation();
                         if (txtCategory.Text == "COMPONENT" | txtCategory.Text == "RAW MATERIAL")
@@ -2386,7 +2386,7 @@ namespace eTrans.Forms
                 //FirstRow[0] = "0";
                 //int RMId=General.Retrieve_Id("select ItemId from purchasesub where InvId = "+ cmbGRNNo .SelectedValue+ " and BatchNo ="++" and ForPartId =  =" + ForPartId);
                 //General.Retrieve_Name("Select ItemCode from Item Where ItemId=" + RMId);
-                FirstRow["Characteristics"] = General.Retrieve_Name("Select itemcode from item where itemid = (select RawMaterialId from Item Where ItemId = " + ForPartId +")");
+                FirstRow["Characteristics"] = General.Retrieve_Name("Select itemcode from item where itemid = (select RMId from ItemRMDetails Where RefCompId = " + ForPartId +")");
                 FirstRow["RequiredParameters"] = "0";
                 FirstRow["HighTolerance"] = "0";
                 FirstRow["LowTolerance"] = "0";
@@ -3129,13 +3129,13 @@ namespace eTrans.Forms
                 //txtMillreport.Text = General.Retrieve_Name("select MillReport_coc from purchaseSub Where InvId=" + cmbGRNNo.SelectedValue + " and ForPartId = " + cmbPartNo.SelectedValue + " and BatchNo = '" + cmbBatchNo.Text + "'");
                 txtMillreport.Text = General.Retrieve_Name("select MillReport_coc from purchaseSub Where InvId=" + cmbGRNNo.SelectedValue + " and InwardInspectionId = " + Convert.ToInt32(txtInspectionId.Text));
                 txtGRNQty.Text = General.Retrieve_Name("Select QtyDN from purchaseSub Where InvId=" + cmbGRNNo.SelectedValue + " and InwardInspectionId = " + Convert.ToInt32(txtInspectionId.Text));
-                if (btnAdd.Text == "&Save")
-                {
-                    if (txtCategory.Text == "COMPONENT" | txtCategory.Text == "RAW MATERIAL")
-                    {
-                        dGridDetails.Rows[0].Cells["Characteristics"].Value = General.Retrieve_Name("Select ItemCode from item I,purchasesub PS where I.ItemId = PS.ItemId and PS.InvId=" + cmbGRNNo.SelectedValue + " and PS.InwardInspectionId = " + Convert.ToInt32(txtInspectionId.Text));
-                    }
-                }
+                //if (btnAdd.Text == "&Save")
+                //{
+                //    if (txtCategory.Text == "COMPONENT" | txtCategory.Text == "RAW MATERIAL")
+                //    {
+                //        dGridDetails.Rows[0].Cells["Characteristics"].Value = General.Retrieve_Name("Select ItemCode from item I,purchasesub PS where I.ItemId = PS.ItemId and PS.InvId=" + cmbGRNNo.SelectedValue + " and PS.InwardInspectionId = " + Convert.ToInt32(txtInspectionId.Text));
+                //    }
+                //}
 
             }
             if (Convert.ToInt32(cmbSource.SelectedIndex) == 1)

@@ -861,8 +861,8 @@ namespace eTrans.Forms
                 txtDrawingNo.Text = General.Retrieve_Name("Select DrawingNo from Item Where ItemId=" + cmbPartNo.SelectedValue);
                 //txtComponentCode.Text = General.Retrieve_Name("Select CategoryCode from Item Where ItemId=" + cmbPartNo.SelectedValue);
                 txtDrawingRevNo.Text = General.Retrieve_Name("Select DrawingRevNo from Item Where ItemId=" + cmbPartNo.SelectedValue);
-                cmbRMSpec.SelectedValue = General.Retrieve_Id("Select RawMaterialId from Item Where ItemId=" + cmbPartNo.SelectedValue);
-                txtRMName.Text = General.Retrieve_Name("Select ItemName from Item Where ItemId = " + cmbRMSpec.SelectedValue);
+                //cmbRMSpec.SelectedValue = General.Retrieve_Id("Select RawMaterialId from Item Where ItemId=" + cmbPartNo.SelectedValue);
+                //txtRMName.Text = General.Retrieve_Name("Select ItemName from Item Where ItemId = " + cmbRMSpec.SelectedValue);
                 General.Load_Combo(cmbRMSpec, "Select ItemId, ItemCode from Item I, ItemRMDetails IRD Where I.ItemId=IRD.RMId and IRD.RefCompId=" + cmbPartNo.SelectedValue);
                 //if (General.Chk_Rec_Exist("Select * from InwardQualityPlan Where ItemId=" + cmbPartNo.SelectedValue) == true)
                 //    ViewFunction();
@@ -1151,6 +1151,7 @@ namespace eTrans.Forms
         {
             if (General.Chk_Rec_Exist("Select * from InwardQualityPlan Where ItemId=" + cmbPartNo.SelectedValue) == true)
             {
+                txtRMName.Text = General.Retrieve_Name("Select ItemName from Item Where ItemId=" + cmbRMSpec.SelectedValue);
                 if (cmbCategory.SelectedText == "COMPONENT" )
                     if(General.Chk_Rec_Exist("Select * from InwardQualityPlan IQ, ItemRMDetails IRMD Where IRMD.RefCompId=IQ.ItemId and IRMD.RMId=" + cmbRMSpec.SelectedValue + " and  IQ.ItemId=" + cmbPartNo.SelectedValue)==true)
                         ViewFunction();
