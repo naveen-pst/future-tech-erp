@@ -53,7 +53,7 @@ namespace eTrans.Forms
         {
             switch (eFlag)
             {
-                case 0: //Clear  
+                case 0: //Clear
                     if (User_Value != 4 && (User_Value != 1 || User_Value != 0))
                     {
                         btnAdd.Enabled = true;
@@ -67,6 +67,7 @@ namespace eTrans.Forms
                     btnDelete.Enabled = false;
                     btnReset.Enabled = false;
                     btnPrint.Enabled = false;
+                    btnReviseQuote.Enabled = false;
                     groupBox1.Enabled = false;
 
                     break;
@@ -85,6 +86,7 @@ namespace eTrans.Forms
                     btnDelete.Enabled = false;
                     btnReset.Enabled = true;
                     btnPrint.Enabled = false;
+                    btnReviseQuote.Enabled = false;
                     groupBox1.Enabled = true;
                     //rdbManufacturing.Checked = true;
                     break;
@@ -102,6 +104,7 @@ namespace eTrans.Forms
                     btnDelete.Enabled = false;
                     btnReset.Enabled = false;
                     btnPrint.Enabled = true;
+                    btnReviseQuote.Enabled = false;
                     groupBox1.Enabled = false;
 
                     break;
@@ -120,6 +123,9 @@ namespace eTrans.Forms
                     btnDelete.Enabled = false;
                     btnReset.Enabled = true;
                     btnPrint.Enabled = false;
+                    // Enable Revise Quote button in Edit mode if there's a valid QuoteId
+                    int quoteId;
+                    btnReviseQuote.Enabled = (!string.IsNullOrEmpty(txtQuoteId.Text) && int.TryParse(txtQuoteId.Text, out quoteId) && quoteId > 0);
                     groupBox1.Enabled = true;
 
                     break;
@@ -136,6 +142,7 @@ namespace eTrans.Forms
                     btnDelete.Enabled = false;
                     btnReset.Enabled = false;
                     btnPrint.Enabled = true;
+                    btnReviseQuote.Enabled = false;
                     groupBox1.Enabled = false;
 
                     break;
@@ -157,6 +164,7 @@ namespace eTrans.Forms
                     }
                     btnReset.Enabled = true;
                     btnEdit.Enabled = true;
+                    btnReviseQuote.Enabled = true;
                     groupBox1.Enabled = false;
 
                     break;
@@ -183,6 +191,7 @@ namespace eTrans.Forms
                     btnDelete.Enabled = false;
                     btnReset.Enabled = false;
                     btnPrint.Enabled = false;
+                    btnReviseQuote.Enabled = false;
                     groupBox1.Enabled = false;
 
                     break;
@@ -228,6 +237,10 @@ namespace eTrans.Forms
                 cmbVendorType.SelectedIndex = -1;
 
 
+
+                // Initialize revision controls
+                txtRevNo.Text = "0";
+                btnReviseQuote.Enabled = false;
 
                 clsPurchaseQuotation objPurchQuote = new clsPurchaseQuotation();
                 clsVPurchaseQuotation objVPurchquote = new clsVPurchaseQuotation();
@@ -332,6 +345,8 @@ namespace eTrans.Forms
 
                     objVPurchquote.CompanyId = Variabl.gCompanyId;
                     objVPurchquote.CreatedBy = Variabl.gUserId;
+                    objVPurchquote.RevisionNo = string.IsNullOrEmpty(txtRevNo.Text) ? 0 : Convert.ToInt32(txtRevNo.Text);
+                    objVPurchquote.IsLocked = false;
                     DialogResult res = MessageBox.Show(Form.ActiveForm, "Do you want to save the information? ", "e-Trans", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
 
                     if (res == DialogResult.Yes)
@@ -381,7 +396,11 @@ namespace eTrans.Forms
 
 
 
-            strQuery = "select * from PurchaseQuote where QuoteNo='" + (txtPurchaseQuoteNo.Text).Replace("'", "''") + "' and QuoteDate between '1/4/" + CurrentYear1.ToString() + "' and '3/31/" + CurrentYear2.ToString() + " 23:59' and QuoteId <>" + (txtQuoteId.Text);
+            // Check for QuoteNo + RevisionNo combination
+            int revisionNo = string.IsNullOrEmpty(txtRevNo.Text) ? 0 : Convert.ToInt32(txtRevNo.Text);
+            strQuery = "select * from PurchaseQuote where QuoteNo='" + (txtPurchaseQuoteNo.Text).Replace("'", "''") +
+                       "' and RevisionNo=" + revisionNo + " and QuoteDate between '1/4/" + CurrentYear1.ToString() +
+                       "' and '3/31/" + CurrentYear2.ToString() + " 23:59' and QuoteId <>" + (txtQuoteId.Text);
 
             //DONE FOR CONTINUOUS No. EVERY YEAR
             //strQuery = "select * from PurchaseQuote where QuoteNo='" + (txtPurchaseQuoteNo.Text).Replace("'", "''") + "' and VendId = " + cmbVendorId.SelectedValue;
@@ -647,6 +666,7 @@ namespace eTrans.Forms
                         txtRem.Text = objVPurchquote.Remarks.ToString();
                         txtTotValue.Text = objVPurchquote.TotQuoteValue.ToString("0.00");
                         cmbCurrency.SelectedValue = objVPurchquote.CurrencyId;
+                        txtRevNo.Text = objVPurchquote.RevisionNo.ToString();
 
 
 
@@ -952,6 +972,15 @@ namespace eTrans.Forms
                         calc_row_amt();
                         //Set_Grid_State();
                         SetFormState(Convert.ToInt16(Enum_SetFormState.eBrows), Convert.ToInt16(User_Value));
+
+                        // Enable Revise Quote button when viewing a valid quotation
+                        // This is set after SetFormState to ensure it's not overridden
+                        int viewQuoteId;
+                        if (!string.IsNullOrEmpty(txtQuoteId.Text) && int.TryParse(txtQuoteId.Text, out viewQuoteId) && viewQuoteId > 0)
+                        {
+                            btnReviseQuote.Enabled = true;
+                            btnReviseQuote.Visible = true;
+                        }
                     }
                 }
                 else
@@ -1047,10 +1076,31 @@ namespace eTrans.Forms
 
         private void funEdit()
         {
+            // Check if quotation is locked
+            clsPurchaseQuotation objPurchQuote = new clsPurchaseQuotation();
+            if (txtQuoteId.Text.Trim() != "")
+            {
+                clsVPurchaseQuotation objVQuote = objPurchQuote.GetPurchQuote(txtQuoteId.Text);
+                if (objVQuote.IsLocked)
+                {
+                    MessageBox.Show("Cannot edit locked quotation. This quotation is referenced by a Purchase Order. " +
+                                  "Please use 'Revise Quotation' to create a new revision.",
+                                  "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+            }
             //btnAddRow.Enabled = true;
             //btnEditRow.Enabled = true;
             //btnDeleteRow.Enabled = true;
             SetFormState(Convert.ToInt16(Enum_SetFormState.eEdit), Convert.ToInt16(User_Value));
+
+            // Enable Revise Quote button in Edit mode if there's a valid quotation
+            int editQuoteId;
+            if (!string.IsNullOrEmpty(txtQuoteId.Text) && int.TryParse(txtQuoteId.Text, out editQuoteId) && editQuoteId > 0)
+            {
+                btnReviseQuote.Enabled = true;
+                btnReviseQuote.Visible = true;
+            }
         }
 
         private void funUpdate()
@@ -1087,6 +1137,8 @@ namespace eTrans.Forms
 
                     objVPurchquote.CompanyId = Variabl.gCompanyId;
                     objVPurchquote.ModifiedBy = Variabl.gUserId;
+                    objVPurchquote.RevisionNo = string.IsNullOrEmpty(txtRevNo.Text) ? 0 : Convert.ToInt32(txtRevNo.Text);
+                    objVPurchquote.IsLocked = false;
                     //getGvDetailsIntoTable();
                     PurchaseQuote = General.Grid_to_Table(dGridDetails);
                     NoOfItems = PurchaseQuote.Rows.Count;
@@ -1830,6 +1882,70 @@ namespace eTrans.Forms
         private void cmbVendorType_SelectionChangeCommitted(object sender, EventArgs e)
         {
             General.Load_Combo(cmbVendorId, "Select VendId, VendName from Vendor V, VendorPurchaseDetails VP where V.VendId=VP.VendorId and VP.CategoryId=" + cmbVendorType.SelectedValue);
+        }
+
+        private void btnReviseQuote_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(txtQuoteId.Text) || txtQuoteId.Text == "0")
+                {
+                    MessageBox.Show("Please select a quotation to revise.", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                DialogResult result = MessageBox.Show(
+                    "This will create a new revision of the current quotation.\n" +
+                    "The original quotation will remain unchanged.\n\n" +
+                    "Do you want to proceed?",
+                    "e-Trans", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+                if (result == DialogResult.Yes)
+                {
+                    clsPurchaseQuotation objPurchQuote = new clsPurchaseQuotation();
+                    string newQuoteId;
+
+                    if (objPurchQuote.CreateQuotationRevision(txtQuoteId.Text, out newQuoteId))
+                    {
+                        MessageBox.Show("Quotation revision created successfully.\nNew Quotation ID: " + newQuoteId,
+                            "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information);
+
+                        // Load the new revision
+                        txtQuoteId.Text = newQuoteId;
+                        clsVPurchaseQuotation objVPurchquote = objPurchQuote.GetPurchQuote(newQuoteId);
+
+                        // Update form with new revision data
+                        txtPurchaseQuoteNo.Text = objVPurchquote.QuoteNo.ToString();
+                        dtpPurchaseQuoteDate.Value = Convert.ToDateTime(objVPurchquote.PurchaseQuoteDate);
+                        cmbVendorId.SelectedValue = objVPurchquote.VendorId;
+                        cmbVendorRFQNo.SelectedValue = objVPurchquote.VendorRFQNo;
+                        cmbKindAttn.Text = objVPurchquote.KindAttn;
+                        txtTerms.Text = objVPurchquote.Terms.ToString();
+                        txtNote.Text = objVPurchquote.Note.ToString();
+                        txtPaymentTerms.Text = objVPurchquote.PaymentTerms.ToString();
+                        cmbDays.SelectedValue = objVPurchquote.TermsId;
+                        txtRem.Text = objVPurchquote.Remarks.ToString();
+                        txtTotValue.Text = objVPurchquote.TotQuoteValue.ToString("0.00");
+                        cmbCurrency.SelectedValue = objVPurchquote.CurrencyId;
+                        txtRevNo.Text = objVPurchquote.RevisionNo.ToString();
+
+                        // Load grid data
+                        PurchaseQuote = objPurchQuote.GetGridPurchRfq(newQuoteId);
+                        dGridDetails.DataSource = PurchaseQuote;
+
+                        // Enable edit mode for the new revision
+                        SetFormState(Convert.ToInt16(Enum_SetFormState.eEdit), Convert.ToInt16(User_Value));
+                    }
+                    else
+                    {
+                        MessageBox.Show("Failed to create quotation revision.", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    }
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error creating revision: " + ex.Message, "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
     }
 }

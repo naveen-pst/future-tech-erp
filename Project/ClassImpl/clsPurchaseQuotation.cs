@@ -118,12 +118,12 @@ namespace eTrans.ClassImpl
             string tQuery = "";
 
             tQuery = "INSERT INTO PurchaseQuote (QuoteNo,QuoteDate,VendId,RfqId,TermsConditions,Remark,CompanyId,NoofItems,TotQuoteValue,CurrencyId,CreatedBy,CreatedOn," +
-                    "Note,TermsId,PaymentTerms) VALUES " +
+                    "Note,TermsId,PaymentTerms,RevisionNo,IsLocked) VALUES " +
                     "('" + objVPurchquote.QuoteNo + "','" + objVPurchquote.PurchaseQuoteDate.ToString("yyyy/MM/dd hh:mm:ss") +
                     "'," + objVPurchquote.VendorId + ",'" + objVPurchquote.VendorRFQNo + "','" + objVPurchquote.Terms + "','" + objVPurchquote.Remarks +
                     "'," + objVPurchquote.CompanyId + ", " + NoOfItems + ", " + objVPurchquote.TotQuoteValue + ", " + objVPurchquote.CurrencyId +
                     "," + Variabl.gUserId + ",'" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss").ToString() + "','" + objVPurchquote.Note + "'," + objVPurchquote.TermsId +
-                    "," + objVPurchquote.PaymentTerms + ")";
+                    "," + objVPurchquote.PaymentTerms + "," + objVPurchquote.RevisionNo + "," + (objVPurchquote.IsLocked ? 1 : 0) + ")";
 
             return (General.Execute_Query(tQuery));
         }
@@ -230,6 +230,8 @@ namespace eTrans.ClassImpl
             objVPurchquote.Note = table.Rows[0]["Note"].ToString();
             objVPurchquote.TermsId = (Convert.ToInt32(table.Rows[0]["TermsId"].ToString()));
             objVPurchquote.PaymentTerms = (Convert.ToInt32(table.Rows[0]["PaymentTerms"].ToString()));
+            objVPurchquote.RevisionNo = table.Rows[0]["RevisionNo"] != DBNull.Value ? Convert.ToInt32(table.Rows[0]["RevisionNo"].ToString()) : 0;
+            objVPurchquote.IsLocked = table.Rows[0]["IsLocked"] != DBNull.Value ? Convert.ToBoolean(table.Rows[0]["IsLocked"]) : false;
             return objVPurchquote;
         }
 
@@ -277,8 +279,9 @@ namespace eTrans.ClassImpl
             tQuery = "UPDATE PurchaseQuote SET  RfqId=" + objVPurchquote.VendorRFQNo + " , VendId= " + objVPurchquote.VendorId + ",QuoteNo='" + objVPurchquote.QuoteNo +
                 "',QuoteDate= '" + objVPurchquote.PurchaseQuoteDate.ToString("yyyy/MM/dd hh:mm:ss") + "',TermsConditions='" + objVPurchquote.Terms +
                 "',Remark ='" + objVPurchquote.Remarks + "',CompanyId=" + objVPurchquote.CompanyId + ",TotQuoteValue=" + objVPurchquote.TotQuoteValue +
-                ",CurrencyId=" + objVPurchquote.CurrencyId + ",ModifiedBy=" + Variabl.gUserId + ",ModifiedOn = '" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") + 
-                "',Note='" + objVPurchquote.Note + "',TermsId =" + objVPurchquote.TermsId + ",PaymentTerms=" + objVPurchquote.PaymentTerms + 
+                ",CurrencyId=" + objVPurchquote.CurrencyId + ",ModifiedBy=" + Variabl.gUserId + ",ModifiedOn = '" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") +
+                "',Note='" + objVPurchquote.Note + "',TermsId =" + objVPurchquote.TermsId + ",PaymentTerms=" + objVPurchquote.PaymentTerms +
+                ",RevisionNo=" + objVPurchquote.RevisionNo + ",IsLocked=" + (objVPurchquote.IsLocked ? 1 : 0) +
                 " where QuoteId=" + objVPurchquote.QuoteId + " ";
 
 
@@ -287,6 +290,15 @@ namespace eTrans.ClassImpl
 
         public bool DeleteQuotation(string tQuoteId, DataTable tTable)
         {
+            // Check if quotation is locked or referenced by PO
+            clsVPurchaseQuotation objQuote = GetPurchQuote(tQuoteId);
+            if (objQuote.IsLocked || CheckIfQuotationReferencedByPO(tQuoteId))
+            {
+                MessageBox.Show("Cannot delete this quotation. It is locked or referenced by a Purchase Order.",
+                    "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return false;
+            }
+
             string tQuery = "";
             string tQuery1 = "";
 
@@ -317,6 +329,76 @@ namespace eTrans.ClassImpl
             DataTable table = new DataTable();
             table = General.Get_DBRec_Details("select ItemCode,ItemName,MeasureUnit from Item where ItemId=" + tItemId + "");
             return table;
+        }
+
+        // Quotation Versioning Methods
+
+        public bool CheckIfQuotationReferencedByPO(string tQuoteId)
+        {
+            string tQuery = "SELECT COUNT(*) as POCount FROM purchposub WHERE QuoteId = " + tQuoteId;
+            DataTable table = new DataTable();
+            table = General.Get_DBRec_Details(tQuery);
+
+            if (table.Rows.Count > 0)
+            {
+                int poCount = Convert.ToInt32(table.Rows[0]["POCount"].ToString());
+                return (poCount > 0);
+            }
+            return false;
+        }
+
+        public bool LockQuotation(string tQuoteId)
+        {
+            string tQuery = "UPDATE PurchaseQuote SET IsLocked = 1 WHERE QuoteId = " + tQuoteId;
+            return General.Execute_Query(tQuery);
+        }
+
+        public bool CreateQuotationRevision(string tOriginalQuoteId, out string newQuoteId)
+        {
+            newQuoteId = "0";
+            bool success = false;
+
+            try
+            {
+                // Get the original quotation details
+                clsVPurchaseQuotation objOriginal = GetPurchQuote(tOriginalQuoteId);
+
+                // Get the maximum revision number for this QuoteNo
+                string getMaxRevQuery = "SELECT IFNULL(MAX(RevisionNo), -1) as MaxRev FROM PurchaseQuote WHERE QuoteNo = '" + objOriginal.QuoteNo + "'";
+                DataTable maxRevTable = General.Get_DBRec_Details(getMaxRevQuery);
+                int newRevisionNo = Convert.ToInt32(maxRevTable.Rows[0]["MaxRev"].ToString()) + 1;
+
+                // Create new quotation record with incremented RevisionNo
+                string insertQuery = "INSERT INTO PurchaseQuote (QuoteNo, QuoteDate, VendId, RfqId, TermsConditions, Remark, CompanyId, " +
+                    "NoofItems, TotQuoteValue, CurrencyId, CreatedBy, CreatedOn, Note, TermsId, PaymentTerms, RevisionNo, IsLocked) " +
+                    "SELECT QuoteNo, QuoteDate, VendId, RfqId, TermsConditions, Remark, CompanyId, NoofItems, TotQuoteValue, CurrencyId, " +
+                    Variabl.gUserId + ", '" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") + "', Note, TermsId, PaymentTerms, " +
+                    newRevisionNo + ", 0 FROM PurchaseQuote WHERE QuoteId = " + tOriginalQuoteId;
+
+                success = General.Execute_Query(insertQuery);
+
+                if (success)
+                {
+                    // Get the newly inserted QuoteId
+                    string getNewIdQuery = "SELECT LAST_INSERT_ID() as NewQuoteId";
+                    DataTable newIdTable = General.Get_DBRec_Details(getNewIdQuery);
+                    newQuoteId = newIdTable.Rows[0]["NewQuoteId"].ToString();
+
+                    // Copy line items from original quotation
+                    string copyItemsQuery = "INSERT INTO PurchaseQuoteSub (SlNo, QuoteId, VendId, ItemId, UOM, Qty, Rate, ForPartId, RefEnquiryItemId, RefEnquiryAssyId) " +
+                        "SELECT SlNo, " + newQuoteId + ", VendId, ItemId, UOM, Qty, Rate, ForPartId, RefEnquiryItemId, RefEnquiryAssyId " +
+                        "FROM PurchaseQuoteSub WHERE QuoteId = " + tOriginalQuoteId;
+
+                    success = General.Execute_Query(copyItemsQuery);
+                }
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Error creating quotation revision: " + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                success = false;
+            }
+
+            return success;
         }
 
     }

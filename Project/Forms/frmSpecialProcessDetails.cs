@@ -68,8 +68,8 @@ namespace eTrans.Forms
             DataTable Table = new DataTable();
             lblPartNo.Text = General.Retrieve_Name("Select ItemCode from Item Where ItemId=" + Variabl.gItemIdforSpecialProcess);
             lblFTPartCode.Text = General.Retrieve_Name("Select CompRefNo from Item Where ItemId=" + Variabl.gItemIdforSpecialProcess);
-
-            General.Load_Combo(cmbSpecialprocess, "Select SP.SProcessid,concat(P.ProcName, ' - ', SP.ProcessName) as ProcessName from Process P,SpecialProcess SP where P.ProcessType = 0 and SP.MainProcessId = P.ProcID");
+            General.Load_Combo(cmbMainProcess, "Select ProcId,ProcName from Process Order by Process");
+            //General.Load_Combo(cmbSpecialprocess, "Select SP.SProcessid,concat(P.ProcName, ' - ', SP.ProcessName) as ProcessName from Process P,SpecialProcess SP where P.ProcessType = 0 and SP.MainProcessId = P.ProcID");
             if (General.Chk_Rec_Exist("Select * from specialprocessdetails where ItemId = " + Variabl.gItemIdforSpecialProcess + "  ") == true && chkLoadFromRCTemp.Checked == false)
             {
                
@@ -293,6 +293,12 @@ namespace eTrans.Forms
         private void chkOneOff_CheckedChanged(object sender, EventArgs e)
         {
             LoadDefaults();
+        }
+
+        private void cmbMainProcess_SelectionChangeCommitted(object sender, EventArgs e)
+        {
+            if(Convert.ToInt32(cmbMainProcess.SelectedValue)>0)
+                General.Load_Combo(cmbSpecialprocess, "Select SP.SProcessid,concat(P.ProcName, ' - ', SP.ProcessName) as ProcessName from Process P,SpecialProcess SP where P.ProcID = " + cmbMainProcess.SelectedValue + " and SP.MainProcessId = P.ProcID");
         }
     }
 }

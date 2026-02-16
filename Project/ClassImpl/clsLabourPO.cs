@@ -144,12 +144,16 @@ namespace eTrans.ClassImpl
                 DataTable table = General.Get_DBRec_Details("select * from LabPoSub where poid=" + tPOId + " and slno=" + dRow["SlNo"]);
                 if (table.Rows.Count > 0)
                 {
-                    tQuery = "UPDATE LabPOsub set Qty=" + dRow["Qty"] + ",Rate=" + dRow["Rate"] + ",SGST=" + dRow["SGST"] + ",CGST=" + dRow["CGST"] + ",IGST=" + dRow["IGST"] + ",[Discount]=" + dRow["Discount"] + ",QtyToSend=" + (Convert.ToDecimal(dRow["Qty"]) - (Convert.ToDecimal(table.Rows[0]["Qty"].ToString()) - Convert.ToDecimal(table.Rows[0]["QtyToSend"].ToString()))) + ",QtyToReci=" + (Convert.ToDecimal(dRow["Qty"]) - (Convert.ToDecimal(table.Rows[0]["Qty"].ToString()) - Convert.ToDecimal(table.Rows[0]["QtyToReci"].ToString()))) + ",ItmCancl=" + chk + " , ItemSlNo = " + dRow["ItemSlNo"] + " where poid=" + tPOId + " and slno=" + dRow["SlNo"] + "";
+                    tQuery = "UPDATE LabPOsub set Qty=" + dRow["Qty"] + ",Rate=" + dRow["Rate"] + ",SGST=" + dRow["SGST"] + ",CGST=" + dRow["CGST"] + ",IGST=" + dRow["IGST"] + ",Discount=" + dRow["Discount"] + ",QtyToSend=" + (Convert.ToDecimal(dRow["Qty"]) - (Convert.ToDecimal(table.Rows[0]["Qty"].ToString()) - Convert.ToDecimal(table.Rows[0]["QtyToSend"].ToString()))) + ",QtyToReci=" + (Convert.ToDecimal(dRow["Qty"]) - (Convert.ToDecimal(table.Rows[0]["Qty"].ToString()) - Convert.ToDecimal(table.Rows[0]["QtyToReci"].ToString()))) + ",ItmCancl=" + chk + " , ItemSlNo = '" + dRow["ItemSlNo"] + "' where poid=" + tPOId + " and slno=" + dRow["SlNo"] + "";
                 }
                 else
                 {
-                    tQuery = "INSERT INTO LabPOsub(POId,SlNo,ItemId,UOM,Qty,Rate,SGST,CGST,IGST,Discount,QtyToSend,QtyToReci,ItmCancl,ItemSlNo) VALUES " +
-                          "(" + dRow["POId"] + "," + dRow["SlNo"] + "," + dRow["ItemId"] + ",'" + dRow["UOM"] + "'," + dRow["Qty"] + "," + dRow["Rate"] + "," + dRow["SGST"] + "," + dRow["CGST"] + "," + dRow["IGST"] + "," + dRow["Discount"] + "," + dRow["Qty"] + "," + dRow["Qty"] + "," + chk + ",," + dRow["ItemSlNo"] + ")";
+                    //tQuery = "INSERT INTO LabPOsub(POId,SlNo,ItemId,UOM,Qty,Rate,SGST,CGST,IGST,Discount,QtyToSend,QtyToReci,ItmCancl,ItemSlNo) VALUES " +
+                    //      "(" + dRow["POId"] + "," + dRow["SlNo"] + "," + dRow["ItemId"] + ",'" + dRow["UOM"] + "'," + dRow["Qty"] + "," + dRow["Rate"] + "," + dRow["SGST"] + "," + dRow["CGST"] + "," + dRow["IGST"] + "," + dRow["Discount"] + "," + dRow["Qty"] + "," + dRow["Qty"] + "," + chk + ",'" + dRow["ItemSlNo"] + "')";
+                    tQuery = "INSERT INTO LabPOsub(POId,SlNo,QuoteId,ItemId,UOM,Qty,Rate, SGST,CGST,IGST,Discount,QtyToSend,QtyToReci,ItmCancl,DueDate,ItemSlNo) VALUES " +
+                          "(" + dRow["POId"] + "," + dRow["SlNo"] + "," + dRow["QuoteId"] + "," + General.Retrieve_Id("Select MainItemId from EnquiryItem Where ItemId=" + dRow["ItemId"]) + ",'" + dRow["UOM"] +
+                          "'," + dRow["Qty"] + "," + dRow["Rate"] + "," + dRow["SGST"] + "," + dRow["CGST"] + "," + dRow["IGST"] + "," + dRow["Discount"] + "," + dRow["Qty"] + "," +
+                          dRow["Qty"] + "," + chk + ",'" + Convert.ToDateTime(dRow["DueDate"]).ToString("yyyy/MM/dd hh:mm:ss") + "','" + dRow["ItemSlNo"] + "')";
                 }
                 General.Execute_Query(tQuery);
             }

@@ -30,5 +30,8 @@ namespace eTrans.ClassDomain
         public string Note;
         public int TermsId;
         public int PaymentTerms;
+        public int RevisionNo;
+        public bool IsLocked;
+        public string RevisionNotes;
     }
 }

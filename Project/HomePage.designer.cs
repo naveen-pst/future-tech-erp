@@ -150,8 +150,11 @@ namespace eTrans
             this.productionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuRouteCardPlanning = new System.Windows.Forms.ToolStripMenuItem();
             this.issueOfMaterialsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuProdMaterialIssue = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuUpdateRC = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuRootCardGeneration = new System.Windows.Forms.ToolStripMenuItem();
             this.recieptOfProducedMaterialsToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuProdFGReturn = new System.Windows.Forms.ToolStripMenuItem();
             this.finishedMaterialsSCNToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuPurchase = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuPurchaseIndent = new System.Windows.Forms.ToolStripMenuItem();
@@ -201,14 +204,16 @@ namespace eTrans
             this.serviceQuotattionToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuServicePO = new System.Windows.Forms.ToolStripMenuItem();
             this.serviceGRNToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.mnuServiceBills = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuSeriveBillsInward = new System.Windows.Forms.ToolStripMenuItem();
             this.toolStripSeparator21 = new System.Windows.Forms.ToolStripSeparator();
             this.mnuServiceQuote = new System.Windows.Forms.ToolStripMenuItem();
             this.servicePOIncomingToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
-            this.mnuSeriveBillsInward = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuServiceBills = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripMenuItem2 = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripMenuItem3 = new System.Windows.Forms.ToolStripMenuItem();
+            this.toolStripMenuItem4 = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuQC = new System.Windows.Forms.ToolStripMenuItem();
-            this.mnuInwardInspection = new System.Windows.Forms.ToolStripMenuItem();
-            this.mnuSubConInwardInspection = new System.Windows.Forms.ToolStripMenuItem();
+            this.mnuToolCribIssue = new System.Windows.Forms.ToolStripMenuItem();
             this.mnuHR = new System.Windows.Forms.ToolStripMenuItem();
             this.manPowerManagementToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.resumeManagementToolStripMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -259,7 +264,7 @@ namespace eTrans
             this.statusStrip1.Location = new System.Drawing.Point(0, 714);
             this.statusStrip1.Name = "statusStrip1";
             this.statusStrip1.Padding = new System.Windows.Forms.Padding(1, 0, 19, 0);
-            this.statusStrip1.Size = new System.Drawing.Size(1148, 22);
+            this.statusStrip1.Size = new System.Drawing.Size(1275, 22);
             this.statusStrip1.TabIndex = 1;
             this.statusStrip1.Text = "statusStrip1";
             // 
@@ -632,6 +637,7 @@ namespace eTrans
             this.mnuSales,
             this.mnuSubContract,
             this.mnuService,
+            this.toolStripMenuItem2,
             this.mnuQC,
             this.mnuHR,
             this.toolStripMenuItem46,
@@ -640,7 +646,7 @@ namespace eTrans
             this.menuStrip.Location = new System.Drawing.Point(0, 0);
             this.menuStrip.Name = "menuStrip";
             this.menuStrip.Padding = new System.Windows.Forms.Padding(8, 2, 0, 2);
-            this.menuStrip.Size = new System.Drawing.Size(1148, 28);
+            this.menuStrip.Size = new System.Drawing.Size(1275, 28);
             this.menuStrip.TabIndex = 21;
             // 
             // mnuMaster
@@ -1188,8 +1194,11 @@ namespace eTrans
             this.productionToolStripMenuItem.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
             this.mnuRouteCardPlanning,
             this.issueOfMaterialsToolStripMenuItem,
+            this.mnuProdMaterialIssue,
+            this.mnuUpdateRC,
             this.mnuRootCardGeneration,
             this.recieptOfProducedMaterialsToolStripMenuItem,
+            this.mnuProdFGReturn,
             this.finishedMaterialsSCNToolStripMenuItem});
             this.productionToolStripMenuItem.Name = "productionToolStripMenuItem";
             this.productionToolStripMenuItem.Size = new System.Drawing.Size(102, 24);
@@ -1204,28 +1213,49 @@ namespace eTrans
             this.mnuRouteCardPlanning.Click += new System.EventHandler(this.mnuRootCardPlanning_Click);
             // 
             // issueOfMaterialsToolStripMenuItem
-            // 
+            //
             this.issueOfMaterialsToolStripMenuItem.Name = "issueOfMaterialsToolStripMenuItem";
             this.issueOfMaterialsToolStripMenuItem.Size = new System.Drawing.Size(310, 26);
             this.issueOfMaterialsToolStripMenuItem.Text = "Issue Of Materials";
             this.issueOfMaterialsToolStripMenuItem.Click += new System.EventHandler(this.issueOfMaterialsToolStripMenuItem_Click);
+            //
+            // mnuProdMaterialIssue
+            //
+            this.mnuProdMaterialIssue.Name = "mnuProdMaterialIssue";
+            this.mnuProdMaterialIssue.Size = new System.Drawing.Size(310, 26);
+            this.mnuProdMaterialIssue.Text = "Material Issue to Production";
+            this.mnuProdMaterialIssue.Click += new System.EventHandler(this.mnuProdMaterialIssue_Click);
+            //
+            // mnuUpdateRC
+            //
+            this.mnuUpdateRC.Name = "mnuUpdateRC";
+            this.mnuUpdateRC.Size = new System.Drawing.Size(310, 26);
+            this.mnuUpdateRC.Text = "Update Route Card";
+            this.mnuUpdateRC.Click += new System.EventHandler(this.mnuUpdateRC_Click);
             // 
             // mnuRootCardGeneration
             // 
             this.mnuRootCardGeneration.Name = "mnuRootCardGeneration";
             this.mnuRootCardGeneration.Size = new System.Drawing.Size(310, 26);
-            this.mnuRootCardGeneration.Text = "Route Card Status";
+            this.mnuRootCardGeneration.Text = "Route Card View";
             this.mnuRootCardGeneration.Click += new System.EventHandler(this.mnuRootCardGeneration_Click);
             // 
             // recieptOfProducedMaterialsToolStripMenuItem
-            // 
+            //
             this.recieptOfProducedMaterialsToolStripMenuItem.Name = "recieptOfProducedMaterialsToolStripMenuItem";
             this.recieptOfProducedMaterialsToolStripMenuItem.Size = new System.Drawing.Size(310, 26);
             this.recieptOfProducedMaterialsToolStripMenuItem.Text = "Reciept of Produced Materials";
             this.recieptOfProducedMaterialsToolStripMenuItem.Click += new System.EventHandler(this.recieptOfProducedMaterialsToolStripMenuItem_Click);
-            // 
+            //
+            // mnuProdFGReturn
+            //
+            this.mnuProdFGReturn.Name = "mnuProdFGReturn";
+            this.mnuProdFGReturn.Size = new System.Drawing.Size(310, 26);
+            this.mnuProdFGReturn.Text = "Finished Goods Return";
+            this.mnuProdFGReturn.Click += new System.EventHandler(this.mnuProdFGReturn_Click);
+            //
             // finishedMaterialsSCNToolStripMenuItem
-            // 
+            //
             this.finishedMaterialsSCNToolStripMenuItem.Name = "finishedMaterialsSCNToolStripMenuItem";
             this.finishedMaterialsSCNToolStripMenuItem.Size = new System.Drawing.Size(310, 26);
             this.finishedMaterialsSCNToolStripMenuItem.Text = "Finished Materials SCN";
@@ -1615,13 +1645,12 @@ namespace eTrans
             this.serviceGRNToolStripMenuItem.Visible = false;
             this.serviceGRNToolStripMenuItem.Click += new System.EventHandler(this.serviceGRNToolStripMenuItem_Click);
             // 
-            // mnuServiceBills
+            // mnuSeriveBillsInward
             // 
-            this.mnuServiceBills.Image = ((System.Drawing.Image)(resources.GetObject("mnuServiceBills.Image")));
-            this.mnuServiceBills.Name = "mnuServiceBills";
-            this.mnuServiceBills.Size = new System.Drawing.Size(294, 26);
-            this.mnuServiceBills.Text = "&Service Bills Outwards";
-            this.mnuServiceBills.Click += new System.EventHandler(this.mnuServiceBills_Click_1);
+            this.mnuSeriveBillsInward.Name = "mnuSeriveBillsInward";
+            this.mnuSeriveBillsInward.Size = new System.Drawing.Size(294, 26);
+            this.mnuSeriveBillsInward.Text = "Service Bills Inwards";
+            this.mnuSeriveBillsInward.Click += new System.EventHandler(this.mnuSeriveBillsInward_Click);
             // 
             // toolStripSeparator21
             // 
@@ -1641,36 +1670,51 @@ namespace eTrans
             this.servicePOIncomingToolStripMenuItem.Size = new System.Drawing.Size(294, 26);
             this.servicePOIncomingToolStripMenuItem.Text = "Service PO Inwards";
             // 
-            // mnuSeriveBillsInward
+            // mnuServiceBills
             // 
-            this.mnuSeriveBillsInward.Name = "mnuSeriveBillsInward";
-            this.mnuSeriveBillsInward.Size = new System.Drawing.Size(294, 26);
-            this.mnuSeriveBillsInward.Text = "Service Bills Inwards";
-            this.mnuSeriveBillsInward.Click += new System.EventHandler(this.mnuSeriveBillsInward_Click);
+            this.mnuServiceBills.Image = ((System.Drawing.Image)(resources.GetObject("mnuServiceBills.Image")));
+            this.mnuServiceBills.Name = "mnuServiceBills";
+            this.mnuServiceBills.Size = new System.Drawing.Size(294, 26);
+            this.mnuServiceBills.Text = "&Service Bills Outwards";
+            this.mnuServiceBills.Click += new System.EventHandler(this.mnuServiceBills_Click_1);
+            // 
+            // toolStripMenuItem2
+            // 
+            this.toolStripMenuItem2.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
+            this.toolStripMenuItem3,
+            this.toolStripMenuItem4});
+            this.toolStripMenuItem2.Name = "toolStripMenuItem2";
+            this.toolStripMenuItem2.Size = new System.Drawing.Size(133, 24);
+            this.toolStripMenuItem2.Text = "Quality Control";
+            // 
+            // toolStripMenuItem3
+            // 
+            this.toolStripMenuItem3.Name = "toolStripMenuItem3";
+            this.toolStripMenuItem3.Size = new System.Drawing.Size(312, 26);
+            this.toolStripMenuItem3.Text = "Inward Inspection";
+            this.toolStripMenuItem3.Click += new System.EventHandler(this.mnuInwardInspection_Click);
+            // 
+            // toolStripMenuItem4
+            // 
+            this.toolStripMenuItem4.Name = "toolStripMenuItem4";
+            this.toolStripMenuItem4.Size = new System.Drawing.Size(312, 26);
+            this.toolStripMenuItem4.Text = "SubContract Inward Inspection";
             // 
             // mnuQC
             // 
             this.mnuQC.DropDownItems.AddRange(new System.Windows.Forms.ToolStripItem[] {
-            this.mnuInwardInspection,
-            this.mnuSubConInwardInspection});
+            this.mnuToolCribIssue});
             this.mnuQC.Name = "mnuQC";
-            this.mnuQC.Size = new System.Drawing.Size(133, 24);
-            this.mnuQC.Text = "Quality Control";
+            this.mnuQC.Size = new System.Drawing.Size(115, 24);
+            this.mnuQC.Text = "Maintenance";
             this.mnuQC.Click += new System.EventHandler(this.mnuQC_Click);
             // 
-            // mnuInwardInspection
+            // mnuToolCribIssue
             // 
-            this.mnuInwardInspection.Name = "mnuInwardInspection";
-            this.mnuInwardInspection.Size = new System.Drawing.Size(312, 26);
-            this.mnuInwardInspection.Text = "Inward Inspection";
-            this.mnuInwardInspection.Click += new System.EventHandler(this.mnuInwardInspection_Click);
-            // 
-            // mnuSubConInwardInspection
-            // 
-            this.mnuSubConInwardInspection.Name = "mnuSubConInwardInspection";
-            this.mnuSubConInwardInspection.Size = new System.Drawing.Size(312, 26);
-            this.mnuSubConInwardInspection.Text = "SubContract Inward Inspection";
-            this.mnuSubConInwardInspection.Click += new System.EventHandler(this.mnuSubConInwardInspection_Click);
+            this.mnuToolCribIssue.Name = "mnuToolCribIssue";
+            this.mnuToolCribIssue.Size = new System.Drawing.Size(197, 26);
+            this.mnuToolCribIssue.Text = "Tool Crib Issue";
+            this.mnuToolCribIssue.Click += new System.EventHandler(this.mnuToolCribIssue_Click);
             // 
             // mnuHR
             // 
@@ -1812,6 +1856,7 @@ namespace eTrans
             this.mnuReportGeneral.Name = "mnuReportGeneral";
             this.mnuReportGeneral.Size = new System.Drawing.Size(206, 26);
             this.mnuReportGeneral.Text = "Ledger";
+            this.mnuReportGeneral.Click += new System.EventHandler(this.mnuReportGeneral_Click);
             // 
             // mnuReportCustomize
             // 
@@ -1984,7 +2029,7 @@ namespace eTrans
             this.BackColor = System.Drawing.Color.Gainsboro;
             this.BackgroundImage = ((System.Drawing.Image)(resources.GetObject("$this.BackgroundImage")));
             this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Stretch;
-            this.ClientSize = new System.Drawing.Size(1148, 736);
+            this.ClientSize = new System.Drawing.Size(1275, 736);
             this.ControlBox = false;
             this.Controls.Add(this.menuStrip);
             this.Controls.Add(this.lblFinancialYear);
@@ -2202,7 +2247,6 @@ namespace eTrans
         private System.Windows.Forms.ToolStripMenuItem mnuSubConRFQ;
         private System.Windows.Forms.ToolStripMenuItem mnuEnquiryItem;
         private System.Windows.Forms.ToolStripMenuItem mnuQC;
-        private System.Windows.Forms.ToolStripMenuItem mnuInwardInspection;
         private System.Windows.Forms.ToolStripMenuItem mnuInspection;
         private System.Windows.Forms.ToolStripMenuItem mnuInwardInspecionParams;
         private System.Windows.Forms.ToolStripMenuItem mnuFreight;
@@ -2215,7 +2259,6 @@ namespace eTrans
         private System.Windows.Forms.ToolStripMenuItem mnuRootCardGeneration;
         private System.Windows.Forms.ToolStripMenuItem issueOfMaterialsToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem recieptOfProducedMaterialsToolStripMenuItem;
-        private System.Windows.Forms.ToolStripMenuItem mnuSubConInwardInspection;
         private System.Windows.Forms.ToolStripMenuItem mnuTermsAndConditions;
         private System.Windows.Forms.ToolStripMenuItem mnuDepartment;
         private System.Windows.Forms.ToolStripMenuItem mnuService;
@@ -2251,6 +2294,8 @@ namespace eTrans
         private System.Windows.Forms.ToolStripMenuItem pPCConfigaretionToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem hSNCodeToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem finishedMaterialsSCNToolStripMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem mnuProdMaterialIssue;
+        private System.Windows.Forms.ToolStripMenuItem mnuProdFGReturn;
         private System.Windows.Forms.ToolStripMenuItem machinesStatusToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem rawMaterialSpecificationToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem inProcessInspectionToolStripMenuItem1;
@@ -2262,6 +2307,11 @@ namespace eTrans
         private System.Windows.Forms.ToolStripMenuItem serviceGRNToolStripMenuItem;
         private System.Windows.Forms.ToolStripMenuItem mnuAdvanceLicense;
         private System.Windows.Forms.Label label2;
+        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem2;
+        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem3;
+        private System.Windows.Forms.ToolStripMenuItem toolStripMenuItem4;
+        private System.Windows.Forms.ToolStripMenuItem mnuToolCribIssue;
+        private System.Windows.Forms.ToolStripMenuItem mnuUpdateRC;
     }
 }
 

@@ -523,6 +523,12 @@ namespace eTrans.Forms
                         return false;
                     }
                    
+                    int CategoryIdForTools = General.Retrieve_Id("Select CategoryCode from Category Where CategoryName = 'TOOLS'");
+                    if (General.Retrieve_Id("Select CategoryCode from Item Where ItemId = " + ItemId) == CategoryIdForTools & General.Retrieve_Name("Select Tool_Type from tools_master_list Where EnquiryItemId=" + ItemId)==null )
+                    {
+                        MessageBox.Show(Form.ActiveForm, "No Tool Type is selected for this tool. Please update Tool Type in Master and then create indent!", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                        return false;
+                    }
 
 
 
@@ -2102,7 +2108,13 @@ namespace eTrans.Forms
                         }
                         worksheet.Cells[a, 1] = dGridDetails.Rows[X].Cells["SlNo"].Value.ToString();
                         worksheet.Cells[a, 2] = dGridDetails.Rows[X].Cells["FTCode"].Value.ToString();
-                        worksheet.Cells[a, 3] = dGridDetails.Rows[X].Cells["ItemCode"].Value.ToString();
+                        if (General.Retrieve_Name("Select C.CategoryName from Category C, Item I Where C.CategoryCode=I.CategoryCode and I.ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value.ToString()) == "TOOLS")
+                            worksheet.Cells[a, 3] = dGridDetails.Rows[X].Cells["ItemCode"].Value.ToString() + Environment.NewLine + 
+                                General.Retrieve_Name("Select Make from tools_master_list Where EnquiryItemId=" + dGridDetails.Rows[X].Cells["ItemId"].Value.ToString()) + Environment.NewLine +
+                                //General.Retrieve_Name("Select Mfg_Code from tools_master_list Where EnquiryItemId=" + dGridDetails.Rows[X].Cells["ItemId"].Value.ToString()) + Environment.NewLine +
+                                General.Retrieve_Name("Select Spec from tools_master_list Where EnquiryItemId=" + dGridDetails.Rows[X].Cells["ItemId"].Value.ToString());
+                        else
+                            worksheet.Cells[a, 3] = dGridDetails.Rows[X].Cells["ItemCode"].Value.ToString();
                         worksheet.Cells[a, 4] =dGridDetails.Rows[X].Cells["ItemName"].Value.ToString();
                         worksheet.Cells[a, 6] = dGridDetails.Rows[X].Cells["QtyRequired"].Value.ToString();
                         worksheet.Cells[a, 7] = dGridDetails.Rows[X].Cells["QtyInStock"].Value.ToString();

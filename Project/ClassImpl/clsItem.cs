@@ -82,7 +82,7 @@ namespace eTrans.ClassImpl
             tQuery = "INSERT INTO " + TableName + " (ItemId,ItemCode,CategoryCode,ItemName,MeasureUnit,AltMeasureUnit,Rate,ROL,RmWeight,RackNo,CompanyId,Active,BOM,Hide,HSNCode,SGST,CGST," +
                 "IGST,BasicCustomsDuty,Cess,LogisticFactor,PartShapeId,DrawingUnit,ConsumableSelfLife,UnitConvert,Density,CustOrStandardPart,OneOff,DrawingNo," +
                 "DrawingRevNo,PartRevisionNo,RevisionNotes,RevisionSheetNo,Createdby,CreatedOn,RawMaterialSize_L,RawMaterialSize_W,RawMaterialSize_T,PartFormId,PartTypeId,FTCode,ProjectId," + 
-                "PartlistRevNo,DatasheetRevNo,3DmodelRevNo,OEMdrawingRevNo,ItemNameForAnnexure,MainPartIdForIntermediatePart,NameCharacteristics,CustSlno,AutoGenCustSlno) VALUES " +
+                "PartlistRevNo,DatasheetRevNo,3DmodelRevNo,OEMdrawingRevNo,ItemNameForAnnexure,MainPartIdForIntermediatePart,NameCharacteristics,CustSlno,AutoGenCustSlno,RefMakeId) VALUES " +
                 " (" + objVItem.ItemId + ",'" + objVItem.ItemCode.Replace("'", "''") + "'," + objVItem.Category + ",'" + objVItem.ItemName.Replace("'", "''") + "','" + objVItem.Unit + "'" +
                 ",'" + objVItem.AltUnit + "'," + objVItem.UnitRate + "," + objVItem.OrderLevel + "," + objVItem.RMWeight + ",'" + objVItem.RackNo +
                 "'," + objVItem.CompanyId + "," + objVItem.IsActive + "," + objVItem.IsBOM + ",0,'" + objVItem.HSNCode + "'," + objVItem.SGST + "," + objVItem.CGST + "," +
@@ -93,7 +93,7 @@ namespace eTrans.ClassImpl
                 objVItem.RMLength + "," + objVItem.RMWidth + "," + objVItem.RMThickness + "," + objVItem.PartShapeId + "," + objVItem.PartTypeId + "," + objVItem.FTCode +
                 "," + objVItem.ProjectId + ",'" + objVItem.PLRevNo + "','" + objVItem.DLRevNo + "','" + objVItem.DModelRevNo + "','" + objVItem.OEMRevNo + "','" + 
                 objVItem.ItemNameForAnnexure.Replace("'", "?") + "'," + objVItem.MainPartIdForIntermediatePart + ",'" + objVItem.NameCharacteristics.Replace("'", "?")+"'," + 
-                objVItem.CustSlno + ","+ objVItem.AutoGenCustSlno + ")";
+                objVItem.CustSlno + ","+ objVItem.AutoGenCustSlno + "," + objVItem.RefMakeId + ")";
             
             return (General.Execute_Query(tQuery));
         }
@@ -132,12 +132,17 @@ namespace eTrans.ClassImpl
                 " ,FTCode = " + objVItem.FTCode + ",PartlistRevNo ='" + objVItem.PLRevNo + "',DatasheetRevNo ='" + objVItem.DLRevNo + "',3DmodelRevNo ='" + objVItem.DModelRevNo +
                 "',OEMdrawingRevNo ='" + objVItem.OEMRevNo + "',NameCharacteristics = '" + objVItem.NameCharacteristics.Replace("'", "?") + 
                 "',ItemNameForAnnexure = '" + objVItem.ItemNameForAnnexure.Replace("'", "?") + "',MainPartIdForIntermediatePart = "+ objVItem.MainPartIdForIntermediatePart + 
-                ",CustSlno = "+ objVItem.CustSlno + ",AutoGenCustSlno = "+ objVItem.AutoGenCustSlno + " where ItemId=" + objVItem.ItemId + " ";
+                ",CustSlno = "+ objVItem.CustSlno + ",AutoGenCustSlno = "+ objVItem.AutoGenCustSlno + ",RefMakeId = " + objVItem.RefMakeId + " where ItemId=" + objVItem.ItemId + " ";
             return(General.Execute_Query(tQuery));
         }
 
         public bool DeletePartMaster(string tItemId)
         {
+            if(General.Retrieve_Name("Select C.CategoryName from Category C, Item I Where C.CategoryCode=I.CategoryCode and I.ItemId=" + tItemId)== "Fixtures")
+            {
+                General.Insert_Update_Delete("Delete from Fixture_Details Where ItemId=" + tItemId);
+            }
+
             string tQuery = "";
             tQuery = "delete from Item where ItemId=" + tItemId + "";           
             return(General.Execute_Query(tQuery));
@@ -235,6 +240,7 @@ namespace eTrans.ClassImpl
             objVItem.ItemNameForAnnexure = table.Rows[0]["ItemNameForAnnexure"].ToString().Replace("?", "'");
             objVItem.NameCharacteristics = table.Rows[0]["NameCharacteristics"].ToString().Replace("?", "'");
             objVItem.MainPartIdForIntermediatePart = Convert.ToInt32(table.Rows[0]["MainPartIdForIntermediatePart"]);
+            objVItem.RefMakeId = Convert.ToInt32(table.Rows[0]["RefMakeId"]);
 
             return objVItem;
         }

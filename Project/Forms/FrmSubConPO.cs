@@ -19,6 +19,7 @@ namespace eTrans.Forms
     {
         frmSubConPoGridDetails chfrmSubConPoGridDetails = new frmSubConPoGridDetails();
         FrmSubConPOProcessDetails chfrmSubConPoProcessDetails = new FrmSubConPOProcessDetails();
+        FrmSubConRMCuttingDetails chfrmSubConRMCutingDetails = new FrmSubConRMCuttingDetails();
         [System.Runtime.InteropServices.DllImport("user32.dll")]
         static extern bool AnimateWindow(IntPtr hWnd, int time, AnimateWindowFlags flags);
 
@@ -913,13 +914,13 @@ namespace eTrans.Forms
                     Qty = Convert.ToDouble(dGridDetails.Rows[i].Cells["Qty"].Value);
                     Rate = Convert.ToDouble(dGridDetails.Rows[i].Cells["Rate"].Value);
                     tot = Convert.ToDecimal(Qty * Rate);
-                    SGST = (Convert.ToDecimal(tot) * (Convert.ToDecimal(dGridDetails.Rows[i].Cells["SGST"].Value) / 100));
-                    CGST = (Convert.ToDecimal(tot) * (Convert.ToDecimal(dGridDetails.Rows[i].Cells["CGST"].Value) / 100));
-                    IGST = (Convert.ToDecimal(tot) * Convert.ToDecimal(dGridDetails.Rows[i].Cells["IGST"].Value) / 100);
-                    //SGSTValue = Convert.ToDecimal(Convert.ToDecimal(tot) * (Convert.ToDecimal(txtSGST.Text)) / 100);
-                    //CGSTValue = Convert.ToDecimal(Convert.ToDecimal(tot) * (Convert.ToDecimal(txtCGST.Text)) / 100);
-                    //IGSTValue = Convert.ToDecimal(Convert.ToDecimal(tot) * (Convert.ToDecimal(txtIGST.Text)) / 100);
-                    GSTValue = (tot + SGST + CGST + IGST);
+                    //SGST = (Convert.ToDecimal(tot) * (Convert.ToDecimal(dGridDetails.Rows[i].Cells["SGST"].Value) / 100));
+                    //CGST = (Convert.ToDecimal(tot) * (Convert.ToDecimal(dGridDetails.Rows[i].Cells["CGST"].Value) / 100));
+                    //IGST = (Convert.ToDecimal(tot) * Convert.ToDecimal(dGridDetails.Rows[i].Cells["IGST"].Value) / 100);
+                    ////SGSTValue = Convert.ToDecimal(Convert.ToDecimal(tot) * (Convert.ToDecimal(txtSGST.Text)) / 100);
+                    ////CGSTValue = Convert.ToDecimal(Convert.ToDecimal(tot) * (Convert.ToDecimal(txtCGST.Text)) / 100);
+                    ////IGSTValue = Convert.ToDecimal(Convert.ToDecimal(tot) * (Convert.ToDecimal(txtIGST.Text)) / 100);
+                    //GSTValue = (tot + SGST + CGST + IGST);
                     //tot = tot + SGST + CGST + IGST;
                     //TotalGST = SGST + CGST + IGST;
                     // tot = Convert.ToDecimal(tot + (tot - Convert.ToDecimal(tot)));
@@ -927,7 +928,7 @@ namespace eTrans.Forms
                     //txtAmount.Text = GSTValue.ToString("0.00");/// including QTY and RATE and gst
                     //  tmp = (Convert.ToDecimal(dGridDetails.Rows[i].Cells["Qty"].Value) * Convert.ToDecimal(dGridDetails.Rows[i].Cells["Rate"].Value)) - ((Convert.ToDecimal(dGridDetails.Rows[i].Cells["Qty"].Value) * Convert.ToDecimal(dGridDetails.Rows[i].Cells["Rate"].Value)) * (Convert.ToDecimal(dGridDetails.Rows[i].Cells["Discount"].Value) / 100));
                     //dGridDetails.Rows[i].Cells["Amount"].Value = Convert.ToDecimal(GSTValue.ToString("0.00"));
-                    dGridDetails.Rows[i].Cells["Amount"].Value  = (GSTValue.ToString("0.00"));
+                    dGridDetails.Rows[i].Cells["Amount"].Value  = (tot.ToString("0.00"));
 
                 }
             }
@@ -955,28 +956,29 @@ namespace eTrans.Forms
                     //tot = tot + ((Convert.ToDecimal(dGridDetails.Rows[i].Cells["Qty"].Value) * Convert.ToDecimal(dGridDetails.Rows[i].Cells["Rate"].Value)) - (Convert.ToDecimal(dGridDetails.Rows[i].Cells["Qty"].Value) * Convert.ToDecimal(dGridDetails.Rows[i].Cells["Rate"].Value) * Convert.ToDecimal(dGridDetails.Rows[i].Cells["Discount"].Value) / 100));
                     tot = tot + (Convert.ToDecimal(dGridDetails.Rows[i].Cells["Amount"].Value));
                 }
-
-                if (txtSGST.Text != "" && txtCGST.Text != "" && txtIGST.Text != "")
-                {
-
-
-                    SGST = tot * Convert.ToDecimal(txtSGST.Text) / 100;
-                    CGST = tot * Convert.ToDecimal(txtCGST.Text) / 100;
-                    IGST = tot * Convert.ToDecimal(txtIGST.Text) / 100;
-                    txtSGSTValue.Text = ((tot * Convert.ToDecimal(txtSGST.Text)) / 100).ToString("0.00");
-                    txtCGSTValue.Text = ((tot * Convert.ToDecimal(txtCGST.Text)) / 100).ToString("0.00");
-                    txtIGSTValue.Text = ((tot * Convert.ToDecimal(txtIGST.Text)) / 100).ToString("0.00");
-                    txtTotalGST.Text = (SGST + CGST + IGST).ToString();
+                txtVal.Text = tot.ToString("0.00");
+                //if (txtSGST.Text != "" && txtCGST.Text != "" && txtIGST.Text != "")
+                //{
 
 
+                //    SGST = tot * Convert.ToDecimal(txtSGST.Text) / 100;
+                //    CGST = tot * Convert.ToDecimal(txtCGST.Text) / 100;
+                //    IGST = tot * Convert.ToDecimal(txtIGST.Text) / 100;
+                //    txtSGSTValue.Text = ((tot * Convert.ToDecimal(txtSGST.Text)) / 100).ToString("0.00");
+                //    txtCGSTValue.Text = ((tot * Convert.ToDecimal(txtCGST.Text)) / 100).ToString("0.00");
+                //    txtIGSTValue.Text = ((tot * Convert.ToDecimal(txtIGST.Text)) / 100).ToString("0.00");
+                //    txtTotalGST.Text = (SGST + CGST + IGST).ToString();
 
 
 
-                    tot = Convert.ToDecimal(tot + (tot - Convert.ToDecimal(tot)));
-                    tot = Math.Round(tot);
-                    tot = tot + SGST + CGST + IGST;
-                    txtVal.Text = tot.ToString("0.00");
-                }
+
+
+                //    tot = Convert.ToDecimal(tot + (tot - Convert.ToDecimal(tot)));
+                //    tot = Math.Round(tot);
+                //    tot = tot + SGST + CGST + IGST;
+                //    txtVal.Text = tot.ToString("0.00");
+                //}
+
             }
 
             catch (Exception ee1)
@@ -1173,6 +1175,16 @@ namespace eTrans.Forms
                 Variabl.gSubConPOSlNo= Convert.ToInt32(dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["SlNo"].Value.ToString());
                 chfrmSubConPoProcessDetails.StartPosition = FormStartPosition.CenterParent;
                 chfrmSubConPoProcessDetails.ShowDialog(this);
+            }
+            if (dGridDetails.CurrentCell.ColumnIndex == dGridDetails.Columns["RMCuttingDetails"].Index)
+            {
+                Variabl.gSubConPOItemId = Convert.ToInt32(dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["ItemId"].Value.ToString());
+                Variabl.gSubConPOForPartId = Convert.ToInt32(dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["ForPartId"].Value.ToString());
+                Variabl.gSubConPOId = Convert.ToInt32(txtPOId.Text);
+                Variabl.gSubConPONo = txtPONo.Text;
+                Variabl.gSubConPOSlNo = Convert.ToInt32(dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["SlNo"].Value.ToString());
+                chfrmSubConRMCutingDetails.StartPosition = FormStartPosition.CenterParent;
+                chfrmSubConRMCutingDetails.ShowDialog(this);
             }
         }
 
@@ -1397,7 +1409,7 @@ namespace eTrans.Forms
                             if (table.Rows.Count > 0)
                             {
 
-                                dGridDetails.Rows[i].Cells["ForPartNo"].Value = General.Retrieve_Name("Select ItemCode from item where ItemId = " + dGridDetails.Rows[i].Cells["ForPartId"].Value + " ");
+                                dGridDetails.Rows[i].Cells["ForPartNo"].Value = General.Retrieve_Name("Select ItemCode as ForPartNo from item where ItemId = " + dGridDetails.Rows[i].Cells["ForPartId"].Value + " ");
                                 dGridDetails.Rows[i].Cells["FTPartcode"].Value = General.Retrieve_Name("Select CompRefNo from item where ItemId = " + dGridDetails.Rows[i].Cells["ForPartId"].Value + "");
 
                                 dGridDetails.Rows[i].Cells["ItemCode"].Value = table.Rows[0]["ItemCode"];
@@ -2252,7 +2264,7 @@ namespace eTrans.Forms
 
                     //p1 = doc.Paragraphs.Add(System.Reflection.Missing.Value);
                     int RMID = General.Retrieve_Id("select RMId from ItemRMDetails where RefCompId = " + tbl.Rows[row]["ItemId"].ToString() + "");
-                    string RMSpec = General.Retrieve_Name("select ItemCode from Item where ItemId  = " + RMID + "");
+                    string RMSpec = General.Retrieve_Name("select CONCAT(ItemCode,':',ItemName) from Item where ItemId  = " + RMID + "");
                     p1.Range.Text = "  " + "RM Specification:" + "-" + RMSpec;
                     p1.Range.ParagraphFormat.Alignment = Word.WdParagraphAlignment.wdAlignParagraphLeft;
                     p1.Format.LeftIndent = 0;
@@ -3108,50 +3120,54 @@ namespace eTrans.Forms
 
             for (int i = 0; i <= dGridDetails.Rows.Count - 1; i++)
             {
-                DataTable HSN = General.Get_DBRec_Details("Select * from hsn_number where HSNId = (select HSNCode from item where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value + ") ");
-                bool LocalGST = false;
-                string GSTNo = General.Retrieve_Name("Select GSTNo from Vendor Where VendId=" + cmbVendor.SelectedValue);
-                if (GSTNo.Substring(0, 2) == "29")
-                    LocalGST = true;
-                else
-                    LocalGST = false;
-                if (HSN.Rows.Count > 0)
-                {
-                    dGridDetails.Rows[i].Cells["HSNCode"].Value = HSN.Rows[0]["HSN_Number"].ToString() == "" ? 0 : HSN.Rows[0]["HSN_Number"];
-                    dGridDetails.Rows[i].Cells["HSNId"].Value = HSN.Rows[0]["HSNId"].ToString() == "" ? 0 : HSN.Rows[0]["HSNId"];
-                    if (LocalGST == true)
-                    {
-                        dGridDetails.Columns["SGST"].Visible = true;
-                        dGridDetails.Columns["CGST"].Visible = true;
-                        dGridDetails.Columns["IGST"].Visible = false;
-                        dGridDetails.Rows[i].Cells["SGST"].Value = HSN.Rows[0]["SGST"].ToString() == "" ? 0 : HSN.Rows[0]["SGST"];
-                        dGridDetails.Rows[i].Cells["CGST"].Value = HSN.Rows[0]["CGST"].ToString() == "" ? 0 : HSN.Rows[0]["CGST"];
-                        dGridDetails.Rows[i].Cells["IGST"].Value = 0;
-                    }
-                    else if (LocalGST == false)
-                    {
-                        dGridDetails.Columns["IGST"].Visible = true;
-                        dGridDetails.Columns["SGST"].Visible = false;
-                        dGridDetails.Columns["CGST"].Visible = false;
-                        dGridDetails.Rows[i].Cells["IGST"].Value = HSN.Rows[0]["IGST"].ToString() == "" ? 0 : HSN.Rows[0]["IGST"];
-                        dGridDetails.Rows[i].Cells["SGST"].Value = 0;
-                        dGridDetails.Rows[i].Cells["CGST"].Value = 0;
-                    }
-                    //dGridDetails.Rows[i].Cells["BCD"].Value = HSN.Rows[0]["BCD"].ToString() == "" ? 0 : HSN.Rows[0]["BCD"];
-                    //dGridDetails.Rows[i].Cells["CustomsCess_Surcharge"].Value = HSN.Rows[0]["CustomsCess_Surcharge"].ToString() == "" ? 0 : HSN.Rows[0]["CustomsCess_Surcharge"];
+                //DataTable HSN = General.Get_DBRec_Details("Select * from hsn_number where HSNId = (select HSNCode from item where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value + ") ");
+                //bool LocalGST = false;
+                //string GSTNo = General.Retrieve_Name("Select GSTNo from Vendor Where VendId=" + cmbVendor.SelectedValue);
+                //if (GSTNo.Substring(0, 2) == "29")
+                //    LocalGST = true;
+                //else
+                //    LocalGST = false;
+                //if (HSN.Rows.Count > 0)
+                //{
+                //    dGridDetails.Rows[i].Cells["HSNCode"].Value = HSN.Rows[0]["HSN_Number"].ToString() == "" ? 0 : HSN.Rows[0]["HSN_Number"];
+                //    dGridDetails.Rows[i].Cells["HSNId"].Value = HSN.Rows[0]["HSNId"].ToString() == "" ? 0 : HSN.Rows[0]["HSNId"];
+                //    if (LocalGST == true)
+                //    {
+                //        dGridDetails.Columns["SGST"].Visible = true;
+                //        dGridDetails.Columns["CGST"].Visible = true;
+                //        dGridDetails.Columns["IGST"].Visible = false;
+                //        dGridDetails.Rows[i].Cells["SGST"].Value = HSN.Rows[0]["SGST"].ToString() == "" ? 0 : HSN.Rows[0]["SGST"];
+                //        dGridDetails.Rows[i].Cells["CGST"].Value = HSN.Rows[0]["CGST"].ToString() == "" ? 0 : HSN.Rows[0]["CGST"];
+                //        dGridDetails.Rows[i].Cells["IGST"].Value = 0;
+                //    }
+                //    else if (LocalGST == false)
+                //    {
+                //        dGridDetails.Columns["IGST"].Visible = true;
+                //        dGridDetails.Columns["SGST"].Visible = false;
+                //        dGridDetails.Columns["CGST"].Visible = false;
+                //        dGridDetails.Rows[i].Cells["IGST"].Value = HSN.Rows[0]["IGST"].ToString() == "" ? 0 : HSN.Rows[0]["IGST"];
+                //        dGridDetails.Rows[i].Cells["SGST"].Value = 0;
+                //        dGridDetails.Rows[i].Cells["CGST"].Value = 0;
+                //    }
+                //    //dGridDetails.Rows[i].Cells["BCD"].Value = HSN.Rows[0]["BCD"].ToString() == "" ? 0 : HSN.Rows[0]["BCD"];
+                //    //dGridDetails.Rows[i].Cells["CustomsCess_Surcharge"].Value = HSN.Rows[0]["CustomsCess_Surcharge"].ToString() == "" ? 0 : HSN.Rows[0]["CustomsCess_Surcharge"];
 
-                }
-                else
-                {
-                    dGridDetails.Rows[i].Cells["HSNCode"].Value = 0;
-                    dGridDetails.Rows[i].Cells["HSNId"].Value = 0;
-                    dGridDetails.Rows[i].Cells["SGST"].Value = 0;
-                    dGridDetails.Rows[i].Cells["CGST"].Value = 0;
-                    dGridDetails.Rows[i].Cells["IGST"].Value = 0;
-                    //dGridDetails.Rows[i].Cells["BCD"].Value = 0;
-                    //dGridDetails.Rows[i].Cells["BCD"].Value = 0;
-                    
-                }
+                //}
+                //else
+                //{
+                //    dGridDetails.Rows[i].Cells["HSNCode"].Value = 0;
+                //    dGridDetails.Rows[i].Cells["HSNId"].Value = 0;
+                //    dGridDetails.Rows[i].Cells["SGST"].Value = 0;
+                //    dGridDetails.Rows[i].Cells["CGST"].Value = 0;
+                //    dGridDetails.Rows[i].Cells["IGST"].Value = 0;
+                //    //dGridDetails.Rows[i].Cells["BCD"].Value = 0;
+                //    //dGridDetails.Rows[i].Cells["BCD"].Value = 0;
+
+                //}
+                dGridDetails.Rows[i].Cells["ForPartNo"].Value = General.Retrieve_Name("Select ItemCode as ForPartNo from item where ItemId = " + dGridDetails.Rows[i].Cells["ForPartId"].Value + " ");
+                dGridDetails.Rows[i].Cells["FTPartcode"].Value = General.Retrieve_Name("Select CompRefNo from item where ItemId = " + dGridDetails.Rows[i].Cells["ForPartId"].Value + "");
+                dGridDetails.Rows[i].Cells["ItemCode"].Value = General.Retrieve_Name("Select ItemCode from item where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value + " ");
+                dGridDetails.Rows[i].Cells["ItemName"].Value = General.Retrieve_Name("Select ItemName from item where ItemId = " + dGridDetails.Rows[i].Cells["ItemId"].Value + " ");
             }
 
         }

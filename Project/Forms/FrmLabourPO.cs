@@ -429,9 +429,9 @@ namespace eTrans
                             {
                                 //if (new_flag == true)
                                 //{
-                                //objLabourPO.UpdateEnquiryAndItemMaster(LabourPOGridDetails, txtPOId.Text.Trim(), cmbQuote.Text);
-                                //objLabourPO.UpdateEnquiryAndItemMasterForToolsAndGuages(LabourPOGridDetails, "SpecialTools", cmbQuote.Text);
-                                //objLabourPO.UpdateEnquiryAndItemMasterForToolsAndGuages(LabourPOGridDetails, "Guages", cmbQuote.Text);
+                                objLabourPO.UpdateEnquiryAndItemMaster(LabourPOGridDetails, txtPOId.Text.Trim());
+                                objLabourPO.UpdateEnquiryAndItemMasterForToolsAndGuages(LabourPOGridDetails, "SpecialTools");
+                                objLabourPO.UpdateEnquiryAndItemMasterForToolsAndGuages(LabourPOGridDetails, "Guages");
                                 //}
                                 objLabourPO.ModifyGridLabourPO(LabourPOGridDetails, Convert.ToInt32(txtPOId.Text.Trim())); //for PO which has already transaction MADE
                             }

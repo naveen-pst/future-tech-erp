@@ -23,7 +23,6 @@ Namespace Modules
         Public Sub GeneralOpenConnection()
             'Dim connectionString As String = "server=localhost;database=future_tech_erp;UID=root;password=root;integrated security=true;Convert Zero Datetime=True"
             Dim connectionString As String = "server=192.168.1.85;database=future_tech_erp;UID=root;password=root;integrated security=true;Convert Zero Datetime=True"
-            'Dim connectionString As String = "server=192.168.1.85;database=future_tech_erp_testing;UID=root;password=root;integrated security=true;Convert Zero Datetime=True"
             ModConnection.GeneraloCon = New MySqlConnection(connectionString)
             ModConnection.GeneraloCon.Open()
         End Sub

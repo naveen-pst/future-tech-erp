@@ -456,7 +456,7 @@
             this.groupBox2.Controls.Add(this.dtpGRNDate);
             this.groupBox2.Location = new System.Drawing.Point(6, 15);
             this.groupBox2.Name = "groupBox2";
-            this.groupBox2.Size = new System.Drawing.Size(1014, 320);
+            this.groupBox2.Size = new System.Drawing.Size(1014, 333);
             this.groupBox2.TabIndex = 244;
             this.groupBox2.TabStop = false;
             // 
@@ -469,6 +469,7 @@
             this.cmbRMShape.Name = "cmbRMShape";
             this.cmbRMShape.Size = new System.Drawing.Size(205, 25);
             this.cmbRMShape.TabIndex = 378;
+            this.cmbRMShape.SelectionChangeCommitted += new System.EventHandler(this.cmbRMShape_SelectionChangeCommitted);
             // 
             // label24
             // 

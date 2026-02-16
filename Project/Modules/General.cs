@@ -15,10 +15,42 @@ namespace eTrans.Modules
     {
         static public DataTable Get_DBRec_Details(string tQuery)
         {
-            MySqlDataAdapter adapter = new MySqlDataAdapter(tQuery, ModConnection.GeneraloCon);
-            DataTable table = new DataTable();
-            adapter.Fill(table);
-            return table;           
+            try
+            {
+                MySqlDataAdapter adapter = new MySqlDataAdapter(tQuery, ModConnection.GeneraloCon);
+                DataTable table = new DataTable();
+                adapter.Fill(table);
+                return table;
+            }
+            catch (Exception ex)
+            {
+                throw; // Re-throw to maintain existing behavior
+            }
+        }
+
+        /// <summary>
+        /// Transaction-aware Get_DBRec_Details overload - uses external transaction
+        /// </summary>
+        static public DataTable Get_DBRec_Details(string tQuery, MySqlTransaction transaction)
+        {
+            try
+            {
+                if (transaction == null)
+                {
+                    // If no transaction provided, use the non-transaction version
+                    return Get_DBRec_Details(tQuery);
+                }
+
+                MySqlCommand cmd = new MySqlCommand(tQuery, transaction.Connection, transaction);
+                MySqlDataAdapter adapter = new MySqlDataAdapter(cmd);
+                DataTable table = new DataTable();
+                adapter.Fill(table);
+                return table;
+            }
+            catch (Exception ex)
+            {
+                throw; // Re-throw to maintain existing behavior
+            }
         }
 
         static public void Get_DBRec_BindGrid(DataGridView tDataGrid, string tQuery)
@@ -29,24 +61,6 @@ namespace eTrans.Modules
             adapter.Fill(table);
             tDataGrid.DataSource = table;
         }
-
-        //static public void BindGridNoAutoGenerate(DataGridView tDataGrid, string tQuery)
-        //{
-        //    try
-        //    {
-        //        MySqlDataAdapter adapter = new MySqlDataAdapter();
-        //        DataTable table = new DataTable();
-
-        //        adapter = new MySqlDataAdapter(tQuery, ModConnection.GeneraloCon);
-        //        adapter.Fill(table);
-        //        tDataGrid.AutoGenerateColumns = false;
-        //        tDataGrid.DataSource = table;
-        //    }
-        //    catch (Exception ee)
-        //    {
-        //        MessageBox.Show(ee.Message);
-        //    }
-        //}
 
         static public int Retrieve_Id(string tQuery)
         {
@@ -249,6 +263,33 @@ namespace eTrans.Modules
                 DataTable table = new DataTable();
                 adapter.Fill(table);
                 
+                tComboBox.DataSource = table;
+                tComboBox.DisplayMember = table.Columns[1].Caption.ToString();
+                tComboBox.ValueMember = table.Columns[0].Caption.ToString();
+
+                tComboBox.SelectedIndex = -1;
+            }
+            catch (Exception ee)
+            {
+                MessageBox.Show(ee.Message);
+            }
+        }
+
+        static public void Load_Combo_Add_Row_At_End(ComboBox tComboBox, string tQuery)
+        {
+            try
+            {
+                MySqlCommand cmdSQL = new MySqlCommand();
+                MySqlDataAdapter adapter = new MySqlDataAdapter(tQuery, ModConnection.GeneraloCon);
+
+                DataTable table = new DataTable();
+                adapter.Fill(table);
+
+                DataRow newRow = table.NewRow();
+                newRow[0] = -1; // Use a unique value
+                newRow[1] = "Add New";
+                table.Rows.Add(newRow);
+
                 tComboBox.DataSource = table;
                 tComboBox.DisplayMember = table.Columns[1].Caption.ToString();
                 tComboBox.ValueMember = table.Columns[0].Caption.ToString();
@@ -509,6 +550,43 @@ namespace eTrans.Modules
             return tResult;
         }
 
+        /// <summary>
+        /// Transaction-aware Execute_Query overload - uses external transaction
+        /// </summary>
+        static public bool Execute_Query(string tQuery, MySqlTransaction transaction)
+        {
+            MySqlCommand cmdSQL = new MySqlCommand();
+            int ra;
+            bool tResult;
+
+            try
+            {
+                if (transaction == null)
+                {
+                    // If no transaction provided, use the non-transaction version
+                    return Execute_Query(tQuery);
+                }
+
+                cmdSQL = new MySqlCommand(tQuery, transaction.Connection, transaction);
+                ra = cmdSQL.ExecuteNonQuery();
+
+                if (ra == 0)
+                {
+                    tResult = false;
+                }
+                else
+                {
+                    tResult = true;
+                }
+            }
+            catch (Exception ee)
+            {
+                MessageBox.Show(ee.Message);
+                tResult = false;
+            }
+            return tResult;
+        }
+
         static public string  Get_New_Id(string tTableName, string tFieldName)
         {
             MySqlCommand cmdSQL = new MySqlCommand();
@@ -643,17 +721,6 @@ namespace eTrans.Modules
             return MaxMinyr;
         }
 
-        //static public bool GetBalQty(string tQuery)
-        //{
-        //    MySqlDataAdapter adapter = new MySqlDataAdapter(tQuery, ModConnection.GeneraloCon);
-        //    DataTable table = new DataTable();
-        //    adapter.Fill(table);
-        //    if (table.Rows.Count == 0)
-        //        return false;
-        //    else
-        //        return true;
-        //}
-
         static public bool Chk_Rec_Exist(string tQuery)
         {
             MySqlDataAdapter adapter = new MySqlDataAdapter(tQuery, ModConnection.GeneraloCon);
@@ -668,17 +735,7 @@ namespace eTrans.Modules
             {
                 return false;
             }
-            //else if (Convert.ToBoolean(table.Rows[0][0].ToString()) == "false)
-            //{
-            //    return false;
-            //}
             return true;
-          
-            //if (Convert.ToInt32(table.Rows[0][0].ToString()) == 0)
-            //{
-            //    return false;
-            //}
-            //else
             //{
             //    return true;
             //}
@@ -1257,6 +1314,9 @@ namespace eTrans.Modules
         public static Double Val(string value)
         {
             String result = String.Empty;
+
+            if (string.IsNullOrWhiteSpace(value))
+                return 0;
             foreach (char c in value)
             {
                 if (Char.IsNumber(c) || c.Equals('.'))
@@ -1370,7 +1430,30 @@ namespace eTrans.Modules
         }
 
 
-        
+
+        static public bool GridChk_Dupl_2Cols2(DataGridView dGridDetails, string Col1, string Col2)
+        {
+            for (int i = 0; i < dGridDetails.Rows.Count - 1; i++)
+            {
+                for (int j = i + 1; j < dGridDetails.Rows.Count; j++)
+                {
+                    int a = Convert.ToInt32(dGridDetails.Rows[i].Cells[Col1].Value.ToString()) + Convert.ToInt32(dGridDetails.Rows[i].Cells[Col2].Value.ToString());
+                    int b = Convert.ToInt32(dGridDetails.Rows[j].Cells[Col1].Value.ToString()) + Convert.ToInt32(dGridDetails.Rows[j].Cells[Col2].Value.ToString());
+                    if (a == b)
+                    {
+                        MessageBox.Show(Form.ActiveForm, "Duplication of Item," + Col2 + " is not Allowed...!" + Environment.NewLine + "See Rows: " + i + " and  " + j, "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                        return false;
+                    }
+                }
+            }
+            return true;
+        }
+
+
+
+
+
+
 
 
 

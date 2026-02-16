@@ -110,7 +110,7 @@ namespace eTrans
 
                 case "FrmItem":
                     //tQuery = "select PartNo as SlNo,PartNo as PartNo,DrwCode as DrwCode,Category as Category,Description as Description,Unit as Unit,UnitRate as UnitRate from tblProductDetails where CompanyId =  '" + Variabl.gCompanyId + "'";
-                    tQuery = "SELECT PD.ItemId as SlNo,ItemId,PD.ItemCode as PartNumber ,PD.CompRefNo as FTPartCode ,PD.FTCode as FTCode  ,CC.CategoryName as Category, PD.ItemName as ItemName, PD.MeasureUnit as Unit, PD.Rate as Rate " +
+                    tQuery = "SELECT PD.ItemId as SlNo,ItemId,PD.ItemCode as PartNumber ,PD.CompRefNo as CompRefCode ,PD.FTCode as FTCode  ,CC.CategoryName as Category, PD.ItemName as ItemName, PD.MeasureUnit as Unit, PD.Rate as Rate " +
                              "FROM Category CC INNER JOIN Item PD ON CC.CategoryCode = PD.CategoryCode where PD.CompanyId = " + Variabl.gCompanyId + "  and PD.Hide=false order by PD.ItemId";                 
                    General.Get_DBRec_BindGrid(dGridView, tQuery);
                    dGridView.Columns["ItemId"].Visible = false;
@@ -758,6 +758,12 @@ namespace eTrans
 
                     break;
 
+                case "FrmToolCribIssue":
+                    tQuery = "select TC.IssId as SlNo,TC.IssId as IssId,TC.IssNo as IssueNo,TC.IssuedDate as IssuedDate,(select UserName from User U  where TC.IssuedBy = U.UserId) as IssuedBy from ToolCribIssue TC";
+                    General.Get_DBRec_BindGrid(dGridView, tQuery);
+                    dGridView.Columns["IssId"].Visible = false;
+                    break;
+
             }
 
            LoadCriteria();
@@ -832,7 +838,7 @@ namespace eTrans
                     cboSelectCriterea.Items.Add("PartNumber");
                     cboSelectCriterea.Items.Add("Category");
                     cboSelectCriterea.Items.Add("ItemName");
-                    cboSelectCriterea.Items.Add("FTPartCode");
+                    cboSelectCriterea.Items.Add("CompRefCode");
                     cboSelectCriterea.Items.Add("FTCode");
                     break;
 
@@ -1222,7 +1228,15 @@ namespace eTrans
                 case "frmInstrumentType":
                     cboSelectCriterea.Items.Add("Description");
                     break;
-                    
+
+                case "FrmToolCribIssue":
+
+                    cboSelectCriterea.Items.Add("IssNo");
+                    cboSelectCriterea.Items.Add("IssuedDate");
+                    cboSelectCriterea.Items.Add("IssuedBy");
+                    //cboSelectCriterea.Items.Add("VendorName");
+                    break;
+
             }
         }        
 
@@ -1556,27 +1570,27 @@ namespace eTrans
                     switch (tSelectedCriteria)
                     {
                         case "FTCode":
-                            tQuery = "SELECT PD.ItemId as SlNo, PD.ItemId as ItemId, PD.ItemCode as PartNumber ,PD.CompRefNo as FTPartCode ,PD.FTCode as FTCode  , PD.ItemName as ItemName, PD.MeasureUnit as Unit, PD.Rate as Rate " +
+                            tQuery = "SELECT PD.ItemId as SlNo, PD.ItemId as ItemId, PD.ItemCode as PartNumber ,PD.CompRefNo as CompRefCode ,CONCAT('FT-I-',PD.FTCode) as FTCode  , PD.ItemName as ItemName, PD.MeasureUnit as Unit, PD.Rate as Rate " +
                            "FROM Item PD  where PD.FTCode like '" + tSelectedTex + "' and PD.CompanyId = " + Variabl.gCompanyId + " and PD.Hide=false order by PD.ItemId";
                             dGridView.Columns["ItemId"].Visible = false;
                             break;
 
 
-                        case "FTPartCode":
-                            tQuery = "SELECT PD.ItemId as SlNo, PD.ItemId as ItemId, PD.ItemCode as PartNumber ,PD.CompRefNo as FTPartCode ,PD.FTCode as FTCode  , PD.ItemName as ItemName, PD.MeasureUnit as Unit, PD.Rate as Rate " +
+                        case "CompRefCode":
+                            tQuery = "SELECT PD.ItemId as SlNo, PD.ItemId as ItemId, PD.ItemCode as PartNumber ,PD.CompRefNo as FTPartCode ,CONCAT('FT-I-',PD.FTCode) as FTCode  , PD.ItemName as ItemName, PD.MeasureUnit as Unit, PD.Rate as Rate " +
                            "FROM Item PD  where PD.CompRefNo like '" + tSelectedTex + "' and PD.CompanyId = " + Variabl.gCompanyId + " and PD.Hide=false order by PD.ItemId";
                             dGridView.Columns["ItemId"].Visible = false;
                             break;
 
 
                         case "PartNumber":
-                            tQuery = "SELECT PD.ItemId as SlNo, PD.ItemId as ItemId, PD.ItemCode as PartNumber ,PD.CompRefNo as FTPartCode ,PD.FTCode as FTCode  , PD.ItemName as ItemName, PD.MeasureUnit as Unit, PD.Rate as Rate " +
+                            tQuery = "SELECT PD.ItemId as SlNo, PD.ItemId as ItemId, PD.ItemCode as PartNumber ,PD.CompRefNo as FTPartCode ,CONCAT('FT-I-',PD.FTCode) as FTCode  , PD.ItemName as ItemName, PD.MeasureUnit as Unit, PD.Rate as Rate " +
                            "FROM Item PD  where PD.ItemCode like '" + tSelectedTex + "' and PD.CompanyId = " + Variabl.gCompanyId + " and PD.Hide=false order by PD.ItemId";
                             dGridView.Columns["ItemId"].Visible = false;
                             break;
 
                         case "Category":                          
-                            tQuery = "SELECT PD.ItemId as SlNo, PD.ItemId as ItemId,PD.ItemCode as PartNumber ,PD.CompRefNo as FTPartCode ,PD.FTCode as FTCode  , CC.CategoryName as Category, PD.ItemName as ItemName, PD.MeasureUnit as Unit, PD.Rate as Rate " +
+                            tQuery = "SELECT PD.ItemId as SlNo, PD.ItemId as ItemId,PD.ItemCode as PartNumber ,PD.CompRefNo as FTPartCode ,CONCAT('FT-I-',PD.FTCode) as FTCode  , CC.CategoryName as Category, PD.ItemName as ItemName, PD.MeasureUnit as Unit, PD.Rate as Rate " +
                            "FROM Category CC INNER JOIN Item PD ON CC.CategoryCode = PD.CategoryCode where CC.CategoryName like '" + tSelectedTex + "' and PD.CompanyId = " + Variabl.gCompanyId + " and PD.Hide=false order by PD.ItemId";
                             dGridView.Columns["ItemId"].Visible = false;
                             break;
@@ -2429,17 +2443,17 @@ namespace eTrans
                     switch (tSelectedCriteria)
                     {
                         case "II No":
-                            tQuery = "Select Id as SlNo,InsNo as InsNo,DcNo as DcNo,InsDate as InsDate," +
-                                     "(Select ItemCode from item where ItemId = II.ItemId) as PartNo, (Select OperationType from operations where OPNo= II.Operations) as Operations " +
-                                    "from inwardinspection II where II No like '" + tSelectedTex + "' and CompanyId = " + Variabl.gCompanyId + " ";
+                            tQuery = "Select Id as Id, Id as SlNo,InsNo as InsNo,DcNo as DcNo,InsDate as InsDate," +
+                                     "(Select ItemCode from item where ItemId = II.ItemId) as PartNo " +
+                                    "from inwardinspection II where InsNo like '" + tSelectedTex + "' and CompanyId = " + Variabl.gCompanyId + " ";
 
                             dGridView.Columns["InsNo"].Visible = true;
                             break;
 
                         case "II Date":
-                            tQuery = "Select Id as SlNo,InsNo as InsNo,DcNo as DcNo,InsDate as InsDate," +
-                                     "(Select ItemCode from item where ItemId = II.ItemId) as PartNo, (Select OperationType from operations where OPNo= II.Operations) as Operations " +
-                                    "from inwardinspection II where II Datee like '" + tSelectedTex + "' and CompanyId = " + Variabl.gCompanyId + " ";
+                            tQuery = "Select Id as Id, Id as SlNo,InsNo as InsNo,DcNo as DcNo,InsDate as InsDate," +
+                                     "(Select ItemCode from item where ItemId = II.ItemId) as PartNo " +
+                                    "from inwardinspection II where InsDate like '" + tSelectedTex + "' and CompanyId = " + Variabl.gCompanyId + " ";
 
                             dGridView.Columns["InsNo"].Visible = true;
                             break;
@@ -2449,8 +2463,8 @@ namespace eTrans
                             //tQuery = "select DcInvId as SlNo,DcInvId as DcInvId,InvNo as InvNo,Format(InvDate ,'dd/mm/yyyy') as InvDate,Cust.CustName as CustName, TotVal as TotVal from [Customer] Cust INNER JOIN [DcInv] DcInvoice" +
                             //     "where Cust.CustName  like  '" + tSelectedTex + "' and DcInvoice.CompanyId = " + Variabl.gCompanyId + "";
 
-                            tQuery = "Select Id as SlNo,InsNo as InsNo,DcNo as DcNo,InsDate as InsDate," +
-                                     "(Select ItemCode from item where ItemId = II.ItemId) as PartNo, (Select OperationType from operations where OPNo= II.Operations) as Operations " +
+                            tQuery = "Select Id as Id, Id as SlNo,InsNo as InsNo,DcNo as DcNo,InsDate as InsDate," +
+                                     "(Select ItemCode from item where ItemId = II.ItemId) as PartNo " +
                                     "from inwardinspection II where PartNo like '" + tSelectedTex + "' and CompanyId = " + Variabl.gCompanyId + " ";
 
 
@@ -3128,7 +3142,33 @@ namespace eTrans
                     //cboSelectCriterea.Items.Add("PartName");
                     //cboSelectCriterea.Items.Add("VendorName");
                     break;
-                    
+
+                case "FrmToolCribIssue":
+
+                    switch (tSelectedCriteria)
+                    {
+                        case "IssNo":
+                            //tQuery = "select PI.IndentId as SlNo,PI.IndentId as IndentId,PI.IndentNo as IndentNo,(select P.ProjectName from Projects P where P.Id = PI.ProjectId) as Project,(select I.ItemCode from item I where PSI.ForPartNoId = I.ItemId) as ForPartNo from outsourcingindent PI,outsourcingindentsub PSI where PI.IndentId =PSI.IndentId  AND PI.IndentNo like '" + tSelectedTex + "' AND PI.CompanyId = " + Variabl.gCompanyId + " ";
+                            tQuery = "select TC.IssId as SlNo,TC.IssId as IssId,TC.IssNo as IssueNo,TC.IssuedDate as IssuedDate,(select UserName from User U  where TC.IssuedBy = U.UserId) as IssuedBy from ToolCribIssue TC Where TC.IssNo like '%" + tSelectedTex + "%'";
+                            dGridView.Columns["SlNo"].Visible = false;
+                            break;
+
+                        case "Customer":
+                            //tQuery = "select PI.IndentId as SlNo,PI.IndentId as IndentId,PI.IndentNo as IndentNo,(select P.ProjectName from Projects P where P.Id = PI.ProjectId) as Project,(select I.ItemCode from item I where PSI.ForPartNoId = I.ItemId) as ForPartNo from outsourcingindent PI,outsourcingindentsub PSI, Item I where PI.IndentId =PSI.IndentId AND PSI.ForPartNoId = I.ItemId AND I.ItemCode like '%" + tSelectedTex + "' AND PI.CompanyId = " + Variabl.gCompanyId + " ";
+                            tQuery = "select TC.IssId as SlNo,TC.IssId as IssId,TC.IssNo as IssueNo,TC.IssuedDate as IssuedDate,(select UserName from User U  where TC.IssuedBy = U.UserId) as IssuedBy from ToolCribIssue TC Where TC.IssuedDate='" + tSelectedTex + "'";
+                            dGridView.Columns["SlNo"].Visible = false;
+                            break;
+
+                        case "PartName":
+                            //tQuery = "select PI.IndentId as SlNo,PI.IndentId as IndentId,PI.IndentNo as IndentNo,(select P.ProjectName from Projects P where P.Id = PI.ProjectId) as Project,(select I.ItemCode from item I where PSI.ForPartNoId = I.ItemId) as ForPartNo from outsourcingindent PI,outsourcingindentsub PSI,projects P where PI.ProjectId = P.Id and  P.ProjectName like '" + tSelectedTex + "'   And  PI.CompanyId = " + Variabl.gCompanyId + " ";
+                            tQuery = "select TC.IssId as SlNo,TC.IssId as IssId,TC.IssNo as IssueNo,TC.IssuedDate as IssuedDate,(select UserName from User U  where TC.IssuedBy = U.UserId) as IssuedBy from ToolCribIssue TC Where U.UserName like '%" + tSelectedTex + "%'";
+                            dGridView.Columns["SlNo"].Visible = false;
+                            break;
+
+
+                    }
+                    break;
+
 
 
 

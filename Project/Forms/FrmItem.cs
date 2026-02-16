@@ -215,6 +215,8 @@ namespace eTrans.Forms
             Variabl.gViewValue = null;
             General.Load_Combo(cmbHSNCode,"Select HSNId,HSN_Number from hsn_number Order by HSN_Number");
             General.Load_Combo(cmbIntermediatePart, "select ItemId,concat(ItemCode,'" +"  "+ "',CompRefNo) from item where CategoryCode = 2");
+            General.Load_Combo_Add_Row_At_End(cmbMake, "Select eid,Make from settings_Make Order by Make");
+            
 
         }
 
@@ -412,6 +414,7 @@ namespace eTrans.Forms
                     objVItem.LogisticFactor = Convert.ToDecimal(txtLogisticFactor.Text);
                     //objVItem.PartShapeId = Convert.ToInt32(cmbPartForm.SelectedValue);
                     objVItem.DrawingUnit = cmbdrawingUnit.Text;
+                    objVItem.RefMakeId = Convert.ToInt32(cmbMake.SelectedValue);
 
                     objVItem.Density = Convert.ToDouble(txtDensity.Text.Trim());
                     //objVItem.RawMaterialId = Convert.ToInt32(cmbRawMaterial.SelectedValue);
@@ -745,6 +748,8 @@ namespace eTrans.Forms
                         if (cboCategory.Text.IndexOf("Tools", StringComparison.OrdinalIgnoreCase) >= 0)
                         {
                             lblEditTool.Visible = true;
+                            //string Make= General.Retrieve_Name("Select Make from tools_master_List Where EnquiryItemId=" + objVItem.ItemId);
+                            //cmbMake.SelectedValue = General.Retrieve_Id("Select eid from settings_Make Where Make='" + Make + "'");
                         }
 
                         if (cboCategory.Text.IndexOf("INSTRUMENTS", StringComparison.OrdinalIgnoreCase) >= 0)
@@ -838,6 +843,7 @@ namespace eTrans.Forms
 
 
                         cmbProject.SelectedValue = General.Retrieve_Id("Select ProjectId from ProjectItemDetails Where PartId=" + objVItem.ItemId);
+                        cmbMake.SelectedValue = objVItem.RefMakeId;
 
                         if (cboCategory.Text=="GAUGES")
                         {
@@ -1010,10 +1016,6 @@ namespace eTrans.Forms
                         objVItem.IGST = Convert.ToDecimal(txtIGST.Text.Trim().ToString());
 
 
-
-
-
-
                     //if (cboTariffNo.Text == "")
                     //    objVItem.TariffNo = "";
                     //else
@@ -1024,7 +1026,6 @@ namespace eTrans.Forms
                     objVItem.SGST = Convert.ToDecimal(txtSGST.Text);
                     objVItem.CGST = Convert.ToDecimal(txtCGST.Text);
                     objVItem.IGST = Convert.ToDecimal(txtIGST.Text);
-                   
 
                     if (chIsBOM.Checked == true)
                         objVItem.IsBOM = true;
@@ -1052,6 +1053,7 @@ namespace eTrans.Forms
                     objVItem.DrawingUnit = cmbdrawingUnit.Text;
 
                     objVItem.Density = Convert.ToDouble(txtDensity.Text);
+                    objVItem.RefMakeId = Convert.ToInt32(cmbMake.SelectedValue);
 
                     if (chkOneOff.Checked == true)
                         objVItem.OneOff = true;
@@ -2335,6 +2337,24 @@ namespace eTrans.Forms
             {
                 FrmItemMoreDetails chfrmMoreDetails = new FrmItemMoreDetails();
                 chfrmMoreDetails.ShowDialog();
+            }
+        }
+
+        private void cmbMake_SelectionChangeCommitted(object sender, EventArgs e)
+        {
+            if (cmbMake.SelectedValue != null && cmbMake.SelectedValue.ToString() == "-1")
+            {
+                // Open the AddMakeForm as a non-blocking form
+                var addItemForm = new FrmCodeSetup();
+
+                // Subscribe to the event for notification when an item is added
+                addItemForm.ItemAdded += (s, args) =>
+                {
+                    Variabl.gCodeSetup = "";
+                    General.Load_Combo_Add_Row_At_End(cmbMake, "Select eid,Make from settings_Make Order by Make");
+                };
+
+                addItemForm.Show(); // Non-blocking call, no DialogResult interference
             }
         }
     }

@@ -113,7 +113,7 @@ namespace eTrans.ClassDomain
         public int Rm_Desc_For_AdvLisc;
         public int RMLeadTime = 0;
         public string RMDescription = "";
-
+        public int RefMakeId;
 
 
 

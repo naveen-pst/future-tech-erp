@@ -18,7 +18,7 @@ namespace eTrans.ClassImpl
          public DataTable ClearIndentGrid()
         {
             string tQuery = "";
-            tQuery = "select * from PurchaseIndentSub where IndentId =0";
+            tQuery = "select * from RC_OP_Ref where ID =0";
             MySqlDataAdapter adapter = new MySqlDataAdapter(tQuery, ModConnection.GeneraloCon);
             DataTable table = new DataTable();
             adapter.Fill(table);           
@@ -111,7 +111,7 @@ namespace eTrans.ClassImpl
                       "," + (dRow["LoadAllMachines"].ToString() == "" ? 0 : dRow["LoadAllMachines"]) + "," + (dRow["RefMachineId"].ToString() == "" ? 0 : dRow["RefMachineId"]) +
                       ",'" + (dRow["EstLeadDays"].ToString() == "" ? 0 : dRow["EstLeadDays"]) + "','" + (dRow["PoType"].ToString() == "" ? 0 : dRow["PoType"]) + "'," + 
                       (dRow["CMMNestingQTY"].ToString() == "" ? 0 : dRow["CMMNestingQTY"]) + "," + (dRow["RefDepartment"].ToString() == "" ? 0 : dRow["RefDepartment"])
-                      + "," + (dRow["IntermediatePartId"].ToString() == "" ? 0 : dRow["IntermediatePartId"]) + ",'" + dRow["Instructions1"] +"','" + dRow["InstrumentsId"] + "','" +
+                      + "," + (dRow["IntermediatePartId"].ToString() == "" ? 0 : dRow["IntermediatePartId"]) + ",'" + dRow["Instructions1"].ToString().Replace("'","''") +"','" + dRow["InstrumentsId"] + "','" +
                       dRow["ProcessType"] + "'," + General.Val(dRow["Outsourced"].ToString()) + " )";
                 General.Execute_Query(tQuery);
             }
@@ -192,8 +192,8 @@ namespace eTrans.ClassImpl
         public DataTable GetGridRouteCardTemplate(string ItemId, string tRCTId)
         {
             string tQuery = "";
-            //tQuery = "select * from rc_OP_Ref where ItemId= " + ItemId + " order by ID";
-            tQuery = "select * from rc_OP_Ref where ItemId= " + ItemId + " order by OP_Num";
+            //tQuery = "select * from rc_OP_Ref where ItemId= " + ItemId + " order by OP_Num";
+            tQuery = "select * from rc_OP_Ref where RefRCSummaryId= " + tRCTId + " order by OP_Num";
             MySqlDataAdapter adapter = new MySqlDataAdapter(tQuery, ModConnection.GeneraloCon);
             DataTable table = new DataTable();
 
@@ -247,7 +247,7 @@ namespace eTrans.ClassImpl
 
             //General.Insert_Update_Delete("delete from PurchaseRfqSpecialProces where EnquiryId = " + tRfqId);
             General.Insert_Update_Delete("delete from RC_Summary where Id = " + Id);
-            General.Insert_Update_Delete("delete from RC_OP_Ref where Id = " + Id);
+            General.Insert_Update_Delete("delete from RC_OP_Ref where RefRCSummaryId = " + Id);
             return true;
 
             //foreach (DataRow dRow in tTable.Rows)

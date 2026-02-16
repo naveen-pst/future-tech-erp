@@ -27,7 +27,7 @@ namespace eTrans.Forms
 
         public int ItemId { get; set; }
         public double QtyDN { get; set; }
-        public string PartNo { get; set; }
+        public string ForPartNo { get; set; }
         public string ItemName { get; set; }
         public string ItemCode { get; set; }
         public string Remarks { get; set; }
@@ -40,6 +40,8 @@ namespace eTrans.Forms
         public int SLNO { get; set; }
         public string InvNo { get; set; }
         //public bool Add { get; set; }
+        public int ForPartId { get; set; }
+
         public frmPurchaseGRNGridDetails()
         {
             InitializeComponent();
@@ -88,8 +90,8 @@ namespace eTrans.Forms
                 txtInvId.Text = Variabl.gGrngridchildInvId.ToString();
                 txtRefDcNo.Text = Variabl.gGrngridchildDcNo.ToString();
                 int PID = Convert.ToInt32(txtRefPo.Text);
-                txtBatchNo.Text = "BtchNo" + Variabl.gGrngridchildInvId;
-                txtPoBalQTy.Text = General.Retrieve_Name("select QtyToReci from serviceposub where POId=" + PID + "");
+                //txtBatchNo.Text = Variabl.gGrngridchildInvId.ToString();
+                //txtPoBalQTy.Text = General.Retrieve_Name("select QtyToReci from purchasesub where POId=" + PID + "and  ItemId = " + Variabl.gGridRowItemId);
 
                 //int GridPobalQtyA = Convert.ToInt32(txtPoBalQTy.Text);
                 //int  Qtydn=Convert.ToInt32(txtQtyRecd.Text);
@@ -146,12 +148,14 @@ namespace eTrans.Forms
                     //{
 
                     objVGridDetails.SLNO = Convert.ToInt32(txtSlNo.Text);
-                    objVGridDetails.PartNo = (cmbPartName.Text).ToString();
-                    objVGridDetails.ItemName = (txtItemName.Text);
+                    objVGridDetails.PartNo = Convert.ToInt32( cmbPartName.SelectedValue);
+                    //objVGridDetails.ItemName = (txtItemName.Text);
+                    objVGridDetails.ItemId = Convert.ToInt32(cmbItemCode.SelectedValue);
                     objVGridDetails.QtyDN = Convert.ToDouble(txtQtyDN.Text);
                     objVGridDetails.QtyRecd = Convert.ToDouble(txtQtyRecd.Text);
                     objVGridDetails.QtyToStock = Convert.ToDouble(txtQtyRecd.Text);
                     objVGridDetails.PoBalQTy = Convert.ToDouble(txtPoBalQTy.Text);
+                    
 
                     if ((txtBatchNo.Text) == "")
                     {
@@ -179,9 +183,9 @@ namespace eTrans.Forms
                     if (!string.IsNullOrEmpty(cmbPartName.Text))
                     {
                         SLNO = Convert.ToInt32(txtSlNo.Text);
-                        PartNo = (cmbPartName.Text).ToString();
+                        ForPartNo = (cmbPartName.Text).ToString();
                         //ItemId = Variabl.PurcItemID;
-                        ItemId = Convert.ToInt32(cmbPartName.SelectedValue);
+                        ItemId = Convert.ToInt32(cmbItemCode.SelectedValue);
                         ItemName = (txtItemName.Text);
                         QtyDN = Convert.ToDouble(txtQtyDN.Text);
                         QtyRecd = Convert.ToDouble(txtQtyRecd.Text);
@@ -190,7 +194,7 @@ namespace eTrans.Forms
                         double POBalQty = 0;
                         PoBalQTy = calcPOBalQty(POBalQty);
                         BatchNo = (txtBatchNo.Text).ToString();
-
+                        ForPartId = Convert.ToInt32(cmbPartName.SelectedValue);
                         if (txtWoNo.Text == null)
                         {
                             txtWoNo.Text = "0";
@@ -218,27 +222,23 @@ namespace eTrans.Forms
 
         private void cmbPartName_SelectedIndexChanged(object sender, EventArgs e)
         {
-            if (!string.IsNullOrEmpty(cmbPartName.Text) && cmbPartName.SelectedIndex > -1 && cmbPartName.Text != "System.Data.DataRowView")
-            {
-
-                DataTable Table = General.Get_DBRec_Details("Select * from Item Where ItemCode = '" + cmbPartName.Text + "'");
-                txtItemName.Text = Table.Rows[0]["ItemName"].ToString();
-                ItemCode = Table.Rows[0]["ItemCode"].ToString();
-                Variabl.PurcItemID = Convert.ToInt16(Table.Rows[0]["ItemId"]);
-                int PID = Variabl.gGrngridchildPoNo;
-                txtPoBalQTy.Text = General.Retrieve_Name("select QtyToReci from purchposub where POId=" + PID + " and ItemId=" + Variabl.PurcItemID + "");
-            }
+            int selectedId;
+            if (cmbPartName.SelectedIndex > -1 && cmbPartName.SelectedValue != null && int.TryParse(cmbPartName.SelectedValue.ToString(), out selectedId) && selectedId > 0)
+                    General.Load_Combo(cmbItemCode,"Select * from Item Where ItemId in (Select ItemId from PurchPOSub Where ForPartId=" + cmbPartName.SelectedValue + " and POId=" + txtRefPo.Text + ")");
         }
 
         private void txtRefPo_TextChanged(object sender, EventArgs e)
         {
-
-            int PID = Convert.ToInt32(txtRefPo.Text);
-            int ItemID = Convert.ToInt32(General.Retrieve_Id("select ItemId from purchposub where POId=" + PID + ""));
-            Variabl.gPurchasePogrnItemId = ItemID;
-            DataTable Table = General.Get_DBRec_Details("select * from Item where ItemId=" + ItemID + "");
-            cmbPartName.Text = Table.Rows[0]["ItemCode"].ToString();
-            txtItemName.Text = Table.Rows[0]["ItemName"].ToString();
+            //if (Convert.ToInt32(cmbItemCode.SelectedValue) > 0)
+            //{
+            //    int PID = Convert.ToInt32(txtRefPo.Text);
+            //    //int ItemID = Convert.ToInt32(General.Retrieve_Id("select ItemId from purchposub where POId=" + PID + ""));
+            //    int ItemID = Convert.ToInt32(cmbItemCode.SelectedValue);
+            //    Variabl.gPurchasePogrnItemId = ItemID;
+            //    DataTable Table = General.Get_DBRec_Details("select * from Item where ItemId=" + ItemID + "");
+            //    cmbPartName.Text = Table.Rows[0]["ItemCode"].ToString();
+            //    txtItemName.Text = Table.Rows[0]["ItemName"].ToString();
+            //}
         }
 
         public bool isvalid()
@@ -404,6 +404,26 @@ namespace eTrans.Forms
 
         }
 
+        private void cmbItemCode_SelectionChangeCommitted(object sender, EventArgs e)
+        {
+            var row = cmbItemCode.SelectedItem as System.Data.DataRowView;
+            if (row == null) return;
+
+            int itemId;
+            if (int.TryParse(row["ItemId"].ToString(), out itemId) && itemId > 0)
+            {
+
+                DataTable Table = General.Get_DBRec_Details("Select * from Item Where ItemCode = '" + cmbItemCode.Text + "'");
+                txtItemName.Text = Table.Rows[0]["ItemName"].ToString();
+                ItemCode = Table.Rows[0]["ItemCode"].ToString();
+                Variabl.PurcItemID = Convert.ToInt16(Table.Rows[0]["ItemId"]);
+                txtRefPo.Text = Variabl.gGrngridchildPoNo.ToString();
+                txtInvId.Text = Variabl.gGrngridchildInvId.ToString();
+                txtRefDcNo.Text = Variabl.gGrngridchildDcNo.ToString();
+                int PID = Variabl.gPOIdForGRN;
+                txtPoBalQTy.Text = General.Retrieve_Name("select QtyToReci from purchposub where POId=" + PID + " and ItemId=" + Variabl.PurcItemID + "");
+            }
+        }
     }
 }
 

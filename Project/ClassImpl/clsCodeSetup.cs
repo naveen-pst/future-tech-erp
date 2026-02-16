@@ -60,6 +60,10 @@ namespace eTrans.ClassImpl
                 {
                     tQuery = "select Id as ClassId,FreightType as ClassDesc from " + tTableName + "  order by Id";
                 }
+                else if (tTableName == "Settings_Make")
+                {
+                    tQuery = "select eid as ClassId,Make as ClassDesc from " + tTableName + "  order by eid";
+                }
 
                 adapter = new MySqlDataAdapter(tQuery, ModConnection.GeneraloCon);
                 table = new DataTable();
@@ -90,6 +94,10 @@ namespace eTrans.ClassImpl
             else if (tTable == "BusinessType")
             {
                 tQuery = "Select Count(*) as tCount from " + tTable + " where BusiType <> " + tCodeNo + " and BusiTypeName = '" + tCodeParameter + "'";
+            }
+            else if (tTable == "Setting_Make")
+            {
+                tQuery = "Select Count(*) as tCount from " + tTable  + " where eid <> " + tCodeNo + " and Make = '" + tCodeParameter + "'";
             }
             MySqlDataAdapter adapter = new MySqlDataAdapter(tQuery, ModConnection.GeneraloCon);
             DataTable table = new DataTable();
@@ -123,6 +131,10 @@ namespace eTrans.ClassImpl
             else if (tTable == "Freight")
             {
                 tQuery = "Select *  from " + tTable + " where FreightType = '" + tCodeName + "'";
+            }
+            else if (tTable == "Settings_Make")
+            {
+                tQuery = "Select *  from " + tTable + " where Make = '" + tCodeName + "'";
             }
             MySqlDataAdapter adapter = new MySqlDataAdapter(tQuery, ModConnection.GeneraloCon);
             DataTable table = new DataTable();
@@ -168,6 +180,12 @@ namespace eTrans.ClassImpl
                         "(" + objVCodeSetup.CodeNo + ",'" + objVCodeSetup.CodeParameter + "')";
 
             }
+            else if (objVCodeSetup.TableName == "Settings_Make")
+            {
+                tQuery = "INSERT INTO " + objVCodeSetup.TableName + " (eid,Make)VALUES " +
+                        "(" + objVCodeSetup.CodeNo + ",'" + objVCodeSetup.CodeParameter + "')";
+
+            }
             return (General.Execute_Query(tQuery));
         }
 
@@ -192,6 +210,12 @@ namespace eTrans.ClassImpl
                         ",IsActive =" + objVCodeSetup.IsActive + " WHERE BusiType = " + objVCodeSetup.CodeNo + "";
 
             }
+            else if (objVCodeSetup.TableName == "Settings_Make")
+            {
+                tQuery = "UPDATE " + objVCodeSetup.TableName + " SET Make = '" + objVCodeSetup.CodeParameter + "'" +
+                        " WHERE eid = " + objVCodeSetup.CodeNo + "";
+
+            }
             return (General.Execute_Query(tQuery));
         }
 
@@ -214,6 +238,10 @@ namespace eTrans.ClassImpl
             else if (tTable == "Freight")
             {
                 tQuery = "select * from " + tTable + " where Id = " + tCodeNo + "";
+            }
+            else if (tTable == "Settings_Make")
+            {
+                tQuery = "select * from " + tTable + " where eid = " + tCodeNo + "";
             }
             adapter = new MySqlDataAdapter(tQuery, ModConnection.GeneraloCon);
             DataTable table = new DataTable();
@@ -244,6 +272,12 @@ namespace eTrans.ClassImpl
             {
                 objVCodeSetup.CodeNo = table.Rows[0]["Id"].ToString();
                 objVCodeSetup.CodeParameter = table.Rows[0]["FreightType"].ToString();
+                //objVCodeSetup.IsActive = Convert.ToBoolean(table.Rows[0]["IsActive"]);
+            }
+            else if (tTable == "Settings_Make")
+            {
+                objVCodeSetup.CodeNo = table.Rows[0]["eid"].ToString();
+                objVCodeSetup.CodeParameter = table.Rows[0]["Make"].ToString();
                 //objVCodeSetup.IsActive = Convert.ToBoolean(table.Rows[0]["IsActive"]);
             }
 

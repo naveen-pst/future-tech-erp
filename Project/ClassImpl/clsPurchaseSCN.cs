@@ -793,9 +793,9 @@ namespace eTrans.ClassImpl
 
             if (new_flag == true || StoreAddId != 0)
             {
-                newStoreAddId = add_New_rec_StoreAdd(objVPurchaseSCN);
+                //newStoreAddId = add_New_rec_StoreAdd(objVPurchaseSCN);
+                newStoreAddId = add_New_rec_StoreAdd(tSCNId);
                 //clsobj.update_rec ("update Purchase set StoreAddId=" & new_StoreAdd_Id & " where SCNPurchId=" & Val(txtId))
-
                 General.Insert_Update_Delete("Update Purchase P,purchasesub PSB set P.StoreAddId = " + newStoreAddId + " where P.InvId = PSB.InvId and PSB.SCNPurchaseId = " + tSCNId + " ");
                 foreach (DataGridViewRow dRow in tTable.Rows)
                 {
@@ -808,11 +808,14 @@ namespace eTrans.ClassImpl
                     //Else
                     //.Fields("Rate") = clsobj.Retrieve_Id("Select Rate from StoreAddSub Where ItemId = " & ItemId & " and Id in(Select Id from StoreAdd Where AddNo = '" & cmbPurchGRNId.Text & "' and TS=2)") 'clsobj.Retrieve_Id("select rate from Item where itemcode='" & Replace(Trim(msflex.TextMatrix(i, 1)), "'", "''") & "'")
                     //End If
-
-
+                    DataTable tbl = General.Get_DBRec_Details("select ItemId,CategoryCode from Item where ItemId='" + dRow.Cells["ItemId"].ToString().Replace("'", "''") + "'");
+                    int tItemId = Convert.ToInt32(tbl.Rows[0]["ItemId"]);
+                    int tCategoryCode = Convert.ToInt32(tbl.Rows[0]["CategoryCode"]);
+                    //Rate = General.Retrieve_Double("Select Rate from StoreAddSub where P.InvId = PSB.InvId and PSB.SCNPurchaseId = " + tSCNId + " ");
                     Rate = General.Retrieve_Id("select Rate from Item where ItemId=" + dRow.Cells["ItemId"].Value);
-                    tQuery = " Insert into StoreAddSub (Id,SlNo,ItemId,Qty,BalQty,BatchNo,Rate,EDCQty) values (" + newStoreAddId + ", " + dRow.Cells["SlNo"].Value +
-                        "," + dRow.Cells["ItemId"].Value + "," + dRow.Cells["QtyToStock"].Value + "," + dRow.Cells["QtyToStock"].Value + ",'" + dRow.Cells["BatchNo"].Value + "'," + Rate + "," + dRow.Cells["QtyToStock"].Value + ")";
+                    tQuery = " Insert into StoreAddSub (Id,SlNo,ItemId,Qty,BalQty,BatchNo,Rate,EDCQty,CatC) values (" + newStoreAddId + ", " + dRow.Cells["SlNo"].Value +
+                        "," + dRow.Cells["ItemId"].Value + "," + dRow.Cells["QtyToStock"].Value + "," + dRow.Cells["QtyToStock"].Value + ",'" + dRow.Cells["BatchNo"].Value + 
+                        "'," + Rate + "," + dRow.Cells["QtyToStock"].Value  + "," + tCategoryCode + ")";
                     General.Execute_Query(tQuery);
 
                     //'To add the Rew Item
@@ -842,14 +845,14 @@ namespace eTrans.ClassImpl
 
 
 
-        private int add_New_rec_StoreAdd(clsVPurchaseSCN objVPurchaseSCN)
+        private int add_New_rec_StoreAdd(int tSCNId)
         {
             string tQuery = ""; 
             
             int REC_NO = 0;
             REC_NO = add_rec_to_Tabl_AutoCITS();
             tQuery = "INSERT INTO StoreAdd (Id,STNno,STNdate,TS,StoreId) VALUES " +
-                 "(" + REC_NO + "," + objVPurchaseSCN.SCNPurchaseId + ",'" + objVPurchaseSCN.StoreCreditDate.ToString("yyyy/MM/dd hh:mm:ss") + "'," + 2 + "," + objVPurchaseSCN.AddToStore + ")";
+                 "(" + REC_NO + "," + tSCNId + ",'" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") + "',10,4)";
          
 
             General.Execute_Query(tQuery);

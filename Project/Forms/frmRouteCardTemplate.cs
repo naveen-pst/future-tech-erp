@@ -11,9 +11,10 @@ using System.Collections;
 using eTrans.Modules;
 using eTrans.ClassDomain;
 using eTrans.ClassImpl;
-//using Excel.Microsoft.Office.Interop.Excel;
+using Excel = Microsoft.Office.Interop.Excel;
 using MySql.Data.MySqlClient;
- 
+using Microsoft.Office.Core;
+
 namespace eTrans.Forms
 {
     public partial class frmRouteCardTemplate : Form
@@ -34,10 +35,11 @@ namespace eTrans.Forms
         int Screen_Id = 0;
         int NoOfItems = 0;
         string tmp;
+        string FileNameWithPath = "";
         MySqlTransaction Trans = null;
         double[] ArryOP;
 
-       
+
         public frmRouteCardTemplate()
         {
             InitializeComponent();
@@ -56,6 +58,7 @@ namespace eTrans.Forms
         public void SetFormState(int eFlag, int User_Value)
         {
             btnRevise.Enabled = false;
+            btnUpload.Enabled = false;
             switch (eFlag)
             {
                 case 0: //Clear  
@@ -85,6 +88,7 @@ namespace eTrans.Forms
 
                     btnEdit.Enabled = false;
                     btnEdit.Text = "&Edit";
+                    btnUpload.Enabled = true;
 
                     btnView.Enabled = false;
                     btnDelete.Enabled = false;
@@ -242,7 +246,7 @@ namespace eTrans.Forms
         }
 
 
-     
+
 
         private void frmRouteCardTemplate_Load(object sender, EventArgs e)
         {
@@ -255,9 +259,9 @@ namespace eTrans.Forms
             LoadDefaults();
         }
 
-            
 
-        
+
+
 
 
         public void ClearFields()
@@ -289,7 +293,7 @@ namespace eTrans.Forms
             //General.Load_Combo(cmbIndenter, "Select EmpId,EmpName from Staff Order by EmpName");
             //General.Load_Combo(cmbApprovedBy, "Select EmpId,EmpName from Staff Order by EmpName");
             //General.Load_Combo(cmbReviewedBy, "Select EmpId,EmpName from Staff Order by EmpName");   
-          
+
         }
 
 
@@ -321,7 +325,7 @@ namespace eTrans.Forms
             txtRCTId.Text = General.Get_New_Id("rc_summary", "ID");
             txtRCTNo.Text = General.Get_New_Id("rc_summary", "ID");
             //btnEditRow.Enabled = false;
-           
+
             //General.Chk_Rec_Exist("select * from PurchaseIndent");
             //LastIndNo = General.Retrieve_Name("Select Max(IndentNo) from PurchaseIndent where IndentId = (select Max(IndentId) from PurchaseIndent) ");
             //if (LastIndNo != "")
@@ -342,6 +346,7 @@ namespace eTrans.Forms
         {
             try
             {
+                Variabl.gUploadingTemplatePath = "";
                 if (PageValid() == true)
                 {
                     if (check_For_Duplication() == true)
@@ -368,17 +373,17 @@ namespace eTrans.Forms
                     objVRouteCardTemplate.PartNo = cmbPartNo.Text;
                     objVRouteCardTemplate.Instructions = txtInstructions.Text.Trim();
 
-                  
+
 
 
                     objVRouteCardTemplate.IndenterId = cmbCreatedBy.SelectedValue == null ? 0 : Convert.ToInt32(cmbCreatedBy.SelectedValue);
                     objVRouteCardTemplate.ReviewdBy = cmbReviewedBy.SelectedValue == null ? 0 : Convert.ToInt32(cmbReviewedBy.SelectedValue);
                     objVRouteCardTemplate.ApprovedBy = cmbApprovedBy.SelectedValue == null ? 0 : Convert.ToInt32(cmbApprovedBy.SelectedValue);
 
-                 
+
                     objVRouteCardTemplate.CompanyId = Variabl.gCompanyId;
                     objVRouteCardTemplate.CreatedBy = Variabl.gUserId;
-                    
+
                     DialogResult res = MessageBox.Show(Form.ActiveForm, "Do you want to save the information? ", "e-Trans", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
 
                     if (res == DialogResult.Yes)
@@ -393,11 +398,11 @@ namespace eTrans.Forms
                             dGridDetails.Rows[i].Cells["RefRCSummaryId"].Value = txtRCTNo.Text;
 
                         }
-                            RouteCardTemplateGridDetails = General.Grid_to_Table(dGridDetails);
+                        RouteCardTemplateGridDetails = General.Grid_to_Table(dGridDetails);
                         //RouteCardTemplateGridDetails = (DataTable)dGridDetails.DataSource;
                         NoOfItems = RouteCardTemplateGridDetails.Rows.Count;
 
-                        
+
                         //Trans = ModConnection.GeneraloCon.BeginTransaction();
                         if (objRouteCardTemplate.SaveRouteCardTemplate(objVRouteCardTemplate, NoOfItems) == true)
                         {
@@ -405,7 +410,7 @@ namespace eTrans.Forms
                             objRouteCardTemplate.SaveGridRouteCardTemplate(RouteCardTemplateGridDetails, (Convert.ToInt32(txtRCTId.Text).ToString()), objVRouteCardTemplate);
                             MessageBox.Show(Form.ActiveForm, "Information Saved Successfully", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                             SetFormState(Convert.ToInt16(Enum_SetFormState.eSave), Convert.ToInt16(User_Value));
-                           
+
 
                             ClearFields();
                         }
@@ -416,26 +421,26 @@ namespace eTrans.Forms
                         //Trans.Commit();
                     }
                 }
-             }
-             catch (Exception ee)
-             {
-                 //try
-                 //{
-                     //Trans.Rollback();
-                     MessageBox.Show(ee.Message);
-                 //}
-                 //catch (MySqlException ex)
-                 //{
-                 //    if (Trans.Connection != null)
-                 //    {
-                 //        Console.WriteLine("An exception of type " + ex.GetType() +
-                 //        " was encountered while attempting to roll back the transaction.");
-                 //    }
-                 //}
-             }
+            }
+            catch (Exception ee)
+            {
+                //try
+                //{
+                //Trans.Rollback();
+                MessageBox.Show(ee.Message);
+                //}
+                //catch (MySqlException ex)
+                //{
+                //    if (Trans.Connection != null)
+                //    {
+                //        Console.WriteLine("An exception of type " + ex.GetType() +
+                //        " was encountered while attempting to roll back the transaction.");
+                //    }
+                //}
+            }
         }
 
-public void getGvDetailsIntoTable()
+        public void getGvDetailsIntoTable()
         {
             try
             {
@@ -484,13 +489,13 @@ public void getGvDetailsIntoTable()
 
                 return false;
             }
-            else if(Convert.ToInt32(cmbRMSpec.SelectedValue)<=0)
+            else if (Convert.ToInt32(cmbRMSpec.SelectedValue) <= 0)
             {
                 MessageBox.Show(Form.ActiveForm, "Please select Raw Material!", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                 cmbRMSpec.Focus();
                 return false;
             }
-            else if (btnEdit.Text!="&Update" & General.Chk_Rec_Exist("Select * from RC_Summary Where ItemId=" + cmbPartNo.SelectedValue + " and RefRMId=" + cmbRMSpec.SelectedValue)==true)
+            else if (btnEdit.Text != "&Update" & General.Chk_Rec_Exist("Select * from RC_Summary Where ItemId=" + cmbPartNo.SelectedValue + " and RefRMId=" + cmbRMSpec.SelectedValue) == true)
             {
                 MessageBox.Show(Form.ActiveForm, "There is already template created for this Part and RM!", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                 return false;
@@ -556,7 +561,7 @@ public void getGvDetailsIntoTable()
         //            dRow =  PurchaseRFQGridDetails.NewRow();
 
 
-                    
+
         //            dRow["SlNo"] = 0;
         //            dRow["ItemId"] = 0;
         //            //dRow["ItemCode"] = "";
@@ -591,7 +596,7 @@ public void getGvDetailsIntoTable()
 
         private void dGridDetails_RowStateChanged(object sender, DataGridViewRowStateChangedEventArgs e)
         {
-           dGridAddSlno();
+            dGridAddSlno();
             //FunAmount();
         }
 
@@ -736,7 +741,7 @@ public void getGvDetailsIntoTable()
 
                         txtRCTNo.Text = objVRouteCardTemplate.RCTNo.ToString();
                         txtRCTId.Text = objVRouteCardTemplate.RCTId.ToString();
-                        txtRevNo.Text = "REV_"+ objVRouteCardTemplate.RevNo.ToString("000") ;
+                        txtRevNo.Text = "REV_" + objVRouteCardTemplate.RevNo.ToString("000");
                         dtpRCDate.Value = Convert.ToDateTime(objVRouteCardTemplate.DtpRCTDate);
                         cmbPartNo.Text = General.Retrieve_Name("Select ItemCode from Item where ItemId=" + objVRouteCardTemplate.ItemId).ToString();
                         txtPartName.Text = General.Retrieve_Name("Select ItemName from Item where ItemId=" + objVRouteCardTemplate.ItemId).ToString();
@@ -751,7 +756,7 @@ public void getGvDetailsIntoTable()
                         //txtIspectionPlanRefNo.Text = objVRouteCardTemplate.InspectionPlan;
                         //txtMachiningPlanRefNo.Text = objVRouteCardTemplate.MachiningPlan;
                         //txtPartRevNo.Text = General.Retrieve_Name("Select PartRevisionNo from Item where ItemId=" + objVRouteCardTemplate.ItemId).ToString();
-                       
+
                         //cmbIndenter.SelectedValue = Convert.ToInt32(objVRouteCardTemplate.IndenterId);
                         //cmbApprovedBy.SelectedValue = Convert.ToInt32(objVRouteCardTemplate.ApprovedBy);
                         //cmbReviewedBy.SelectedValue = Convert.ToInt32(objVRouteCardTemplate.ReviewdBy);
@@ -759,7 +764,7 @@ public void getGvDetailsIntoTable()
                         {
                             txtReviseNote.Text = objVRouteCardTemplate.RCTReviseNote.ToString();
                         }
-                        
+
 
                         txtRCTId.Text = objVRouteCardTemplate.RCTId.ToString();
 
@@ -775,7 +780,7 @@ public void getGvDetailsIntoTable()
                         //cmbRefCustEnqNo.SelectedValue = objVPurIndent.EnqNo;
 
 
-                        
+
 
                         if (objVRouteCardTemplate.CreatedBy > 0)
                         {
@@ -820,7 +825,7 @@ public void getGvDetailsIntoTable()
                             //            for (int x = 0; x < values.Length; x++)
                             //            {
                             //                values[x] = values[x].Trim();
-                                            
+
                             //                if (dGridDetails.Rows[i].Cells["Instructions1"].Value.ToString() == "" | dGridDetails.Rows[i].Cells["Instructions1"].Value==null)
                             //                    dGridDetails.Rows[i].Cells["Instructions1"].Value = General.Retrieve_Name("Select O.InstructEnglish from opinstructions O Where  O.OPInstructionId = " + values[x]).Replace("PartCode", cmbCompRefCode.Text);
                             //                else
@@ -834,7 +839,7 @@ public void getGvDetailsIntoTable()
                             //            dGridDetails.Rows[i].Cells["Instructions1"].Value = General.Retrieve_Name("Select O.InstructEnglish from opinstructions O Where  O.OPInstructionId = " + text).Replace("PartCode", cmbCompRefCode.Text);
                             //        }
                             //    }
-                            
+
                             ////}
 
                             //if (RouteCardTemplateGridDetails.Rows[i]["OP_Num"].ToString() == "1" )
@@ -846,7 +851,7 @@ public void getGvDetailsIntoTable()
                             //    dGridDetails.Rows[i].Cells["Instructions1"].Value = General.Retrieve_Name("Select Instructions1 from SpecialProcess Where SProcessId=2");
                             //}
 
-                            if (RouteCardTemplateGridDetails.Rows[i]["OP_Num"].ToString()!="0")
+                            if (RouteCardTemplateGridDetails.Rows[i]["OP_Num"].ToString() != "0")
                                 dGridDetails.Rows[i].Cells["OPNo"].Value = "OP-" + Convert.ToInt32(RouteCardTemplateGridDetails.Rows[i]["OP_Num"]).ToString("00");
                             //dGridDetails.Rows[i].Cells["OPNo"].Value = "OP-" + RouteCardTemplateGridDetails.Rows[i]["OP_Num"].ToString();
                             if (General.Retrieve_Id("Select MainProcessId from SpecialProcess Where SprocessId=" + RouteCardTemplateGridDetails.Rows[i]["OPId"].ToString()) > 0)
@@ -878,11 +883,11 @@ public void getGvDetailsIntoTable()
 
                             //table = objRouteCardTemplate.LoadDrwCodeDescriptionDetls(ID);
 
-                           //if (table.Rows.Count > 0)
+                            //if (table.Rows.Count > 0)
                             //{
-                                //dGridDetails.Rows[i].Cells["Part_Code"].Value = table.Rows[0]["Part_Code"].ToString();
-                                //dGridDetails.Rows[i].Cells["ItemName"].Value = table.Rows[0]["OP_Num"].ToString();
-                              //}
+                            //dGridDetails.Rows[i].Cells["Part_Code"].Value = table.Rows[0]["Part_Code"].ToString();
+                            //dGridDetails.Rows[i].Cells["ItemName"].Value = table.Rows[0]["OP_Num"].ToString();
+                            //}
                         }
                         //FunAmount();
 
@@ -938,7 +943,7 @@ public void getGvDetailsIntoTable()
         //            dGridDetails.Columns["Size"].Visible = false;
         //            dGridDetails.Columns["BatchQty"].Visible = true;
         //        }
-  
+
 
 
 
@@ -1125,7 +1130,7 @@ public void getGvDetailsIntoTable()
 
         private void funEdit()
         {
-            btnAddRow.Enabled=true;
+            btnAddRow.Enabled = true;
             btnEditRow.Enabled = true;
             btnDeleteRow.Enabled = true;
             SetFormState(Convert.ToInt16(Enum_SetFormState.eEdit), Convert.ToInt16(User_Value));
@@ -1158,7 +1163,7 @@ public void getGvDetailsIntoTable()
                     objVRouteCardTemplate.Instructions = txtInstructions.Text.Trim();
 
                     int RVRev = General.Retrieve_Id("Select RC_Rev from rc_summary where ID = " + Convert.ToInt32(txtRCTNo.Text) + "");
-                    if(RVRev > 0)
+                    if (RVRev > 0)
                     {
                         objVRouteCardTemplate.RCTReviseNote = txtReviseNote.Text;
 
@@ -1239,9 +1244,9 @@ public void getGvDetailsIntoTable()
                         MessageBox.Show(Form.ActiveForm, "Information Not Deleted...", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
                     }
                 }
-                }
+            }
 
-            
+
             catch (Exception ee)
             {
                 MessageBox.Show(ee.Message);
@@ -1260,11 +1265,12 @@ public void getGvDetailsIntoTable()
             SetFormState(Convert.ToInt16(Enum_SetFormState.eReset), Convert.ToInt16(User_Value));
             ClearFields();
 
-           
+
         }
 
         private void btnQuit_Click(object sender, EventArgs e)
         {
+            
             General.CloseForm(this);
         }
 
@@ -1404,7 +1410,12 @@ public void getGvDetailsIntoTable()
             if (cmbPartNo.Text == "")
             {
                 MessageBox.Show(Form.ActiveForm, "Please select Part No!", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
-                cmbPartNo.Focus();
+                return;
+            }
+            if (Convert.ToInt32(cmbRMSpec.SelectedValue) <= 0)
+            {
+                MessageBox.Show(Form.ActiveForm, "Please select Raw Material!", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                return;
             }
             Variabl.gRouteCardTemplateId = Convert.ToInt32(txtRCTId.Text);
             Variabl.gRCItemIdId = Convert.ToInt32(cmbCompRefCode.SelectedValue);
@@ -1414,9 +1425,9 @@ public void getGvDetailsIntoTable()
             gAdd_Edite_InsertInMid = "Add";
             OPValidation();
             Variabl.gPGridSlNo = dGridDetails.Rows.Count;
-            
 
-            for(int i = dGridDetails.Rows.Count-1; i>=0; i--)
+
+            for (int i = dGridDetails.Rows.Count - 1; i >= 0; i--)
             {
                 if (dGridDetails.Rows[i].Cells["Department"].Value.ToString() == "MC - SHOP")
                 {
@@ -1439,25 +1450,23 @@ public void getGvDetailsIntoTable()
 
             }
 
-            Variabl.gPreviousLoadAllMachinesStatus = dGridDetails.Rows[dGridDetails.Rows.Count - 1].Cells["LoadAllMachines"].Value==null? 0 :
-          
+            Variabl.gPreviousLoadAllMachinesStatus = dGridDetails.Rows[dGridDetails.Rows.Count - 1].Cells["LoadAllMachines"].Value == null ? 0 :
+
 
 
             Convert.ToInt32(General.Val(dGridDetails.Rows[dGridDetails.Rows.Count - 1].Cells["LoadAllMachines"].Value.ToString()));
             Variabl.gPreviousMachineId = Convert.ToInt32(General.Val(dGridDetails.Rows[dGridDetails.Rows.Count - 1].Cells["RefMachineId"].Value.ToString()));
             //Variabl.gVendId = Convert.ToInt32(cmbVendor.SelectedValue);
 
-           
-            
+
+
             Variabl.Tabdata = new List<string>();
-            
+
             DataTable gtable = General.Grid_to_Table(dGridDetails);
             foreach (DataRow row in gtable.Rows)
             {
                 Variabl.Tabdata.Add((row["OPNo"].ToString().Split('-')[1]).ToString());
             }
-            
-
 
 
 
@@ -1470,40 +1479,40 @@ public void getGvDetailsIntoTable()
 
             if (chfrmRouteCardTemplateGridDetails.OPId > 0)
             {
-                
+
                 Add_Or_Update_Row_Grid(General.Grid_to_Table(dGridDetails));
 
             }
 
         }
 
-    //    clsPurchaseRfq objPurRfq = new clsPurchaseRfq();
-    //    clsVPurchaseRFq objVPurRfq = new clsVPurchaseRFq();
-                   
-    //        if (cmbVendorId.Text == "")
-    //        {
-    //            MessageBox.Show(Form.ActiveForm, "Vendor Name should not be empty.", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
-    //            cmbVendorId.Focus();
-    //        }
-    //        Variabl.gRfqId = Convert.ToInt32(txtRfqId.Text);  //gRfqId
-    //        Variabl.gVendId = Convert.ToInt32(cmbVendorId.SelectedValue);
-    //        Variabl.gGridAddOrUpdate = true;
-    //        Variabl.gPGridSlNo = dGridDetails.Rows.Count;
-    //        Variabl.gVendId = Convert.ToInt32(cmbVendorId.SelectedValue);
-            
-            
-    //        chfrmPurchRfqGridDetails.cmbPartNo.Enabled = true;
-    //        chfrmPurchRfqGridDetails.StartPosition = FormStartPosition.CenterParent;
+        //    clsPurchaseRfq objPurRfq = new clsPurchaseRfq();
+        //    clsVPurchaseRFq objVPurRfq = new clsVPurchaseRFq();
 
-    //        chfrmPurchRfqGridDetails.ShowDialog(this);
+        //        if (cmbVendorId.Text == "")
+        //        {
+        //            MessageBox.Show(Form.ActiveForm, "Vendor Name should not be empty.", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+        //            cmbVendorId.Focus();
+        //        }
+        //        Variabl.gRfqId = Convert.ToInt32(txtRfqId.Text);  //gRfqId
+        //        Variabl.gVendId = Convert.ToInt32(cmbVendorId.SelectedValue);
+        //        Variabl.gGridAddOrUpdate = true;
+        //        Variabl.gPGridSlNo = dGridDetails.Rows.Count;
+        //        Variabl.gVendId = Convert.ToInt32(cmbVendorId.SelectedValue);
 
 
-    //        if (chfrmPurchRfqGridDetails.ItemId  > 0)
-    //        {
-    //       Add_Or_Update_Row_Grid((DataTable)dGridDetails.DataSource);
+        //        chfrmPurchRfqGridDetails.cmbPartNo.Enabled = true;
+        //        chfrmPurchRfqGridDetails.StartPosition = FormStartPosition.CenterParent;
+
+        //        chfrmPurchRfqGridDetails.ShowDialog(this);
 
 
-    //}
+        //        if (chfrmPurchRfqGridDetails.ItemId  > 0)
+        //        {
+        //       Add_Or_Update_Row_Grid((DataTable)dGridDetails.DataSource);
+
+
+        //}
 
 
         protected internal void Add_Or_Update_Row_Grid(DataTable dGridTable)
@@ -1539,7 +1548,7 @@ public void getGvDetailsIntoTable()
             }
             else
             {
-                
+
 
                 //dRow = ((dGridDetails.SelectedCells[0].OwningRow.DataBoundItem as DataRowView).Row as DataRow);
                 dRow = (dGridTable.Rows[Variabl.gPGridSelectedRowIndex]);
@@ -1594,15 +1603,14 @@ public void getGvDetailsIntoTable()
             dRow["CMMNestingQTY"] = chfrmRouteCardTemplateGridDetails.CMMNestingQty;
             dRow["RefDepartment"] = chfrmRouteCardTemplateGridDetails.Department; //Table.Rows[0]["DeptId"].ToString();
             dRow["IntermediatePartId"] = chfrmRouteCardTemplateGridDetails.IntermediatePartId;
-            dRow["IntermediatePartCode"] = General.Retrieve_Name(" select ItemCode from item where ItemId = "+ chfrmRouteCardTemplateGridDetails.IntermediatePartId + "");
-
-
+            dRow["IntermediatePartCode"] = General.Retrieve_Name("select ItemCode from item where ItemId = " + chfrmRouteCardTemplateGridDetails.IntermediatePartId + "");
 
             if (chfrmRouteCardTemplateGridDetails.FixtureItemId > 0)
 
                 dRow["Fixture"] = General.Retrieve_Name("Select ItemCode from item Where ItemId = " + chfrmRouteCardTemplateGridDetails.FixtureItemId);
             else
                 dRow["Fixture"] = "";
+
             dRow["Loading_Condition"] = chfrmRouteCardTemplateGridDetails.StatusValue;
             dRow["In_Process_Inspection"] = chfrmRouteCardTemplateGridDetails.EstIPTime;
             dRow["Job_Unloading_Time"] = chfrmRouteCardTemplateGridDetails.EstJobUnload;
@@ -1612,7 +1620,7 @@ public void getGvDetailsIntoTable()
                 dRow["RefMachineId"] = chfrmRouteCardTemplateGridDetails.MachineId;
                 dRow["Machine"] = General.Retrieve_Name("Select MachineSerialNumber from Machine Where MachId=" + chfrmRouteCardTemplateGridDetails.MachineId);
                 dRow["LoadAllMachines"] = chfrmRouteCardTemplateGridDetails.LoadAllMachines;
-                
+
             }
             else
             {
@@ -1636,7 +1644,7 @@ public void getGvDetailsIntoTable()
                         {
                             values[i] = values[i].Trim();
 
-                            dRow["Instructions1"] = dRow["Instructions1"] + "," + General.Retrieve_Name("select InstructEnglish from OpInstructions Where OPInstructionId = " + values[i] + " ").Replace("PartCode",cmbPartNo.Text);
+                            dRow["Instructions1"] = dRow["Instructions1"] + "," + General.Retrieve_Name("select InstructEnglish from OpInstructions Where OPInstructionId = " + values[i] + " ").Replace("PartCode", cmbPartNo.Text);
                         }
                     }
                     else
@@ -1644,7 +1652,7 @@ public void getGvDetailsIntoTable()
                 }
             }
 
-           // dRow["Instructions1"] = General.Retrieve_Name("select InstructEnglish from OpInstructions Where OPInstructionId = " +  chfrmRouteCardTemplateGridDetails.OPInstructionIdsGrid + " "); 
+            // dRow["Instructions1"] = General.Retrieve_Name("select InstructEnglish from OpInstructions Where OPInstructionId = " +  chfrmRouteCardTemplateGridDetails.OPInstructionIdsGrid + " "); 
             dRow["Instructions2"] = chfrmRouteCardTemplateGridDetails.Instruction2;
             dRow["Instructions1"] = chfrmRouteCardTemplateGridDetails.Instruction1;
             //if (General.Retrieve_Id("Select P.ProcessType from Process P,SpecialProcess SP Where P.ProcId=SP.MainProcessId and SP.SProcessid=" + Table.Rows[0]["SprocessId"].ToString()) == 0)
@@ -1665,7 +1673,7 @@ public void getGvDetailsIntoTable()
                 else
                     dGridTable.Rows.Add(dRow);
             }
-            else if(gAdd_Edite_InsertInMid == "InsertInMid" & chfrmRouteCardTemplateGridDetails.OPId > 0)
+            else if (gAdd_Edite_InsertInMid == "InsertInMid" & chfrmRouteCardTemplateGridDetails.OPId > 0)
             {
                 //this code can sort OP in ascending order when OP is added in middle
                 Variabl.OPValidations.Add(Convert.ToDouble(chfrmRouteCardTemplateGridDetails.OPNo));
@@ -1687,7 +1695,7 @@ public void getGvDetailsIntoTable()
                 return;
             }
 
-            for (int i = dGridDetails.CurrentRow.Index-1; i >= 0; i--)
+            for (int i = dGridDetails.CurrentRow.Index - 1; i >= 0; i--)
             {
                 if (dGridDetails.Rows[i].Cells["Department"].Value.ToString() == "MC - SHOP")
                 {
@@ -1699,9 +1707,9 @@ public void getGvDetailsIntoTable()
                 }
             }
 
-            for (int i = dGridDetails.CurrentRow.Index-1; i >= 0; i--)
+            for (int i = dGridDetails.CurrentRow.Index - 1; i >= 0; i--)
             {
-                if (dGridDetails.Rows[i].Cells["Department"].Value.ToString() == "MC - SHOP")
+                if (dGridDetails.Rows[i].Cells["Department"].Value.ToString() == "MC - SHOP" & Variabl.gUploadingTemplatePath=="")
                 {
                     Variabl.gPreviousFixtureId = Convert.ToInt32(dGridDetails.Rows[i].Cells["refFixtureId"].Value.ToString());
                     break;
@@ -1715,9 +1723,10 @@ public void getGvDetailsIntoTable()
             Variabl.gOPNo = dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["OpNo"].Value.ToString();
             Variabl.gDepartmentId = General.Retrieve_Id("Select Id from rcdepartment Where Department Like '%" + dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["Department"].Value.ToString() + "%'");
             //Variabl.gRCDepartment = Convert.ToInt32(dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["Department"].Value);
-            Variabl.gOperationId = Convert.ToInt32(dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["OPId"].Value.ToString());
+            //Variabl.gOperationId = Convert.ToInt32(dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["OPId"].Value.ToString());
+            Variabl.gOperationId = Convert.ToInt32(dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["OPId"].Value.ToString()==""? 0 : dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["OPId"].Value);
             Variabl.gRCItemIdId = Convert.ToInt32(cmbCompRefCode.SelectedValue);
-            Variabl.gFixtureItemId = Convert.ToInt32(dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["refFixtureId"].Value.ToString());
+            Variabl.gFixtureItemId = Convert.ToInt32(dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["refFixtureId"].Value.ToString()==""? 0: dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["refFixtureId"].Value);
             Variabl.gRouteCardTemplateId = Convert.ToInt32(txtRCTId.Text);
             Variabl.gRCTEstMctime = (dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["EstimatedTime"].Value.ToString());
             Variabl.gRCTEstOptime = (dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["OP_Setup_Time"].Value.ToString());
@@ -1726,12 +1735,13 @@ public void getGvDetailsIntoTable()
             Variabl.gRCTEstIptime = (dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["In_Process_Inspection"].Value.ToString());
             Variabl.gRCTEstJobtime = (dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["Job_Unloading_Time"].Value.ToString());
             Variabl.gRCTEstFixturetime = (dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["Fixture_Unloading_Time"].Value.ToString());
+            Variabl.gInstructions1 = (dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["Instructions1"].Value.ToString());
             Variabl.gRCTEstTotaltime = (dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["TotEstTime"].Value.ToString());
-            Variabl.gRCTEstLeadtime = Convert.ToDouble(dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["EstLeadDays"].Value.ToString());
-            Variabl.gRCTType = Convert.ToInt16(dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["PoType"].Value.ToString());
-            Variabl.gRCTNestingQty = Convert.ToInt16(dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["Nesting_Qty"].Value.ToString());
-            Variabl.gCMMNestingQty = Convert.ToInt16(dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["CMMNestingQTY"].Value.ToString());
-            Variabl.gIntermediatePartId = Convert.ToInt32(dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["IntermediatePartId"].Value.ToString() == ""? 0 : dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["IntermediatePartId"].Value);
+            Variabl.gRCTEstLeadtime = Convert.ToDouble(dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["EstLeadDays"].Value.ToString()==""? 0: dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["EstLeadDays"].Value);
+            Variabl.gRCTType = Convert.ToInt16(dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["PoType"].Value.ToString()==""? 0: dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["PoType"].Value);
+            Variabl.gRCTNestingQty = Convert.ToInt16(dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["Nesting_Qty"].Value.ToString()==""?0: dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["Nesting_Qty"].Value);
+            Variabl.gCMMNestingQty = Convert.ToInt16(dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["CMMNestingQTY"].Value.ToString()==""? 0: dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["CMMNestingQTY"].Value);
+            Variabl.gIntermediatePartId = Convert.ToInt32(dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["IntermediatePartId"].Value.ToString() == "" ? 0 : dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["IntermediatePartId"].Value);
             Variabl.gRCTRefRC_SummaryId = Convert.ToInt32(txtRCTId.Text);
             gAdd_Edite_InsertInMid = "Eidte";
             OPValidation();
@@ -1784,7 +1794,7 @@ public void getGvDetailsIntoTable()
 
         }
 
-        private void AddGrid(DataGridView dGridDetails,int Indexvalue, DataGridViewRow Irow)
+        private void AddGrid(DataGridView dGridDetails, int Indexvalue, DataGridViewRow Irow)
         {
             DataTable Table = new DataTable();
             foreach (DataGridViewColumn col in dGridDetails.Columns)
@@ -1801,7 +1811,7 @@ public void getGvDetailsIntoTable()
                     {
                         dRow[cell.ColumnIndex] = cell.Value;
                     }
-                   
+
 
                 }
                 else
@@ -1821,38 +1831,41 @@ public void getGvDetailsIntoTable()
         private void btnDeleteRow_Click(object sender, EventArgs e)
         {
             clsRouteCardTemplate objRouteCardTemplate = new clsRouteCardTemplate();
-           
-            
-           // return table;
 
-           //Variabl.gItemId = dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["ItemId"].Value.ToString();
-           
-             if (dGridDetails.CurrentRow.Index < 0)
+
+            // return table;
+
+            //Variabl.gItemId = dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["ItemId"].Value.ToString();
+
+            if (dGridDetails.CurrentRow.Index < 0)
             {
                 MessageBox.Show(Form.ActiveForm, " Please select a row to delete!", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
                 return;
             }
-             Variabl.gRouteCardTemplateId = Convert.ToInt32(txtRCTId.Text);
-             Variabl.gRCItemIdId = Convert.ToInt32(cmbCompRefCode.SelectedValue);
-             Variabl.gGridInsertingRowIndex = dGridDetails.CurrentCell.RowIndex;
-             Variabl.gGridInsertingOPNo = dGridDetails.Rows[Variabl.gGridInsertingRowIndex].Cells["OPNo"].Value.ToString().Remove(0, 3);
-             Variabl.gPGridSlNo = Convert.ToInt32(dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["SlNo"].Value.ToString());
+            Variabl.gRouteCardTemplateId = Convert.ToInt32(txtRCTId.Text);
+            Variabl.gRCItemIdId = Convert.ToInt32(cmbCompRefCode.SelectedValue);
+            Variabl.gGridInsertingRowIndex = dGridDetails.CurrentCell.RowIndex;
+            Variabl.gGridInsertingOPNo = dGridDetails.Rows[Variabl.gGridInsertingRowIndex].Cells["OPNo"].Value.ToString().Remove(0, 3);
+            Variabl.gPGridSlNo = Convert.ToInt32(dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["SlNo"].Value.ToString());
+
+            int deletedOPNo = Convert.ToInt32(Variabl.gGridInsertingOPNo);
 
             DialogResult res = MessageBox.Show("Do you want to delete row?", "e-Trans", MessageBoxButtons.YesNo, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
             if (res == DialogResult.Yes)
             {
                 DataGridViewRow dgvDelRow = dGridDetails.Rows[Variabl.gGridInsertingRowIndex];
                 dGridDetails.Rows.Remove(dgvDelRow);
-            }
 
-            int OPNo = 0;
-            OPNo = Convert.ToInt32(Variabl.gGridInsertingOPNo);
-            dGridDetails.Rows[dGridDetails.CurrentCell.RowIndex].Cells["OPNo"].Value = "OP-" + Variabl.gGridInsertingOPNo;
-            for (int i = Variabl.gGridInsertingRowIndex + 1; i <= dGridDetails.Rows.Count - 1; i++)
-            {
-
-                dGridDetails.Rows[i].Cells["OPNo"].Value = "OP-" + (Convert.ToInt32(dGridDetails.Rows[i].Cells["OPNo"].Value.ToString().Remove(0, 3)) - 10).ToString(); 
-                //OPNo = Convert.ToInt32(dGridDetails.Rows[i].Cells["OPNo"].Value.ToString().Remove(0,3)) - 10;
+                // Only adjust subsequent OP numbers if deleted OP is divisible by 10
+                if (deletedOPNo % 10 == 0)
+                {
+                    for (int i = Variabl.gGridInsertingRowIndex; i <= dGridDetails.Rows.Count - 1; i++)
+                    {
+                        int currentOPNo = Convert.ToInt32(dGridDetails.Rows[i].Cells["OPNo"].Value.ToString().Remove(0, 3));
+                        dGridDetails.Rows[i].Cells["OPNo"].Value = "OP-" + (currentOPNo - 10).ToString();
+                    }
+                }
+                // If OP is not divisible by 10, simply delete the row without adjusting subsequent OP numbers
             }
 
         }
@@ -1895,60 +1908,60 @@ public void getGvDetailsIntoTable()
 
         }
 
-       
 
-       
-         
-          
+
+
+
+
         private void dGridDetails_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
-             //     Variabl.gPurchaseRfqEnquiryItemId = Convert.ToInt32(dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["ItemId"].Value);
-             //     Variabl.gPurchaseRfqEnquiryId = Convert.ToInt32(dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["RfqId"].Value);
-             //if (dGridDetails.CurrentCell.ColumnIndex == 0) //To dispaly More Details
-             //{
-             //    frmPurchaseRfqEnqiry chPurchaseRFQEnquiry = new frmPurchaseRfqEnqiry();
-             //    ////frmPurchaseRfqEnquiryMoreDetails chPurchaseRFQEnquiry = new frmPurchaseRfqEnquiryMoreDetails();
-             //    ////frmSalesEnquiryMoreDetails chFrmSalesEnquiryDetails = new frmSalesEnquiryMoreDetails();
-             //    var i = dGridDetails.SelectedCells[0].RowIndex;
-             //    var r = dGridDetails.Rows[i];
+            //     Variabl.gPurchaseRfqEnquiryItemId = Convert.ToInt32(dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["ItemId"].Value);
+            //     Variabl.gPurchaseRfqEnquiryId = Convert.ToInt32(dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["RfqId"].Value);
+            //if (dGridDetails.CurrentCell.ColumnIndex == 0) //To dispaly More Details
+            //{
+            //    frmPurchaseRfqEnqiry chPurchaseRFQEnquiry = new frmPurchaseRfqEnqiry();
+            //    ////frmPurchaseRfqEnquiryMoreDetails chPurchaseRFQEnquiry = new frmPurchaseRfqEnquiryMoreDetails();
+            //    ////frmSalesEnquiryMoreDetails chFrmSalesEnquiryDetails = new frmSalesEnquiryMoreDetails();
+            //    var i = dGridDetails.SelectedCells[0].RowIndex;
+            //    var r = dGridDetails.Rows[i];
 
-             //    chPurchaseRFQEnquiry.StartPosition = FormStartPosition.Manual;
-             //    var rect = dGridDetails.RectangleToScreen(dGridDetails.GetRowDisplayRectangle(i, false));
-             //    chPurchaseRFQEnquiry.Location = new Point(rect.Left, rect.Bottom);
+            //    chPurchaseRFQEnquiry.StartPosition = FormStartPosition.Manual;
+            //    var rect = dGridDetails.RectangleToScreen(dGridDetails.GetRowDisplayRectangle(i, false));
+            //    chPurchaseRFQEnquiry.Location = new Point(rect.Left, rect.Bottom);
 
-             //    chPurchaseRFQEnquiry.ShowDialog(this);
-             //    Refresh_Grid();
-             //}
-             //else if (dGridDetails.CurrentCell.ColumnIndex == 1) // To display Machining Details
-             //{
-             //    frmSalesEnquiryMachiningDetails chFrmSalesEnquiryDetails = new frmSalesEnquiryMachiningDetails();
-             //    var i = dGridDetails.SelectedCells[0].RowIndex;
-             //    var r = dGridDetails.Rows[i];
+            //    chPurchaseRFQEnquiry.ShowDialog(this);
+            //    Refresh_Grid();
+            //}
+            //else if (dGridDetails.CurrentCell.ColumnIndex == 1) // To display Machining Details
+            //{
+            //    frmSalesEnquiryMachiningDetails chFrmSalesEnquiryDetails = new frmSalesEnquiryMachiningDetails();
+            //    var i = dGridDetails.SelectedCells[0].RowIndex;
+            //    var r = dGridDetails.Rows[i];
 
-             //    chFrmSalesEnquiryDetails.StartPosition = FormStartPosition.Manual;
-             //    var rect = dGridDetails.RectangleToScreen(dGridDetails.GetRowDisplayRectangle(i, false));
-             //    chFrmSalesEnquiryDetails.Location = new Point(rect.Left, rect.Bottom);
+            //    chFrmSalesEnquiryDetails.StartPosition = FormStartPosition.Manual;
+            //    var rect = dGridDetails.RectangleToScreen(dGridDetails.GetRowDisplayRectangle(i, false));
+            //    chFrmSalesEnquiryDetails.Location = new Point(rect.Left, rect.Bottom);
 
-             //    chFrmSalesEnquiryDetails.ShowDialog(this);
-             //    Refresh_Grid();
+            //    chFrmSalesEnquiryDetails.ShowDialog(this);
+            //    Refresh_Grid();
 
-             //}
-             //else if (dGridDetails.CurrentCell.ColumnIndex == 2) // To display Special Process
-             //{
-             //    frmPurchaseRfqEnquiryMoreDetails chPurchaseRFQEnquiry = new frmPurchaseRfqEnquiryMoreDetails();
-             //    //frmSalesEnquirySpecialProcess chFrmSalesEnquiryDetails = new frmSalesEnquirySpecialProcess();
-             //    var i = dGridDetails.SelectedCells[0].RowIndex;
-             //    var r = dGridDetails.Rows[i];
+            //}
+            //else if (dGridDetails.CurrentCell.ColumnIndex == 2) // To display Special Process
+            //{
+            //    frmPurchaseRfqEnquiryMoreDetails chPurchaseRFQEnquiry = new frmPurchaseRfqEnquiryMoreDetails();
+            //    //frmSalesEnquirySpecialProcess chFrmSalesEnquiryDetails = new frmSalesEnquirySpecialProcess();
+            //    var i = dGridDetails.SelectedCells[0].RowIndex;
+            //    var r = dGridDetails.Rows[i];
 
-             //   chPurchaseRFQEnquiry.StartPosition = FormStartPosition.Manual;
-             //    var rect = dGridDetails.RectangleToScreen(dGridDetails.GetRowDisplayRectangle(i, false));
-             //   chPurchaseRFQEnquiry.Location = new Point(rect.Left, rect.Bottom);
+            //   chPurchaseRFQEnquiry.StartPosition = FormStartPosition.Manual;
+            //    var rect = dGridDetails.RectangleToScreen(dGridDetails.GetRowDisplayRectangle(i, false));
+            //   chPurchaseRFQEnquiry.Location = new Point(rect.Left, rect.Bottom);
 
-             //    chPurchaseRFQEnquiry.ShowDialog(this);
-             //  //  Refresh_Grid();
-             //}
+            //    chPurchaseRFQEnquiry.ShowDialog(this);
+            //  //  Refresh_Grid();
+            //}
 
-         }
+        }
 
         private void btnPrint_Click(object sender, EventArgs e)
         {
@@ -2184,7 +2197,7 @@ public void getGvDetailsIntoTable()
             //            worksheet.Cells[rc + a, 5] = dGridDetails.Rows[X].Cells["ItemCode"].Value.ToString();
             //            worksheet.Cells[rc + a, 6] = dGridDetails.Rows[X].Cells["ItemName"].Value.ToString();
             //            worksheet.Cells[rc + a, 17] = dGridDetails.Rows[X].Cells["Remarks"].Value.ToString();
-                        
+
             //            strtempUnit = dGridDetails.Rows[X].Cells["UOM"].Value.ToString(); //General.Retrieve_Name("select MeasureUnit from Item where ItemCode='" + dGridDetails.Rows[X].Cells["ItemCode"].Value.ToString().Replace("'", "''") + "'");  //(Trim(msflex.TextMatrix(X, 1)), "'", "''") & "'");
             //            worksheet.Cells[rc + a, 13] = strtempUnit;
             //            worksheet.Cells[rc + a, 16] = Convert.ToDouble(dGridDetails.Rows[X].Cells["Qty"].Value).ToString("0.00");
@@ -2202,7 +2215,7 @@ public void getGvDetailsIntoTable()
             //                worksheet.Cells[rc + a, 5] = General.Retrieve_Name("Select ItemCode from EnquiryItem Where ItemId=" + RefEnquiryItemId);
             //                //worksheet.Cells[rc + a, 10] = dGridDetails.Rows[X].Cells["Size"].Value.ToString();
             //                worksheet.Cells[rc + a, 13] = General.Retrieve_Name("Select DrawingUnit from EnquiryItem Where ItemId=" + RefEnquiryItemId);
-                            
+
             //                //To fetch grain direction and its value
             //                int EnquiryId =Convert.ToInt16(cmbRefCustEnqNo.SelectedValue);
             //                string GrainDirection, GrainDirectionValue;
@@ -2226,7 +2239,7 @@ public void getGvDetailsIntoTable()
             //                worksheet.Cells[34, 16] = "Batch Qty";
             //                worksheet.Cells[rc + a, 16] = Convert.ToDouble(dGridDetails.Rows[X].Cells["BatchQty"].Value).ToString("0.00");
             //            }
-                        
+
             //            if (RFQType == 2)  //Gauges
             //            {
             //                ItemId = General.Retrieve_Id("select ItemId from EnquiryItem where ItemCode='" + dGridDetails.Rows[X].Cells["ItemCode"].Value.ToString().Replace("'", "''") + "'");
@@ -2349,7 +2362,7 @@ public void getGvDetailsIntoTable()
         {
 
         }
-       
+
         private void dGridDetails_RowStateChanged_1(object sender, System.Windows.Forms.DataGridViewRowStateChangedEventArgs e)
         {
             dGridAddSlno();
@@ -2364,7 +2377,7 @@ public void getGvDetailsIntoTable()
                 //    MessageBox.Show(Form.ActiveForm, "There is a teplate created for this part. Please select it using 'View' button in case you need to edit it.", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                 //    return;
                 //}
-                cmbCompRefCode.SelectedValue = Convert.ToInt32( cmbPartNo.SelectedValue);
+                cmbCompRefCode.SelectedValue = Convert.ToInt32(cmbPartNo.SelectedValue);
                 txtPartName.Text = General.Retrieve_Name("Select ItemName from Item where ItemId=" + cmbPartNo.SelectedValue);
                 txtPartRevNo.Text = General.Retrieve_Name("Select PartRevisionNo from Item where ItemId=" + cmbPartNo.SelectedValue);
                 //txtMachiningPlanRefNo.Text = General.Retrieve_Name("Select CompRefNo from Item where ItemId=" + cmbPartNo.SelectedValue);
@@ -2381,20 +2394,20 @@ public void getGvDetailsIntoTable()
             }
         }
 
-        
+
 
         private void cmbCompRefCode_SelectionChangeCommitted(object sender, EventArgs e)
         {
             if (Convert.ToInt32(cmbCompRefCode.SelectedValue) > 0)
             {
-               
-                   //if (btnAdd.Text == "&Save" & General.Chk_Rec_Exist("Select * from RC_OP_Ref Where Part_Code = (Select CompRefNo from Item Where ItemId =" + Convert.ToInt32(cmbCompRefCode.SelectedValue) + ")") == true)
-                   // {
-                   //     MessageBox.Show(Form.ActiveForm, "There is a template created for this part. Please select it using 'View' button in case you need to edit it.", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
-                   //     return;
-                   // }
-                
-                cmbPartNo.SelectedValue =Convert.ToInt32(cmbCompRefCode.SelectedValue);
+
+                //if (btnAdd.Text == "&Save" & General.Chk_Rec_Exist("Select * from RC_OP_Ref Where Part_Code = (Select CompRefNo from Item Where ItemId =" + Convert.ToInt32(cmbCompRefCode.SelectedValue) + ")") == true)
+                // {
+                //     MessageBox.Show(Form.ActiveForm, "There is a template created for this part. Please select it using 'View' button in case you need to edit it.", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                //     return;
+                // }
+
+                cmbPartNo.SelectedValue = Convert.ToInt32(cmbCompRefCode.SelectedValue);
                 txtPartName.Text = General.Retrieve_Name("Select ItemName from Item where ItemId=" + cmbPartNo.SelectedValue);
                 txtPartRevNo.Text = General.Retrieve_Name("Select PartRevisionNo from Item where ItemId=" + cmbPartNo.SelectedValue);
                 txtMachiningPlanRefNo.Text = General.Retrieve_Name("Select CompRefNo from Item where ItemId=" + cmbPartNo.SelectedValue);
@@ -2403,7 +2416,7 @@ public void getGvDetailsIntoTable()
                 txtDrawingRevNo.Text = General.Retrieve_Name("Select DrawingRevNo from Item where ItemId=" + cmbPartNo.SelectedValue);
                 //txtRMSpe.Text = General.Retrieve_Name("Select ItemCode from Item where ItemId=(Select RawMaterialId from Item Where ItemId=" + cmbPartNo.SelectedValue + ")");
                 //txtRMSize.Text = General.Retrieve_Name("Select CONCAT(RawMaterialSize_L,'X',RawMaterialSize_W,'X',RawMaterialSize_T) from Item where ItemId=" + cmbPartNo.SelectedValue);
-                
+
                 Load_default_OPs();
                 txtMachiningPlanRefNo.Text = "Machining Plan - " + General.Retrieve_Name("Select CompRefNo from Item where ItemId=" + cmbPartNo.SelectedValue);
                 txtIspectionPlanRefNo.Text = "QA_01 - " + General.Retrieve_Name("Select CompRefNo from Item where ItemId=" + cmbPartNo.SelectedValue);
@@ -2414,11 +2427,11 @@ public void getGvDetailsIntoTable()
 
         private void OPValidation()
         {
-            
+
             Variabl.OPValidations = new List<double>();
-            
+
             DataTable gtable = General.Grid_to_Table(dGridDetails);
-           
+
 
             if (gAdd_Edite_InsertInMid == "Add")
             {
@@ -2427,9 +2440,9 @@ public void getGvDetailsIntoTable()
                     Variabl.OPValidations.Add(Convert.ToDouble((row["OPNo"].ToString().Split('-')[1])));
                 }
 
-                
+
             }
-            else if(gAdd_Edite_InsertInMid == "Edite")
+            else if (gAdd_Edite_InsertInMid == "Edite")
             {
 
                 foreach (DataRow row in gtable.Rows)
@@ -2442,7 +2455,7 @@ public void getGvDetailsIntoTable()
                 }
 
             }
-            else if(gAdd_Edite_InsertInMid == "InsertInMid")
+            else if (gAdd_Edite_InsertInMid == "InsertInMid")
             {
                 foreach (DataRow row in gtable.Rows)
                 {
@@ -2572,7 +2585,7 @@ public void getGvDetailsIntoTable()
 
         private void btnInsertRow_Click(object sender, EventArgs e)
         {
-            
+
             clsRouteCardTemplate objRouteCardTemplate = new clsRouteCardTemplate();
             clsVRouteCardTemplate objVRouteCardTemplate = new clsVRouteCardTemplate();
 
@@ -2580,6 +2593,7 @@ public void getGvDetailsIntoTable()
             {
                 MessageBox.Show(Form.ActiveForm, "Please select Part No!", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                 cmbPartNo.Focus();
+                return;
             }
             Variabl.gRouteCardTemplateId = Convert.ToInt32(txtRCTId.Text);
             Variabl.gRCItemIdId = Convert.ToInt32(cmbCompRefCode.SelectedValue);
@@ -2589,8 +2603,10 @@ public void getGvDetailsIntoTable()
             OPValidation();
             Variabl.gGridInsertBetweenRows = true;
             Variabl.gGridInsertingRowIndex = dGridDetails.CurrentCell.RowIndex;
-            Variabl.gGridInsertingOPNo = dGridDetails.Rows[Variabl.gGridInsertingRowIndex].Cells["OPNo"].Value.ToString().Remove(0,3);
+            Variabl.gGridInsertingOPNo = dGridDetails.Rows[Variabl.gGridInsertingRowIndex].Cells["OPNo"].Value.ToString().Remove(0, 3);
             Variabl.gPGridSlNo = Convert.ToInt32(dGridDetails.Rows[dGridDetails.CurrentRow.Index].Cells["SlNo"].Value.ToString());
+
+            int insertedOPNo = Convert.ToInt32(Variabl.gGridInsertingOPNo);
 
             chfrmRouteCardTemplateGridDetails.cmbOperation.Enabled = true;
             chfrmRouteCardTemplateGridDetails.StartPosition = FormStartPosition.CenterParent;
@@ -2603,18 +2619,20 @@ public void getGvDetailsIntoTable()
                 //Add_Or_Update_Row_Grid((DataTable)dGridDetails.DataSource);
                 Add_Or_Update_Row_Grid(General.Grid_to_Table(dGridDetails));
 
-                int OPNo = 0;
-                OPNo = Convert.ToInt32(Variabl.gGridInsertingOPNo) + 10;
-                for (int i = Variabl.gGridInsertingRowIndex + 1; i <= dGridDetails.Rows.Count - 1; i++)
+                // Only adjust subsequent OP numbers if inserted OP is divisible by 10
+                if (insertedOPNo % 10 == 0)
                 {
-
-                    dGridDetails.Rows[i].Cells["OPNo"].Value = "OP-" + OPNo;
-                    OPNo = OPNo + 10;
+                    for (int i = Variabl.gGridInsertingRowIndex + 1; i <= dGridDetails.Rows.Count - 1; i++)
+                    {
+                        int currentOPNo = Convert.ToInt32(dGridDetails.Rows[i].Cells["OPNo"].Value.ToString().Remove(0, 3));
+                        dGridDetails.Rows[i].Cells["OPNo"].Value = "OP-" + (currentOPNo + 10).ToString();
+                    }
                 }
+                // If OP is not divisible by 10, simply insert the row without adjusting subsequent OP numbers
 
             }
 
-            
+
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -2651,26 +2669,26 @@ public void getGvDetailsIntoTable()
             //}
             //else
             //{
-                Variabl.gRCItemIdId = Convert.ToInt32(cmbCompRefCode.SelectedValue);
-                chfrmSimilarTemplate.StartPosition = FormStartPosition.CenterParent;
-                
-                chfrmSimilarTemplate.ShowDialog(this);
+            Variabl.gRCItemIdId = Convert.ToInt32(cmbCompRefCode.SelectedValue);
+            chfrmSimilarTemplate.StartPosition = FormStartPosition.CenterParent;
 
-                if(chfrmSimilarTemplate.ItemID != 0)
-                {
-                    SimilarTemp(chfrmSimilarTemplate.RCTNO, Variabl.gRCItemIdId);
-                }
+            chfrmSimilarTemplate.ShowDialog(this);
 
-               
+            if (chfrmSimilarTemplate.ItemID != 0)
+            {
+                SimilarTemp(chfrmSimilarTemplate.RCTNO, Variabl.gRCItemIdId);
+            }
+
+
             //}
-            
+
 
             //LoadNewDefault();
 
         }
 
 
-        private void SimilarTemp(int RCTs,int ItemId)
+        private void SimilarTemp(int RCTs, int ItemId)
         {
             try
             {
@@ -2840,15 +2858,15 @@ public void getGvDetailsIntoTable()
             }
 
         }
-       
+
 
 
         public void LoadNewDefault()
         {
-           
+
             General.Load_Combo(cmbPartNo, "Select I.ItemId,I.ItemCode from Item I,rc_summary RCTS Where  I.ItemId <> RCTS.ItemId  order by I.ItemCode ");
             General.Load_Combo(cmbCompRefCode, "Select I.ItemId,I.CompRefNo from Item I,rc_summary RCTS Where  I.ItemId <> RCTS.ItemId  order by I.CompRefNo ");
-          
+
         }
 
         private void btnEditRevise_Click(object sender, EventArgs e)
@@ -2856,7 +2874,7 @@ public void getGvDetailsIntoTable()
 
             txtReviseNote.Enabled = true;
 
-            
+
         }
 
         private void txtReviseNote_Leave(object sender, EventArgs e)
@@ -2882,7 +2900,7 @@ public void getGvDetailsIntoTable()
         public void To()
         {
 
-            
+
 
 
         }
@@ -2913,17 +2931,136 @@ public void getGvDetailsIntoTable()
 
         }
 
+        private void txtReviseNote_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void btnUpload_Click(object sender, EventArgs e)
+        {
+            if(Convert.ToInt32(cmbRMSpec.SelectedValue)<=0)
+            {
+                MessageBox.Show(Form.ActiveForm, "Please select a Raw Material before uploading the template!", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                return;
+            }
+            dlgBrowse.Multiselect = false;
+            dlgBrowse.FileName = "Select File";
+            dlgBrowse.ShowDialog();
+            FileNameWithPath = dlgBrowse.FileName;// to get full Path
+            Variabl.gUploadingTemplatePath = FileNameWithPath;
+            UploadData(FileNameWithPath);
+        }
+
+
+        private void UploadData(string FileName)
+        {
+            int CurrSheet = 1;
+
+            Microsoft.Office.Interop.Excel.Application app = new Microsoft.Office.Interop.Excel.Application();
+            app.AutomationSecurity = MsoAutomationSecurity.msoAutomationSecurityForceDisable;
+            //string workbookPath = System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location) + "\\Templates\\PurchaseRFQ.xlt";
+            string workbookPath = FileName;
+            Excel.Workbook excelWorkbook = app.Workbooks.Add(workbookPath);
+            Excel.Sheets excelSheets = excelWorkbook.Worksheets;
+            Microsoft.Office.Interop.Excel.Worksheet worksheet = (Excel.Worksheet)excelSheets.get_Item(CurrSheet);
+            //app.Visible = true;
+            
+
+            try
+            {
+                cmbPartNo.SelectedValue = General.Retrieve_Id("Select ItemId from Item Where CompRefNo ='" + worksheet.Cells[3, 3].Value.ToString() + "'");
+                cmbPartNo_SelectionChangeCommitted(null, null);
+                txtRevNo.Text = worksheet.Cells[4, 20].Value.ToString();
+
+
+                //clsRouteCardTemplate objRouteCardTemplate = new clsRouteCardTemplate();
+                //RouteCardTemplateGridDetails = objRouteCardTemplate.ClearIndentGrid();
+
+                dGridDetails.AutoGenerateColumns = false;
+                dGridDetails.DataSource = null;
+
+                int i = 15;
+                DataRow dRow;
+                string Row1, Row2, Row3, Row4, Row5,Row6 = "";
+                Row1 = Convert.ToString(worksheet.Cells[i, 2].Value);
+                Row2 = Convert.ToString(worksheet.Cells[i+1, 2].Value);
+                Row3 = Convert.ToString(worksheet.Cells[i + 2, 2].Value);
+                Row4 = Convert.ToString(worksheet.Cells[i + 3, 2].Value);
+                Row5 = Convert.ToString(worksheet.Cells[i + 4, 2].Value);
+                Row6 = Convert.ToString(worksheet.Cells[i + 5, 2].Value);
+                DataTable GridTable = General.Grid_to_Table(dGridDetails);
+                //while (worksheet.Cells[i, 2].Value.ToString()!="" & worksheet.Cells[i + 1, 2].Value.ToString() != "" & worksheet.Cells[i+2, 2].Value.ToString() != "")
+                while ( Row1!=null |  Row2 != null |  Row3 != null |  Row4 != null |  Row5 != null | Row6 != null)
+                {
+                    string OPNo= Convert.ToString(worksheet.Cells[i, 1].Value);
+
+                    if (OPNo != null)
+                    {
+                        if (OPNo !="" & OPNo.All(char.IsDigit))   //Found OPNo. Read All Values
+                        {
+                            dRow = GridTable.NewRow();
+                            dRow["OPNo"] = "OP-" + worksheet.Cells[i, 1].Value.ToString("00");
+                            dRow["Department"] = worksheet.Cells[i, 2].Value.ToString();
+
+                            GridTable.Rows.Add(dRow);
+
+                            i = i + 1;
+                            Row1 = Convert.ToString(worksheet.Cells[i, 2].Value);
+                            Row2 = Convert.ToString(worksheet.Cells[i + 1, 2].Value);
+                            Row3 = Convert.ToString(worksheet.Cells[i + 2, 2].Value);
+                            Row4 = Convert.ToString(worksheet.Cells[i + 3, 2].Value);
+                            Row5 = Convert.ToString(worksheet.Cells[i + 4, 2].Value);
+                            Row6 = Convert.ToString(worksheet.Cells[i + 5, 2].Value);
+                        }
+                        else
+                        {
+                            i = i + 1;
+                            Row1 = Convert.ToString(worksheet.Cells[i, 2].Value);
+                            Row2 = Convert.ToString(worksheet.Cells[i + 1, 2].Value);
+                            Row3 = Convert.ToString(worksheet.Cells[i + 2, 2].Value);
+                            Row4 = Convert.ToString(worksheet.Cells[i + 3, 2].Value);
+                            Row5 = Convert.ToString(worksheet.Cells[i + 4, 2].Value);
+                            Row6 = Convert.ToString(worksheet.Cells[i + 5, 2].Value);
+
+                        }
+                    }
+                    else
+                    {
+                        i = i + 1;
+                        Row1 = Convert.ToString(worksheet.Cells[i, 2].Value);
+                        Row2 = Convert.ToString(worksheet.Cells[i + 1, 2].Value);
+                        Row3 = Convert.ToString(worksheet.Cells[i + 2, 2].Value);
+                        Row4 = Convert.ToString(worksheet.Cells[i + 3, 2].Value);
+                        Row5 = Convert.ToString(worksheet.Cells[i + 4, 2].Value);
+                        Row6 = Convert.ToString(worksheet.Cells[i + 5, 2].Value);
+
+                    }
 
 
 
-        //private void toolTip1_Popup(object sender, System.Windows.Forms.PopupEventArgs e)
-        //{
-        //    if (dGridDetails_CellContentClick == true)
-        //    { 
-        //    }
-        //}
+                }
+
+                dGridDetails.DataSource = GridTable;
+                dGridAddSlno();
+
+            }
+            catch (System.Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+                return;
+            }
 
 
+
+            //private void toolTip1_Popup(object sender, System.Windows.Forms.PopupEventArgs e)
+            //{
+            //    if (dGridDetails_CellContentClick == true)
+            //    { 
+            //    }
+            //}
+
+
+        }
     }
 }
 

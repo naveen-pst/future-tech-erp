@@ -1013,6 +1013,7 @@
             this.cmbOperation.Name = "cmbOperation";
             this.cmbOperation.Size = new System.Drawing.Size(277, 24);
             this.cmbOperation.TabIndex = 37;
+            this.cmbOperation.SelectedIndexChanged += new System.EventHandler(this.cmbOperation_SelectedIndexChanged);
             this.cmbOperation.SelectionChangeCommitted += new System.EventHandler(this.cmbOperation_SelectionChangeCommitted);
             // 
             // label11

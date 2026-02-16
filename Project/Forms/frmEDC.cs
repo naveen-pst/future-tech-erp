@@ -53,6 +53,8 @@ namespace eTrans.Forms
 
         public double TOtalPartLotQty { get; set; }
 
+        public int SelectedRMId { get; set; }
+
         public string CustomerAssemblyNo { get; set; }
 
         public string ASM_Slno { get; set; }
@@ -135,9 +137,17 @@ namespace eTrans.Forms
                     dGridDetails.Columns["GenerateWoRo"].Visible = true;
                 }
                 //DataTable RCTEDCGridDetails = General.Get_DBRec_Details("select * from productionplanningsub where RCPId = " + Variabl.gRCPId + " ");
-                General.Load_ComboBox_DispNValue("Select * from Item Where CategoryCode = (Select CategoryCode from Category Where CategoryName like '%Raw Material%')", cmbRawMaterial, "ItemCode", "ItemId");
+                General.Load_ComboBox_DispNValue("Select * from Item Where ItemId in (Select RMId from ItemRMDetails Where RefCompId=" + Variabl.gPartIdforRoutCardPlanning + ")", cmbRawMaterial, "ItemCode", "ItemId");
 
-                cmbRawMaterial.SelectedValue = General.Retrieve_Id("Select RawMaterialId from Item Where ItemId=" + Variabl.gPartIdforRoutCardPlanning);
+                // Auto-select RM from main form if provided
+                if (SelectedRMId > 0)
+                {
+                    cmbRawMaterial.SelectedValue = SelectedRMId;
+                }
+                else
+                {
+                    cmbRawMaterial.SelectedValue = General.Retrieve_Id("Select RawMaterialId from Item Where ItemId=" + Variabl.gPartIdforRoutCardPlanning);
+                }
                 txtFTCode.Text = "FT-I-" + (General.Retrieve_Id("Select FTCode from Item Where ItemId = " + cmbRawMaterial.SelectedValue)).ToString("000000");
                 General.Get_DBRec_BindGrid(dGridDetails, "select DCId as DCId,FTWoNo as WONo,RMBatchCode as RMBatchCode,CustomerWONo as CustomerWONo, RMBalQty as RMBalQty ,EDCQty as EDCQty from productionplanningsub PPCS where  PPCS.RCPId = " + Variabl.gRCPId + "   ");
                 for (int i = 0; i < dGridDetails.Rows.Count; i++)
@@ -379,10 +389,22 @@ namespace eTrans.Forms
 
         private void LoadDefaults()
         {
-            General.Load_ComboBox_DispNValue("Select * from Item Where CategoryCode = (Select CategoryCode from Category Where CategoryName like '%Raw Material%')", cmbRawMaterial, "ItemCode", "ItemId");
+            //General.Load_ComboBox_DispNValue("Select * from Item Where CategoryCode = (Select CategoryCode from Category Where CategoryName like '%Raw Material%')", cmbRawMaterial, "ItemCode", "ItemId");
+            //cmbRawMaterial.SelectedValue = General.Retrieve_Id("Select RawMaterialId from Item Where ItemId=" + Variabl.gPartIdforRoutCardPlanning);
+            //General.Load_ComboBox_DispNValue("Select * from Item Where CategoryCode = (Select CategoryCode from Category Where CategoryName like '%Raw Material%')", cmbRawMaterial, "ItemCode", "ItemId");
+            General.Load_ComboBox_DispNValue("Select * from Item Where ItemId in (Select RMId from ItemRMDetails Where RefCompId=" + Variabl.gPartIdforRoutCardPlanning + ")", cmbRawMaterial, "ItemCode", "ItemId");
 
-            cmbRawMaterial.SelectedValue = General.Retrieve_Id("Select RawMaterialId from Item Where ItemId=" + Variabl.gPartIdforRoutCardPlanning);
+            // Auto-select RM from main form if provided
+            if (SelectedRMId > 0)
+            {
+                cmbRawMaterial.SelectedValue = SelectedRMId;
+            }
+            else
+            {
+                cmbRawMaterial.SelectedValue = General.Retrieve_Id("Select ItemId from Item Where ItemId=(Select RMId from ItemRMDetails Where RefCompId=" + Variabl.gPartIdforRoutCardPlanning + ")");
+            }
             cmbRawMaterial_SelectionChangeCommitted(null, null);
+
             txtFTCode.Text = "FT-I-" + (General.Retrieve_Id("Select FTCode from Item Where ItemId = " + cmbRawMaterial.SelectedValue)).ToString("000000");
             cmbWeekDay.Text = "ALL";
             string AsmPrefix = General.Retrieve_Name("Select PID.AsmPrefix from  Projects P, ProjectItemDetails PID  where P.Id = PID.ProjectId and P.Id = " + Variabl.gProjectIdforRoutCardPlanning + " and PID.PartId = " + Variabl.gPartIdforRoutCardPlanning + " ");
@@ -423,9 +445,16 @@ namespace eTrans.Forms
                 //    " P.GRNDate as DCRMGatePassDate" +
                 //    " from purchasescnsub PSCNS,purchasescn PSCN,PurchaseSub PS,Purchase P,StoreAdd SA,StoreAddSub SAS " +
                 //    " Where SA.ID = P.StoreAddId and SA.Id=SAS.Id and SAS.BalQty>0 and PS.AccQty>0 and P.InvId=PS.InvId and P.VendId=" + Variabl.gCustIdforRoutCardPlanning +
-                //    " and PS.ItemId = SAS.ItemId  and PSCNS.SCNPurchaseId = PSCN.SCNPurchaseId and PS.ForPartId = PSCNS.ForPartId and P.InvId = PSCN.InvId and PSCNS.SCNPurchaseId = PSCN.SCNPurchaseId  and PS.BatchNo = SAS.BatchNo and PS.ForPartId = " + Variabl.gPartIdforRoutCardPlanning + " and  PS.SCNPurchaseId>0 Order By P.SCNPurchaseDate");
-
-                General.Get_DBRec_BindGrid(dGridDetails, "select PS.ForPartId as ItemId, P.InvId as DCId, '' as WONo, PS.BatchNo as RMBatchCode, SAS.EDCQty as RMBalQty, 0 as EDCQty, P.GRNDate as DCRMGatePassDate,'' as CustomerWONo,'' as ComponentSlNo from purchasescnsub PSCNS, purchasescn PSCN, Purchase P, PurchaseSub PS, StoreAdd SA, StoreAddSub SAS where SA.Id = P.StoreAddId and SA.Id = SAS.Id and SAS.ItemId = PS.ItemId and SAS.BatchNo = PS.BatchNo and PS.SCNPurchaseId = PSCNS.SCNPurchaseId and PSCNS.SCNPurchaseId = PSCN.SCNPurchaseId and PS.ForPartId = PSCNS.ForPartId and PS.BatchNo = PSCNS.BatchNo and P.InvId = PS.InvId and PS.SCNPurchaseId > 0 and SAS.BalQty > 0  and P.ForCustId = " + Variabl.gCustIdforRoutCardPlanning + "  and PS.ForPartId = " + Variabl.gPartIdforRoutCardPlanning + "  Order By P.SCNPurchaseDate   ");
+                //    " and PS.ItemId = SAS.ItemId  and PSCNS.SCNPurchaseId = PSCN.SCNPurchaseId and PS.ForPartId = PSCNS.ForPartId and P.InvId = PSCN.InvId and " +
+                //    " PSCNS.SCNPurchaseId = PSCN.SCNPurchaseId  and PS.BatchNo = SAS.BatchNo and PS.ForPartId = " + Variabl.gPartIdforRoutCardPlanning + 
+                //    " and  PS.SCNPurchaseId>0 Order By P.SCNPurchaseDate");
+                 
+                General.Get_DBRec_BindGrid(dGridDetails, "select PS.ForPartId as ItemId, P.InvId as DCId, '' as WONo, PS.BatchNo as RMBatchCode, SAS.EDCQty as RMBalQty, 0 as EDCQty, " + 
+                    " P.GRNDate as DCRMGatePassDate,'' as CustomerWONo,'' as ComponentSlNo from purchasescnsub PSCNS, purchasescn PSCN, Purchase P, PurchaseSub PS, StoreAdd SA, " + 
+                    " StoreAddSub SAS where SA.Id = P.StoreAddId and SA.Id = SAS.Id and SAS.ItemId = PS.ItemId and SAS.BatchNo = PS.BatchNo and PS.SCNPurchaseId = PSCNS.SCNPurchaseId " + 
+                    " and PSCNS.SCNPurchaseId = PSCN.SCNPurchaseId and PS.ForPartId = PSCNS.ForPartId and PS.BatchNo = PSCNS.BatchNo and P.InvId = PS.InvId and PS.SCNPurchaseId > 0 " + 
+                    " and SAS.BalQty > 0  and P.ForCustId = " + Variabl.gCustIdforRoutCardPlanning + "  and PS.ForPartId = " + Variabl.gPartIdforRoutCardPlanning + 
+                    "  Order By P.SCNPurchaseDate ");
 
                 {
                     int x = dGridDetails.RowCount;
@@ -439,6 +468,7 @@ namespace eTrans.Forms
                 dGridDetails.Columns["CustomerWONo"].Visible = false;
                 dGridDetails.Columns["ComponentSlNo"].Visible = false;
                 dGridDetails.Columns["GenerateWoRo"].Visible = true;
+
             }
             if(Variabl.gGridAddOrUpdate==true)
             {
@@ -801,7 +831,7 @@ namespace eTrans.Forms
 
         private void txtRMQty_TextChanged(object sender, EventArgs e)
         {
-            txtNestingQty.Text = General.Retrieve_Double("Select RMNesting from Item Where ItemId = " + Variabl.gPartIdforRoutCardPlanning).ToString();
+            txtNestingQty.Text = General.Retrieve_Double("Select RMNesting from Item Where ItemId = " + cmbRawMaterial.SelectedValue).ToString();
             txtPartsQty.Text = (General.Val(txtRMQty.Text) * General.Val(txtNestingQty.Text)).ToString();
             //string PONo = General.Retrieve_Name("select PoNo from DcIncoming where DcId = " + dGridDetails.CurrentRow.Cells["DcId"].Value + "  ");
             //dtpCustReqDate.Value = General.Retrieve_Date("Select LS.DueDate from labposub LS,labpo L where LS.ItemId = " + Variabl.gPartIdforRoutCardPlanning + " and L.CustId = " + Variabl.gCustIdforRoutCardPlanning + " and L.PONo =  '" + PONo + "' and L.POId = LS.PoId ");

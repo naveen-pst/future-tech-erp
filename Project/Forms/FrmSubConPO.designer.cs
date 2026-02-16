@@ -179,6 +179,7 @@
             this.Remark = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.Processes = new System.Windows.Forms.DataGridViewButtonColumn();
             this.OPIds = new System.Windows.Forms.DataGridViewButtonColumn();
+            this.RMCuttingDetails = new System.Windows.Forms.DataGridViewButtonColumn();
             this.ItmCancl = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.groupBox1.SuspendLayout();
             this.groupBox3.SuspendLayout();
@@ -1335,6 +1336,7 @@
             this.Remark,
             this.Processes,
             this.OPIds,
+            this.RMCuttingDetails,
             this.ItmCancl});
             dataGridViewCellStyle5.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleCenter;
             dataGridViewCellStyle5.BackColor = System.Drawing.Color.White;
@@ -1878,6 +1880,12 @@
             this.OPIds.Resizable = System.Windows.Forms.DataGridViewTriState.True;
             this.OPIds.SortMode = System.Windows.Forms.DataGridViewColumnSortMode.Automatic;
             // 
+            // RMCuttingDetails
+            // 
+            this.RMCuttingDetails.HeaderText = "RM Cutting Details";
+            this.RMCuttingDetails.Name = "RMCuttingDetails";
+            this.RMCuttingDetails.ReadOnly = true;
+            // 
             // ItmCancl
             // 
             this.ItmCancl.DataPropertyName = "ItmCancl";
@@ -2076,6 +2084,7 @@
         private System.Windows.Forms.DataGridViewTextBoxColumn Remark;
         private System.Windows.Forms.DataGridViewButtonColumn Processes;
         private System.Windows.Forms.DataGridViewButtonColumn OPIds;
+        private System.Windows.Forms.DataGridViewButtonColumn RMCuttingDetails;
         private System.Windows.Forms.DataGridViewCheckBoxColumn ItmCancl;
     }
 }

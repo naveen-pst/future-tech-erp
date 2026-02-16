@@ -463,7 +463,7 @@
             this.groupBox2.Size = new System.Drawing.Size(587, 207);
             this.groupBox2.TabIndex = 0;
             this.groupBox2.TabStop = false;
-            this.groupBox2.Text = "Vendor Details";
+            this.groupBox2.Text = "WoNo Generation";
             // 
             // label9
             // 

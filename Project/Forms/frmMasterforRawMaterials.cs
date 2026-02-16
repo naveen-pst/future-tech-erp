@@ -269,22 +269,33 @@ namespace eTrans.Forms
         {
             clsMasterforRawMaterials objMasterforRawMaterials = new clsMasterforRawMaterials();
 
-         
+
             if (txtMaterialName.Text == "")
             {
                 MessageBox.Show(Form.ActiveForm, " MaterialName should not be empty.", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                 txtMaterialName.Focus();
                 return false;
             }
-           
+            else if (txtdescription.Text == "")
+            {
+                MessageBox.Show(Form.ActiveForm, " Description should not be empty.", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                txtdescription.Focus();
+                return false;
+            }
+            else if (txtSpecification.Text == "")
+            {
+                MessageBox.Show(Form.ActiveForm, " Specification should not be empty.", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                txtSpecification.Focus();
+                return false;
+            }
 
 
-           
+
             else if (btnAdd.Text == "&Save")
             {
                 if (objMasterforRawMaterials.GetProcessDetails(txtId) == false)
                 {
-                    MessageBox.Show(Form.ActiveForm, "Process Already Exist", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                    MessageBox.Show(Form.ActiveForm, "Process already exist", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                     txtId.Focus();
                     return false;
                 }
@@ -295,6 +306,7 @@ namespace eTrans.Forms
             }
             else
                 return true;
+
         }
 
         private void btnView_Click(object sender, EventArgs e)

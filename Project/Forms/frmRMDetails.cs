@@ -83,8 +83,9 @@ namespace eTrans.Forms
             cboUnit.ValueMember = "MeasureCode";
 
             cboUnit.SelectedValue = General.Retrieve_Id("select MeasureCode from Measurement where MeasureName =  'Nos'");
+            General.Load_Combo(cmbMaterialName, "Select Min(ID),MaterialName from rawmaterialspec GROUP BY MaterialName Order by MaterialName ");
             
-            General.Load_Combo(cmbRawMaterial, "Select ID,concat(MaterialName,' ',Description,' ',Specification) from rawmaterialspec ");
+            
 
             if (Variabl.RawMaterialId == 0)
             {
@@ -725,6 +726,21 @@ namespace eTrans.Forms
            
         }
 
+        private void cmbMaterialName_SelectionChangeCommitted(object sender, EventArgs e)
+        {
+            if(Convert.ToInt32(cmbMaterialName.SelectedValue)>0)
+            {
+                General.Load_Combo(cmbDescription, "Select Distinct(ID),Description from rawmaterialspec Where MaterialName='" + cmbMaterialName.Text + "'");
+            }
+        }
+
+        private void cmbDescription_SelectionChangeCommitted(object sender, EventArgs e)
+        {
+            if (Convert.ToInt32(cmbDescription.SelectedValue) > 0)
+            {
+                General.Load_Combo(cmbRawMaterial, "Select ID,concat(MaterialName,' ',Description,' ',Specification) from rawmaterialspec Where Description='" + cmbDescription.Text + "' and MaterialName='" + cmbMaterialName.Text + "'");
+            }
+        }
     }
 }
 

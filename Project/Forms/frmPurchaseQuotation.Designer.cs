@@ -80,6 +80,9 @@
             this.lblModifiedOn = new System.Windows.Forms.Label();
             this.lblCreatedBy = new System.Windows.Forms.Label();
             this.lblCreatedOn = new System.Windows.Forms.Label();
+            this.txtRevNo = new System.Windows.Forms.TextBox();
+            this.lblRevNo = new System.Windows.Forms.Label();
+            this.btnReviseQuote = new System.Windows.Forms.Button();
             this.Selected = new System.Windows.Forms.DataGridViewCheckBoxColumn();
             this.SlNo = new System.Windows.Forms.DataGridViewTextBoxColumn();
             this.ItemId = new System.Windows.Forms.DataGridViewTextBoxColumn();
@@ -292,6 +295,9 @@
             this.groupBox3.Controls.Add(this.txtPurchaseQuoteNo);
             this.groupBox3.Controls.Add(this.label9);
             this.groupBox3.Controls.Add(this.label5);
+            this.groupBox3.Controls.Add(this.txtRevNo);
+            this.groupBox3.Controls.Add(this.lblRevNo);
+            this.groupBox3.Controls.Add(this.btnReviseQuote);
             this.groupBox3.Location = new System.Drawing.Point(421, 26);
             this.groupBox3.Name = "groupBox3";
             this.groupBox3.Size = new System.Drawing.Size(523, 245);
@@ -385,12 +391,43 @@
             this.dtpPurchaseQuoteDate.TabIndex = 5;
             // 
             // txtPurchaseQuoteNo
-            // 
+            //
             this.txtPurchaseQuoteNo.Location = new System.Drawing.Point(141, 37);
             this.txtPurchaseQuoteNo.Name = "txtPurchaseQuoteNo";
             this.txtPurchaseQuoteNo.Size = new System.Drawing.Size(185, 23);
             this.txtPurchaseQuoteNo.TabIndex = 4;
-            // 
+            //
+            // txtRevNo
+            //
+            this.txtRevNo.Location = new System.Drawing.Point(336, 62);
+            this.txtRevNo.Name = "txtRevNo";
+            this.txtRevNo.ReadOnly = true;
+            this.txtRevNo.Size = new System.Drawing.Size(60, 23);
+            this.txtRevNo.TabIndex = 300;
+            this.txtRevNo.TextAlign = System.Windows.Forms.HorizontalAlignment.Center;
+            //
+            // lblRevNo
+            //
+            this.lblRevNo.AutoSize = true;
+            this.lblRevNo.ForeColor = System.Drawing.Color.RoyalBlue;
+            this.lblRevNo.Location = new System.Drawing.Point(333, 42);
+            this.lblRevNo.Name = "lblRevNo";
+            this.lblRevNo.Size = new System.Drawing.Size(104, 17);
+            this.lblRevNo.TabIndex = 301;
+            this.lblRevNo.Text = "Revision No:";
+            //
+            // btnReviseQuote
+            //
+            this.btnReviseQuote.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.btnReviseQuote.ForeColor = System.Drawing.Color.RoyalBlue;
+            this.btnReviseQuote.Location = new System.Drawing.Point(400, 60);
+            this.btnReviseQuote.Name = "btnReviseQuote";
+            this.btnReviseQuote.Size = new System.Drawing.Size(110, 28);
+            this.btnReviseQuote.TabIndex = 302;
+            this.btnReviseQuote.Text = "&Revise Quote";
+            this.btnReviseQuote.UseVisualStyleBackColor = true;
+            this.btnReviseQuote.Click += new System.EventHandler(this.btnReviseQuote_Click);
+            //
             // label9
             // 
             this.label9.AutoSize = true;
@@ -976,6 +1013,9 @@
         internal System.Windows.Forms.TextBox txtPaymentTerms;
         private System.Windows.Forms.ComboBox cmbVendorType;
         private System.Windows.Forms.Label label10;
+        private System.Windows.Forms.TextBox txtRevNo;
+        private System.Windows.Forms.Label lblRevNo;
+        private System.Windows.Forms.Button btnReviseQuote;
         private System.Windows.Forms.DataGridViewCheckBoxColumn Selected;
         private System.Windows.Forms.DataGridViewTextBoxColumn SlNo;
         private System.Windows.Forms.DataGridViewTextBoxColumn ItemId;

@@ -11,8 +11,9 @@ using System.Collections;
 using eTrans.Modules;
 using eTrans.ClassDomain;
 using eTrans.ClassImpl;
-//using Excel.Microsoft.Office.Interop.Excel;
+using Excel = Microsoft.Office.Interop.Excel;
 using MySql.Data.MySqlClient;
+using Microsoft.Office.Core;
 
 namespace eTrans.Forms
 {
@@ -221,7 +222,8 @@ namespace eTrans.Forms
                 
                 //txtVerification.Text = Convert.ToString(Table.Rows[0]["Ve"].ToString());
                 txtInstructions2.Text = General.Retrieve_Name(" select Instructions2 from RC_OP_Ref Where OP_Num = " + Variabl.gOPNo.Remove(0, 3) + " and ItemId=" + Variabl.gRCItemIdId);
-                txtInstructions1.Text = General.Retrieve_Name(" select Instructions1 from RC_OP_Ref Where OP_Num = " + Variabl.gOPNo.Remove(0, 3) + " and ItemId=" + Variabl.gRCItemIdId);
+                //txtInstructions1.Text = General.Retrieve_Name(" select Instructions1 from RC_OP_Ref Where OP_Num = " + Variabl.gOPNo.Remove(0, 3) + " and ItemId=" + Variabl.gRCItemIdId);
+                txtInstructions1.Text = Variabl.gInstructions1;
                 txtSPInstructions.Text = General.Retrieve_Name(" select SPInstructions from RC_OP_Ref Where OP_Num = " + Variabl.gOPNo.Remove(0, 3) + " and ItemId=" + Variabl.gRCItemIdId);
                 txtEstimatedTime.Text = Variabl.gRCTEstMctime;
                 txtOPSetupTime.Text = Variabl.gRCTEstOptime;
@@ -378,6 +380,10 @@ namespace eTrans.Forms
                         {
                             StatusValue = "L & U";
                         }
+                        else
+                        {
+                            StatusValue = "";  // Clear Load Condition for non-Machining operations
+                        }
                         EstIPTime = txtIPTime.Text;
                         EstJobUnload = txtJobUnload.Text;
                         EstFixtureUnload = txtFixtureUnload.Text;
@@ -504,16 +510,111 @@ namespace eTrans.Forms
                 cmbFixtures.Focus();
                 return false;
             }
+            else if (!string.IsNullOrEmpty(txtEstimatedTime.Text) && !IsInteger(txtEstimatedTime.Text))
+            {
+                MessageBox.Show(Form.ActiveForm, "Est Mins must be an integer value!", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                txtEstimatedTime.Focus();
+                return false;
+            }
+            else if (!string.IsNullOrEmpty(txtOPSetupTime.Text) && !IsInteger(txtOPSetupTime.Text))
+            {
+                MessageBox.Show(Form.ActiveForm, "Est. OP Setup Mins must be an integer value!", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                txtOPSetupTime.Focus();
+                return false;
+            }
+            else if (!string.IsNullOrEmpty(txtToolSetupTime.Text) && !IsInteger(txtToolSetupTime.Text))
+            {
+                MessageBox.Show(Form.ActiveForm, "Est. Tool Setup Mins must be an integer value!", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                txtToolSetupTime.Focus();
+                return false;
+            }
+            else if (!string.IsNullOrEmpty(txtPartSetupTime.Text) && !IsInteger(txtPartSetupTime.Text))
+            {
+                MessageBox.Show(Form.ActiveForm, "Est. Part Setup Time/Part must be an integer value!", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                txtPartSetupTime.Focus();
+                return false;
+            }
+            else if (!string.IsNullOrEmpty(txtNestingQty.Text) && !IsInteger(txtNestingQty.Text))
+            {
+                MessageBox.Show(Form.ActiveForm, "Nesting Qty must be an integer value!", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                txtNestingQty.Focus();
+                return false;
+            }
+            else if (!string.IsNullOrEmpty(txtVerification.Text) && !IsInteger(txtVerification.Text))
+            {
+                MessageBox.Show(Form.ActiveForm, "Verification must be an integer value!", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                txtVerification.Focus();
+                return false;
+            }
+            else if (!string.IsNullOrEmpty(txtIPTime.Text) && !IsInteger(txtIPTime.Text))
+            {
+                MessageBox.Show(Form.ActiveForm, "Est. IP Time must be an integer value!", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                txtIPTime.Focus();
+                return false;
+            }
+            else if (!string.IsNullOrEmpty(txtJobUnload.Text) && !IsInteger(txtJobUnload.Text))
+            {
+                MessageBox.Show(Form.ActiveForm, "Est. Job Unload must be an integer value!", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                txtJobUnload.Focus();
+                return false;
+            }
+            else if (!string.IsNullOrEmpty(txtFixtureUnload.Text) && !IsInteger(txtFixtureUnload.Text))
+            {
+                MessageBox.Show(Form.ActiveForm, "Est. Fixture Unload must be an integer value!", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                txtFixtureUnload.Focus();
+                return false;
+            }
+            //else if (!string.IsNullOrEmpty(txtLoadUnloadOP.Text) && !IsInteger(txtLoadUnloadOP.Text))
+            //{
+            //    MessageBox.Show(Form.ActiveForm, "Est. Load Unload OP must be an integer value!", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+            //    txtLoadUnloadOP.Focus();
+            //    return false;
+            //}
+            else if (!string.IsNullOrEmpty(txtTotalEstimatedTime.Text) && !IsInteger(txtTotalEstimatedTime.Text))
+            {
+                MessageBox.Show(Form.ActiveForm, "Total Est. Time(Min) must be an integer value!", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                txtTotalEstimatedTime.Focus();
+                return false;
+            }
+            //else if (!string.IsNullOrEmpty(txtNestingQtyForCMM.Text) && !IsInteger(txtNestingQtyForCMM.Text))
+            //{
+            //    MessageBox.Show(Form.ActiveForm, "Nesting Qty For CMM must be an integer value!", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+            //    txtNestingQtyForCMM.Focus();
+            //    return false;
+            //}
+            else if (!string.IsNullOrEmpty(txtEstLeaddays.Text) && !IsInteger(txtEstLeaddays.Text))
+            {
+                MessageBox.Show(Form.ActiveForm, "Est. Lead Time(Days) must be an integer value!", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+                txtEstLeaddays.Focus();
+                return false;
+            }
+            //else if (!string.IsNullOrEmpty(txtAgeing.Text) && !IsInteger(txtAgeing.Text))
+            //{
+            //    MessageBox.Show(Form.ActiveForm, "Ageing Time(Hrs) must be an integer value!", "eTrans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+            //    txtAgeing.Focus();
+            //    return false;
+            //}
             else
             {
                 return true;
             }
         }
 
+        private bool IsInteger(string value)
+        {
+            int result;
+            return int.TryParse(value, out result);
+        }
+
         private void btnQuit_Click(object sender, EventArgs e)
         {
-            General.CloseForm(this);
-            OPId = 0;
+            DialogResult res;
+            res = MessageBox.Show(Form.ActiveForm, "Do you want to close the form? ", "eTrans", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
+            if (res == DialogResult.Yes)
+            {
+                General.CloseForm(this);
+                OPId = 0;
+            }
         }
 
 
@@ -530,6 +631,16 @@ namespace eTrans.Forms
         {
             if (Convert.ToInt32(cmbOperation.SelectedValue) > 0)
             {
+                // Clear Load Condition for non-Machining Operations
+                int processType = General.Retrieve_Id("Select P.ProcessType from Process P,SpecialProcess SP Where P.ProcId=SP.MainProcessId and SP.SProcessid=" + cmbOperation.SelectedValue);
+                if (processType != 1)  // Not a Machine Process
+                {
+                    rdbLoad.Checked = false;
+                    rdbMidOP.Checked = false;
+                    rdbUnload.Checked = false;
+                    rdbLoadUnload.Checked = false;
+                }
+
                 //if (General.Retrieve_Id("Select P.ProcessType from Process P,SpecialProcess SP Where P.ProcId=SP.MainProcessId and SP.SProcessid=" + cmbOperation.SelectedValue) == 0)
                 //{
                 //    txtSPInstructions.Text = General.Retrieve_Name("Select Instructions1 from SpecialProcess Where SProcessId = " + cmbOperation.SelectedValue);
@@ -537,7 +648,7 @@ namespace eTrans.Forms
                 //txtInstructions1.Text = Load_Instructions(Convert.ToInt32(cmbOperation.SelectedValue), "Instructions1");
                 // txtInstructions1.Text = General.Retrieve_Name("Select Instructions1 from SpecialProcess Where SProcessId = " + cmbOperation.SelectedValue).Replace("  ",Environment.NewLine);
                 //txtInstructions2.Text = General.Retrieve_Name("Select Instructions2 from SpecialProcess Where SProcessId = " + cmbOperation.SelectedValue);
-                // txtInstructions1.Text = General.Retrieve_Name("Select O.InstructEnglish from opinstructions O, RC_OP_Ref R Where OPInstructionId = " + cmbOperation.SelectedValue).Replace("  ", Environment.NewLine);     
+                // txtInstructions1.Text = General.Retrieve_Name("Select O.InstructEnglish from opinstructions O, RC_OP_Ref R Where OPInstructionId = " + cmbOperation.SelectedValue).Replace("  ", Environment.NewLine);
                 label18.Visible = false;
                 chklstInstruments.Visible = false;
                 if (cmbOperation.Text == "INSPECTION:CMM INSPECTION")
@@ -556,6 +667,99 @@ namespace eTrans.Forms
                 {
                     txtCMMnNestingQty.Enabled = false;
                     txtCMMnNestingQty.Text = "0";
+                }
+
+                if(Variabl.gUploadingTemplatePath!="")      //Uploading excel
+                {
+                    int row, column;
+                    bool found = clsExcelPrint.GetCellAddressInExcel(txtOPNo.Text, out row);
+                    if(found==true)
+                    {
+                        int CurrSheet = 1;
+
+                        Microsoft.Office.Interop.Excel.Application app = new Microsoft.Office.Interop.Excel.Application();
+                        app.AutomationSecurity = MsoAutomationSecurity.msoAutomationSecurityForceDisable;
+                        //string workbookPath = System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location) + "\\Templates\\PurchaseRFQ.xlt";
+                        string workbookPath = Variabl.gUploadingTemplatePath;
+                        Excel.Workbook excelWorkbook = app.Workbooks.Add(workbookPath);
+                        Excel.Sheets excelSheets = excelWorkbook.Worksheets;
+                        Excel.Range range = null;
+                        Microsoft.Office.Interop.Excel.Worksheet worksheet = (Excel.Worksheet)excelSheets.get_Item(CurrSheet);
+
+                        if (Convert.ToInt32(cmbDepartment.SelectedValue) == 4)
+                        {
+                            txtEstLeaddays.Text = General.Val(worksheet.Cells[row - 1, 13].Value.ToString()).ToString();
+                            txtOPSetupTime.Text = "0";
+                        }
+                        else
+                        {
+                            txtEstimatedTime.Text = General.Val(worksheet.Cells[row - 1, 13].Value.ToString()).ToString();
+                            txtOPSetupTime.Text = worksheet.Cells[row - 1, 14].Value == null ? "0" : General.Val(worksheet.Cells[row - 1, 14].Value.ToString()).ToString();
+
+                        }
+                        txtPartSetupTime.Text = worksheet.Cells[row - 1, 15].Value==null?"0":General.Val(worksheet.Cells[row - 1, 15].Value.ToString()).ToString();
+                        txtToolSetupTime.Text = worksheet.Cells[row - 1, 16].Value==null?"0": General.Val(worksheet.Cells[row - 1, 16].Value.ToString()).ToString();
+                        txtIPTime.Text = worksheet.Cells[row - 1, 21].Value==null?"0": General.Val(worksheet.Cells[row - 1, 21].Value.ToString()).ToString();
+                        txtJobUnload.Text = worksheet.Cells[row - 1, 22].Value==null?"0": General.Val(worksheet.Cells[row - 1, 22].Value.ToString()).ToString();
+                        txtFixtureUnload.Text = worksheet.Cells[row - 1, 23].Value==null?"0": General.Val(worksheet.Cells[row - 1, 23].Value.ToString()).ToString();
+                        txtNestingQty.Text = worksheet.Cells[row - 1, 20].Value == null ? "0" : General.Val(worksheet.Cells[row - 1, 20].Value.ToString()).ToString();
+
+                        totaltime();
+
+                        if (worksheet.Cells[row - 2, 19].Value != null)
+                        {
+                            if (worksheet.Cells[row - 2, 19].Value.ToString() == "Load_OP")
+                                rdbLoad.Checked = true;
+                            else if (worksheet.Cells[row - 2, 19].Value.ToString() == "Unload_OP")
+                                rdbUnload.Checked = true;
+                            else if (worksheet.Cells[row - 2, 19].Value.ToString() == "Load_OP & Unload_OP")
+                                rdbLoadUnload.Checked = true;
+                            else if (worksheet.Cells[row - 2, 19].Value.ToString() == "Mid_OP")
+                                rdbMidOP.Checked = true;
+                        }
+
+
+
+
+                        //Upload Instructions
+                        range = worksheet.UsedRange;
+                        int emptyCount = 0;
+                        StringBuilder result = new StringBuilder();
+                        while (true)
+                        {
+                            var colBCell = (Excel.Range)range.Cells[row+2, 2]; // Column B
+                            var colACell = (Excel.Range)range.Cells[row+2, 1]; // Column A
+
+                            bool isBEmpty = colBCell == null || colBCell.Value2 == null || string.IsNullOrWhiteSpace(colBCell.Value2.ToString());
+
+                            if (isBEmpty)
+                            {
+                                emptyCount++;
+                                if (emptyCount >= 1)
+                                    break;
+                            }
+                            else
+                            {
+                                emptyCount = 0; // Reset if non-empty cell found
+
+                                string textA = (colACell != null && colACell.Value2 != null) ? colACell.Value2.ToString().Trim() + " " : "";
+                                string textB = colBCell.Value2.ToString().Trim();
+
+                                result.AppendLine(textA + textB);
+                                result.AppendLine();
+                                //if (txtInstructions1.Text == "")
+                                    //if(btnAdd.Text=="&Add")
+                                    txtInstructions1.Text = result.ToString();
+                            }
+
+                            row++;
+                        }
+
+                        //End of Upload Instructions
+
+
+                        
+                    }
                 }
 
                 //string OPDetailsId;
@@ -607,7 +811,17 @@ namespace eTrans.Forms
                 //{
                     //General.Load_Combo(cmbOperation, "Select SP.SProcessid,CONCAT(P.ProcName,':',SP.ProcessName) As ProcessName from SpecialProcess SP,Process P Where P.ProcId=SP.MainProcessId and SP.DeptId = " + cmbDepartment.SelectedValue + " order by ProcessName");
                     General.Load_Combo(cmbOperator, "Select EmpId,EmpName from Staff Where Dept Like '%" + cmbDepartment.SelectedText + "%' Order by EmpName");
+
                 //}
+
+                if (Convert.ToInt32(cmbDepartment.SelectedValue) == 1 | Convert.ToInt32(cmbDepartment.SelectedValue) == 7)
+                    cmbProcessType.Text = "General Process";
+                else if (Convert.ToInt32(cmbDepartment.SelectedValue) == 3 ) 
+                    cmbProcessType.Text = "Machine Process";
+                else if (Convert.ToInt32(cmbDepartment.SelectedValue) == 4)
+                    cmbProcessType.Text = "Special Process";
+
+                cmbProcessType_SelectedIndexChanged(sender, e);
             }
 
             if (Convert.ToInt32(cmbDepartment.SelectedValue) == 4)   //Vendor
@@ -717,6 +931,7 @@ namespace eTrans.Forms
             else if (General.Retrieve_Id("select SProcessid from specialprocess where ProcessName = 'Deburr & Polish'") == Convert.ToInt32(cmbOperation.SelectedValue) ||
                 General.Retrieve_Id("select SProcessid from specialprocess where ProcessName = 'Deburring'") == Convert.ToInt32(cmbOperation.SelectedValue) ||
                 General.Retrieve_Id("select SProcessid from specialprocess where ProcessName = 'Visual Inspection'") == Convert.ToInt32(cmbOperation.SelectedValue) ||
+                //General.Retrieve_Id("select SProcessid from specialprocess where ProcessName = 'PACKING'") == Convert.ToInt32(cmbOperation.SelectedValue) ||
                 General.Retrieve_Id("select SProcessid from specialprocess where ProcessName = 'STAGE INSPECTION'") == Convert.ToInt32(cmbOperation.SelectedValue))
             {
                 if (Convert.ToInt32(txtOPNo.Text) % 10 == 0 || Convert.ToInt32(txtOPNo.Text) % 5 == 0)
@@ -1018,17 +1233,19 @@ namespace eTrans.Forms
         {
             if (cmbProcessType.Text == "Special Process")
             {
-                General.Load_Combo(cmbOperation, "Select SP.SProcessid,CONCAT(P.ProcName,':',SP.ProcessName) As ProcessName from SpecialProcess SP,Process P Where P.ProcId=SP.MainProcessId and P.ProcessType=0 order by ProcessName");
+                //General.Load_Combo(cmbOperation, "Select SP.SProcessid,CONCAT(P.ProcName,':',SP.ProcessName) As ProcessName from SpecialProcess SP,Process P Where P.ProcId=SP.MainProcessId and P.ProcessType=0 and SP.RCProcess=true order by ProcessName");
+                General.Load_Combo(cmbOperation, "Select SP.SProcessid,SP.ProcessName As ProcessName from SpecialProcess SP,Process P Where P.ProcId=SP.MainProcessId and P.ProcessType=0 and SP.RCProcess=true order by ProcessName");
             }
             else if (cmbProcessType.Text == "Machine Process")
             {
-                //General.Load_Combo(cmbOperation, "Select ProcID,ProcName from Process Where ProcessType=1 order by ProcName");
-                General.Load_Combo(cmbOperation, "Select SP.SProcessid,CONCAT(P.ProcName,':',SP.ProcessName) As ProcessName from SpecialProcess SP,Process P Where P.ProcId=SP.MainProcessId and P.ProcessType=1 order by ProcessName");
+                //General.Load_Combo(cmbOperation, "Select SP.SProcessid,CONCAT(P.ProcName,':',SP.ProcessName) As ProcessName from SpecialProcess SP,Process P Where P.ProcId=SP.MainProcessId and P.ProcessType=1 and SP.RCProcess=true order by ProcessName");
+                General.Load_Combo(cmbOperation, "Select SP.SProcessid,SP.ProcessName As ProcessName from SpecialProcess SP,Process P Where P.ProcId=SP.MainProcessId and P.ProcessType=1 and SP.RCProcess=true order by ProcessName");
             }
             else if (cmbProcessType.Text == "General Process")
             {
                 //General.Load_Combo(cmbOperation, "Select ProcID,ProcName from Process Where ProcessType=2 order by ProcName");
-                General.Load_Combo(cmbOperation, "Select SP.SProcessid,CONCAT(P.ProcName,':',SP.ProcessName) As ProcessName from SpecialProcess SP,Process P Where P.ProcId=SP.MainProcessId and P.ProcessType=2 order by ProcessName");
+                //General.Load_Combo(cmbOperation, "Select SP.SProcessid,CONCAT(P.ProcName,':',SP.ProcessName) As ProcessName from SpecialProcess SP,Process P Where P.ProcId=SP.MainProcessId and P.ProcessType=2 and SP.RCProcess=true order by ProcessName");
+                General.Load_Combo(cmbOperation, "Select SP.SProcessid,SP.ProcessName As ProcessName from SpecialProcess SP,Process P Where P.ProcId=SP.MainProcessId and P.ProcessType=2 and SP.RCProcess=true order by ProcessName");
             }
         }
 
@@ -1063,6 +1280,11 @@ namespace eTrans.Forms
             txtSPInstructions.Text = chfrmOPInstructionList.Gap;
 
             Variabl.gOPInstructionPurpose = "";
+
+        }
+
+        private void cmbOperation_SelectedIndexChanged(object sender, EventArgs e)
+        {
 
         }
     }

@@ -252,7 +252,9 @@ namespace eTrans
         frmServiceQuotation chfrmServiceQuotation = new frmServiceQuotation();
         frmServiceGRN chfrmServiceGRN = new frmServiceGRN();
         frmAdvanceLicense chfrmAdvanceLicense = new frmAdvanceLicense();
-
+        FrmToolCribIssue chFrmToolCribIssue = new FrmToolCribIssue();
+        frmUpdateRC chfrmUpdateRC = new frmUpdateRC();
+        frmLedgerReport chfrmLedgerReport = new frmLedgerReport();
 
 
         private void mnuUser_Click(object sender, EventArgs e)
@@ -1585,7 +1587,7 @@ namespace eTrans
 
         private void mnuPurchaseStoreCreditNote_Click(object sender, EventArgs e)
         {
-            if (chFrmPurchasePO.Visible == false)
+            if (chFrmPurchaseSCN.Visible == false)
             {
                 this.Cursor = Cursors.WaitCursor;
                 chFrmPurchaseSCN = new frmPurchaseSCN();
@@ -2273,24 +2275,23 @@ namespace eTrans
 
         private void issueOfMaterialsToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            if (chFrmSubConInwardInspection.Visible == false)
+            // Redirected to open FrmProdMaterialIssue (correct form with Route Card, WO, Expected FG)
+            // Legacy frmIssueOfMaterials deprecated (had incorrect FT-LOT/FT-PartCode fields)
+            try
             {
                 this.Cursor = Cursors.WaitCursor;
-                chFrmIssueOfMaterials = new frmIssueOfMaterials();
-                chFrmIssueOfMaterials.MaximizeBox = false;
-                chFrmIssueOfMaterials.FormBorderStyle = FormBorderStyle.FixedDialog;
-                chFrmIssueOfMaterials.StartPosition = FormStartPosition.CenterScreen;
-                chFrmIssueOfMaterials.MdiParent = this;
-                chFrmIssueOfMaterials.Show();
-                //this.TopMost = true;
+                FrmProdMaterialIssue frm = new FrmProdMaterialIssue();
+                frm.MaximizeBox = false;
+                frm.FormBorderStyle = FormBorderStyle.FixedDialog;
+                frm.StartPosition = FormStartPosition.CenterScreen;
+                frm.ShowDialog();
                 this.Cursor = Cursors.Default;
             }
-            else
+            catch (Exception ex)
             {
-                chFrmIssueOfMaterials.BringToFront();
-                chFrmIssueOfMaterials.WindowState = FormWindowState.Normal;
+                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                this.Cursor = Cursors.Default;
             }
-
         }
 
         private void mnuRouteCardTemplate_Click(object sender, EventArgs e)
@@ -3209,7 +3210,107 @@ namespace eTrans
             Environment.Exit(0);
         }
 
+        private void mnuToolCribIssue_Click(object sender, EventArgs e)
+        {
+            if (chFrmToolCribIssue.Visible == false)
+            {
+                this.Cursor = Cursors.WaitCursor;
+                chFrmToolCribIssue = new FrmToolCribIssue();
+                chFrmToolCribIssue.MaximizeBox = false;
+                chFrmToolCribIssue.FormBorderStyle = FormBorderStyle.FixedDialog;
+                chFrmToolCribIssue.StartPosition = FormStartPosition.CenterScreen;
+                chFrmToolCribIssue.MdiParent = this;
+                chFrmToolCribIssue.Show();
+                //this.TopMost = true;
+                this.Cursor = Cursors.Default;
+            }
+            else
+            {
+                chFrmToolCribIssue.BringToFront();
+                chFrmToolCribIssue.WindowState = FormWindowState.Normal;
+            }
+        }
 
+        private void mnuUpdateRC_Click(object sender, EventArgs e)
+        {
+            if (chfrmUpdateRC.Visible == false)
+            {
+                this.Cursor = Cursors.WaitCursor;
+                chfrmUpdateRC = new frmUpdateRC();
+                chfrmUpdateRC.MaximizeBox = false;
+                chfrmUpdateRC.FormBorderStyle = FormBorderStyle.FixedDialog;
+                chfrmUpdateRC.StartPosition = FormStartPosition.CenterScreen;
+                chfrmUpdateRC.MdiParent = this;
+                chfrmUpdateRC.Show();
+                //this.TopMost = true;
+                this.Cursor = Cursors.Default;
+            }
+            else
+            {
+                chfrmUpdateRC.BringToFront();
+                chfrmUpdateRC.WindowState = FormWindowState.Normal;
+            }
+        }
+
+        private void mnuReportGeneral_Click(object sender, EventArgs e)
+        {
+            if (chfrmLedgerReport.Visible == false)
+            {
+                this.Cursor = Cursors.WaitCursor;
+                chfrmLedgerReport = new frmLedgerReport();
+                chfrmLedgerReport.MaximizeBox = false;
+                chfrmLedgerReport.FormBorderStyle = FormBorderStyle.FixedDialog;
+                chfrmLedgerReport.StartPosition = FormStartPosition.CenterScreen;
+                chfrmLedgerReport.MdiParent = this;
+                chfrmLedgerReport.Show();
+                //this.TopMost = true;
+                this.Cursor = Cursors.Default;
+            }
+
+            else
+            {
+                chfrmLedgerReport.BringToFront();
+                chfrmLedgerReport.WindowState = FormWindowState.Normal;
+            }
+        }
+
+        private void mnuProdMaterialIssue_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                this.Cursor = Cursors.WaitCursor;
+                FrmProdMaterialIssue frm = new FrmProdMaterialIssue();
+                frm.MaximizeBox = false;
+                frm.FormBorderStyle = FormBorderStyle.FixedDialog;
+                frm.StartPosition = FormStartPosition.CenterScreen;
+                frm.ShowDialog();
+                this.Cursor = Cursors.Default;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                this.Cursor = Cursors.Default;
+            }
+        }
+
+        private void mnuProdFGReturn_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                this.Cursor = Cursors.WaitCursor;
+                FrmProdFGReturn frm = new FrmProdFGReturn();
+                frm.MaximizeBox = false;
+                frm.FormBorderStyle = FormBorderStyle.FixedDialog;
+                frm.StartPosition = FormStartPosition.CenterScreen;
+                frm.ShowDialog();
+                this.Cursor = Cursors.Default;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                this.Cursor = Cursors.Default;
+            }
+        }
     }
 }
 

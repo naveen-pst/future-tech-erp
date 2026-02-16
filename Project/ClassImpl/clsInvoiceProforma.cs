@@ -107,7 +107,7 @@ namespace eTrans.ClassImpl
                 General.Execute_Query(tQuery);
 
             }
-             if (Variabl.gPOId != null)
+            if (Variabl.gPOId != null)
             {
                 string[] arr = Variabl.gPOId.Split(",".ToCharArray());
                 for (int i = 0; i < arr.Length; i++)
@@ -116,8 +116,8 @@ namespace eTrans.ClassImpl
                 }
                 //General.Insert_Update_Delete("update ProformaInv set RefPOId='" + Variabl.gPOId + "' where PInvId=" + tPIId + "");              
             }
-             
-                     
+
+
         }
 
         public void delete_details_POId_from_DB(string tPOId)

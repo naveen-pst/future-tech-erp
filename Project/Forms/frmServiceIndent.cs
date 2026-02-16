@@ -508,15 +508,15 @@ public void getGvDetailsIntoTable()
                 {
                     int CatgoryIdForRM = General.Retrieve_Id("Select CategoryCode from Category Where CategoryName = 'RAW MATERIAL'");
                     string ItemId = dGridDetails.Rows[i].Cells["ItemId"].Value.ToString();
-                    if (General.Retrieve_Id("Select CategoryCode from Item Where ItemId = " + ItemId) == CatgoryIdForRM)
-                    {
-                        if (GridChk_Dupl_2Cols2(dGridDetails, "ForPartNoId", "ItemId") == false)
-                      {
-                        return false;
-                      }
+                    //if (General.Retrieve_Id("Select CategoryCode from Item Where ItemId = " + ItemId) == CatgoryIdForRM)
+                    //{
+                    //    if (GridChk_Dupl_2Cols2(dGridDetails, "ForPartNoId", "ItemId") == false)
+                    //  {
+                    //    return false;
+                    //  }
 
-                    }
-                    else if(General.GridChk_Dupl_Item(dGridDetails, "ItemId") == false)
+                    //}
+                    if(General.GridChk_Dupl_Item(dGridDetails, "ItemId") == false)
                     {
                         return false;
                     }

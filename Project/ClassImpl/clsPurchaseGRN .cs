@@ -513,7 +513,7 @@ namespace eTrans.ClassImpl
             }
 
             tQuery = "INSERT INTO StoreAdd (Id,STNno,STNdate,TS,PrepBy,StoreId) VALUES " +
-                 "(" + REC_NO + "," + REC_NO + ",'" + objVPurchaseGRN.dtpPurchaseGRNNo.ToString("yyyy/MM/dd hh:mm:ss") + "'," + 2 + ",'" + Name + "'," + objVPurchaseGRN.AdToStore + ")"; 
+                 "(" + REC_NO + "," + objVPurchaseGRN.InvId + ",'" + objVPurchaseGRN.dtpPurchaseGRNNo.ToString("yyyy/MM/dd hh:mm:ss") + "'," + 2 + ",'" + Name + "'," + objVPurchaseGRN.AdToStore + ")"; 
 
             General.Execute_Query(tQuery);
 

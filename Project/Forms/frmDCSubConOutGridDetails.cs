@@ -321,16 +321,16 @@ namespace eTrans.Forms
             cmbItemName.Text = Table.Rows[0]["ItemName"].ToString();
             cmbUOM.Text = Table.Rows[0]["MeasureUnit"].ToString();
             //General.Load_Combo(cmbProcesName, "Select ProcID,ProcName from Process where ProcID in (Select ProcID from  Process where ProcID in (Select ProcId from SubconPoSub where PoId= " + Variabl.gPONo + ")) order by ProcName");
-            cmbProcesName.SelectedValue =General.Retrieve_Name("Select ProcID,ProcName from Process where ProcID in (Select ProcID from  Process where ProcID in (Select ProcId from SubconPoSub where PoId=(select POId from subconpo where POId = " + Variabl.gPONo + " and  ItemId = " + cmbItemCode.SelectedValue + "))) order by ProcName");
+            cmbProcesName.SelectedValue =General.Retrieve_Id("Select ProcID,ProcName from Process where ProcID in (Select ProcID from  subconposub where POId = " + Variabl.gPONo + " and  ItemId = " + cmbItemCode.SelectedValue + ") order by ProcName");
             cmbFTPartcode.Text = Table.Rows[0]["CompRefNo"].ToString();
-            txtUnitPrice.Text = General.Retrieve_Id("Select Rate from SubConPoSub Where PoId =(select POId from subconpo where POId = " + Variabl.gPONo + ")  and ItemId = " + cmbItemCode.SelectedValue + "").ToString("0.00");
-            txtPOBalQty.Text = General.Retrieve_Id("Select QtyToSend from SubConPoSub Where PoId =(select POId from subconpo where POId = " + Variabl.gPONo + ")  and ItemId = " + cmbItemCode.SelectedValue + "").ToString("0.00");
+            txtUnitPrice.Text = General.Retrieve_Id("Select Rate from SubConPoSub Where PoId =" + Variabl.gPONo + " and ItemId = " + cmbItemCode.SelectedValue + "").ToString("0.00");
+            txtPOBalQty.Text = General.Retrieve_Id("Select QtyToSend from SubConPoSub Where PoId = " + Variabl.gPONo + "  and ItemId = " + cmbItemCode.SelectedValue + "").ToString("0.00");
             txtAmount.Text = General.Retrieve_Id("Select Amount from SubConPoSub Where PoId =(select POId from subconpo where POId = " + Variabl.gPONo + ")  and ItemId = " + cmbItemCode.SelectedValue + "").ToString("0.00");
-            CmbProcessSpecification.SelectedValue = General.Retrieve_Name("Select SProcessId,ProcessSpecification from SpecialProcess where SProcessId in (Select SProcessId from SpecialProcess where SProcessId in (select SProcessId from SubConPoSub Where PoId =(select POId from subconpo where POId = " + Variabl.gPONo + ") and ItemId = " + cmbItemCode.SelectedValue + "))");
+            CmbProcessSpecification.SelectedValue = General.Retrieve_Id("Select SProcessId from SpecialProcess where SProcessId in (Select SProcessId  from SubConPoSub Where POId = " + Variabl.gPONo + " and ItemId = " + cmbItemCode.SelectedValue + ")");
 
             
             //Routecard No generation in DCOutgoing as chethan sir told . done  by sunil //30/11/2021
-            General.Load_Combo1(cmbRouteNo, "select PPS.RouteCardNo from productionplanningsub PPS,productionplanning PP where PP.RefItemId=" + cmbItemCode.SelectedValue + " ");
+            General.Load_Combo(cmbRouteNo, "select PPS.RCPId,PPS.RouteCardNo from productionplanningsub PPS,productionplanning PP where PP.RefItemId=" + cmbItemCode.SelectedValue + " ");
             // General.Load_Combo(cmbFTPartcode, " Select ItemId, CompRefNo from Item where ItemId = " + Convert.ToInt32(cmbItemCode.SelectedValue) + " Order by CompRefNo ");
             //General.Load_ComboBox_DispNValue("Select SProcessid,ProcessName from Specialprocess where SProcessid in (Select SProcessid from  SubconquoteSub where QuoteId=" + cmbQuote.SelectedValue + ") order by ProcessName", CmbProcessSpecification, "ProcessName", "SProcessid");
             //txtQty.Text = General.Retrieve_Name("Select Qty from SubconQuoteSub where ItemId =" + cmbItemCode.SelectedValue + " and QuoteId=" + cmbQuote.SelectedValue + "");

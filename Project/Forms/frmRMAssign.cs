@@ -160,6 +160,7 @@ namespace eTrans.Forms
                 cmbProject.Visible = false;
                 label28.Text = "Component:";
                 chklstRM.Enabled = false;
+
             }
             else if (CompOrRM == false)
             {

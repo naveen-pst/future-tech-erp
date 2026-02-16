@@ -284,6 +284,9 @@ namespace eTrans.ClassImpl
                 //End of Update for SCN
             }
 
+            // Use LAST_INSERT_ID() for new records, otherwise use passed tInspectionId
+            string inspectionIdToUse = new_flag ? "LAST_INSERT_ID()" : tInspectionId;
+
             if (objVInspection.DcType == 1)
             {
                 if (General.Retrieve_Id(" select CategoryCode from category where CategoryName Like '%COMPONENT%'") == General.Retrieve_Id(" select distinct(CategoryCode) from  item where ItemId = " + objVInspection.ItemId + ""))
@@ -291,11 +294,11 @@ namespace eTrans.ClassImpl
 
                     int RawMaterialId = General.Retrieve_Id("select ItemId from  purchasesub  where InvId = " + invId + " and ForPartId = " + objVInspection.ItemId + "   and BatchNo = '" + objVInspection.BatchNo + "'    ");
 
-                    General.Insert_Update_Delete("Update purchasesub set InwardInspectionId = " + tInspectionId + " where InvId = " + invId + " and ItemId = " + RawMaterialId + " and ForPartId = " + objVInspection.ItemId + " and BatchNo = '" + objVInspection.BatchNo + "'     ");
+                    General.Insert_Update_Delete("Update purchasesub set InwardInspectionId = " + inspectionIdToUse + " where InvId = " + invId + " and ItemId = " + RawMaterialId + " and ForPartId = " + objVInspection.ItemId + " and BatchNo = '" + objVInspection.BatchNo + "'     ");
                 }
                 else
                 {
-                    General.Insert_Update_Delete("Update purchasesub set InwardInspectionId = " + tInspectionId + " where InvId = " + invId + " and ItemId = " + objVInspection.ItemId + " ");
+                    General.Insert_Update_Delete("Update purchasesub set InwardInspectionId = " + inspectionIdToUse + " where InvId = " + invId + " and ItemId = " + objVInspection.ItemId + " ");
                 }
 
                 //update_stk_in_StoreAddSub_StoreIss_for_Purchase(objVInspection.SCNId, new_flag, objVInspection, DcId);
@@ -307,7 +310,7 @@ namespace eTrans.ClassImpl
                 {
                     objVInspection.CustWoRo = "0";
                 }
-                General.Insert_Update_Delete("Update dcincomingsub set InwardInspectionId = " + tInspectionId + " where DcId = " + invId + " and ForPartId = " + objVInspection.ItemId + " and BatchNo = '" + objVInspection.BatchNo + "' and CustomerWONo = '" + objVInspection.CustWoRo + "'   ");
+                General.Insert_Update_Delete("Update dcincomingsub set InwardInspectionId = " + inspectionIdToUse + " where DcId = " + invId + " and ForPartId = " + objVInspection.ItemId + " and BatchNo = '" + objVInspection.BatchNo + "' and CustomerWONo = '" + objVInspection.CustWoRo + "'   ");
 
                 //update_stk_in_StoreAddSub_StoreIss_for_Labour(objVInspection.SCNId, new_flag, objVInspection, DcId);
                 //    Create_stk_in_StoreAdd_for_Labour( objVInspection.SCNId, new_flag,objVInspection,DcId);

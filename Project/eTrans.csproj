@@ -128,6 +128,7 @@
     <Compile Include="ClassDomain\clsVCurrencyType.cs" />
     <Compile Include="ClassDomain\clsVDbCrnote.cs" />
     <Compile Include="ClassDomain\clsVDBPath.cs" />
+    <Compile Include="ClassDomain\clsVToolCribIssue.cs" />
     <Compile Include="ClassDomain\clsVDC.cs" />
     <Compile Include="ClassDomain\clsVDCIncoming.cs" />
     <Compile Include="ClassDomain\clsVDcInvoice.cs" />
@@ -257,10 +258,14 @@
     <Compile Include="ClassDomain\clsVVendor.cs" />
     <Compile Include="ClassDomain\ClsVTaxMaxter.cs" />
     <Compile Include="ClassDomain\clsVInvoiceProforma.cs" />
+    <Compile Include="ClassDomain\clsVProdMaterialIssue.cs" />
+    <Compile Include="ClassDomain\clsVProdFGReturn.cs" />
+    <Compile Include="ClassDomain\clsVConsumptionLog.cs" />
     <Compile Include="ClassImpl\clsAdvanceLicense.cs" />
     <Compile Include="ClassImpl\clsAdvanceLicenseGridDetails.cs" />
     <Compile Include="ClassImpl\clsCurrencyConversion.cs" />
     <Compile Include="ClassImpl\clsCurrencyType.cs" />
+    <Compile Include="ClassImpl\clsToolCribIssue.cs" />
     <Compile Include="ClassImpl\clsDepartment.cs" />
     <Compile Include="ClassImpl\clsHiringCriteria.cs">
       <SubType>Code</SubType>
@@ -501,6 +506,9 @@
       <SubType>Code</SubType>
     </Compile>
     <Compile Include="ClassImpl\clsInvoiceProforma.cs" />
+    <Compile Include="ClassImpl\clsProdMaterialIssue.cs" />
+    <Compile Include="ClassImpl\clsProdFGReturn.cs" />
+    <Compile Include="ClassImpl\clsConsumptionLog.cs" />
     <Compile Include="CompanyLogo.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -614,6 +622,24 @@
     </Compile>
     <Compile Include="Forms\frmDBPath.designer.cs">
       <DependentUpon>frmDBPath.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmSubConRMCuttingDetails.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmSubConRMCuttingDetails.designer.cs">
+      <DependentUpon>FrmSubConRMCuttingDetails.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\frmUpdateRC.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\frmUpdateRC.Designer.cs">
+      <DependentUpon>frmUpdateRC.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmToolCribIssue.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmToolCribIssue.designer.cs">
+      <DependentUpon>FrmToolCribIssue.cs</DependentUpon>
     </Compile>
     <Compile Include="Forms\FrmDcInvoice.cs">
       <SubType>Form</SubType>
@@ -1755,6 +1781,18 @@
     <Compile Include="Forms\QuotationsDeatisl.Designer.cs">
       <DependentUpon>QuotationsDeatisl.cs</DependentUpon>
     </Compile>
+    <Compile Include="Forms\FrmProdMaterialIssue.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmProdMaterialIssue.Designer.cs">
+      <DependentUpon>FrmProdMaterialIssue.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Forms\FrmProdFGReturn.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Forms\FrmProdFGReturn.Designer.cs">
+      <DependentUpon>FrmProdFGReturn.cs</DependentUpon>
+    </Compile>
     <Compile Include="FrmDBBackUp.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -1826,6 +1864,12 @@
     </Compile>
     <Compile Include="Reports\FrmMailApprovalRequest.Designer.cs">
       <DependentUpon>FrmMailApprovalRequest.cs</DependentUpon>
+    </Compile>
+    <Compile Include="Reports\frmLedgerReport.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Reports\frmLedgerReport.designer.cs">
+      <DependentUpon>frmLedgerReport.cs</DependentUpon>
     </Compile>
     <Compile Include="Reports\FrmOnlineUsers.cs">
       <SubType>Form</SubType>
@@ -1929,6 +1973,15 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\frmDBPath.resx">
       <DependentUpon>frmDBPath.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmSubConRMCuttingDetails.resx">
+      <DependentUpon>FrmSubConRMCuttingDetails.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\frmUpdateRC.resx">
+      <DependentUpon>frmUpdateRC.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmToolCribIssue.resx">
+      <DependentUpon>FrmToolCribIssue.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Forms\FrmDcInvoice.resx">
       <DependentUpon>FrmDcInvoice.cs</DependentUpon>
@@ -2518,6 +2571,12 @@
     <EmbeddedResource Include="Forms\QuotationsDeatisl.resx">
       <DependentUpon>QuotationsDeatisl.cs</DependentUpon>
     </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmProdMaterialIssue.resx">
+      <DependentUpon>FrmProdMaterialIssue.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Forms\FrmProdFGReturn.resx">
+      <DependentUpon>FrmProdFGReturn.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="FrmDBBackUp.resx">
       <DependentUpon>FrmDBBackUp.cs</DependentUpon>
       <SubType>Designer</SubType>
@@ -2561,6 +2620,9 @@
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\FrmMailApprovalRequest.resx">
       <DependentUpon>FrmMailApprovalRequest.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Include="Reports\frmLedgerReport.resx">
+      <DependentUpon>frmLedgerReport.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Include="Reports\FrmOnlineUsers.resx">
       <DependentUpon>FrmOnlineUsers.cs</DependentUpon>
@@ -2652,9 +2714,9 @@
     <COMReference Include="Microsoft.Office.Core">
       <Guid>{2DF8D04C-5BFA-101B-BDE5-00AA0044DE52}</Guid>
       <VersionMajor>2</VersionMajor>
-      <VersionMinor>4</VersionMinor>
+      <VersionMinor>8</VersionMinor>
       <Lcid>0</Lcid>
-      <WrapperTool>tlbimp</WrapperTool>
+      <WrapperTool>primary</WrapperTool>
       <Isolated>False</Isolated>
       <EmbedInteropTypes>True</EmbedInteropTypes>
     </COMReference>

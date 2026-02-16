@@ -1727,8 +1727,15 @@ namespace eTrans.Forms
                 else
                 {
                     //dRow = ((dGridDetails.SelectedCells[dGridDetails.RowCount-1].OwningRow.DataBoundItem as DataRowView).Row as DataRow);
-                    dGridDetails.Rows[dGridDetails.Rows.Count - 1].Selected = true;
-                    dRow = ((DataRowView)dGridDetails.SelectedRows[0].DataBoundItem).Row;
+                    if (dGridDetails.Rows.Count > 0 && dGridTable.Rows.Count > 0)
+                    {
+                        dGridDetails.Rows[dGridDetails.Rows.Count - 1].Selected = true;
+                        dRow = ((DataRowView)dGridDetails.SelectedRows[0].DataBoundItem).Row;
+                    }
+                    else
+                    {
+                        dRow = dGridTable.NewRow();
+                    }
                 }
 
 
@@ -1758,7 +1765,7 @@ namespace eTrans.Forms
                     dRow["Qty"] = Convert.ToDouble(Convert.IsDBNull(table.Rows[i]["Qty"]) ? "0" : (table.Rows[i]["Qty"]));
 
                     dRow["BalQty"] = Convert.ToDouble(Convert.IsDBNull(table.Rows[i]["BalQty"]) ? "0" : table.Rows[i]["BalQty"]);
-                    dRow["TargetDate"] = Convert.ToDateTime(Convert.IsDBNull(table.Rows[i]["TargetDate"]) ? "0" : table.Rows[i]["TargetDate"]);
+                    dRow["TargetDate"] = Convert.IsDBNull(table.Rows[i]["TargetDate"]) ? DBNull.Value : table.Rows[i]["TargetDate"];
                     DataTable ItemDesc = General.Get_DBRec_Details("Select * from DcIncomingSubItemDesc Where DcId = " + txtDcId.Text + " and ItemId =" + table.Rows[i]["ForPartId"] + " ");
                     if (ItemDesc.Rows.Count > 0)
                     {
@@ -1788,7 +1795,7 @@ namespace eTrans.Forms
 
                 }
 
-                if (Convert.ToInt32(dRow["SlNo"]) == SlNo)
+                if (!Convert.IsDBNull(dRow["SlNo"]) && Convert.ToInt32(dRow["SlNo"]) == SlNo)
                 {
                     dGridTable.Rows.Add(dRow);
                 }

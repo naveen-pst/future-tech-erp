@@ -30,6 +30,8 @@
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(frmSpecialProcess));
             this.grpSpecialProcess = new System.Windows.Forms.GroupBox();
+            this.cmbHSNCode = new System.Windows.Forms.ComboBox();
+            this.label9 = new System.Windows.Forms.Label();
             this.label8 = new System.Windows.Forms.Label();
             this.txtStandards = new System.Windows.Forms.TextBox();
             this.label6 = new System.Windows.Forms.Label();
@@ -62,14 +64,14 @@
             this.btnDelete = new System.Windows.Forms.Button();
             this.btnEdit = new System.Windows.Forms.Button();
             this.btnView = new System.Windows.Forms.Button();
-            this.cmbHSNCode = new System.Windows.Forms.ComboBox();
-            this.label9 = new System.Windows.Forms.Label();
+            this.chkRCProcess = new System.Windows.Forms.CheckBox();
             this.grpSpecialProcess.SuspendLayout();
             this.SuspendLayout();
             // 
             // grpSpecialProcess
             // 
             this.grpSpecialProcess.BackColor = System.Drawing.SystemColors.Control;
+            this.grpSpecialProcess.Controls.Add(this.chkRCProcess);
             this.grpSpecialProcess.Controls.Add(this.cmbHSNCode);
             this.grpSpecialProcess.Controls.Add(this.label9);
             this.grpSpecialProcess.Controls.Add(this.label8);
@@ -105,6 +107,26 @@
             this.grpSpecialProcess.TabIndex = 48;
             this.grpSpecialProcess.TabStop = false;
             this.grpSpecialProcess.Text = "Master -SpecialProcess";
+            // 
+            // cmbHSNCode
+            // 
+            this.cmbHSNCode.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbHSNCode.FormattingEnabled = true;
+            this.cmbHSNCode.Location = new System.Drawing.Point(405, 270);
+            this.cmbHSNCode.Name = "cmbHSNCode";
+            this.cmbHSNCode.Size = new System.Drawing.Size(273, 25);
+            this.cmbHSNCode.TabIndex = 417;
+            // 
+            // label9
+            // 
+            this.label9.AutoSize = true;
+            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label9.ForeColor = System.Drawing.Color.IndianRed;
+            this.label9.Location = new System.Drawing.Point(314, 274);
+            this.label9.Name = "label9";
+            this.label9.Size = new System.Drawing.Size(87, 17);
+            this.label9.TabIndex = 416;
+            this.label9.Text = "HSN Code:";
             // 
             // label8
             // 
@@ -467,25 +489,16 @@
             this.btnView.UseVisualStyleBackColor = true;
             this.btnView.Click += new System.EventHandler(this.btnView_Click);
             // 
-            // cmbHSNCode
+            // chkRCProcess
             // 
-            this.cmbHSNCode.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
-            this.cmbHSNCode.FormattingEnabled = true;
-            this.cmbHSNCode.Location = new System.Drawing.Point(405, 270);
-            this.cmbHSNCode.Name = "cmbHSNCode";
-            this.cmbHSNCode.Size = new System.Drawing.Size(273, 25);
-            this.cmbHSNCode.TabIndex = 417;
-            // 
-            // label9
-            // 
-            this.label9.AutoSize = true;
-            this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.label9.ForeColor = System.Drawing.Color.IndianRed;
-            this.label9.Location = new System.Drawing.Point(314, 274);
-            this.label9.Name = "label9";
-            this.label9.Size = new System.Drawing.Size(87, 17);
-            this.label9.TabIndex = 416;
-            this.label9.Text = "HSN Code:";
+            this.chkRCProcess.AutoSize = true;
+            this.chkRCProcess.ForeColor = System.Drawing.Color.RoyalBlue;
+            this.chkRCProcess.Location = new System.Drawing.Point(512, 87);
+            this.chkRCProcess.Name = "chkRCProcess";
+            this.chkRCProcess.Size = new System.Drawing.Size(114, 21);
+            this.chkRCProcess.TabIndex = 420;
+            this.chkRCProcess.Text = "RC Process";
+            this.chkRCProcess.UseVisualStyleBackColor = true;
             // 
             // frmSpecialProcess
             // 
@@ -547,5 +560,6 @@
         public System.Windows.Forms.TextBox txtStandards;
         internal System.Windows.Forms.ComboBox cmbHSNCode;
         private System.Windows.Forms.Label label9;
+        private System.Windows.Forms.CheckBox chkRCProcess;
     }
 }

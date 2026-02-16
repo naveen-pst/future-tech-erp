@@ -30,7 +30,9 @@ namespace eTrans.Forms
         {
             System.ComponentModel.ComponentResourceManager resources = new System.ComponentModel.ComponentResourceManager(typeof(FrmItem));
             this.grpItem = new System.Windows.Forms.GroupBox();
+            this.label44 = new System.Windows.Forms.Label();
             this.lblMoreDetails = new System.Windows.Forms.Label();
+            this.cmbMake = new System.Windows.Forms.ComboBox();
             this.chkAltqty = new System.Windows.Forms.CheckBox();
             this.label42 = new System.Windows.Forms.Label();
             this.txtNameChar = new System.Windows.Forms.TextBox();
@@ -172,7 +174,9 @@ namespace eTrans.Forms
             // 
             // grpItem
             // 
+            this.grpItem.Controls.Add(this.label44);
             this.grpItem.Controls.Add(this.lblMoreDetails);
+            this.grpItem.Controls.Add(this.cmbMake);
             this.grpItem.Controls.Add(this.chkAltqty);
             this.grpItem.Controls.Add(this.label42);
             this.grpItem.Controls.Add(this.txtNameChar);
@@ -285,6 +289,17 @@ namespace eTrans.Forms
             this.grpItem.Text = "Master - Inventory - Item";
             this.grpItem.Enter += new System.EventHandler(this.grpItem_Enter);
             // 
+            // label44
+            // 
+            this.label44.AutoSize = true;
+            this.label44.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label44.ForeColor = System.Drawing.Color.RoyalBlue;
+            this.label44.Location = new System.Drawing.Point(88, 232);
+            this.label44.Name = "label44";
+            this.label44.Size = new System.Drawing.Size(51, 17);
+            this.label44.TabIndex = 397;
+            this.label44.Text = "Make:";
+            // 
             // lblMoreDetails
             // 
             this.lblMoreDetails.AutoSize = true;
@@ -299,6 +314,29 @@ namespace eTrans.Forms
             this.lblMoreDetails.Text = "More Details...";
             this.lblMoreDetails.Visible = false;
             this.lblMoreDetails.Click += new System.EventHandler(this.label44_Click);
+            // 
+            // cmbMake
+            // 
+            this.cmbMake.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbMake.FormattingEnabled = true;
+            this.cmbMake.Items.AddRange(new object[] {
+            "03",
+            "06",
+            "09",
+            "12",
+            "15",
+            "18",
+            "21",
+            "24",
+            "27",
+            "30",
+            "33",
+            "36"});
+            this.cmbMake.Location = new System.Drawing.Point(144, 228);
+            this.cmbMake.Name = "cmbMake";
+            this.cmbMake.Size = new System.Drawing.Size(283, 25);
+            this.cmbMake.TabIndex = 396;
+            this.cmbMake.SelectionChangeCommitted += new System.EventHandler(this.cmbMake_SelectionChangeCommitted);
             // 
             // chkAltqty
             // 
@@ -788,9 +826,9 @@ namespace eTrans.Forms
             this.grpGaugeDetials.Controls.Add(this.txtGaugeNoGo);
             this.grpGaugeDetials.Controls.Add(this.label29);
             this.grpGaugeDetials.Controls.Add(this.txtGaugeGo);
-            this.grpGaugeDetials.Location = new System.Drawing.Point(461, 85);
+            this.grpGaugeDetials.Location = new System.Drawing.Point(446, 98);
             this.grpGaugeDetials.Name = "grpGaugeDetials";
-            this.grpGaugeDetials.Size = new System.Drawing.Size(303, 124);
+            this.grpGaugeDetials.Size = new System.Drawing.Size(318, 135);
             this.grpGaugeDetials.TabIndex = 380;
             this.grpGaugeDetials.TabStop = false;
             this.grpGaugeDetials.Visible = false;
@@ -1135,11 +1173,11 @@ namespace eTrans.Forms
             this.label22.AutoSize = true;
             this.label22.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label22.ForeColor = System.Drawing.Color.IndianRed;
-            this.label22.Location = new System.Drawing.Point(559, 44);
+            this.label22.Location = new System.Drawing.Point(540, 44);
             this.label22.Name = "label22";
-            this.label22.Size = new System.Drawing.Size(109, 17);
+            this.label22.Size = new System.Drawing.Size(125, 17);
             this.label22.TabIndex = 365;
-            this.label22.Text = "FT Part Code:";
+            this.label22.Text = "Comp Ref Code:";
             this.label22.Visible = false;
             // 
             // txtCompRefCode
@@ -2123,5 +2161,7 @@ namespace eTrans.Forms
         private System.Windows.Forms.TextBox txtNameChar;
         private System.Windows.Forms.CheckBox chkAltqty;
         internal System.Windows.Forms.Label lblMoreDetails;
+        internal System.Windows.Forms.Label label44;
+        internal System.Windows.Forms.ComboBox cmbMake;
     }
 }

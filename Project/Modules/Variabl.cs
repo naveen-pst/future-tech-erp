@@ -149,7 +149,9 @@ namespace eTrans.Modules
         public static int EXCISE_INV_PRINT;
         public static int gCustId;  // Used in Proforma Inv screen
         public static string gPOId;  // Used to Pass selected POId from Podetails screen to Proforma Inv Screen
-        
+
+        public static int gPOIdForGRN;
+
         public string  result;
         public static string cmbVendor;  //for debit credit
         public static string InvNo;    //for debit credit
@@ -498,6 +500,7 @@ namespace eTrans.Modules
         public static String gRCTEstParttime;
         public static String gRCTEstIptime;
         public static String gRCTEstJobtime;
+        public static String gInstructions1;
         public static String gRCTEstFixturetime;
         public static String gRCTEstTotaltime;
         public static Double gRCTEstLeadtime;
@@ -510,6 +513,8 @@ namespace eTrans.Modules
         public static String gRCTFetchMoreDetails;
         public static int gRCTRefRC_SummaryId;
         public static string gOPInstructionPurpose;
+        public static bool gUploadTemplate = false;
+        public static string gUploadingTemplatePath = "";
 
 
 
@@ -691,6 +696,7 @@ namespace eTrans.Modules
 
         public static string FinYearFrom = "";
         public static string FinYearTo = "";
+
 
     }
 }

@@ -93,6 +93,10 @@
             this.txtRMWeight = new System.Windows.Forms.TextBox();
             this.btnQuit = new System.Windows.Forms.Button();
             this.btnAdd = new System.Windows.Forms.Button();
+            this.label17 = new System.Windows.Forms.Label();
+            this.cmbMaterialName = new System.Windows.Forms.ComboBox();
+            this.label20 = new System.Windows.Forms.Label();
+            this.cmbDescription = new System.Windows.Forms.ComboBox();
             this.grpMain.SuspendLayout();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
@@ -100,6 +104,10 @@
             // 
             // grpMain
             // 
+            this.grpMain.Controls.Add(this.label20);
+            this.grpMain.Controls.Add(this.cmbDescription);
+            this.grpMain.Controls.Add(this.label17);
+            this.grpMain.Controls.Add(this.cmbMaterialName);
             this.grpMain.Controls.Add(this.label16);
             this.grpMain.Controls.Add(this.txtRMDescription);
             this.grpMain.Controls.Add(this.label15);
@@ -148,7 +156,7 @@
             this.grpMain.Controls.Add(this.txtRMWeight);
             this.grpMain.Location = new System.Drawing.Point(7, 5);
             this.grpMain.Name = "grpMain";
-            this.grpMain.Size = new System.Drawing.Size(1113, 427);
+            this.grpMain.Size = new System.Drawing.Size(1113, 503);
             this.grpMain.TabIndex = 57;
             this.grpMain.TabStop = false;
             // 
@@ -157,7 +165,7 @@
             this.label16.AutoSize = true;
             this.label16.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label16.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label16.Location = new System.Drawing.Point(9, 364);
+            this.label16.Location = new System.Drawing.Point(9, 434);
             this.label16.Name = "label16";
             this.label16.Size = new System.Drawing.Size(127, 17);
             this.label16.TabIndex = 434;
@@ -166,7 +174,7 @@
             // txtRMDescription
             // 
             this.txtRMDescription.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtRMDescription.Location = new System.Drawing.Point(138, 360);
+            this.txtRMDescription.Location = new System.Drawing.Point(138, 430);
             this.txtRMDescription.MaxLength = 250;
             this.txtRMDescription.Multiline = true;
             this.txtRMDescription.Name = "txtRMDescription";
@@ -367,7 +375,7 @@
             this.label11.AutoSize = true;
             this.label11.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label11.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label11.Location = new System.Drawing.Point(62, 145);
+            this.label11.Location = new System.Drawing.Point(62, 215);
             this.label11.Name = "label11";
             this.label11.Size = new System.Drawing.Size(67, 17);
             this.label11.TabIndex = 422;
@@ -376,7 +384,7 @@
             // txtDensity
             // 
             this.txtDensity.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtDensity.Location = new System.Drawing.Point(134, 142);
+            this.txtDensity.Location = new System.Drawing.Point(134, 212);
             this.txtDensity.MaxLength = 250;
             this.txtDensity.Name = "txtDensity";
             this.txtDensity.Size = new System.Drawing.Size(124, 23);
@@ -390,7 +398,7 @@
             this.label10.AutoSize = true;
             this.label10.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label10.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label10.Location = new System.Drawing.Point(40, 94);
+            this.label10.Location = new System.Drawing.Point(40, 164);
             this.label10.Name = "label10";
             this.label10.Size = new System.Drawing.Size(89, 17);
             this.label10.TabIndex = 420;
@@ -399,7 +407,7 @@
             // txtName
             // 
             this.txtName.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtName.Location = new System.Drawing.Point(134, 90);
+            this.txtName.Location = new System.Drawing.Point(134, 160);
             this.txtName.MaxLength = 250;
             this.txtName.Name = "txtName";
             this.txtName.ReadOnly = true;
@@ -411,7 +419,7 @@
             this.label9.AutoSize = true;
             this.label9.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label9.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label9.Location = new System.Drawing.Point(44, 68);
+            this.label9.Location = new System.Drawing.Point(44, 138);
             this.label9.Name = "label9";
             this.label9.Size = new System.Drawing.Size(85, 17);
             this.label9.TabIndex = 418;
@@ -420,7 +428,7 @@
             // txtCode
             // 
             this.txtCode.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtCode.Location = new System.Drawing.Point(134, 64);
+            this.txtCode.Location = new System.Drawing.Point(134, 134);
             this.txtCode.MaxLength = 250;
             this.txtCode.Name = "txtCode";
             this.txtCode.ReadOnly = true;
@@ -437,7 +445,7 @@
             "mm",
             "Inch/mm",
             "N/A"});
-            this.cmbdrawingUnit.Location = new System.Drawing.Point(134, 115);
+            this.cmbdrawingUnit.Location = new System.Drawing.Point(134, 185);
             this.cmbdrawingUnit.Name = "cmbdrawingUnit";
             this.cmbdrawingUnit.Size = new System.Drawing.Size(123, 25);
             this.cmbdrawingUnit.TabIndex = 350;
@@ -447,7 +455,7 @@
             this.label19.AutoSize = true;
             this.label19.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label19.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label19.Location = new System.Drawing.Point(7, 118);
+            this.label19.Location = new System.Drawing.Point(7, 188);
             this.label19.Name = "label19";
             this.label19.Size = new System.Drawing.Size(122, 17);
             this.label19.TabIndex = 355;
@@ -466,7 +474,7 @@
             this.groupBox2.Controls.Add(this.lblLength);
             this.groupBox2.Controls.Add(this.txtRMLength);
             this.groupBox2.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.groupBox2.Location = new System.Drawing.Point(6, 243);
+            this.groupBox2.Location = new System.Drawing.Point(6, 313);
             this.groupBox2.Name = "groupBox2";
             this.groupBox2.Size = new System.Drawing.Size(278, 111);
             this.groupBox2.TabIndex = 416;
@@ -654,6 +662,7 @@
             this.label5.Size = new System.Drawing.Size(142, 17);
             this.label5.TabIndex = 411;
             this.label5.Text = "Part Qty From RM:";
+            this.label5.Visible = false;
             // 
             // txtOrderLevel
             // 
@@ -676,6 +685,7 @@
             this.txtPartQtyFromRM.TabIndex = 410;
             this.txtPartQtyFromRM.Text = "0";
             this.txtPartQtyFromRM.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
+            this.txtPartQtyFromRM.Visible = false;
             // 
             // label4
             // 
@@ -715,7 +725,7 @@
             this.lblRMUnit.AutoSize = true;
             this.lblRMUnit.Font = new System.Drawing.Font("Microsoft Sans Serif", 6.75F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.lblRMUnit.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.lblRMUnit.Location = new System.Drawing.Point(266, 224);
+            this.lblRMUnit.Location = new System.Drawing.Point(266, 294);
             this.lblRMUnit.Name = "lblRMUnit";
             this.lblRMUnit.Size = new System.Drawing.Size(22, 15);
             this.lblRMUnit.TabIndex = 407;
@@ -764,7 +774,6 @@
             this.label2.Size = new System.Drawing.Size(68, 17);
             this.label2.TabIndex = 404;
             this.label2.Text = "Nesting:";
-            this.label2.Visible = false;
             // 
             // txtNesting
             // 
@@ -776,14 +785,13 @@
             this.txtNesting.TabIndex = 403;
             this.txtNesting.Text = "0";
             this.txtNesting.TextAlign = System.Windows.Forms.HorizontalAlignment.Right;
-            this.txtNesting.Visible = false;
             // 
             // label28
             // 
             this.label28.AutoSize = true;
             this.label28.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label28.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label28.Location = new System.Drawing.Point(52, 40);
+            this.label28.Location = new System.Drawing.Point(52, 110);
             this.label28.Name = "label28";
             this.label28.Size = new System.Drawing.Size(77, 17);
             this.label28.TabIndex = 402;
@@ -791,9 +799,8 @@
             // 
             // cmbRawMaterial
             // 
-            this.cmbRawMaterial.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbRawMaterial.FormattingEnabled = true;
-            this.cmbRawMaterial.Location = new System.Drawing.Point(134, 37);
+            this.cmbRawMaterial.Location = new System.Drawing.Point(134, 107);
             this.cmbRawMaterial.Name = "cmbRawMaterial";
             this.cmbRawMaterial.Size = new System.Drawing.Size(386, 24);
             this.cmbRawMaterial.TabIndex = 401;
@@ -804,7 +811,7 @@
             this.label1.AutoSize = true;
             this.label1.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label1.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label1.Location = new System.Drawing.Point(45, 173);
+            this.label1.Location = new System.Drawing.Point(45, 243);
             this.label1.Name = "label1";
             this.label1.Size = new System.Drawing.Size(84, 17);
             this.label1.TabIndex = 400;
@@ -827,7 +834,7 @@
             "30",
             "33",
             "36"});
-            this.cmbPartType.Location = new System.Drawing.Point(134, 169);
+            this.cmbPartType.Location = new System.Drawing.Point(134, 239);
             this.cmbPartType.Name = "cmbPartType";
             this.cmbPartType.Size = new System.Drawing.Size(123, 25);
             this.cmbPartType.TabIndex = 399;
@@ -838,7 +845,7 @@
             this.label18.AutoSize = true;
             this.label18.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label18.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label18.Location = new System.Drawing.Point(45, 200);
+            this.label18.Location = new System.Drawing.Point(45, 270);
             this.label18.Name = "label18";
             this.label18.Size = new System.Drawing.Size(84, 17);
             this.label18.TabIndex = 392;
@@ -861,7 +868,7 @@
             "30",
             "33",
             "36"});
-            this.cmbPartForm.Location = new System.Drawing.Point(134, 196);
+            this.cmbPartForm.Location = new System.Drawing.Point(134, 266);
             this.cmbPartForm.Name = "cmbPartForm";
             this.cmbPartForm.Size = new System.Drawing.Size(123, 25);
             this.cmbPartForm.TabIndex = 389;
@@ -872,7 +879,7 @@
             this.label7.AutoSize = true;
             this.label7.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
             this.label7.ForeColor = System.Drawing.Color.RoyalBlue;
-            this.label7.Location = new System.Drawing.Point(38, 222);
+            this.label7.Location = new System.Drawing.Point(38, 292);
             this.label7.Name = "label7";
             this.label7.Size = new System.Drawing.Size(91, 17);
             this.label7.TabIndex = 391;
@@ -881,7 +888,7 @@
             // txtRMWeight
             // 
             this.txtRMWeight.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            this.txtRMWeight.Location = new System.Drawing.Point(134, 220);
+            this.txtRMWeight.Location = new System.Drawing.Point(134, 290);
             this.txtRMWeight.MaxLength = 250;
             this.txtRMWeight.Name = "txtRMWeight";
             this.txtRMWeight.ReadOnly = true;
@@ -896,7 +903,7 @@
             this.btnQuit.ForeColor = System.Drawing.Color.RoyalBlue;
             this.btnQuit.Image = ((System.Drawing.Image)(resources.GetObject("btnQuit.Image")));
             this.btnQuit.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnQuit.Location = new System.Drawing.Point(1036, 447);
+            this.btnQuit.Location = new System.Drawing.Point(1041, 514);
             this.btnQuit.Name = "btnQuit";
             this.btnQuit.Size = new System.Drawing.Size(77, 37);
             this.btnQuit.TabIndex = 12;
@@ -911,7 +918,7 @@
             this.btnAdd.ForeColor = System.Drawing.Color.RoyalBlue;
             this.btnAdd.Image = ((System.Drawing.Image)(resources.GetObject("btnAdd.Image")));
             this.btnAdd.ImageAlign = System.Drawing.ContentAlignment.TopCenter;
-            this.btnAdd.Location = new System.Drawing.Point(952, 447);
+            this.btnAdd.Location = new System.Drawing.Point(957, 514);
             this.btnAdd.Name = "btnAdd";
             this.btnAdd.Size = new System.Drawing.Size(77, 37);
             this.btnAdd.TabIndex = 11;
@@ -920,11 +927,53 @@
             this.btnAdd.UseVisualStyleBackColor = true;
             this.btnAdd.Click += new System.EventHandler(this.btnAdd_Click);
             // 
+            // label17
+            // 
+            this.label17.AutoSize = true;
+            this.label17.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label17.ForeColor = System.Drawing.Color.RoyalBlue;
+            this.label17.Location = new System.Drawing.Point(12, 45);
+            this.label17.Name = "label17";
+            this.label17.Size = new System.Drawing.Size(117, 17);
+            this.label17.TabIndex = 436;
+            this.label17.Text = "Material Name:";
+            // 
+            // cmbMaterialName
+            // 
+            this.cmbMaterialName.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbMaterialName.FormattingEnabled = true;
+            this.cmbMaterialName.Location = new System.Drawing.Point(133, 42);
+            this.cmbMaterialName.Name = "cmbMaterialName";
+            this.cmbMaterialName.Size = new System.Drawing.Size(386, 24);
+            this.cmbMaterialName.TabIndex = 435;
+            this.cmbMaterialName.SelectionChangeCommitted += new System.EventHandler(this.cmbMaterialName_SelectionChangeCommitted);
+            // 
+            // label20
+            // 
+            this.label20.AutoSize = true;
+            this.label20.Font = new System.Drawing.Font("Microsoft Sans Serif", 8.25F, System.Drawing.FontStyle.Bold, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            this.label20.ForeColor = System.Drawing.Color.RoyalBlue;
+            this.label20.Location = new System.Drawing.Point(13, 80);
+            this.label20.Name = "label20";
+            this.label20.Size = new System.Drawing.Size(121, 17);
+            this.label20.TabIndex = 438;
+            this.label20.Text = "Material Descn:";
+            // 
+            // cmbDescription
+            // 
+            this.cmbDescription.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
+            this.cmbDescription.FormattingEnabled = true;
+            this.cmbDescription.Location = new System.Drawing.Point(134, 77);
+            this.cmbDescription.Name = "cmbDescription";
+            this.cmbDescription.Size = new System.Drawing.Size(386, 24);
+            this.cmbDescription.TabIndex = 437;
+            this.cmbDescription.SelectionChangeCommitted += new System.EventHandler(this.cmbDescription_SelectionChangeCommitted);
+            // 
             // frmRMDetails
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(120F, 120F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Dpi;
-            this.ClientSize = new System.Drawing.Size(1129, 491);
+            this.ClientSize = new System.Drawing.Size(1129, 552);
             this.Controls.Add(this.grpMain);
             this.Controls.Add(this.btnQuit);
             this.Controls.Add(this.btnAdd);
@@ -1007,5 +1056,9 @@
         private System.Windows.Forms.TextBox txtLeadTime;
         private System.Windows.Forms.Label label16;
         private System.Windows.Forms.TextBox txtRMDescription;
+        internal System.Windows.Forms.Label label17;
+        internal System.Windows.Forms.ComboBox cmbMaterialName;
+        internal System.Windows.Forms.Label label20;
+        internal System.Windows.Forms.ComboBox cmbDescription;
     }
 }

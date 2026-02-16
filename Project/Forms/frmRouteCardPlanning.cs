@@ -253,6 +253,7 @@ namespace eTrans.Forms
             Screen_Id = General.Retrieve_Id("Select SlNo from ViewRights Where frmname='frmRouteCardPlanning'");
             int SYS_ID = General.Retrieve_Id("Select SysId from ImpSystems Where BoardSlNo='" + Variabl.gBoardSlNo + "'");
             General.Insert_Update_Delete("insert into OnLineUsers(DateT,SysId,UserId,UserVal,ScreenId)VALUES ('" + DateTime.Now.ToString("yyyy/MM/dd hh:mm:ss") + "'," + SYS_ID + "," + Variabl.gUserId + "," + User_Value + "," + Screen_Id + ")");
+            btnUpload.Visible = false;
 
         }
 
@@ -454,6 +455,7 @@ namespace eTrans.Forms
             {
                 button1.Text = "EDC";
             }
+            btnUpload.Visible = true;
 
             //Variabl.gEDC_OP_Details[Variabl.gEDCCurrentRowNo].Clear();
 
@@ -540,8 +542,6 @@ namespace eTrans.Forms
                        }
                         Variabl.gAsm_PrifixorSlNo = Convert.ToInt32(lblForSlno_Asm.Text);
                       
-
-
 
                         NoOfItems = RootCardPlanningGridDetails.Rows.Count;
                         if (objRootCardPlanning.SaveRootCardPlanning(objVRootCardPlanning, NoOfItems) == true)
@@ -754,7 +754,6 @@ namespace eTrans.Forms
 
                        TimeSpan HrValue =  Convert.ToDateTime(dGridDaysDetails.Rows[i].Cells["BookedTill"].Value).Subtract(Convert.ToDateTime(dGridDaysDetails.Rows[i].Cells["BookedFrom"].Value));
 
-
                         //dRow["MachineName"] = dGridDaysDetails.Rows[i].Cells["MachineName"].Value;
                         dRow["MachineId"] = dGridDaysDetails.Rows[i].Cells["MachineId"].Value;
                         dRow["BookedFrom"] = dGridDaysDetails.Rows[i].Cells["BookedFrom"].Value;
@@ -811,9 +810,6 @@ namespace eTrans.Forms
             {
                 dGridDaysDetails.Rows[i - 1].Cells["DaysSlNo"].Value = i.ToString();
             }
-
-
-
 
         }
 
@@ -1122,9 +1118,6 @@ namespace eTrans.Forms
                             }
 
                            
-
-
-
 
                             string PONo = General.Retrieve_Name("select PoNo from DcIncoming where DcId = " + dGridDetails.CurrentRow.Cells["DcId"].Value + "  ");
                             dtpCustReqdate.Value = General.Retrieve_Date("Select LS.DueDate from labposub LS,labpo L where LS.ItemId = " + cmbPartNo.SelectedValue + " and L.CustId = " + cmbCustomer.SelectedValue + " and L.PONo =  '" + PONo + "' and L.POId = LS.PoId ");
@@ -2435,19 +2428,13 @@ namespace eTrans.Forms
                 {
                     if (btnAdd.Text == "&Save")
                     {
-
-                        General.Load_Combo(cmbPartNo, "Select I.ItemId,I.ItemCode from Item I,PurchaseSub PS,Purchase P,storeaddsub SAS,purchasescn PSCN where  P.StoreAddId = SAS.Id and PSCN.SCNPurchaseId = PS.SCNPurchaseId and  SAS.BatchNo = PS.BatchNo and I.ItemId=PS.ForPartId and P.InvId = PS. InvId and P.ForCustId = " + cmbCustomer.SelectedValue + " and PS.SCNPurchaseId>0");
-                        General.Load_Combo(cmbCompRefCode, "Select I.ItemId,I.CompRefNo from Item I,PurchaseSub PS,Purchase P,storeaddsub SAS,purchasescn PSCN where  P.StoreAddId = SAS.Id and PSCN.SCNPurchaseId = PS.SCNPurchaseId and  SAS.BatchNo = PS.BatchNo and I.ItemId=PS.ForPartId and P.InvId = PS. InvId and P.ForCustId = " + cmbCustomer.SelectedValue + " and PS.SCNPurchaseId>0");
+                        General.Load_Combo(cmbPartNo, "Select distinct(I.ItemId),I.ItemCode from Item I,PurchaseSub PS,Purchase P,storeaddsub SAS,purchasescn PSCN where  P.StoreAddId = SAS.Id and PSCN.InvId = P.InvId and  SAS.BatchNo = PS.BatchNo and I.ItemId=PS.ForPartId and P.InvId = PS.InvId and P.ForCustId = " + cmbCustomer.SelectedValue);
+                        General.Load_Combo(cmbCompRefCode, "Select distinct(I.ItemId),I.CompRefNo from Item I,PurchaseSub PS,Purchase P,storeaddsub SAS,purchasescn PSCN where  P.StoreAddId = SAS.Id and PSCN.InvId = P.InvId and  SAS.BatchNo = PS.BatchNo and I.ItemId=PS.ForPartId and P.InvId = PS. InvId and P.ForCustId = " + cmbCustomer.SelectedValue);
                     }
                     else 
                     {
-
-                        General.Load_Combo(cmbPartNo, "Select I.ItemId,I.ItemCode from Item I,PurchaseSub PS,Purchase P,storeaddsub SAS,purchasescn PSCN where SAS.EDCQty >0 and  P.StoreAddId = SAS.Id and PSCN.SCNPurchaseId = PS.SCNPurchaseId and  SAS.BatchNo = PS.BatchNo and I.ItemId=PS.ForPartId and P.InvId = PS. InvId and P.ForCustId = " + cmbCustomer.SelectedValue + " and PS.SCNPurchaseId>0");
-                        General.Load_Combo(cmbCompRefCode, "Select I.ItemId,I.CompRefNo from Item I,PurchaseSub PS,Purchase P,storeaddsub SAS,purchasescn PSCN where SAS.EDCQty >0 and  P.StoreAddId = SAS.Id and PSCN.SCNPurchaseId = PS.SCNPurchaseId and  SAS.BatchNo = PS.BatchNo and I.ItemId=PS.ForPartId and P.InvId = PS. InvId and P.ForCustId = " + cmbCustomer.SelectedValue + " and PS.SCNPurchaseId>0");
-
-
-
-                        
+                        General.Load_Combo(cmbPartNo, "Select distinct(I.ItemId),I.ItemCode from Item I,PurchaseSub PS,Purchase P,storeaddsub SAS,purchasescn PSCN where SAS.EDCQty >0 and  P.StoreAddId = SAS.Id and PSCN.InvId = P.InvId and  SAS.BatchNo = PS.BatchNo and I.ItemId=PS.ForPartId and P.InvId = PS. InvId and P.ForCustId = " + cmbCustomer.SelectedValue);
+                        General.Load_Combo(cmbCompRefCode, "Select distinct(I.ItemId),I.CompRefNo from Item I,PurchaseSub PS,Purchase P,storeaddsub SAS,purchasescn PSCN where SAS.EDCQty >0 and  P.StoreAddId = SAS.Id and PSCN.InvId = P.InvId and  SAS.BatchNo = PS.BatchNo and I.ItemId=PS.ForPartId and P.InvId = PS. InvId and P.ForCustId = " + cmbCustomer.SelectedValue);
                     }
                 }
                 else
@@ -2512,8 +2499,8 @@ namespace eTrans.Forms
         {
             if (rdbManufacturing.Checked == true)
             {
-                General.Load_Combo(cmbCustomer, "Select Distinct(CT.CustId),CT.CustName from Customer CT,Purchase P,PurchaseSub PS,Item I Where CT.CustId = P.ForCustId and P.InvId=PS.InvId" +
-                    " and PS.SCNPurchaseId>0 and  I.CategoryCode = (select CategoryCode from category where CategoryName like '%RAW MATERIAL%') and I.ItemId = PS.ItemId order By CT.CustName");
+                General.Load_Combo(cmbCustomer, "Select Distinct(CT.CustId),CT.CustName from Customer CT,Purchase P,PurchaseSub PS,PurchaseSCN PSCN,Item I Where CT.CustId = P.ForCustId and P.InvId=PS.InvId" +
+                    " and P.InvId=PSCN.InvId and  I.CategoryCode = (select CategoryCode from category where CategoryName like '%RAW MATERIAL%') and I.ItemId = PS.ItemId order By CT.CustName");
                 
             }
         }
@@ -2555,6 +2542,11 @@ namespace eTrans.Forms
                 //General.Load_Combo(cmbCustWo, "select DC.DcId,DS.CustomerWONo from dcincomingsub DS, dcincoming DC where DS.ForPartId = " + Convert.ToBase64CharArrayint(cmbPartNo.SelectedValue) + " and QtyIN > 0 and DS.SCNLabId > 0 and DC.DcId = DS.DcId and DC.CustId = "++" ");
 
                 General.Load_Combo(cmbProjects, "Select P.Id,P.ProjectName from Projects P, ProjectItemDetails PID Where PID.ProjectId=P.Id and PID.PartId=" + cmbPartNo.SelectedValue);
+
+                // Load RM Spec dropdown based on selected part
+                General.Load_ComboBox_DispNValue("Select * from Item Where ItemId in (Select RMId from ItemRMDetails Where RefCompId=" + cmbPartNo.SelectedValue + ")", cmbRMSpec, "ItemCode", "ItemId");
+                cmbRMSpec.SelectedIndex = -1;
+
                 //load_Grid_Details();
             }
         }
@@ -2649,19 +2641,29 @@ namespace eTrans.Forms
             {
 
             }
+
+            // Validate RM Spec is selected before opening EDC form
+            if (cmbRMSpec.SelectedIndex == -1 || cmbRMSpec.SelectedValue == null)
+            {
+                MessageBox.Show(Form.ActiveForm, "Please select RM Spec before opening EDC form!", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button1);
+                cmbRMSpec.Focus();
+                return;
+            }
+
             Variabl.gPartIdforRoutCardPlanning = Convert.ToInt32(cmbPartNo.SelectedValue);
             Variabl.gCustIdforRoutCardPlanning = Convert.ToInt32(cmbCustomer.SelectedValue);
             Variabl.gProjectIdforRoutCardPlanning = Convert.ToInt32(cmbProjects.SelectedValue);
             Variabl.gRCPId = Convert.ToInt32(txtRCPlanId.Text);
-            Variabl.gProjectQPA = Convert.ToInt32(txtAssyShipsetQty.Text);
+            Variabl.gProjectQPA = Convert.ToInt32(General.Val(txtAssyShipsetQty.Text));
             chfrmEDC.ASM_Prifix = txtAssyCustNo.Text;
+            chfrmEDC.SelectedRMId = Convert.ToInt32(cmbRMSpec.SelectedValue);
             Variabl.gAsm_PrifixorSlNo = Convert.ToInt32(lblForSlno_Asm.Text);
             Variabl.gRoutecardTempid = Convert.ToInt32(txtRouteCardTemNo.Text);
            if (btnEdit.Text == "&Update")
            {
                 Variabl.gGridAddOrUpdate = false;
            }
-          else
+           else
            {
                 Variabl.gGridAddOrUpdate = true;
            }
@@ -3279,6 +3281,14 @@ namespace eTrans.Forms
                 {
                     dGridDetails.CurrentRow.Cells["RouteCardNo"].Value = (cmbCompRefCode.Text + "-" + txtLotNo.Text + "-" + dGridDetails.CurrentRow.Cells["SlNo"].Value + "-" + txtLotPartQTy.Text + " #" + dGridDetails.CurrentRow.Cells["EDCQty"].Value).ToString();
                 }
+
+                if (dGridDetails.CurrentRow.Cells["RouteCardNo"].Value.ToString() != null | dGridDetails.CurrentRow.Cells["RouteCardNo"].Value.ToString() != "")
+                {
+                    General.Insert_Update_Delete("Update ProductionPlanningSub Set RouteCardNo ='" + dGridDetails.CurrentRow.Cells["RouteCardNo"].Value.ToString() + 
+                        "' Where RCPId=" + txtRCPlanId.Text + " and SlNo=" + dGridDetails.CurrentRow.Cells["SlNo"].Value);
+                    MessageBox.Show(Form.ActiveForm, "Routecard number updated successfully!", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Exclamation, MessageBoxDefaultButton.Button1);
+                    btnEdit.Enabled = false;
+                }
                 
 
             }
@@ -3293,7 +3303,478 @@ namespace eTrans.Forms
 
 
 
-         }
+        }
+
+        private void btnUpload_Click(object sender, EventArgs e)
+        {
+
+            //    int MaxRows;
+            //    int CurrSheet = 1;
+            //    double calc_no_of_sheets, dblTotalDCQty;
+            //    int X;
+            //    int rc;
+            //    int a;
+            //    int i;
+            //    string tmp, strtempUnit;
+            //    dblTotalDCQty = 0;
+            //    if (dGridDetails.Rows.Count == 0)
+            //    {
+            //        //if (General.Chk_Rec_Exist("Select * from Misc") == false)
+            //        //{
+            //        //    MessageBox.Show(Form.ActiveForm, "Plsase enter the Company Details in order to take prints!!", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Error, MessageBoxDefaultButton.Button1);
+            //        //    return;
+            //        //}
+
+            //        Microsoft.Office.Interop.Excel.Application app = new Microsoft.Office.Interop.Excel.Application();
+            //        string workbookPath = System.IO.Path.GetDirectoryName(System.Reflection.Assembly.GetExecutingAssembly().Location) + "\\Templates\\PurchaseRFQ.xlt";
+            //        //string workbookPath = "Z:\\ERP Templates\\PurchaseRFQ.xlt";
+            //        Excel.Workbook excelWorkbook = app.Workbooks.Add(workbookPath);
+            //        //Excel.Workbook excelWorkbook = app.Workbooks.Open(workbookPath,
+            //        //        0, false, 5, "", "", false, Excel.XlPlatform.xlWindows, "",
+            //        //        true, false, 0, true, false, false);
+            //        Excel.Sheets excelSheets = excelWorkbook.Worksheets;
+            //        Microsoft.Office.Interop.Excel.Worksheet worksheet = (Excel.Worksheet)excelSheets.get_Item(CurrSheet);
+            //        app.Visible = true;
+
+
+
+            //        try
+            //        {
+            //            this.Cursor = Cursors.WaitCursor;
+            //            a = 35;
+            //            MaxRows = General.Retrieve_Id("select currrows from PrintInfo where printtopic='PurchaseRFQ'");
+
+            //            // Print Company Address
+            //            worksheet.Cells[3, 1] = General.Retrieve_Name("Select PrintHead from Misc");
+            //            string temp = General.Retrieve_Name("Select PrintShortAddr from Misc");
+            //            string[] arr = temp.Replace("\r\n", "\n").Split("\n".ToCharArray());
+            //            int AddLineNo = 4;
+            //            int Lines = arr.Length;
+            //            for (i = 0; i < Lines; i++)
+            //            {
+            //                worksheet.Cells[AddLineNo + i, 1] = arr[i];
+            //            }
+            //            // Endof Print Company Addresss
+
+
+            //            // Print Customer Address
+            //            worksheet.Cells[18, 4] = cmbVendorId.Text;
+            //            temp = General.Retrieve_Name("select VendAddr from Vendor where VendName='" + General.ReplStr(cmbVendorId.Text, "'", "''") + "'");
+            //            arr = temp.Replace("\r\n", "\n").Split("\n".ToCharArray());
+            //            AddLineNo = 19;
+            //            Lines = arr.Length;
+            //            for (i = 0; i < Lines; i++)
+            //            {
+            //                worksheet.Cells[AddLineNo + i, 4] = arr[i];
+            //            }
+            //            // Endof Print Customer Addresss
+
+
+
+
+
+
+
+            //            DataTable Table = General.Get_DBRec_Details("Select * from Misc");
+            //            if (Table.Rows.Count != 0)
+            //            {
+            //                if (Table.Rows[0]["MyGSTRegNo"].ToString() != "")
+            //                {
+            //                    worksheet.Cells[11, 1] = "GSTIN : " + Table.Rows[0]["MyGSTRegNo"].ToString();
+            //                    if (Table.Rows[0]["MyPANNo"].ToString() != "")
+            //                    {
+            //                        worksheet.Cells[11, 1] = "GSTIN : " + Table.Rows[0]["MyGSTRegNo"].ToString() + " PAN : " + Table.Rows[0]["MyPANNo"].ToString();
+            //                        if (Table.Rows[0]["MyCSTNo"].ToString() != "")
+            //                            worksheet.Cells[11, 1] = "GSTIN : " + Table.Rows[0]["MyGSTRegNo"].ToString() + " PAN : " + Table.Rows[0]["MyPANNo"].ToString() + " CST : " + Table.Rows[0]["MyCSTNo"].ToString();
+            //                    }
+            //                }
+            //            }
+
+
+            //            Table = General.Get_DBRec_Details("select CSTno,LSTno, GSTNo from Vendor where VendName = '" + General.ReplStr(cmbVendorId.Text, "'", "''") + "'");
+            //            if (Table.Rows[0]["GSTNo"].ToString() != "")
+            //            {
+            //                worksheet.Cells[24, 4] = "GSTTIN : " + Table.Rows[0]["GSTNo"].ToString();
+            //                if (Table.Rows[0]["CSTno"].ToString() != "")
+            //                {
+            //                    worksheet.Cells[24, 4] = "GSTTIN : " + Table.Rows[0]["GSTNo"].ToString() + " CST No : " + Table.Rows[0]["CSTno"].ToString();
+            //                }
+            //            }
+
+            //            worksheet.Cells[97, 10] = "For" + " " + Variabl.gCompanyName;
+            //            worksheet.Cells[23, 4] = "Vendor Code: " + General.Retrieve_Name("SELECT VendorRef FROM Vendor WHERE VendName='" + General.ReplStr(cmbVendorId.Text, "'", "''") + "'");
+            //            //worksheet.Cells[23, 5] = "Vendor Code: " + General.Retrieve_Name("SELECT VendorRef FROM Vendor WHERE VendId=" + cmbVendorId.SelectedValue + "");
+            //            worksheet.Cells[18, 11] = txtRFQNo.Text;
+            //            worksheet.Cells[19, 11] = dtpRFQDate.Value.ToString("dd/MM/yyyy");
+            //            //worksheet.Cells[15, 8] = CmbTransport.Text;
+            //            //worksheet.Cells[16, 8] = cmbVehicleno.Text;
+
+            //            //int RFQType = General.Retrieve_Id("Select RFQType from PurchaseRFQ Where RFQId=" + txtRfqId.Text);
+            //            RFQType = Convert.ToInt32(cmbRFQType.SelectedValue);
+            //            if (RFQType == 1)  //RM
+            //            {
+            //                worksheet.Cells[34, 9] = "Material";
+            //                worksheet.Cells[34, 10] = "RM Size";
+            //                worksheet.Columns[9].Hidden = false;
+            //                worksheet.Columns[5].Hidden = true;
+            //                worksheet.Cells[34, 6] = "Material" + Environment.NewLine + "Specification";
+            //                worksheet.Cells[34, 13] = "UOM";
+            //            }
+            //            else if (RFQType == 2)  //Gauge
+            //            {
+            //                worksheet.Cells[34, 6] = "Gauge Type";
+            //                worksheet.Cells[34, 10] = "Gauge Description";
+            //                //worksheet.Columns[7].Hidden = false;
+            //                //worksheet.Columns[9].Hidden = false;
+
+            //                //worksheet.Cells[34, 6] = "Part Rev";
+            //                worksheet.Cells[34, 13] = "UOM";
+            //                //worksheet.Cells[34, 9] = "GaugeType";
+            //            }
+            //            else if (RFQType == 3)  //Speicial Tools
+            //            {
+            //                worksheet.Cells[34, 6] = "Tool Description";
+            //                worksheet.Cells[34, 10] = "Tool Spec/Size";
+            //                worksheet.Columns[5].Hidden = true;
+            //                worksheet.Cells[34, 13] = "UOM";
+            //                worksheet.Columns[9].Hidden = false;
+            //                worksheet.Cells[34, 9] = "Tool" + System.Environment.NewLine + "Drawing Ref.";
+            //            }
+            //            else if (RFQType == 4)  //Standard Parts
+            //            {
+            //                worksheet.Cells[34, 06] = "Standard Specification/" + Environment.NewLine + "Iten Code";
+            //                worksheet.Cells[34, 10] = "Part Name";
+            //                worksheet.Cells[34, 5] = "For Part No";
+            //                //worksheet.Cells[34, 10] = "Tool Specification";
+            //                //worksheet.Columns[5].Hidden = true;
+            //            }
+            //            else if (RFQType == 6) //General Purpose
+            //            {
+            //                worksheet.Cells[34, 05] = "Part No/Item Code";
+            //                worksheet.Cells[34, 06] = "Description";
+            //                worksheet.Cells[34, 10] = "UOM";
+
+            //                worksheet.Columns[13].Hidden = true;
+            //            }
+            //            else if (RFQType == 5) //Instrument
+            //            {
+            //                worksheet.Cells[34, 05] = "Instrument Type";
+            //                worksheet.Cells[34, 06] = "Description";
+            //                worksheet.Cells[34, 10] = "Make/Model";
+
+            //                //worksheet.Columns[13].Hidden = true;
+            //            }
+
+            //            //Have to write Remove_setBrackets_N_duplicates(txtDcNo.Text) function
+            //            string tmp2, tmp3, tmp4, tmp5;
+            //            char sep;
+            //            sep = Convert.ToChar(Keys.Return);
+            //            tmp = txtRem.Text;
+
+
+            //            if (tmp.Length > 2)
+            //            {
+            //                worksheet.Cells[76, 1] = General.Str_Split_Using_Separator(tmp, sep, 0);
+            //                tmp2 = General.Str_Split_Using_Separator(tmp, sep, 1);
+
+            //                if (tmp2.Length > 2)
+            //                {
+            //                    worksheet.Cells[77, 1] = tmp2.Substring(1);
+            //                    worksheet.Cells[78, 1] = tmp2.Substring(2);
+            //                    worksheet.Cells[79, 1] = tmp2.Substring(3);
+
+            //                }
+
+            //            }
+
+            //            if (dGridDetails.Rows.Count > MaxRows + 1)
+            //            {
+            //                //calc_no_of_sheets = dGridDetails.Rows.Count - MaxRows;
+            //                calc_no_of_sheets = (double)dGridDetails.Rows.Count / (double)MaxRows;
+
+            //                if (Convert.ToInt32(calc_no_of_sheets) != calc_no_of_sheets)
+            //                    calc_no_of_sheets = Math.Floor(calc_no_of_sheets) + 1;
+
+            //                for (X = 1; X < calc_no_of_sheets; X++)
+            //                //for (var x = MaxRows + 2; x <= dGridDetails.Rows.Count; x += MaxRows)
+            //                {
+
+            //                    worksheet.Copy(After: worksheet);
+            //                    CurrSheet = CurrSheet + 1;
+            //                }
+
+
+            //                // Sorting Worksheets
+            //                List<Microsoft.Office.Interop.Excel._Worksheet> for_sort = new List<Microsoft.Office.Interop.Excel._Worksheet>();
+
+            //                foreach (Microsoft.Office.Interop.Excel._Worksheet ws in excelWorkbook.Worksheets)
+            //                {
+            //                    for_sort.Add(ws);
+            //                }
+
+            //                for_sort.Sort(delegate (Microsoft.Office.Interop.Excel._Worksheet wst1, Microsoft.Office.Interop.Excel._Worksheet wst2)
+            //                {
+            //                    return wst1.Name.CompareTo(wst2.Name);//sort by worksheet's name
+            //                });
+
+            //                Microsoft.Office.Interop.Excel._Worksheet ws1, ws2;
+
+            //                for (i = 0; i < for_sort.Count; i++)
+            //                {
+            //                    for (int j = 1; j <= excelWorkbook.Worksheets.Count; j++)
+            //                    {
+            //                        ws1 = (Microsoft.Office.Interop.Excel._Worksheet)excelWorkbook.Worksheets[j];
+            //                        if (for_sort[i].Name == ws1.Name)
+            //                        {
+            //                            ws2 = (Microsoft.Office.Interop.Excel._Worksheet)excelWorkbook.Worksheets[i + 1];
+            //                            ws1.Move(ws2, Type.Missing);
+            //                        }
+            //                    }
+            //                }
+            //                //End of Sorting
+            //            }
+
+
+            //            if (CurrSheet > 1)
+            //            {
+            //                for (X = 1; X <= CurrSheet; X++)
+            //                {
+            //                    ((Excel.Worksheet)app.ActiveWorkbook.Sheets[X]).Activate();
+            //                    worksheet = (Excel.Worksheet)excelSheets.get_Item(X);
+            //                    worksheet.Cells[103, 1] = "Page " + X + " of " + CurrSheet;
+
+            //                }
+
+            //            }
+            //            else
+            //            {
+            //                worksheet.Cells[103, 1] = "";
+            //            }
+
+            //            rc = 0;
+            //            CurrSheet = 1;
+            //            ((Excel.Worksheet)app.ActiveWorkbook.Sheets[CurrSheet]).Activate();
+            //            worksheet = (Excel.Worksheet)excelSheets.get_Item(CurrSheet);
+            //            int ItemId = 0;
+            //            for (X = 0; X <= dGridDetails.Rows.Count - 1; X++)
+            //            {
+            //                if (X > 0)
+            //                {
+            //                    worksheet.Range[worksheet.Cells[rc + a, 1], worksheet.Cells[rc + a, 17]].EntireRow.Hidden = false;
+            //                }
+
+            //                worksheet.Cells[rc + a, 1] = dGridDetails.Rows[X].Cells["SlNo"].Value.ToString();
+            //                worksheet.Cells[rc + a, 4] = dGridDetails.Rows[X].Cells["FTCode"].Value.ToString();
+            //                worksheet.Cells[rc + a, 5] = dGridDetails.Rows[X].Cells["ItemCode"].Value.ToString();
+            //                worksheet.Cells[rc + a, 6] = dGridDetails.Rows[X].Cells["ItemName"].Value.ToString();
+            //                worksheet.Cells[rc + a, 17] = dGridDetails.Rows[X].Cells["Remarks"].Value.ToString();
+
+            //                strtempUnit = dGridDetails.Rows[X].Cells["UOM"].Value.ToString(); //General.Retrieve_Name("select MeasureUnit from Item where ItemCode='" + dGridDetails.Rows[X].Cells["ItemCode"].Value.ToString().Replace("'", "''") + "'");  //(Trim(msflex.TextMatrix(X, 1)), "'", "''") & "'");
+            //                worksheet.Cells[rc + a, 13] = strtempUnit;
+            //                worksheet.Cells[rc + a, 16] = Convert.ToDouble(dGridDetails.Rows[X].Cells["Qty"].Value).ToString("0.00");
+
+            //                if (dGridDetails.Rows[X].Cells["Size"].Value == null)
+            //                    worksheet.Cells[rc + a, 10] = "";
+            //                else
+            //                    worksheet.Cells[rc + a, 10] = dGridDetails.Rows[X].Cells["Size"].Value.ToString();
+
+            //                if (RFQType == 1) //RM
+            //                {
+            //                    if (dGridDetails.Rows[X].Cells["ForPartId"].Value.ToString() == "0")
+            //                    {
+            //                        ItemId = General.Retrieve_Id("select ItemId from Item where ItemCode='" + dGridDetails.Rows[X].Cells["ItemCode"].Value.ToString().Replace("'", "''") + "'");
+            //                        int RefEnquiryItemId = General.Retrieve_Id("Select RefEnquiryItemId from PurchaseRFQSub Where RFQId =" + txtRfqId.Text + " and ItemId = " + ItemId + " and SlNo = " + dGridDetails.Rows[X].Cells["SlNo"].Value.ToString());
+            //                        //int RefEnquiryAssyId = General.Retrieve_Id("Select RefEnquiryAssyId from PurchaseRFQSub Where RFQId =" + txtRfqId.Text + " and ItemId = " + ItemId); 
+            //                        worksheet.Cells[rc + a, 5] = General.Retrieve_Name("Select ItemCode from EnquiryItem Where ItemId=" + RefEnquiryItemId);
+            //                        //worksheet.Cells[rc + a, 10] = dGridDetails.Rows[X].Cells["Size"].Value.ToString();
+            //                        //worksheet.Cells[rc + a, 13] = General.Retrieve_Name("Select DrawingUnit from EnquiryItem Where ItemId=" + RefEnquiryItemId);
+
+            //                        //To fetch grain direction and its value
+            //                        int EnquiryId = Convert.ToInt16(cmbRefCustEnqNo.SelectedValue);
+            //                        string GrainDirection, GrainDirectionValue;
+            //                        GrainDirection = General.Retrieve_Name("Select GrainDirection from EnquirySalesSub where ItemId = " + RefEnquiryItemId +
+            //                            " and AssemblyId= " + dGridDetails.Rows[X].Cells["RefEnquiryAssyId"].Value + " and EnquiryId = " + EnquiryId);
+            //                        if (GrainDirection == "L")
+            //                            GrainDirectionValue = General.Retrieve_Double("Select RMSizeToBeProcured_L from EnquirySalesSub where ItemId = " + RefEnquiryItemId +
+            //                            " and AssemblyId= " + dGridDetails.Rows[X].Cells["RefEnquiryAssyId"].Value + " and EnquiryId = " + EnquiryId).ToString();
+            //                        else if (GrainDirection == "W")
+            //                            GrainDirectionValue = General.Retrieve_Double("Select RMSizeToBeProcured_W from EnquirySalesSub where ItemId = " + RefEnquiryItemId +
+            //                            " and AssemblyId= " + dGridDetails.Rows[X].Cells["RefEnquiryAssyId"].Value + " and EnquiryId = " + EnquiryId).ToString();
+            //                        else
+            //                            GrainDirectionValue = "Not Applicable";
+
+            //                        worksheet.Cells[rc + a, 10] = (worksheet.Cells[rc + a, 10]).Value2.ToString() + "\r\n" + "Grain Direction:" + GrainDirectionValue;
+            //                        // End of grain direction
+            //                    }
+            //                    else
+            //                    {
+            //                        ItemId = Convert.ToInt32(dGridDetails.Rows[X].Cells["ForPartId"].Value);
+            //                        worksheet.Cells[rc + a, 5] = General.Retrieve_Name("Select ItemCode from Item Where ItemId=" + ItemId);
+            //                        //worksheet.Cells[rc + a, 10] = dGridDetails.Rows[X].Cells["Size"].Value.ToString();
+            //                        //worksheet.Cells[rc + a, 13] = General.Retrieve_Name("Select DrawingUnit from Item Where ItemId=" + ItemId);
+            //                    }
+            //                    worksheet.Cells[rc + a, 6] = General.Retrieve_Name("Select ItemCode from Item Where ItemId=" + dGridDetails.Rows[X].Cells["ItemId"].Value.ToString());
+            //                    worksheet.Cells[rc + a, 9] = dGridDetails.Rows[X].Cells["ItemName"].Value.ToString();
+
+
+            //                    //worksheet.Columns[15].Hidden = false;
+            //                    //worksheet.Cells[rc + a, 15] = Convert.ToDouble(dGridDetails.Rows[X].Cells["Qty"].Value).ToString("0.00");
+            //                    worksheet.Cells[34, 15] = "Qty";
+            //                    //worksheet.Cells[34, 16] = "Batch Qty";
+            //                    //worksheet.Cells[rc + a, 16] = Convert.ToDouble(dGridDetails.Rows[X].Cells["BatchQty"].Value).ToString("0.00");
+            //                }
+
+            //                if (RFQType == 2)  //Gauges
+            //                {
+            //                    worksheet.Cells[34, 13] = "UOM";
+            //                    if (dGridDetails.Rows[X].Cells["ForPartId"].Value.ToString() == "0")
+            //                        ItemId = General.Retrieve_Id("select ItemId from EnquiryItem where ItemCode='" + dGridDetails.Rows[X].Cells["ItemCode"].Value.ToString().Replace("'", "''") + "'");
+            //                    else
+            //                        ItemId = General.Retrieve_Id("select ItemId from Item where ItemCode='" + dGridDetails.Rows[X].Cells["ItemCode"].Value.ToString().Replace("'", "''") + "'");
+
+            //                    DataTable Tbl = new DataTable();
+            //                    string GaugeType = "";
+            //                    Tbl = General.Get_DBRec_Details("Select * from ItemGaugeDetails Where ItemId=" + ItemId);
+            //                    if (Tbl.Rows[0]["GaugeSingelOrSplit"].ToString() == "1")
+            //                        GaugeType = "(Combined)";
+            //                    else if (Tbl.Rows[0]["GaugeSingelOrSplit"].ToString() == "2")
+            //                        GaugeType = "(Split)";
+
+            //                    worksheet.Cells[rc + a, 6] = dGridDetails.Rows[X].Cells["ItemName"].Value.ToString() + " " + GaugeType;
+            //                    //worksheet.Cells[rc + a, 7] = General.Retrieve_Name("Select PartRevisionNo from EnquiryItem Where ItemId = " + ItemId);
+
+            //                    worksheet.Cells[rc + a, 10] = dGridDetails.Rows[X].Cells["ItemCode"].Value.ToString();
+            //                    //worksheet.Cells[rc + a, 10] = dGridDetails.Rows[X].Cells["Size"].Value.ToString(); //Tbl.Rows[0]["GaugeGo"].ToString() + "_" + Tbl.Rows[0]["GaugeGoTolerance"].ToString() + " - " + Tbl.Rows[0]["GaugeNoGo"].ToString() + "_" + Tbl.Rows[0]["GaugeNoGoTolerance"].ToString() + "\r\n" +"Go Gauge Length:" + Tbl.Rows[0]["GaugeLength"].ToString();
+            //                    worksheet.Cells[rc + a, 16] = Convert.ToDouble(dGridDetails.Rows[X].Cells["Qty"].Value).ToString("0.00") + " " + General.Retrieve_Name("Select MeasureUnit from EnquiryItem Where ItemId =" + ItemId);
+            //                    worksheet.Columns[5].Hidden = true;
+            //                }
+
+            //                if (RFQType == 3) //Special Tools
+            //                {
+            //                    //string Code = dGridDetails.Rows[X].Cells["ItemCode"].Value.ToString().Substring(0, 2);
+            //                    //string CategoryCode = General.Retrieve_Name("Select Category_Code from tools_master_list Where AID='" + dGridDetails.Rows[X].Cells["ItemCode"].Value.ToString() + "'");
+            //                    worksheet.Cells[rc + a, 6] = dGridDetails.Rows[X].Cells["ItemName"].Value.ToString(); //General.Retrieve_Name("Select Type from settings_tools_Type Where Code='" + Code + "' and Category_Code ='" + CategoryCode + "'");
+            //                    worksheet.Cells[rc + a, 9] = General.Retrieve_Name("Select Dwg_Ref from tools_master_list Where EnquiryItemId=" + dGridDetails.Rows[X].Cells["ItemId"].Value.ToString() + "");
+
+            //                }
+
+            //                if (RFQType == 4) //Standard Part
+            //                {
+
+            //                    //if (dGridDetails.Rows[X].Cells["ForPartId"].Value.ToString() == "0")
+            //                    //    worksheet.Cells[rc + a, 10] = General.Retrieve_Name("Select RMSpec from EnquirySalesSub Where ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value + " and AssemblyId =" + dGridDetails.Rows[X].Cells["RefEnquiryAssyId"].Value + " and EnquiryId = " + cmbRefCustEnqNo.SelectedValue);
+            //                    //else
+            //                    //{
+            //                    //int RMId = General.Retrieve_Id("Select RawMaterialId from Item Where ItemId = " + dGridDetails.Rows[X].Cells["ItemId"].Value);
+            //                    //worksheet.Cells[rc + a, 10] = General.Retrieve_Name("Select ItemCode from Item Where ItemId = " + RMId);
+            //                    worksheet.Cells[rc + a, 5] = dGridDetails.Rows[X].Cells["RefEnquiryItemCode"].Value.ToString();
+            //                    //}
+            //                    worksheet.Cells[rc + a, 10] = dGridDetails.Rows[X].Cells["ItemName"].Value.ToString();
+            //                    worksheet.Cells[rc + a, 06] = dGridDetails.Rows[X].Cells["ItemCode"].Value.ToString();
+            //                    //worksheet.Columns[5].Hidden = true;
+            //                    worksheet.Columns[15].Hidden = false;
+            //                    worksheet.Cells[34, 13] = "UOM";
+            //                    worksheet.Cells[34, 15] = "Annual Qty";
+            //                    worksheet.Cells[34, 16] = "Batch Qty";
+            //                    worksheet.Cells[rc + a, 15] = Convert.ToDouble(dGridDetails.Rows[X].Cells["Qty"].Value).ToString("0.00"); // +" " + General.Retrieve_Name("Select MeasureUnit from EnquiryItem Where ItemId =" + ItemId);
+            //                    worksheet.Cells[rc + a, 16] = Convert.ToDouble(dGridDetails.Rows[X].Cells["BatchQty"].Value).ToString("0.00");
+            //                }
+            //                if (RFQType == 6) //General Purpose
+            //                {
+            //                    worksheet.Cells[rc + a, 10] = strtempUnit;
+            //                    worksheet.Range[worksheet.Cells[rc + a, 10], worksheet.Cells[rc + a, 10]].HorizontalAlignment = Microsoft.Office.Interop.Excel.XlHAlign.xlHAlignCenter;
+            //                    //worksheet.get_Range(rc + a, 10).Cells.HorizontalAlignment = Microsoft.Office.Interop.Excel.XlHAlign.xlHAlignCenter;
+            //                }
+
+            //                dblTotalDCQty = dblTotalDCQty + Convert.ToDouble(dGridDetails.Rows[X].Cells["Qty"].Value);
+
+            //                rc = rc + 1;
+
+            //                if (rc == MaxRows)
+            //                {
+            //                    rc = 0;
+            //                    CurrSheet = CurrSheet + 1;
+
+            //                    if (CurrSheet <= excelSheets.Count)
+            //                    {
+
+            //                        ((Excel.Worksheet)app.ActiveWorkbook.Sheets[CurrSheet]).Activate();
+            //                        worksheet = (Excel.Worksheet)excelSheets.get_Item(CurrSheet);
+            //                        worksheet.Cells[rc + a - 1, 5] = "Bal. b/f ";//.activesheet.cells(rc + a - 1, 6).Value = "Bal. b/f "
+            //                        //worksheet.Cells[75, 15] = dblTotalDCQty + " " + strtempUnit;//.activesheet.cells(rc + a - 1, 7).Value = dblTotalDCQty & " " & strtempUnit
+            //                    }
+
+            //                }
+            //                else
+            //                {
+            //                    //worksheet.Cells[75,15] = dblTotalDCQty + " " + strtempUnit;
+            //                }
+            //            }
+            //            // If chkPreformat.Value = 0 Then
+            //            //    'Code for generating different copies for original, duplicate... etc in same work book 'Jagannath
+            //            int sheets, h;
+
+            //            sheets = excelSheets.Count;
+            //            for (h = 1; h <= General.Retrieve_Id("Select count(SalesLabour) from MiscMoreSub Where SalesLabour<>''") - 1; h++)
+            //            {
+            //                for (i = 1; i <= sheets; i++)
+            //                {
+            //                    ((Excel.Worksheet)app.ActiveWorkbook.Sheets[i]).Activate();
+            //                    worksheet = (Excel.Worksheet)excelSheets.get_Item(i);
+            //                    worksheet.Copy(After: excelSheets[excelSheets.Count]);
+            //                }
+            //            }
+
+            //            int k, n;
+            //            int m = 1;
+            //            k = sheets;
+            //            Table = General.Get_DBRec_Details("Select * from MiscMoreSub Where SalesLabour<>''");
+            //            if (Table.Rows.Count != 0)
+            //            {
+            //                for (n = 1; n <= Table.Rows.Count; n++)
+            //                {
+            //                    for (i = m; i <= k; i++)
+            //                    {
+            //                        ((Excel.Worksheet)app.ActiveWorkbook.Sheets[i]).Activate();
+            //                        worksheet = (Excel.Worksheet)excelSheets.get_Item(i);
+            //                        worksheet.PageSetup.RightHeader = "PurchaseRFQ";//Table.Rows[n - 1]["SalesLabour"].ToString();
+            //                        //worksheet.Cells[75, 1] = "Page " + i + " of " + excelSheets.Count;
+            //                        m = m + 1;
+            //                    }
+            //                    k = k + sheets;
+            //                }
+            //            }
+            //            //    'End of code for generating different copies for original, duplicate... etc in same work book 'Jagannath
+            //            excelWorkbook.Sheets.Select();
+            //            excelWorkbook.PrintPreview();
+            //            //worksheet.PrintPreview();
+            //            excelWorkbook = null;
+            //            app = null;
+            //            this.Cursor = Cursors.Default;
+
+            //        } //end try
+            //        catch (System.Exception ex)
+            //        {
+            //            MessageBox.Show(ex.Message);
+            //        }
+            //        finally
+            //        {
+
+            //        }
+
+
+            //    }
+            //    else
+            //    {
+            //        //dGridDetails.Controls.Remove(this.txtItemCode);
+            //    }
+        }
+
+
+
+
+
+
     }
 
 

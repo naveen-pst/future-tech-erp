@@ -8,12 +8,12 @@ namespace eTrans.ClassDomain
     {
 
         public int SLNO;
-        public string PartNo;
-        public string ParName;
+        public int PartNo;
+        public string PartName;
         public string ItemName;
+        public int ItemId;
         public double QtyDN;
         public double QtyRecd;
-        public int ItemId;
         //public double Leangth;
         //public double Width;
         public string Remarks;

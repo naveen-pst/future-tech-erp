@@ -31,6 +31,14 @@ Public Class New_Tool_Form
     Dim Table_Inventory As String = "settings_inventory"
     Dim Table_Vendor As String = "settings_inv_vendor_list"
 
+    Public Sub New()
+
+        ' This call is required by the designer.
+        InitializeComponent()
+
+        ' Add any initialization after the InitializeComponent() call.
+
+    End Sub
 
     Private Sub New_Tool_Form_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
@@ -121,7 +129,7 @@ Public Class New_Tool_Form
         Call CenterToScreen()
 
         'Check for record in temp_specialtools. If it doesnt have record then close application
-        'user is forced to ope this app from ERP software 'Jagannath 26/06/2020
+        'user is forced to open this app from ERP software 'Jagannath 26/06/2020
         Dim DTable As DataTable
         DTable = Modules.General.Get_DBRec_Details("Select * from Temp_SpecialTools")
         If (DTable.Rows.Count = 0) Then
@@ -217,6 +225,7 @@ Public Class New_Tool_Form
                 Dwg_Ref.Text = Table.Rows(0)("Dwg_Ref").ToString()
                 Remarks.Text = Table.Rows(0)("Remarks").ToString()
                 Cutter_List.Text = Table.Rows(0)("Cutter_List").ToString()
+                txtDescription.Text = Modules.General.Retrieve_Name("Select ItemName from Item Where ItemId=" & EditItemId)
 
             End If
         Catch ex As Exception
@@ -452,7 +461,7 @@ Public Class New_Tool_Form
                 End If
 
                 '*CASE OF BORING HEAD AND BORING TOOL
-                If (Me.Type_SNo.Text = 29 Or Me.Type_SNo.Text = 31) And Boring_Tools = 0 Then
+                If (Me.Type_SNo.Text = 29 Or Me.Type_SNo.Text = 31 Or Me.Type_SNo.Text = 40) And Boring_Tools = 0 Then
                     Me.Tool_Type.Visible = True
                     Me.Tool_Type.Enabled = True
                     Me.Tool_Type.Items.Clear()
@@ -623,7 +632,7 @@ Public Class New_Tool_Form
                 '******=====================================================================================
                 '*HIDE TOOL TYPE FIELD IN THE EVENT OF SHELL MILL / SHANK MILL / ANGLE HEAD TOOL / BORING HEAD / BORING TOOL / TURNING TOOL HOLDER NOT BEING SELECTED
                 If Me.Type_SNo.Text <> 27 And Me.Type_SNo.Text <> 28 And Me.Type_SNo.Text <> 33 And Me.Type_SNo.Text <> 34 And
-                   Me.Type_SNo.Text <> 29 And Me.Type_SNo.Text <> 31 And Me.Type_SNo.Text <> 32 And Me.Type_SNo.Text <> 35 And
+                   Me.Type_SNo.Text <> 29 And Me.Type_SNo.Text <> 40 And Me.Type_SNo.Text <> 31 And Me.Type_SNo.Text <> 32 And Me.Type_SNo.Text <> 35 And
                    Collet_Chuck = 0 And
                    (Me.Category_Code.Text = "HC" AndAlso Me.Type_SNo.Text = 125) Then
                     Me.Tool_Type.Visible = False
@@ -645,9 +654,9 @@ Public Class New_Tool_Form
 
                 '*PROJECT CODE* - EXCEPTION CONDITION
                 If Me.Type_SNo.Text <> 36 And Me.Type_SNo.Text <> 37 And Me.Type_SNo.Text <> 38 Then
-                    Me.Project_Code.Visible = True
-                    Me.Project_Code.Enabled = True
-                    Me.Project_Code_Lbl.Visible = True
+                    'Me.Project_Code.Visible = True
+                    'Me.Project_Code.Enabled = True
+                    'Me.Project_Code_Lbl.Visible = True
 
                     'Load Enquiry number in Procject Code 'Jagannath 14/03/2019
                     Dim EnquiryNo As String
@@ -675,7 +684,7 @@ Public Class New_Tool_Form
                     Me.Cutting_Dia_Lbl.Text = "Bottom Cutting Ø :"
                     'Me.Cutting_Dia_Lbl.Left = 10
                     'Me.Cutting_Dia_Lbl.Top = 97
-                ElseIf Me.Type_SNo.Text = 29 Or Me.Type_SNo.Text = 31 Then 'BORING HEAD / BORING TOOL
+                ElseIf Me.Type_SNo.Text = 29 Or Me.Type_SNo.Text = 31 Or Me.Type_SNo.Text = 40 Then 'BORING HEAD / BORING TOOL/ BORING CARTRIDGE
                     Me.Cutting_Dia_Lbl.Text = "Max Bore Ø :"
                 ElseIf Me.Type_SNo.Text = 30 Then 'BORING BAR
                     Me.Cutting_Dia_Lbl.Text = "Diameter :"
@@ -703,7 +712,7 @@ Public Class New_Tool_Form
                 If (Me.Type_SNo.Text = 11 Or Me.Type_SNo.Text = 12 Or Me.Type_SNo.Text = 13 Or Me.Type_SNo.Text = 14 Or
                    Me.Type_SNo.Text = 15 Or Me.Type_SNo.Text = 17 Or Me.Type_SNo.Text = 18 Or Me.Type_SNo.Text = 19 Or
                    Me.Type_SNo.Text = 20 Or Me.Type_SNo.Text = 21 Or Me.Type_SNo.Text = 22 Or Me.Type_SNo.Text = 23 Or
-                   Me.Type_SNo.Text = 24 Or Me.Type_SNo.Text = 26 Or Me.Type_SNo.Text = 29 Or Me.Type_SNo.Text = 31 Or
+                   Me.Type_SNo.Text = 24 Or Me.Type_SNo.Text = 26 Or Me.Type_SNo.Text = 29 Or Me.Type_SNo.Text = 31 Or Me.Type_SNo.Text = 40 Or
                    Me.Type_SNo.Text = 33 Or Me.Type_SNo.Text = 34 Or Me.Type_SNo.Text = 35 Or
                    (InStr(1, UCase(Me.Tool_Type.Text), "REAMER") = 0 And Me.Type_SNo.Text <> 36 And Me.Type_SNo.Text <> 37 And Me.Category_Code.Text <> "HC" And
                     Me.Category_Code.Text <> "HN" And Me.Category_Code.Text <> "HS" And Me.Category_Code.Text <> "HP")) Then
@@ -775,7 +784,7 @@ Public Class New_Tool_Form
                     Me.Helix_Angle_ThreadSpec.Text = ""
                 ElseIf Me.Type_SNo.Text = 21 Then 'CHAMFER TOOL
                     Me.CorRad_Lbl.Text = "Chamfer Angle :"
-                ElseIf Me.Type_SNo.Text = 29 Or Me.Type_SNo.Text = 31 Then 'BORING HEAD / BORING TOOL
+                ElseIf Me.Type_SNo.Text = 29 Or Me.Type_SNo.Text = 31 Or Me.Type_SNo.Text = 40 Then 'BORING HEAD / BORING TOOL/BORING CARTRIDGE
                     Me.CorRad_Lbl.Text = "Min Bore Ø :"
                 ElseIf InStr(1, UCase(Me.Tool_Type.Text), "BALLNOSE") > 0 Then 'ANGLE HEAD TOOLS  / INSERTS + BALLNOSE
                     Me.CorRad.Visible = True
@@ -800,7 +809,7 @@ Public Class New_Tool_Form
 
                 '*SHANK DIA* - INCLUSION CONDITION
                 If (Me.Type_SNo.Text >= 11 And Me.Type_SNo.Text <= 28) Or
-                    (((Me.Type_SNo.Text = 29 Or Me.Type_SNo.Text = 31) And InStr(1, UCase(Me.Tool_Type.Text), "CYLINDRICAL")) > 0) Or
+                    (((Me.Type_SNo.Text = 29 Or Me.Type_SNo.Text = 31 Or Me.Type_SNo.Text = 40) And InStr(1, UCase(Me.Tool_Type.Text), "CYLINDRICAL")) > 0) Or
                     (Me.Type_SNo.Text = 30 Or Me.Type_SNo.Text = 32 Or Me.Type_SNo.Text = 35) Then
                     Me.Shank_Dia.Visible = True
                     If Me.Type_SNo.Text <> 22 And Me.Type_SNo.Text <> 23 And Me.Type_SNo.Text <> 24 Then 'DISABLE IN CASE OF SOLID T-SLOT - LOLLYPOP AND DOVETAIL
@@ -835,11 +844,11 @@ Public Class New_Tool_Form
 
                 '*NUMBER OF FLUTES* - INCLUSION CONDITION
                 If (Me.Type_SNo.Text >= 11 And Me.Type_SNo.Text <= 28) Or
-                   Me.Type_SNo.Text= 31 Or Me.Type_SNo.Text= 33 Or Me.Type_SNo.Text= 34 Or Me.Type_SNo.Text= 35 Then
-                    Me.NoOf_Flutes.Visible= True
-                    Me.NoOf_Flutes.Enabled= True
-                    Me.NoOf_Flutes_Lbl.Visible= True
-                    Me.NoOf_Flutes_Lbl.Text="No. of Flutes :"
+                   Me.Type_SNo.Text = 31 Or Me.Type_SNo.Text = 33 Or Me.Type_SNo.Text = 34 Or Me.Type_SNo.Text = 35 Or Me.Type_SNo.Text = 40 Then
+                    Me.NoOf_Flutes.Visible = True
+                    Me.NoOf_Flutes.Enabled = True
+                    Me.NoOf_Flutes_Lbl.Visible = True
+                    Me.NoOf_Flutes_Lbl.Text = "No. of Flutes :"
                 End If
 
                 If Me.Type_SNo.Text = 27 Or Me.Type_SNo.Text = 28 Then
@@ -910,11 +919,11 @@ Public Class New_Tool_Form
                 End If
 
                 '*NECK DIAMETER - INCLUSION CONDITION
-                If Me.Type_SNo.Text = 29 Or (Me.Type_SNo.Text = 32 And InStr(1, UCase(Me.Tool_Type.Text), "EXTERNAL") > 0) Then
+                If (Me.Type_SNo.Text = 29 Or Me.Type_SNo.Text = 40) Or (Me.Type_SNo.Text = 32 And InStr(1, UCase(Me.Tool_Type.Text), "EXTERNAL") > 0) Then
                     Me.Neck_Dia.Visible = True
                     Me.Neck_Dia.Enabled = False
                     Me.Neck_Dia_Lbl.Visible = True
-                    If Me.Type_SNo.Text = 29 Then
+                    If Me.Type_SNo.Text = 29 Or Me.Type_SNo.Text = 40 Then
                         Me.Neck_Dia_Lbl.Text = "Main Head Ø :"
                     ElseIf Me.Type_SNo.Text = 32 Then
                         Me.Neck_Dia_Lbl.Text = "Shank Width :"
@@ -950,10 +959,10 @@ Public Class New_Tool_Form
                     Me.Total_Length_Lbl.Text = "Cutter Height :"
                 ElseIf Me.Type_SNo.Text = 28 Then 'INSERT SHANK MILL
                     Me.Total_Length_Lbl.Text = "Shank Length :"
-                ElseIf (Me.Type_SNo.Text = 29 Or Me.Type_SNo.Text = 31) And InStr(1, UCase(Me.Tool_Type.Text), "CYLINDRICAL") = 0 Then 'BORING TOOL
+                ElseIf (Me.Type_SNo.Text = 29 Or Me.Type_SNo.Text = 31 Or Me.Type_SNo.Text = 40) And InStr(1, UCase(Me.Tool_Type.Text), "CYLINDRICAL") = 0 Then 'BORING TOOL
                     Me.Total_Length_Lbl.Text = "Length from Gauge Plane :"
                     Me.Total_Length_Lbl.Font = New Font("Microsoft Sans Serif", 7.0)
-                ElseIf (Me.Type_SNo.Text = 29 Or Me.Type_SNo.Text = 31) And InStr(1, UCase(Me.Tool_Type.Text), "CYLINDRICAL") > 0 Then
+                ElseIf (Me.Type_SNo.Text = 29 Or Me.Type_SNo.Text = 40 Or Me.Type_SNo.Text = 31) And InStr(1, UCase(Me.Tool_Type.Text), "CYLINDRICAL") > 0 Then
                     Me.Total_Length_Lbl.Text = "Total Length :"
                 ElseIf Me.Type_SNo.Text = 33 Then 'INDEXABLE INSERT
                     Me.Total_Length_Lbl.Text = "Cutting Length :"
@@ -1018,7 +1027,7 @@ Public Class New_Tool_Form
                             Me.Tool_Matl_Lbl.Text = "Insert Material :"
                         End If
 
-                    ElseIf (Me.Type_SNo.Text >= 26 And Me.Type_SNo.Text <= 32) Then
+                    ElseIf (Me.Type_SNo.Text >= 26 And Me.Type_SNo.Text <= 32) Or Me.Type_SNo.Text = 40 Then
                         Me.Tool_Matl.Items.Clear()
                         strQuery = "select * from settings_insert_tool_shank_material "
                         SQLCmd = New MySqlCommand(strQuery, MySqlConn)
@@ -1119,7 +1128,7 @@ Public Class New_Tool_Form
                 If (Me.Type_SNo.Text >= 11 And Me.Type_SNo.Text <= 13) Or
                     Me.Type_SNo.Text = 17 Or Me.Type_SNo.Text = 18 Or Me.Type_SNo.Text = 20 Or
                    (Me.Type_SNo.Text >= 22 And Me.Type_SNo.Text <= 25) Or
-                   (Me.Type_SNo.Text >= 27 And Me.Type_SNo.Text <= 35) Then
+                   (Me.Type_SNo.Text >= 27 And Me.Type_SNo.Text <= 35) Or Me.Type_SNo.Text = 40 Then
 
                     If Me.Type_SNo.Text = 20 Then 'FOR HAND TAPS CONVERTED TO UNIT OF PACKING
                         Me.Operation_UOP.Visible = True
@@ -1393,7 +1402,7 @@ Public Class New_Tool_Form
             CuttingTool_Inserts = 1
         ElseIf Me.Type_SNo.Text = 27 Or Me.Type_SNo.Text = 28 Then
             Indexable_Cutters = 1
-        ElseIf Me.Type_SNo.Text = 29 Or Me.Type_SNo.Text = 31 Then
+        ElseIf Me.Type_SNo.Text = 29 Or Me.Type_SNo.Text = 31 Or Me.Type_SNo.Text = 40 Then
             Boring_Tools = 1
         ElseIf Me.Type_SNo.Text = 32 Then
             Turning_Tools = 1
@@ -1434,9 +1443,9 @@ Public Class New_Tool_Form
             Me.ToolLife_Fn_Lbl.Visible = False
         End If
 
-        If (Me.Type_SNo.Text = 29 Or Me.Type_SNo.Text = 31) And InStr(1, UCase(Me.Tool_Type.Text), "CYLINDRICAL") > 0 Then
+        If (Me.Type_SNo.Text = 29 Or Me.Type_SNo.Text = 31 Or Me.Type_SNo.Text = 40) And InStr(1, UCase(Me.Tool_Type.Text), "CYLINDRICAL") > 0 Then
             Me.Total_Length_Lbl.Text = "Total Length :"
-        ElseIf (Me.Type_SNo.Text = 29 Or Me.Type_SNo.Text = 31) And InStr(1, UCase(Me.Tool_Type.Text), "CYLINDRICAL") = 0 Then
+        ElseIf (Me.Type_SNo.Text = 29 Or Me.Type_SNo.Text = 31 Or Me.Type_SNo.Text = 40) And InStr(1, UCase(Me.Tool_Type.Text), "CYLINDRICAL") = 0 Then
             Me.Total_Length_Lbl.Text = "Length from Gauge Plane :"
         End If
 
@@ -1453,10 +1462,12 @@ Public Class New_Tool_Form
         If MainForm.New_Item_Radio.Checked = True And Mfg_Code.Text <> "" Then
             Mfg_Code.Text = UCase(Mfg_Code.Text)
         End If
+        Spec_Generation()
     End Sub
 
     Private Sub Cutting_Dia_TextChanged(sender As Object, e As EventArgs) Handles Cutting_Dia.TextChanged
         Dim Tool_Dia As Double = 0
+
 
         If MainForm.New_Item_Radio.Checked = True Then
             If Me.Cutting_Dia.Text <> "" Then
@@ -1485,7 +1496,7 @@ Public Class New_Tool_Form
             'DELETE CORNER RADIUS VALUE IN VALID CASES IF CUTTING DIAMETER VALUE IS DELETED
             If Me.Cutting_Dia.Text = "" AndAlso Me.Type_SNo.Text <> 11 And InStr(1, UCase(Me.Tool_Type.Text), "FLAT ENDMILL") = 0 And
                 (Me.Type_SNo.Text <> 14 And Me.Type_SNo.Text <> 15 And Me.Type_SNo.Text <> 16 And Me.Type_SNo.Text <> 18 And Me.Type_SNo.Text <> 19 And
-                Me.Type_SNo.Text <> 20 And Me.Type_SNo.Text <> 21 And Me.Type_SNo.Text <> 29 And
+                Me.Type_SNo.Text <> 20 And Me.Type_SNo.Text <> 21 And Me.Type_SNo.Text <> 29 And Me.Type_SNo.Text <> 40 And
                 InStr(1, UCase(Me.Tool_Type.Text), "DRILL") = 0 And InStr(1, UCase(Me.Tool_Type.Text), "THREAD") = 0 And InStr(1, UCase(Me.Tool_Type.Text), "REAMER") = 0) Then
                 Me.CorRad.Text = ""
             End If
@@ -1498,6 +1509,9 @@ Public Class New_Tool_Form
             Me.Total_Length.Text = ""
 
         End If
+
+        Spec_Generation()
+
     End Sub
 
     Private Sub Cutting_Dia_Leave(sender As Object, e As System.EventArgs) Handles Cutting_Dia.Leave
@@ -1581,6 +1595,8 @@ Public Class New_Tool_Form
     End Sub
 
     Private Sub CorRad_SelectedIndexChanged(sender As Object, e As EventArgs) Handles CorRad.SelectedIndexChanged
+
+
 
         '*FEEDING TO Helix_Angle_ThreadType DROP DOWN IN CASE OF THREADING TOOLS
         If MainForm.New_Item_Radio.Checked = True Then
@@ -1669,6 +1685,8 @@ Public Class New_Tool_Form
             End If
         End If
 
+        Spec_Generation()
+
     End Sub
 
     Private Sub CorRad_Leave(sender As Object, e As System.EventArgs) Handles CorRad.Leave
@@ -1715,6 +1733,9 @@ Public Class New_Tool_Form
                 End If
             End If
         End If
+
+        Spec_Generation()
+
     End Sub
 
     Private Sub Shank_Dia_Leave(sender As Object, e As System.EventArgs) Handles Shank_Dia.Leave
@@ -1843,6 +1864,9 @@ Public Class New_Tool_Form
     End Sub
 
     Private Sub NoOf_Flutes_TextChanged(sender As Object, e As EventArgs) Handles NoOf_Flutes.TextChanged
+
+
+
         '*NUMERIC VALIDATION FOR WHOLE NUMBER
         If MainForm.New_Item_Radio.Checked = True And Me.NoOf_Flutes.Text <> "" Then
             If IsNumeric(Me.NoOf_Flutes.Text) = False Then
@@ -1855,9 +1879,14 @@ Public Class New_Tool_Form
                 Me.NoOf_Flutes.Text = ""
             End If
         End If
+
+        Spec_Generation()
+
     End Sub
 
     Private Sub Flute_Len_TextChanged(sender As Object, e As EventArgs) Handles Flute_Len.TextChanged
+
+
 
         If MainForm.New_Item_Radio.Checked = True Then
 
@@ -1893,6 +1922,8 @@ Public Class New_Tool_Form
                 Me.Total_Length.Text = ""
             End If
         End If
+
+        Spec_Generation()
 
     End Sub
 
@@ -1996,6 +2027,8 @@ Public Class New_Tool_Form
     End Sub
 
     Private Sub Neck_Type_SelectedIndexChanged(sender As Object, e As EventArgs) Handles Neck_Type.SelectedIndexChanged
+
+        Spec_Generation()
 
         If MainForm.New_Item_Radio.Checked = True Then
             Me.Shank_Dia.Text = ""
@@ -2120,6 +2153,8 @@ Public Class New_Tool_Form
         End If
         'End If
 
+        Spec_Generation()
+
     End Sub
 
     Private Sub Neck_Len_Leave(sender As Object, e As System.EventArgs) Handles Neck_Len.Leave
@@ -2154,6 +2189,9 @@ Public Class New_Tool_Form
             End If
 
         End If
+
+        Spec_Generation()
+
     End Sub
 
     Private Sub Neck_Dia_Leave(sender As Object, e As System.EventArgs) Handles Neck_Dia.Leave
@@ -2223,21 +2261,21 @@ Public Class New_Tool_Form
                 If Me.Type_SNo.Text = 23 AndAlso Me.Neck_Type.Text <> "No Neck" Then
                     If UCase(Me.Units.Text) = "METRIC" AndAlso
                            CDbl(Me.Neck_Dia.Text) >= (CDbl(Me.Cutting_Dia.Text) - (((CDbl(Me.CorRad.Text) * 0.577322835 * 2))) - 0.2) Then
-                        MsgBox("NECK DIAMETER HAS TO BE LESS THAN THE CUTTING DIAMETER  " & vbCrLf &
-                                   "IN CASE OF LOLLYPOP TOOLS WITH NO NECK CONDITION" & vbCrLf & vbCrLf &
-                                   "IN THE PRESENT CASE IT CAN BE MAXIMUM OF " & Math.Round((CDbl(Me.Cutting_Dia.Text) - (((CDbl(Me.CorRad.Text) * 0.577322835 * 2))) - 0.2), 2, MidpointRounding.AwayFromZero) & "mm", vbCritical, "NECK DIA ERROR")
-                        Me.Neck_Dia.Text = ""
-                        Me.Neck_Dia.Focus()
-                        Exit Sub
+                        'MsgBox("NECK DIAMETER HAS TO BE LESS THAN THE CUTTING DIAMETER  " & vbCrLf &
+                        '           "IN CASE OF LOLLYPOP TOOLS WITH NO NECK CONDITION" & vbCrLf & vbCrLf &
+                        '           "IN THE PRESENT CASE IT CAN BE MAXIMUM OF " & Math.Round((CDbl(Me.Cutting_Dia.Text) - (((CDbl(Me.CorRad.Text) * 0.577322835 * 2))) - 0.2), 2, MidpointRounding.AwayFromZero) & "mm", vbCritical, "NECK DIA ERROR")
+                        'Me.Neck_Dia.Text = ""
+                        'Me.Neck_Dia.Focus()
+                        'Exit Sub
                     ElseIf UCase(Me.Units.Text) = "INCH" AndAlso
                                CDbl(Me.Neck_Dia.Text) >= (CDbl(Me.Cutting_Dia.Text) - (((CDbl(Me.CorRad.Text) * 0.577322835 * 2))) - 0.08) Then
-                        MsgBox("NECK DIAMETER HAS TO BE LESS THAN THE " & vbCrLf &
-                                       "{CUTTING DIAMETER - (CORNER RADIUS * 2)} - CLEARANCE" & vbCrLf &
-                                       "IN CASE OF LOLLYPOP TOOLS WITH NO NECK CONDITION" & vbCrLf & vbCrLf &
-                                       "IN THE PRESENT CASE IT CAN BE MAXIMUM OF " & Math.Round((CDbl(Me.Cutting_Dia.Text) - (((CDbl(Me.CorRad.Text) * 0.577322835 * 2))) - 0.08), 3, MidpointRounding.AwayFromZero) & " INCH", vbCritical, "NECK DIA ERROR")
-                        Me.Neck_Dia.Text = ""
-                        Me.Neck_Dia.Focus()
-                        Exit Sub
+                        'MsgBox("NECK DIAMETER HAS TO BE LESS THAN THE " & vbCrLf &
+                        '               "{CUTTING DIAMETER - (CORNER RADIUS * 2)} - CLEARANCE" & vbCrLf &
+                        '               "IN CASE OF LOLLYPOP TOOLS WITH NO NECK CONDITION" & vbCrLf & vbCrLf &
+                        '               "IN THE PRESENT CASE IT CAN BE MAXIMUM OF " & Math.Round((CDbl(Me.Cutting_Dia.Text) - (((CDbl(Me.CorRad.Text) * 0.577322835 * 2))) - 0.08), 3, MidpointRounding.AwayFromZero) & " INCH", vbCritical, "NECK DIA ERROR")
+                        'Me.Neck_Dia.Text = ""
+                        'Me.Neck_Dia.Focus()
+                        'Exit Sub
                     End If
                 End If
 
@@ -2290,6 +2328,9 @@ Public Class New_Tool_Form
                 End If
             End If
         End If
+
+        Spec_Generation()
+
     End Sub
 
     Private Sub Total_Length_Leave(sender As Object, e As System.EventArgs) Handles Total_Length.Leave
@@ -2488,7 +2529,7 @@ Public Class New_Tool_Form
                             Dim sMfg_Code = READER.GetString("Mfg_Code")
                             Dim sUID = READER.GetString("UID")
                             Dim sMake = READER.GetString("Make")
-                            If Mid(sUID, 1, 2) = 29 AndAlso Me.Make.Text = sMake Then
+                            If (Mid(sUID, 1, 2) = 29 Or Mid(sUID, 1, 2) = 40) AndAlso Me.Make.Text = sMake Then
                                 Me.Cutter_List.Items.Add(sMfg_Code)
                             End If
                         End If
@@ -2726,12 +2767,12 @@ Public Class New_Tool_Form
             '               "IT IS NOT PERMITTED TO ADD ANY BORING BAR INTO MASTER DB WITHOUT HAVING CORRESPONDING BORING HEAD ALREADY PRESENT IN IT !", vbCritical, "ERROR")
             '    Me.Make.Text = ""
             '    Exit Sub
-            If (Me.Type_SNo.Text = 33 Or Me.Type_SNo.Text = 34) AndAlso Me.Cutter_List.Items.Count() < 1 Then  'Commented as per Prashant 23/08/2020 Jagannath
-                MsgBox("THERE IS NO CORRESPONDING CUTTER OR SHANK IN THE MASTER DB FOR THE SELECTED MAKE WHICH CAN RECEIVE THE INSERT BEING CREATED !" & vbCrLf & vbCrLf &
-                           "IT IS NOT PERMITTED TO ADD ANY INSERT INTO MASTER DB WITHOUT A CORRESPONDING CUTTER OR SHANK ALREADY PRESENT IN IT !", vbCritical, "ERROR")
-                Me.Make.Text = ""
-                Exit Sub
-            ElseIf Me.Type_SNo.Text = 36 AndAlso Me.Cutter_List.Items.Count() < 1 Then
+            'If (Me.Type_SNo.Text = 33 Or Me.Type_SNo.Text = 34) AndAlso Me.Cutter_List.Items.Count() < 1 Then  'Commented as per Prashant 23/08/2020 Jagannath
+            '    MsgBox("THERE IS NO CORRESPONDING CUTTER OR SHANK IN THE MASTER DB FOR THE SELECTED MAKE WHICH CAN RECEIVE THE INSERT BEING CREATED !" & vbCrLf & vbCrLf &
+            '               "IT IS NOT PERMITTED TO ADD ANY INSERT INTO MASTER DB WITHOUT A CORRESPONDING CUTTER OR SHANK ALREADY PRESENT IN IT !", vbCritical, "ERROR")
+            '    Me.Make.Text = ""
+            '    Exit Sub
+            If Me.Type_SNo.Text = 36 AndAlso Me.Cutter_List.Items.Count() < 1 Then
                 MsgBox("THERE IS NO INSERT TYPE TOOL IN THE MASTER DB FOR THE SELECTED MAKE WHICH CAN RECEIVE THE SPARE SCREW BEING CREATED !" & vbCrLf & vbCrLf &
                            "IT IS NOT PERMITTED TO ADD ANY SPARE SCREW INTO MASTER DB WITHOUT HAVING CORRESPONDING INSERT TYPE TOOL ALREADY PRESENT IN IT !", vbCritical, "ERROR")
                 Me.Make.Text = ""
@@ -3014,7 +3055,55 @@ Public Class New_Tool_Form
     Private Sub Vendor_SelectedIndexChanged(sender As Object, e As EventArgs) Handles Vendor.SelectedIndexChanged
 
     End Sub
+    Private Sub Spec_Generation()
+        Dim RadiousText, RadiousSuffix, CuttingDiaText, CuttingDiaVal As String
+        RadiousText = ""
+        CuttingDiaText = ""
+        RadiousSuffix = ""
+        If (CorRad_Lbl.Text = "Min Bore Ø :") Then
+            RadiousText = "Min D: "
+        ElseIf (CorRad_Lbl.Text = "Chamfer Angle :" Or CorRad_Lbl.Text = "Lip Angle :") Then
+            RadiousText = "A: "
+            RadiousSuffix = "º"
+        Else
+            RadiousText = "R: "
+        End If
 
+        If (Cutting_Dia_Lbl.Text = "Max Bore Ø :") Then
+            CuttingDiaText = "Max D: "
+            CuttingDiaVal = Cutting_Dia.Text
+        ElseIf (Helix_Angle_Lbl.Text = "Thread Spec :") Then
+            CuttingDiaText = "TS: "
+            CuttingDiaVal = Helix_Angle_ThreadSpec.Text
+        Else
+            CuttingDiaText = "D: "
+            CuttingDiaVal = Cutting_Dia.Text
+        End If
+        If (Category_Code.Text = "HL") Then
+            txtSpec.Text = Category_Code.Text & "-" & Tool_Code.Text & "_" & CuttingDiaText + Shank_Dia.Text &
+            IIf(Tool_Matl.Text <> "", " _" & "ST: " & Tool_Matl.Text, "") &
+            IIf(CorRad.Text <> "", " _" & "ND: " & Cutting_Dia.Text, "") &
+            IIf((CorRad.Text <> "" And CorRad.Text <> "0"), "_ GPL: " & CorRad.Text, "")
+        ElseIf (Category_Code.Text = "HE") Then
+            txtSpec.Text = Category_Code.Text & "-" & Tool_Code.Text & "_" & CuttingDiaText + Shank_Dia.Text & IIf(CorRad.Text <> "", " _" & "ND: " & Cutting_Dia.Text, "") &
+            IIf((CorRad.Text <> "" And CorRad.Text <> "0"), "_ GPL: " & CorRad.Text, "")
+        ElseIf (Category_Code.Text = "HC") Then
+            txtSpec.Text = Category_Code.Text & "-" & Tool_Code.Text & "_" & CuttingDiaText + Cutting_Dia.Text
+        ElseIf (Category_Code.Text = "HN" Or Category_Code.Text = "IS" Or Category_Code.Text = "HP" Or Category_Code.Text = "HS") Then
+            txtSpec.Text = Category_Code.Text & "-" & Tool_Code.Text & "_" & Mfg_Code.Text
+
+        Else
+            txtSpec.Text = Tool_Code.Text & "_" & CuttingDiaText + CuttingDiaVal & IIf(CorRad.Text <> "", " _" & RadiousText & CorRad.Text & RadiousSuffix, "") &
+            IIf((NoOf_Flutes.Text <> "" And NoOf_Flutes.Text <> "0"), "_ Z:" & NoOf_Flutes.Text, "") &
+            IIf((Flute_Len.Text <> "" And Flute_Len.Text <> "0"), "_ FL: " & Flute_Len.Text, "") &
+            IIf(Neck_Type.Text = "Taper Neck", IIf(Neck_Dia.Text <> "", "_ NA: " & Neck_Dia.Text, ""), IIf(Neck_Dia.Text <> "", "_ ND: " & Neck_Dia.Text, "")) &
+            IIf((Neck_Len.Text <> "" And Neck_Len.Text <> "0"), "_ NL: " & Neck_Len.Text, "") &
+            IIf((Shank_Dia.Text <> "" And Shank_Dia.Text <> "0"), "_ SD: " & Shank_Dia.Text, "") &
+            IIf((Total_Length.Text <> "" And Total_Length.Text <> "0"), "_ OAL: " & Total_Length.Text, "") &
+            IIf(Coating.Visible = True, IIf((Coating.Text <> "" And Coating.Text <> "UNCOATED"), "_" & Coating.Text & " COATING", "_UNCOATED"), "")
+        End If
+
+    End Sub
     Private Sub OK_Click(sender As Object, e As EventArgs) Handles OK.Click
 
         '*VALIDATIONS FOR MASTER TOOL ENTRY*
@@ -3027,7 +3116,7 @@ Public Class New_Tool_Form
         'End If
 
         'Check for record in temp_specialtools. If it doesnt have record then close application
-        'user is forced to ope this app from ERP software 'Jagannath 26/06/2020
+        'user is forced to open this app from ERP software 'Jagannath 26/06/2020
         Dim DTable As DataTable
         DTable = Modules.General.Get_DBRec_Details("Select * from Temp_SpecialTools")
         If (DTable.Rows.Count = 0) Then
@@ -3035,6 +3124,8 @@ Public Class New_Tool_Form
             Application.Exit()
         End If
 
+        'BM-12 / D4_R2_Z4_FL30_N30_SD12_OAL75_HSN COATING
+        'ItemName = ItemCode.Substring(0, 2) & "/" & Cutting_Dia.Text & "/" & CorRad.Text & "/" & Flute_Len.Text & "/" & NoOf_Flutes.Text & "/" & Total_Length.Text
 
         '*CUTTING DIA* - NEGATIVE CONDITION
         If Me.Cutting_Dia.Visible = True AndAlso Me.Cutting_Dia.Enabled = True AndAlso Me.Cutting_Dia.Text = "" Then
@@ -3043,7 +3134,7 @@ Public Class New_Tool_Form
                     MsgBox("BOTTOM CUTTING DIAMETER FOR THE ITEM Is NOT ENTERED", vbCritical, "ENTRY NOT DONE")
                     Me.Cutting_Dia.Focus()
                     Exit Sub
-                ElseIf Me.Type_SNo.Text = 29 Then 'BORING HEAD
+                ElseIf Me.Type_SNo.Text = 29 Or Me.Type_SNo.Text = 40 Then 'BORING HEAD
                     MsgBox("MAXIMUM BORE DIAMETER FOR THE ITEM Is NOT ENTERED", vbCritical, "ENTRY NOT DONE")
                     Me.Cutting_Dia.Focus()
                     Exit Sub
@@ -3084,7 +3175,7 @@ Public Class New_Tool_Form
                 MsgBox("CHAMFER ANGLE NOT ENTERED", vbCritical, "ENTRY NOT DONE")
                 Me.CorRad.Focus()
                 Exit Sub
-            ElseIf Me.Type_SNo.Text = 29 Or Me.Type_SNo.Text = 31 Then 'BORING HEAD
+            ElseIf Me.Type_SNo.Text = 29 Or Me.Type_SNo.Text = 31 Or Me.Type_SNo.Text = 40 Then 'BORING HEAD
                 MsgBox("MIN BORE DIAMETER NOT ENTERED", vbCritical, "ENTRY NOT DONE")
                 Me.CorRad.Focus()
                 Exit Sub
@@ -3187,7 +3278,7 @@ Public Class New_Tool_Form
                 MsgBox("SHANK LENGTH NOT ENTERED", vbCritical, "ENTRY NOT DONE")
                 Me.Total_Length.Focus()
                 Exit Sub
-            ElseIf (Me.Type_SNo.Text = 29 Or Me.Type_SNo.Text = 31) And InStr(1, UCase(Me.Tool_Type.Text), "CYLINDRICAL") = 0 Then 'INTEGRAL BORING BAR / BORING TOOL
+            ElseIf (Me.Type_SNo.Text = 29 Or Me.Type_SNo.Text = 31 Or Me.Type_SNo.Text = 40) And InStr(1, UCase(Me.Tool_Type.Text), "CYLINDRICAL") = 0 Then 'INTEGRAL BORING BAR / BORING TOOL
                 MsgBox("HEIGHT FROM GUAGE PLANE NOT ENTERED", vbCritical, "ENTRY NOT DONE")
                 Me.Total_Length.Focus()
                 Exit Sub
@@ -3213,7 +3304,7 @@ Public Class New_Tool_Form
 
         '*TOOL MATERIAL*
         If Me.Tool_Matl.Visible = True AndAlso Me.Tool_Matl.Enabled = True AndAlso Me.Tool_Matl.Text = "" Then
-            If Me.Type_SNo.Text = 26 Or Me.Type_SNo.Text = 28 Or Me.Type_SNo.Text = 29 Or Me.Type_SNo.Text = 30 Or
+            If Me.Type_SNo.Text = 26 Or Me.Type_SNo.Text = 28 Or Me.Type_SNo.Text = 29 Or Me.Type_SNo.Text = 40 Or Me.Type_SNo.Text = 30 Or
                Me.Type_SNo.Text = 31 Or Me.Type_SNo.Text = 32 Then 'BURNISHING / SHELL MILL / BORING HEAD
                 MsgBox("SHANK MATERIAL NOT SELECTED", vbCritical, "ENTRY NOT DONE")
                 Me.Tool_Matl.Focus()
@@ -3246,7 +3337,7 @@ Public Class New_Tool_Form
 
         '*COATING*
         If Me.Coating.Visible = True AndAlso Me.Coating.Enabled = True AndAlso Me.Coating.Text = "" Then
-            If Me.Type_SNo.Text <> 27 And Me.Type_SNo.Text <> 28 And Me.Type_SNo.Text <> 29 And Me.Type_SNo.Text <> 36 And Me.Type_SNo.Text <> 37 Then
+            If Me.Type_SNo.Text <> 27 And Me.Type_SNo.Text <> 28 And Me.Type_SNo.Text <> 29 And Me.Type_SNo.Text <> 40 And Me.Type_SNo.Text <> 36 And Me.Type_SNo.Text <> 37 Then
                 MsgBox("TOOL COATING NOT SELECTED", vbCritical, "ENTRY NOT DONE")
                 Me.Coating.Focus()
                 Exit Sub
@@ -3455,7 +3546,12 @@ Public Class New_Tool_Form
             Me.Lead_Time.Focus()
             Exit Sub
         End If
-
+        '*Description*  Jagannath 25/03/2025
+        If (Me.txtDescription.Text = "") Then
+            MsgBox("DESCRIPTION NOT ENTERED", vbCritical, "ENTRY NOT DONE")
+            Me.txtDescription.Focus()
+            Exit Sub
+        End If
 
         'Me.Close() 'TEMPORARY EXIT FOR TESTING OK BUTTON VALIDATIONS
         'Exit Sub 'TEMPORARY EXIT FOR TESTING OK BUTTON VALIDATIONS
@@ -3813,7 +3909,7 @@ Public Class New_Tool_Form
                                    "Existing Chamfer Angle : " & sCorRad & vbCrLf &
                                    "New Chamfer Angle : " & Me.CorRad.Text & vbCrLf & vbCrLf &
                                    "IT IS NOT PERMITTED TO MAKE ANOTHER ITEM ENTRY WITH THE SAME MANUFACTURER CODE AND MAKE BUT DIFFERENT CHAMFER ANGLE !", vbCritical, "ERROR")
-                            ElseIf Me.Type_SNo.Text = 29 Or Me.Type_SNo.Text = 31 Then
+                            ElseIf Me.Type_SNo.Text = 29 Or Me.Type_SNo.Text = 31 Or Me.Type_SNo.Text = 40 Then
                                 MsgBox("AN ITEM WITH SAME MANUFACTURING CODE, SAME MAKE BUT DIFFERENT MIN BORE DIA EXISTS IN THE MASTER DATA BASE !" & vbCrLf & vbCrLf &
                                    "UID Number : " & sUID & vbCrLf &
                                    "Existing Min Bore : " & sCorRad & vbCrLf &
@@ -4205,34 +4301,40 @@ Public Class New_Tool_Form
                         'Write Data to EnquiryItem table of ERP. Jagannath 11/03/2019
                         Dim ItemId, CategoryCode As Integer
                         Dim ItemCode, ItemName As String
+                        Dim RefMakeId As Integer
                         ItemId = Modules.General.Get_New_Id("EnquiryItem", "ItemId")
                         ItemCode = Modules.General.Retrieve_Name("Select CONCAT(AID, '/' ,Mfg_Code) from tools_master_list Where UID=" & sUID)
-                        ItemName = ItemCode.Substring(0, 2) & "/" & Cutting_Dia.Text & "/" & CorRad.Text & "/" & Flute_Len.Text & "/" & NoOf_Flutes.Text & "/" & Total_Length.Text
+                        'ItemName = ItemCode.Substring(0, 2) & "/" & Cutting_Dia.Text & "/" & CorRad.Text & "/" & Flute_Len.Text & "/" & NoOf_Flutes.Text & "/" & Total_Length.Text
+                        ItemName = txtDescription.Text
+                        RefMakeId = Modules.General.Retrieve_Id("Select eid from Settings_Make Where Make='" & Make.Text & "'")
                         CategoryCode = Modules.General.Retrieve_Id("Select CategoryCode from Category Where CategoryName Like '%Special Tools%'")
 
-                        Modules.General.Insert_Update_Delete("Insert Into EnquiryItem (ItemId,ItemCode,ItemName,CategoryCode,MeasureUnit,CompanyId,Active)" &
-                                                         " Values (" & ItemId & ",'" & ItemCode & "','" & ItemName & "'," & CategoryCode & ",'Nos'" & ",1,1" & ")")
-                        Modules.General.Insert_Update_Delete("Update tools_master_list Set EnquiryItemId =" & ItemId & ",EnquiryOrItemMaster=" & 0 & " Where UID=" & sUID)
+                        Modules.General.Insert_Update_Delete("Insert Into EnquiryItem (ItemId,ItemCode,ItemName,CategoryCode,MeasureUnit,CompanyId)" &
+                                                         " Values (" & ItemId & ",'" & ItemCode & "','" & ItemName & "'," & CategoryCode & ",'Nos'" & ",1" & ")")
+                        Modules.General.Insert_Update_Delete("Update tools_master_list Set EnquiryItemId =" & ItemId & ",EnquiryOrItemMaster=" & 0 & ",Spec='" & txtSpec.Text & "' Where UID=" & sUID)
                         Modules.General.Insert_Update_Delete("Update temp_specialtools Set NewEnqiryItemId =" & ItemId)
                         'End of Write Data to EnquiryItem
                     Else
                         'Write Data to Item table of ERP. Jagannath 04/12/2019
                         Dim ItemId, CategoryCode, FTcodeInt As Integer
                         Dim ItemCode, ItemName, FTCode As String
+                        Dim RefMakeId As Integer
 
                         ItemId = Modules.General.Get_New_Id("Item", "ItemId")
                         ItemCode = Modules.General.Retrieve_Name("Select CONCAT(AID, '/' ,Mfg_Code) from tools_master_list Where UID=" & sUID)
-                        ItemName = ItemCode.Substring(0, 2) & "/" & Cutting_Dia.Text & "/" & CorRad.Text & "/" & Flute_Len.Text & "/" & NoOf_Flutes.Text & "/" & Total_Length.Text
+                        'ItemName = ItemCode.Substring(0, 2) & "/" & Cutting_Dia.Text & "/" & CorRad.Text & "/" & Flute_Len.Text & "/" & NoOf_Flutes.Text & "/" & Total_Length.Text
+                        ItemName = txtDescription.Text
+                        RefMakeId = Modules.General.Retrieve_Id("Select eid from Settings_Make Where Make='" & Make.Text & "'")
                         CategoryCode = Modules.General.Retrieve_Id("Select CategoryCode from Temp_SpecialTools")
                         FTCode = Modules.General.Retrieve_Name("Select FTCode from Temp_SpecialTools")
                         FTcodeInt = Convert.ToInt32(FTCode)
                         'FTCode = FTCode.Substring(3, FTCode.Length - 3) 'Eliminate first  chars
-                        Modules.General.Insert_Update_Delete("Insert Into Item (ItemId,ItemCode,ItemName,CategoryCode,MeasureUnit,CompanyId,Active,FTCode)" &
-                                                         " Values (" & ItemId & ",'" & ItemCode & "','" & ItemName & "'," & CategoryCode & ",'Nos'" & ",1,1," & FTcodeInt & ")")
-                        Modules.General.Insert_Update_Delete("Update tools_master_list Set EnquiryItemId =" & ItemId & ",EnquiryOrItemMaster=" & 1 & " Where UID=" & sUID)
+                        Modules.General.Insert_Update_Delete("Insert Into Item (ItemId,ItemCode,ItemName,CategoryCode,MeasureUnit,CompanyId,FTCode,RefMakeId)" &
+                                                         " Values (" & ItemId & ",'" & ItemCode & "','" & ItemName & "'," & CategoryCode & ",'Nos'" & ",1," & FTcodeInt & "," & RefMakeId & ")")
+                        Modules.General.Insert_Update_Delete("Update tools_master_list Set EnquiryItemId =" & ItemId & ",EnquiryOrItemMaster=" & 1 & ",Spec='" & txtSpec.Text & "' Where UID=" & sUID)
                         'Modules.General.Insert_Update_Delete("Insert into temp_specialtools (NewEnqiryItemId) Values (" & ItemId & ")")
-                        Modules.General.Insert_Update_Delete("Delete from Temp_SpecialTools")
                         'End of Write Data to EnquiryItem
+                        Modules.General.Insert_Update_Delete("Delete from Temp_SpecialTools")
                     End If
                 ElseIf UpdateRecord = 1 Then
                     'For Updating in ItemMaster Jagannath 07/07/2020
@@ -4240,29 +4342,36 @@ Public Class New_Tool_Form
                         'Write Data to EnquiryItem table of ERP. Jagannath 11/03/2019
                         Dim ItemId, CategoryCode As Integer
                         Dim ItemCode, ItemName As String
+                        Dim RefMakeId As Integer
                         ItemId = Modules.General.Retrieve_Id("select EditItemId from Temp_SpecialTools")
                         ItemCode = Modules.General.Retrieve_Name("Select CONCAT(AID, '/' ,Mfg_Code) from tools_master_list Where UID=" & sUID)
-                        ItemName = ItemCode.Substring(0, 2) & "/" & Cutting_Dia.Text & "/" & CorRad.Text & "/" & Flute_Len.Text & "/" & NoOf_Flutes.Text & "/" & Total_Length.Text
+                        'ItemName = ItemCode.Substring(0, 2) & "/" & Cutting_Dia.Text & "/" & CorRad.Text & "/" & Flute_Len.Text & "/" & NoOf_Flutes.Text & "/" & Total_Length.Text
+                        ItemName = txtDescription.Text
+                        RefMakeId = Modules.General.Retrieve_Id("Select eid from Settings_Make Where Make='" & Make.Text & "'")
                         CategoryCode = Modules.General.Retrieve_Id("Select CategoryCode from Category Where CategoryName Like '%Special Tools%'")
 
                         Modules.General.Insert_Update_Delete("Update Item Set ItemCode =" & ItemCode & ",ItemName='" & ItemName & "',CategoryCode=" & CategoryCode &
-                                                             ",MeasureUnit=Nos,CompanyId=1,Active=1 Where ItemId=" & ItemId)
-                        Modules.General.Insert_Update_Delete("Update tools_master_list Set EnquiryItemId =" & ItemId & ",EnquiryOrItemMaster=" & 0 & " Where UID=" & sUID)
+                                                             ",MeasureUnit=Nos,CompanyId=1,RefMakeId=" & RefMakeId & " Where ItemId=" & ItemId)
+                        Modules.General.Insert_Update_Delete("Update tools_master_list Set EnquiryItemId =" & ItemId & ",EnquiryOrItemMaster=" & 0 & ",Spec='" & txtSpec.Text & "' Where UID=" & sUID)
                         Modules.General.Insert_Update_Delete("Update temp_specialtools Set NewEnqiryItemId =" & ItemId)
                         'End of Write Data to EnquiryItem
                     Else
                         'Write Data to Item table of ERP.
                         Dim ItemId, CategoryCode As Integer
                         Dim ItemCode, ItemName As String
+                        Dim RefMakeId As Integer
                         ItemId = Modules.General.Retrieve_Id("select EditItemId from Temp_SpecialTools")
                         ItemCode = Modules.General.Retrieve_Name("Select CONCAT(AID, '/' ,Mfg_Code) from tools_master_list Where EnquiryItemId=" & ItemId)
-                        ItemName = ItemCode.Substring(0, 2) & "/" & Cutting_Dia.Text & "/" & CorRad.Text & "/" & Flute_Len.Text & "/" & NoOf_Flutes.Text & "/" & Total_Length.Text
+                        'ItemName = ItemCode.Substring(0, 2) & "/" & Cutting_Dia.Text & "/" & CorRad.Text & "/" & Flute_Len.Text & "/" & NoOf_Flutes.Text & "/" & Total_Length.Text
+                        ItemName = txtDescription.Text
+                        RefMakeId = Modules.General.Retrieve_Id("Select eid from Settings_Make Where Make='" & Make.Text & "'")
                         CategoryCode = Modules.General.Retrieve_Id("Select CategoryCode from Temp_SpecialTools")
 
                         Modules.General.Insert_Update_Delete("Update Item Set ItemCode ='" & ItemCode & "',ItemName='" & ItemName & "',CategoryCode=" & CategoryCode &
-                                                             ",CompanyId=1,Active=1 Where ItemId=" & ItemId)
+                                                             ",CompanyId=1,RefMakeId=" & RefMakeId & " Where ItemId=" & ItemId)
 
-                        Modules.General.Insert_Update_Delete("Update tools_master_list Set EnquiryItemId =" & ItemId & ",EnquiryOrItemMaster=" & 1 & " Where UID=" & sUID)
+                        'Modules.General.Insert_Update_Delete("Update tools_master_list Set EnquiryItemId =" & ItemId & ",EnquiryOrItemMaster=" & 1 & ",Spec='" & txtSpec.Text & "' Where UID=" & sUID)
+                        Modules.General.Insert_Update_Delete("Update tools_master_list Set EnquiryItemId =" & ItemId & ",EnquiryOrItemMaster=" & 1 & ",Spec='" & txtSpec.Text & "' Where UID=" & sUID)
                         Modules.General.Insert_Update_Delete("Delete from Temp_SpecialTools")
                         'End of Write Data to EnquiryItem
                     End If
@@ -4416,5 +4525,17 @@ Public Class New_Tool_Form
                 Me.Tool_Mode_3.Font = New Font(Tool_Mode_3.Font, FontStyle.Regular)
             End If
         End If
+    End Sub
+
+    Private Sub Coating_SelectionChangeCommitted(sender As Object, e As EventArgs) Handles Coating.SelectionChangeCommitted
+        Spec_Generation()
+    End Sub
+
+    Private Sub Neck_Dia_MouseClick(sender As Object, e As MouseEventArgs) Handles Neck_Dia.MouseClick
+
+    End Sub
+
+    Private Sub Tool_Matl_SelectedIndexChanged(sender As Object, e As EventArgs) Handles Tool_Matl.SelectedIndexChanged
+        Spec_Generation()
     End Sub
 End Class

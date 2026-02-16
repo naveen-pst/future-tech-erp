@@ -249,7 +249,12 @@ namespace eTrans.Forms
 
                     if (txtFTCode.Text.Length > 5)
                         objVSpecialProcess.FTCode = Convert.ToInt32(txtFTCode.Text.Substring(5, txtFTCode.Text.Length - 5));  //To eliminate first three characters i.e "FT-S-"
-                    
+
+                    if (chkRCProcess.Checked == true)
+                        objVSpecialProcess.RCProcess = true;
+                    else
+                        objVSpecialProcess.RCProcess = false;
+
 
                     //objVConsumable .CompanyId = Variabl.gCompanyId;
                     DialogResult res = MessageBox.Show(Form.ActiveForm, "Do you want to save the information? ", "e-Trans", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
@@ -365,6 +370,10 @@ namespace eTrans.Forms
                          txtInstructions2.Text = objVSpecialProcess.Instruction2;
                          cmbDepartment.SelectedValue = objVSpecialProcess.DeptId;
                          cmbHSNCode.SelectedValue = Convert.ToInt32(objVSpecialProcess.HSNCode);
+                        if (objVSpecialProcess.RCProcess == true)
+                            chkRCProcess.Checked = true;
+                        else
+                            chkRCProcess.Checked = false;
 
                     }
                 }
@@ -426,6 +435,11 @@ namespace eTrans.Forms
                         objVSpecialProcess.UnitConvert = 0;
                     else
                         objVSpecialProcess.UnitConvert = General.Val(txtEquate.Text);
+                    if (chkRCProcess.Checked == true)
+                        objVSpecialProcess.RCProcess = true;
+                    else
+                        objVSpecialProcess.RCProcess = false;
+
 
                     if (txtFTCode.Text.Length > 5)
                         objVSpecialProcess.FTCode = Convert.ToInt32(txtFTCode.Text.Substring(5, txtFTCode.Text.Length - 5));  //To eliminate first three characters i.e "FT-S-"

@@ -50,6 +50,10 @@ Partial Class New_Tool_Form
         Me.Search = New System.Windows.Forms.Button()
         Me.Purchase_Remarks = New System.Windows.Forms.TextBox()
         Me.Purchase_Remarks_Lbl = New System.Windows.Forms.Label()
+        Me.txtDescription = New System.Windows.Forms.TextBox()
+        Me.Label3 = New System.Windows.Forms.Label()
+        Me.txtSpec = New System.Windows.Forms.TextBox()
+        Me.Label2 = New System.Windows.Forms.Label()
         Me.Finish_Mins_Lbl = New System.Windows.Forms.Label()
         Me.Rough_Mins_Lbl = New System.Windows.Forms.Label()
         Me.Tool_Mode_3 = New System.Windows.Forms.RadioButton()
@@ -162,7 +166,7 @@ Partial Class New_Tool_Form
         '
         'Project_Code
         '
-        Me.Project_Code.Location = New System.Drawing.Point(517, 140)
+        Me.Project_Code.Location = New System.Drawing.Point(517, 175)
         Me.Project_Code.Name = "Project_Code"
         Me.Project_Code.Size = New System.Drawing.Size(84, 22)
         Me.Project_Code.TabIndex = 6
@@ -174,7 +178,7 @@ Partial Class New_Tool_Form
         '
         Me.New_Tools.FixedPanel = System.Windows.Forms.FixedPanel.Panel1
         Me.New_Tools.IsSplitterFixed = True
-        Me.New_Tools.Location = New System.Drawing.Point(-5, 0)
+        Me.New_Tools.Location = New System.Drawing.Point(6, 2)
         Me.New_Tools.Name = "New_Tools"
         Me.New_Tools.Orientation = System.Windows.Forms.Orientation.Horizontal
         '
@@ -206,6 +210,10 @@ Partial Class New_Tool_Form
         '
         'New_Tools.Panel2
         '
+        Me.New_Tools.Panel2.Controls.Add(Me.txtDescription)
+        Me.New_Tools.Panel2.Controls.Add(Me.Label3)
+        Me.New_Tools.Panel2.Controls.Add(Me.txtSpec)
+        Me.New_Tools.Panel2.Controls.Add(Me.Label2)
         Me.New_Tools.Panel2.Controls.Add(Me.Finish_Mins_Lbl)
         Me.New_Tools.Panel2.Controls.Add(Me.Rough_Mins_Lbl)
         Me.New_Tools.Panel2.Controls.Add(Me.Tool_Mode_3)
@@ -278,7 +286,7 @@ Partial Class New_Tool_Form
         Me.New_Tools.Panel2.Controls.Add(Me.Dwg_Ref_Lbl)
         Me.New_Tools.Panel2.Controls.Add(Me.Tool_Spec_Lbl)
         Me.New_Tools.Panel2.Controls.Add(Me.Min_Inv_Lbl)
-        Me.New_Tools.Size = New System.Drawing.Size(947, 1050)
+        Me.New_Tools.Size = New System.Drawing.Size(955, 1050)
         Me.New_Tools.SplitterDistance = 292
         Me.New_Tools.SplitterWidth = 40
         Me.New_Tools.TabIndex = 0
@@ -471,7 +479,7 @@ Partial Class New_Tool_Form
         Me.Purchase_Remarks.Location = New System.Drawing.Point(160, 189)
         Me.Purchase_Remarks.Multiline = True
         Me.Purchase_Remarks.Name = "Purchase_Remarks"
-        Me.Purchase_Remarks.Size = New System.Drawing.Size(351, 96)
+        Me.Purchase_Remarks.Size = New System.Drawing.Size(351, 71)
         Me.Purchase_Remarks.TabIndex = 43
         Me.Purchase_Remarks.Visible = False
         '
@@ -485,9 +493,43 @@ Partial Class New_Tool_Form
         Me.Purchase_Remarks_Lbl.TextAlign = System.Drawing.ContentAlignment.MiddleRight
         Me.Purchase_Remarks_Lbl.Visible = False
         '
+        'txtDescription
+        '
+        Me.txtDescription.Location = New System.Drawing.Point(160, 151)
+        Me.txtDescription.Name = "txtDescription"
+        Me.txtDescription.Size = New System.Drawing.Size(441, 22)
+        Me.txtDescription.TabIndex = 304
+        Me.txtDescription.TextAlign = System.Windows.Forms.HorizontalAlignment.Center
+        '
+        'Label3
+        '
+        Me.Label3.Location = New System.Drawing.Point(0, 150)
+        Me.Label3.Name = "Label3"
+        Me.Label3.Size = New System.Drawing.Size(157, 20)
+        Me.Label3.TabIndex = 305
+        Me.Label3.Text = "Description :"
+        Me.Label3.TextAlign = System.Drawing.ContentAlignment.MiddleRight
+        '
+        'txtSpec
+        '
+        Me.txtSpec.Location = New System.Drawing.Point(160, 127)
+        Me.txtSpec.Name = "txtSpec"
+        Me.txtSpec.ReadOnly = True
+        Me.txtSpec.Size = New System.Drawing.Size(441, 22)
+        Me.txtSpec.TabIndex = 302
+        '
+        'Label2
+        '
+        Me.Label2.Location = New System.Drawing.Point(0, 126)
+        Me.Label2.Name = "Label2"
+        Me.Label2.Size = New System.Drawing.Size(157, 20)
+        Me.Label2.TabIndex = 303
+        Me.Label2.Text = "Spec:"
+        Me.Label2.TextAlign = System.Drawing.ContentAlignment.MiddleRight
+        '
         'Finish_Mins_Lbl
         '
-        Me.Finish_Mins_Lbl.Location = New System.Drawing.Point(245, 408)
+        Me.Finish_Mins_Lbl.Location = New System.Drawing.Point(245, 443)
         Me.Finish_Mins_Lbl.Name = "Finish_Mins_Lbl"
         Me.Finish_Mins_Lbl.Size = New System.Drawing.Size(138, 20)
         Me.Finish_Mins_Lbl.TabIndex = 301
@@ -497,7 +539,7 @@ Partial Class New_Tool_Form
         '
         'Rough_Mins_Lbl
         '
-        Me.Rough_Mins_Lbl.Location = New System.Drawing.Point(245, 380)
+        Me.Rough_Mins_Lbl.Location = New System.Drawing.Point(245, 415)
         Me.Rough_Mins_Lbl.Name = "Rough_Mins_Lbl"
         Me.Rough_Mins_Lbl.Size = New System.Drawing.Size(136, 20)
         Me.Rough_Mins_Lbl.TabIndex = 300
@@ -510,31 +552,33 @@ Partial Class New_Tool_Form
         '
         Me.Tool_Mode_3.AutoSize = True
         Me.Tool_Mode_3.Font = New System.Drawing.Font("Microsoft Sans Serif", 7.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Tool_Mode_3.Location = New System.Drawing.Point(528, 9)
+        Me.Tool_Mode_3.Location = New System.Drawing.Point(528, -4)
         Me.Tool_Mode_3.Name = "Tool_Mode_3"
         Me.Tool_Mode_3.Size = New System.Drawing.Size(155, 21)
         Me.Tool_Mode_3.TabIndex = 299
         Me.Tool_Mode_3.TabStop = True
         Me.Tool_Mode_3.Text = "Transfer Temp Tool"
         Me.Tool_Mode_3.UseVisualStyleBackColor = True
+        Me.Tool_Mode_3.Visible = False
         '
         'Tool_Mode_2
         '
         Me.Tool_Mode_2.AutoSize = True
         Me.Tool_Mode_2.Font = New System.Drawing.Font("Microsoft Sans Serif", 7.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Tool_Mode_2.Location = New System.Drawing.Point(411, 9)
+        Me.Tool_Mode_2.Location = New System.Drawing.Point(411, -4)
         Me.Tool_Mode_2.Name = "Tool_Mode_2"
         Me.Tool_Mode_2.Size = New System.Drawing.Size(97, 21)
         Me.Tool_Mode_2.TabIndex = 298
         Me.Tool_Mode_2.TabStop = True
         Me.Tool_Mode_2.Text = "Temp Tool"
         Me.Tool_Mode_2.UseVisualStyleBackColor = True
+        Me.Tool_Mode_2.Visible = False
         '
         'Tool_Mode_1
         '
         Me.Tool_Mode_1.AutoSize = True
         Me.Tool_Mode_1.Font = New System.Drawing.Font("Microsoft Sans Serif", 7.8!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
-        Me.Tool_Mode_1.Location = New System.Drawing.Point(309, 9)
+        Me.Tool_Mode_1.Location = New System.Drawing.Point(309, -4)
         Me.Tool_Mode_1.Name = "Tool_Mode_1"
         Me.Tool_Mode_1.Size = New System.Drawing.Size(88, 21)
         Me.Tool_Mode_1.TabIndex = 297
@@ -549,7 +593,7 @@ Partial Class New_Tool_Form
         Me.Helix_Angle_ThreadSpec.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Helix_Angle_ThreadSpec.ForeColorDisabled = System.Drawing.SystemColors.ControlText
         Me.Helix_Angle_ThreadSpec.FormattingEnabled = True
-        Me.Helix_Angle_ThreadSpec.Location = New System.Drawing.Point(517, 290)
+        Me.Helix_Angle_ThreadSpec.Location = New System.Drawing.Point(517, 325)
         Me.Helix_Angle_ThreadSpec.Name = "Helix_Angle_ThreadSpec"
         Me.Helix_Angle_ThreadSpec.Size = New System.Drawing.Size(121, 24)
         Me.Helix_Angle_ThreadSpec.TabIndex = 16
@@ -562,7 +606,7 @@ Partial Class New_Tool_Form
         Me.Tool_Spec_Tolerance.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Tool_Spec_Tolerance.ForeColorDisabled = System.Drawing.SystemColors.ControlText
         Me.Tool_Spec_Tolerance.FormattingEnabled = True
-        Me.Tool_Spec_Tolerance.Location = New System.Drawing.Point(160, 440)
+        Me.Tool_Spec_Tolerance.Location = New System.Drawing.Point(160, 475)
         Me.Tool_Spec_Tolerance.Name = "Tool_Spec_Tolerance"
         Me.Tool_Spec_Tolerance.Size = New System.Drawing.Size(221, 24)
         Me.Tool_Spec_Tolerance.TabIndex = 25
@@ -575,7 +619,7 @@ Partial Class New_Tool_Form
         Me.Regrind_Status.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Regrind_Status.ForeColorDisabled = System.Drawing.SystemColors.ControlText
         Me.Regrind_Status.FormattingEnabled = True
-        Me.Regrind_Status.Location = New System.Drawing.Point(517, 410)
+        Me.Regrind_Status.Location = New System.Drawing.Point(517, 445)
         Me.Regrind_Status.Name = "Regrind_Status"
         Me.Regrind_Status.Size = New System.Drawing.Size(121, 24)
         Me.Regrind_Status.TabIndex = 24
@@ -588,7 +632,7 @@ Partial Class New_Tool_Form
         Me.Operation_UOP.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Operation_UOP.ForeColorDisabled = System.Drawing.SystemColors.ControlText
         Me.Operation_UOP.FormattingEnabled = True
-        Me.Operation_UOP.Location = New System.Drawing.Point(517, 380)
+        Me.Operation_UOP.Location = New System.Drawing.Point(517, 415)
         Me.Operation_UOP.Name = "Operation_UOP"
         Me.Operation_UOP.Size = New System.Drawing.Size(121, 24)
         Me.Operation_UOP.TabIndex = 21
@@ -601,7 +645,7 @@ Partial Class New_Tool_Form
         Me.Coating.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Coating.ForeColorDisabled = System.Drawing.SystemColors.ControlText
         Me.Coating.FormattingEnabled = True
-        Me.Coating.Location = New System.Drawing.Point(517, 350)
+        Me.Coating.Location = New System.Drawing.Point(517, 385)
         Me.Coating.Name = "Coating"
         Me.Coating.Size = New System.Drawing.Size(121, 24)
         Me.Coating.Sorted = True
@@ -615,7 +659,7 @@ Partial Class New_Tool_Form
         Me.Make.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Make.ForeColorDisabled = System.Drawing.SystemColors.ControlText
         Me.Make.FormattingEnabled = True
-        Me.Make.Location = New System.Drawing.Point(517, 320)
+        Me.Make.Location = New System.Drawing.Point(517, 355)
         Me.Make.Name = "Make"
         Me.Make.Size = New System.Drawing.Size(121, 24)
         Me.Make.Sorted = True
@@ -629,7 +673,7 @@ Partial Class New_Tool_Form
         Me.Matl_Geom.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Matl_Geom.ForeColorDisabled = System.Drawing.SystemColors.ControlText
         Me.Matl_Geom.FormattingEnabled = True
-        Me.Matl_Geom.Location = New System.Drawing.Point(160, 350)
+        Me.Matl_Geom.Location = New System.Drawing.Point(160, 385)
         Me.Matl_Geom.Name = "Matl_Geom"
         Me.Matl_Geom.Size = New System.Drawing.Size(221, 24)
         Me.Matl_Geom.Sorted = True
@@ -643,7 +687,7 @@ Partial Class New_Tool_Form
         Me.Tool_Matl.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Tool_Matl.ForeColorDisabled = System.Drawing.SystemColors.ControlText
         Me.Tool_Matl.FormattingEnabled = True
-        Me.Tool_Matl.Location = New System.Drawing.Point(160, 320)
+        Me.Tool_Matl.Location = New System.Drawing.Point(160, 355)
         Me.Tool_Matl.Name = "Tool_Matl"
         Me.Tool_Matl.Size = New System.Drawing.Size(221, 24)
         Me.Tool_Matl.TabIndex = 17
@@ -656,7 +700,7 @@ Partial Class New_Tool_Form
         Me.Neck_Type.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Neck_Type.ForeColorDisabled = System.Drawing.SystemColors.ControlText
         Me.Neck_Type.FormattingEnabled = True
-        Me.Neck_Type.Location = New System.Drawing.Point(517, 198)
+        Me.Neck_Type.Location = New System.Drawing.Point(517, 233)
         Me.Neck_Type.Name = "Neck_Type"
         Me.Neck_Type.Size = New System.Drawing.Size(121, 24)
         Me.Neck_Type.TabIndex = 10
@@ -669,7 +713,7 @@ Partial Class New_Tool_Form
         Me.CorRad.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.CorRad.ForeColorDisabled = System.Drawing.SystemColors.ControlText
         Me.CorRad.FormattingEnabled = True
-        Me.CorRad.Location = New System.Drawing.Point(517, 170)
+        Me.CorRad.Location = New System.Drawing.Point(517, 205)
         Me.CorRad.Name = "CorRad"
         Me.CorRad.Size = New System.Drawing.Size(121, 24)
         Me.CorRad.TabIndex = 8
@@ -683,7 +727,7 @@ Partial Class New_Tool_Form
         Me.Tool_Type.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.2!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Tool_Type.ForeColorDisabled = System.Drawing.SystemColors.ControlText
         Me.Tool_Type.FormattingEnabled = True
-        Me.Tool_Type.Location = New System.Drawing.Point(160, 106)
+        Me.Tool_Type.Location = New System.Drawing.Point(160, 93)
         Me.Tool_Type.Name = "Tool_Type"
         Me.Tool_Type.Size = New System.Drawing.Size(221, 28)
         Me.Tool_Type.TabIndex = 4
@@ -698,7 +742,7 @@ Partial Class New_Tool_Form
         Me.Item_Type.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.2!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Item_Type.ForeColorDisabled = System.Drawing.SystemColors.ControlText
         Me.Item_Type.FormattingEnabled = True
-        Me.Item_Type.Location = New System.Drawing.Point(160, 74)
+        Me.Item_Type.Location = New System.Drawing.Point(160, 61)
         Me.Item_Type.Name = "Item_Type"
         Me.Item_Type.Size = New System.Drawing.Size(383, 28)
         Me.Item_Type.TabIndex = 3
@@ -712,7 +756,7 @@ Partial Class New_Tool_Form
         Me.Category_Select.Font = New System.Drawing.Font("Microsoft Sans Serif", 10.2!, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, CType(0, Byte))
         Me.Category_Select.ForeColorDisabled = System.Drawing.SystemColors.ControlText
         Me.Category_Select.FormattingEnabled = True
-        Me.Category_Select.Location = New System.Drawing.Point(160, 42)
+        Me.Category_Select.Location = New System.Drawing.Point(160, 29)
         Me.Category_Select.Name = "Category_Select"
         Me.Category_Select.Size = New System.Drawing.Size(383, 28)
         Me.Category_Select.TabIndex = 2
@@ -724,14 +768,14 @@ Partial Class New_Tool_Form
         Me.Units.FlatStyle = System.Windows.Forms.FlatStyle.Flat
         Me.Units.ForeColorDisabled = System.Drawing.SystemColors.ControlText
         Me.Units.FormattingEnabled = True
-        Me.Units.Location = New System.Drawing.Point(160, 6)
+        Me.Units.Location = New System.Drawing.Point(160, -7)
         Me.Units.Name = "Units"
         Me.Units.Size = New System.Drawing.Size(121, 24)
         Me.Units.TabIndex = 1
         '
         'Mfg_Code
         '
-        Me.Mfg_Code.Location = New System.Drawing.Point(160, 140)
+        Me.Mfg_Code.Location = New System.Drawing.Point(160, 175)
         Me.Mfg_Code.Name = "Mfg_Code"
         Me.Mfg_Code.Size = New System.Drawing.Size(221, 22)
         Me.Mfg_Code.TabIndex = 5
@@ -740,7 +784,7 @@ Partial Class New_Tool_Form
         '
         'Project_Code_Lbl
         '
-        Me.Project_Code_Lbl.Location = New System.Drawing.Point(357, 140)
+        Me.Project_Code_Lbl.Location = New System.Drawing.Point(357, 175)
         Me.Project_Code_Lbl.Name = "Project_Code_Lbl"
         Me.Project_Code_Lbl.Size = New System.Drawing.Size(157, 20)
         Me.Project_Code_Lbl.TabIndex = 296
@@ -752,17 +796,17 @@ Partial Class New_Tool_Form
         '
         Me.Cutter_List.FormattingEnabled = True
         Me.Cutter_List.ItemHeight = 16
-        Me.Cutter_List.Location = New System.Drawing.Point(396, 555)
+        Me.Cutter_List.Location = New System.Drawing.Point(396, 590)
         Me.Cutter_List.Name = "Cutter_List"
         Me.Cutter_List.ScrollAlwaysVisible = True
         Me.Cutter_List.SelectionMode = System.Windows.Forms.SelectionMode.MultiSimple
-        Me.Cutter_List.Size = New System.Drawing.Size(231, 132)
+        Me.Cutter_List.Size = New System.Drawing.Size(231, 100)
         Me.Cutter_List.TabIndex = 30
         Me.Cutter_List.Visible = False
         '
         'Label1
         '
-        Me.Label1.Location = New System.Drawing.Point(0, 42)
+        Me.Label1.Location = New System.Drawing.Point(0, 29)
         Me.Label1.Name = "Label1"
         Me.Label1.Size = New System.Drawing.Size(157, 20)
         Me.Label1.TabIndex = 294
@@ -782,7 +826,7 @@ Partial Class New_Tool_Form
         '
         'Neck_Type_Lbl
         '
-        Me.Neck_Type_Lbl.Location = New System.Drawing.Point(367, 199)
+        Me.Neck_Type_Lbl.Location = New System.Drawing.Point(367, 234)
         Me.Neck_Type_Lbl.Name = "Neck_Type_Lbl"
         Me.Neck_Type_Lbl.Size = New System.Drawing.Size(150, 17)
         Me.Neck_Type_Lbl.TabIndex = 291
@@ -792,7 +836,7 @@ Partial Class New_Tool_Form
         '
         'Tool_Type_Lbl
         '
-        Me.Tool_Type_Lbl.Location = New System.Drawing.Point(0, 110)
+        Me.Tool_Type_Lbl.Location = New System.Drawing.Point(0, 97)
         Me.Tool_Type_Lbl.Name = "Tool_Type_Lbl"
         Me.Tool_Type_Lbl.Size = New System.Drawing.Size(157, 24)
         Me.Tool_Type_Lbl.TabIndex = 290
@@ -802,7 +846,7 @@ Partial Class New_Tool_Form
         '
         'Unit_Lbl
         '
-        Me.Unit_Lbl.Location = New System.Drawing.Point(0, 6)
+        Me.Unit_Lbl.Location = New System.Drawing.Point(0, -7)
         Me.Unit_Lbl.Name = "Unit_Lbl"
         Me.Unit_Lbl.Size = New System.Drawing.Size(157, 20)
         Me.Unit_Lbl.TabIndex = 289
@@ -833,7 +877,7 @@ Partial Class New_Tool_Form
         '
         'Flute_Len
         '
-        Me.Flute_Len.Location = New System.Drawing.Point(160, 200)
+        Me.Flute_Len.Location = New System.Drawing.Point(160, 235)
         Me.Flute_Len.Name = "Flute_Len"
         Me.Flute_Len.Size = New System.Drawing.Size(84, 22)
         Me.Flute_Len.TabIndex = 9
@@ -842,7 +886,7 @@ Partial Class New_Tool_Form
         '
         'NoOf_Flutes
         '
-        Me.NoOf_Flutes.Location = New System.Drawing.Point(160, 230)
+        Me.NoOf_Flutes.Location = New System.Drawing.Point(160, 265)
         Me.NoOf_Flutes.Name = "NoOf_Flutes"
         Me.NoOf_Flutes.Size = New System.Drawing.Size(84, 22)
         Me.NoOf_Flutes.TabIndex = 12
@@ -852,7 +896,7 @@ Partial Class New_Tool_Form
         'Shank_Dia
         '
         Me.Shank_Dia.Enabled = False
-        Me.Shank_Dia.Location = New System.Drawing.Point(517, 230)
+        Me.Shank_Dia.Location = New System.Drawing.Point(517, 265)
         Me.Shank_Dia.Name = "Shank_Dia"
         Me.Shank_Dia.Size = New System.Drawing.Size(84, 22)
         Me.Shank_Dia.TabIndex = 11
@@ -861,7 +905,7 @@ Partial Class New_Tool_Form
         '
         'Cutting_Dia
         '
-        Me.Cutting_Dia.Location = New System.Drawing.Point(160, 170)
+        Me.Cutting_Dia.Location = New System.Drawing.Point(160, 205)
         Me.Cutting_Dia.Name = "Cutting_Dia"
         Me.Cutting_Dia.Size = New System.Drawing.Size(84, 22)
         Me.Cutting_Dia.TabIndex = 7
@@ -871,7 +915,7 @@ Partial Class New_Tool_Form
         '
         'NoOf_Flutes_Lbl
         '
-        Me.NoOf_Flutes_Lbl.Location = New System.Drawing.Point(10, 230)
+        Me.NoOf_Flutes_Lbl.Location = New System.Drawing.Point(10, 265)
         Me.NoOf_Flutes_Lbl.Name = "NoOf_Flutes_Lbl"
         Me.NoOf_Flutes_Lbl.Size = New System.Drawing.Size(150, 17)
         Me.NoOf_Flutes_Lbl.TabIndex = 286
@@ -881,7 +925,7 @@ Partial Class New_Tool_Form
         '
         'CorRad_Lbl
         '
-        Me.CorRad_Lbl.Location = New System.Drawing.Point(367, 173)
+        Me.CorRad_Lbl.Location = New System.Drawing.Point(367, 208)
         Me.CorRad_Lbl.Name = "CorRad_Lbl"
         Me.CorRad_Lbl.Size = New System.Drawing.Size(150, 17)
         Me.CorRad_Lbl.TabIndex = 285
@@ -891,7 +935,7 @@ Partial Class New_Tool_Form
         '
         'Flute_Len_Lbl
         '
-        Me.Flute_Len_Lbl.Location = New System.Drawing.Point(0, 200)
+        Me.Flute_Len_Lbl.Location = New System.Drawing.Point(0, 235)
         Me.Flute_Len_Lbl.Name = "Flute_Len_Lbl"
         Me.Flute_Len_Lbl.Size = New System.Drawing.Size(157, 20)
         Me.Flute_Len_Lbl.TabIndex = 278
@@ -901,7 +945,7 @@ Partial Class New_Tool_Form
         '
         'Shank_Dia_Lbl
         '
-        Me.Shank_Dia_Lbl.Location = New System.Drawing.Point(357, 230)
+        Me.Shank_Dia_Lbl.Location = New System.Drawing.Point(357, 265)
         Me.Shank_Dia_Lbl.Name = "Shank_Dia_Lbl"
         Me.Shank_Dia_Lbl.Size = New System.Drawing.Size(157, 17)
         Me.Shank_Dia_Lbl.TabIndex = 276
@@ -912,7 +956,7 @@ Partial Class New_Tool_Form
         'Cutting_Dia_Lbl
         '
         Me.Cutting_Dia_Lbl.BackColor = System.Drawing.SystemColors.Control
-        Me.Cutting_Dia_Lbl.Location = New System.Drawing.Point(0, 169)
+        Me.Cutting_Dia_Lbl.Location = New System.Drawing.Point(0, 204)
         Me.Cutting_Dia_Lbl.Name = "Cutting_Dia_Lbl"
         Me.Cutting_Dia_Lbl.Size = New System.Drawing.Size(157, 20)
         Me.Cutting_Dia_Lbl.TabIndex = 274
@@ -922,7 +966,7 @@ Partial Class New_Tool_Form
         '
         'Mfg_Code_Lbl
         '
-        Me.Mfg_Code_Lbl.Location = New System.Drawing.Point(0, 139)
+        Me.Mfg_Code_Lbl.Location = New System.Drawing.Point(0, 174)
         Me.Mfg_Code_Lbl.Name = "Mfg_Code_Lbl"
         Me.Mfg_Code_Lbl.Size = New System.Drawing.Size(157, 20)
         Me.Mfg_Code_Lbl.TabIndex = 273
@@ -932,7 +976,7 @@ Partial Class New_Tool_Form
         '
         'Item_Type_Lbl
         '
-        Me.Item_Type_Lbl.Location = New System.Drawing.Point(0, 76)
+        Me.Item_Type_Lbl.Location = New System.Drawing.Point(0, 63)
         Me.Item_Type_Lbl.Name = "Item_Type_Lbl"
         Me.Item_Type_Lbl.Size = New System.Drawing.Size(157, 20)
         Me.Item_Type_Lbl.TabIndex = 270
@@ -941,7 +985,7 @@ Partial Class New_Tool_Form
         '
         'Neck_Dia
         '
-        Me.Neck_Dia.Location = New System.Drawing.Point(517, 260)
+        Me.Neck_Dia.Location = New System.Drawing.Point(517, 295)
         Me.Neck_Dia.Name = "Neck_Dia"
         Me.Neck_Dia.Size = New System.Drawing.Size(84, 22)
         Me.Neck_Dia.TabIndex = 14
@@ -950,7 +994,7 @@ Partial Class New_Tool_Form
         '
         'Neck_Dia_Lbl
         '
-        Me.Neck_Dia_Lbl.Location = New System.Drawing.Point(367, 261)
+        Me.Neck_Dia_Lbl.Location = New System.Drawing.Point(367, 296)
         Me.Neck_Dia_Lbl.Name = "Neck_Dia_Lbl"
         Me.Neck_Dia_Lbl.Size = New System.Drawing.Size(150, 17)
         Me.Neck_Dia_Lbl.TabIndex = 269
@@ -960,7 +1004,7 @@ Partial Class New_Tool_Form
         '
         'Operation_Lbl
         '
-        Me.Operation_Lbl.Location = New System.Drawing.Point(367, 382)
+        Me.Operation_Lbl.Location = New System.Drawing.Point(367, 417)
         Me.Operation_Lbl.Name = "Operation_Lbl"
         Me.Operation_Lbl.Size = New System.Drawing.Size(150, 17)
         Me.Operation_Lbl.TabIndex = 268
@@ -970,7 +1014,7 @@ Partial Class New_Tool_Form
         '
         'ToolLife_Rg
         '
-        Me.ToolLife_Rg.Location = New System.Drawing.Point(160, 380)
+        Me.ToolLife_Rg.Location = New System.Drawing.Point(160, 415)
         Me.ToolLife_Rg.Name = "ToolLife_Rg"
         Me.ToolLife_Rg.Size = New System.Drawing.Size(84, 22)
         Me.ToolLife_Rg.TabIndex = 22
@@ -980,7 +1024,7 @@ Partial Class New_Tool_Form
         '
         'ToolLife_Rg_Lbl
         '
-        Me.ToolLife_Rg_Lbl.Location = New System.Drawing.Point(0, 380)
+        Me.ToolLife_Rg_Lbl.Location = New System.Drawing.Point(0, 415)
         Me.ToolLife_Rg_Lbl.Name = "ToolLife_Rg_Lbl"
         Me.ToolLife_Rg_Lbl.Size = New System.Drawing.Size(157, 20)
         Me.ToolLife_Rg_Lbl.TabIndex = 267
@@ -990,7 +1034,7 @@ Partial Class New_Tool_Form
         '
         'Neck_Len
         '
-        Me.Neck_Len.Location = New System.Drawing.Point(160, 260)
+        Me.Neck_Len.Location = New System.Drawing.Point(160, 295)
         Me.Neck_Len.Name = "Neck_Len"
         Me.Neck_Len.Size = New System.Drawing.Size(84, 22)
         Me.Neck_Len.TabIndex = 13
@@ -999,7 +1043,7 @@ Partial Class New_Tool_Form
         '
         'Neck_Len_Lbl
         '
-        Me.Neck_Len_Lbl.Location = New System.Drawing.Point(0, 259)
+        Me.Neck_Len_Lbl.Location = New System.Drawing.Point(0, 294)
         Me.Neck_Len_Lbl.Name = "Neck_Len_Lbl"
         Me.Neck_Len_Lbl.Size = New System.Drawing.Size(157, 20)
         Me.Neck_Len_Lbl.TabIndex = 266
@@ -1009,7 +1053,7 @@ Partial Class New_Tool_Form
         '
         'Total_Length
         '
-        Me.Total_Length.Location = New System.Drawing.Point(160, 290)
+        Me.Total_Length.Location = New System.Drawing.Point(160, 325)
         Me.Total_Length.Name = "Total_Length"
         Me.Total_Length.Size = New System.Drawing.Size(84, 22)
         Me.Total_Length.TabIndex = 15
@@ -1018,7 +1062,7 @@ Partial Class New_Tool_Form
         '
         'Coating_Lbl
         '
-        Me.Coating_Lbl.Location = New System.Drawing.Point(367, 352)
+        Me.Coating_Lbl.Location = New System.Drawing.Point(367, 387)
         Me.Coating_Lbl.Name = "Coating_Lbl"
         Me.Coating_Lbl.Size = New System.Drawing.Size(150, 17)
         Me.Coating_Lbl.TabIndex = 261
@@ -1028,7 +1072,7 @@ Partial Class New_Tool_Form
         '
         'Helix_Angle_Lbl
         '
-        Me.Helix_Angle_Lbl.Location = New System.Drawing.Point(367, 291)
+        Me.Helix_Angle_Lbl.Location = New System.Drawing.Point(367, 326)
         Me.Helix_Angle_Lbl.Name = "Helix_Angle_Lbl"
         Me.Helix_Angle_Lbl.Size = New System.Drawing.Size(150, 17)
         Me.Helix_Angle_Lbl.TabIndex = 259
@@ -1038,7 +1082,7 @@ Partial Class New_Tool_Form
         '
         'Matl_Geom_Lbl
         '
-        Me.Matl_Geom_Lbl.Location = New System.Drawing.Point(0, 350)
+        Me.Matl_Geom_Lbl.Location = New System.Drawing.Point(0, 385)
         Me.Matl_Geom_Lbl.Name = "Matl_Geom_Lbl"
         Me.Matl_Geom_Lbl.Size = New System.Drawing.Size(157, 20)
         Me.Matl_Geom_Lbl.TabIndex = 253
@@ -1048,7 +1092,7 @@ Partial Class New_Tool_Form
         '
         'Tool_Matl_Lbl
         '
-        Me.Tool_Matl_Lbl.Location = New System.Drawing.Point(0, 320)
+        Me.Tool_Matl_Lbl.Location = New System.Drawing.Point(0, 355)
         Me.Tool_Matl_Lbl.Name = "Tool_Matl_Lbl"
         Me.Tool_Matl_Lbl.Size = New System.Drawing.Size(157, 20)
         Me.Tool_Matl_Lbl.TabIndex = 252
@@ -1058,7 +1102,7 @@ Partial Class New_Tool_Form
         '
         'Make_Lbl
         '
-        Me.Make_Lbl.Location = New System.Drawing.Point(367, 322)
+        Me.Make_Lbl.Location = New System.Drawing.Point(367, 357)
         Me.Make_Lbl.Name = "Make_Lbl"
         Me.Make_Lbl.Size = New System.Drawing.Size(150, 17)
         Me.Make_Lbl.TabIndex = 251
@@ -1068,7 +1112,7 @@ Partial Class New_Tool_Form
         '
         'Total_Length_Lbl
         '
-        Me.Total_Length_Lbl.Location = New System.Drawing.Point(0, 289)
+        Me.Total_Length_Lbl.Location = New System.Drawing.Point(0, 324)
         Me.Total_Length_Lbl.Name = "Total_Length_Lbl"
         Me.Total_Length_Lbl.Size = New System.Drawing.Size(157, 20)
         Me.Total_Length_Lbl.TabIndex = 250
@@ -1078,7 +1122,7 @@ Partial Class New_Tool_Form
         '
         'MOQ
         '
-        Me.MOQ.Location = New System.Drawing.Point(517, 440)
+        Me.MOQ.Location = New System.Drawing.Point(517, 475)
         Me.MOQ.Name = "MOQ"
         Me.MOQ.Size = New System.Drawing.Size(84, 22)
         Me.MOQ.TabIndex = 27
@@ -1087,7 +1131,7 @@ Partial Class New_Tool_Form
         '
         'Lead_Time
         '
-        Me.Lead_Time.Location = New System.Drawing.Point(517, 500)
+        Me.Lead_Time.Location = New System.Drawing.Point(517, 535)
         Me.Lead_Time.Name = "Lead_Time"
         Me.Lead_Time.Size = New System.Drawing.Size(84, 22)
         Me.Lead_Time.TabIndex = 29
@@ -1096,7 +1140,7 @@ Partial Class New_Tool_Form
         '
         'Lead_Time_Lbl
         '
-        Me.Lead_Time_Lbl.Location = New System.Drawing.Point(367, 501)
+        Me.Lead_Time_Lbl.Location = New System.Drawing.Point(367, 536)
         Me.Lead_Time_Lbl.Name = "Lead_Time_Lbl"
         Me.Lead_Time_Lbl.Size = New System.Drawing.Size(150, 17)
         Me.Lead_Time_Lbl.TabIndex = 249
@@ -1106,7 +1150,7 @@ Partial Class New_Tool_Form
         '
         'Min_Inv
         '
-        Me.Min_Inv.Location = New System.Drawing.Point(517, 470)
+        Me.Min_Inv.Location = New System.Drawing.Point(517, 505)
         Me.Min_Inv.Name = "Min_Inv"
         Me.Min_Inv.Size = New System.Drawing.Size(84, 22)
         Me.Min_Inv.TabIndex = 28
@@ -1115,7 +1159,7 @@ Partial Class New_Tool_Form
         '
         'Cutter_List_Lbl
         '
-        Me.Cutter_List_Lbl.Location = New System.Drawing.Point(393, 535)
+        Me.Cutter_List_Lbl.Location = New System.Drawing.Point(393, 570)
         Me.Cutter_List_Lbl.Name = "Cutter_List_Lbl"
         Me.Cutter_List_Lbl.Size = New System.Drawing.Size(150, 17)
         Me.Cutter_List_Lbl.TabIndex = 247
@@ -1125,7 +1169,7 @@ Partial Class New_Tool_Form
         '
         'Regrind_Status_Lbl
         '
-        Me.Regrind_Status_Lbl.Location = New System.Drawing.Point(367, 412)
+        Me.Regrind_Status_Lbl.Location = New System.Drawing.Point(367, 447)
         Me.Regrind_Status_Lbl.Name = "Regrind_Status_Lbl"
         Me.Regrind_Status_Lbl.Size = New System.Drawing.Size(150, 17)
         Me.Regrind_Status_Lbl.TabIndex = 246
@@ -1135,7 +1179,7 @@ Partial Class New_Tool_Form
         '
         'ToolLife_Fn
         '
-        Me.ToolLife_Fn.Location = New System.Drawing.Point(160, 410)
+        Me.ToolLife_Fn.Location = New System.Drawing.Point(160, 445)
         Me.ToolLife_Fn.Name = "ToolLife_Fn"
         Me.ToolLife_Fn.Size = New System.Drawing.Size(84, 22)
         Me.ToolLife_Fn.TabIndex = 23
@@ -1145,7 +1189,7 @@ Partial Class New_Tool_Form
         '
         'ToolLife_Fn_Lbl
         '
-        Me.ToolLife_Fn_Lbl.Location = New System.Drawing.Point(0, 408)
+        Me.ToolLife_Fn_Lbl.Location = New System.Drawing.Point(0, 443)
         Me.ToolLife_Fn_Lbl.Name = "ToolLife_Fn_Lbl"
         Me.ToolLife_Fn_Lbl.Size = New System.Drawing.Size(157, 20)
         Me.ToolLife_Fn_Lbl.TabIndex = 244
@@ -1175,16 +1219,16 @@ Partial Class New_Tool_Form
         '
         'Remarks
         '
-        Me.Remarks.Location = New System.Drawing.Point(160, 500)
+        Me.Remarks.Location = New System.Drawing.Point(160, 535)
         Me.Remarks.Multiline = True
         Me.Remarks.Name = "Remarks"
-        Me.Remarks.Size = New System.Drawing.Size(197, 203)
+        Me.Remarks.Size = New System.Drawing.Size(197, 158)
         Me.Remarks.TabIndex = 31
         Me.Remarks.Visible = False
         '
         'Dwg_Ref
         '
-        Me.Dwg_Ref.Location = New System.Drawing.Point(160, 470)
+        Me.Dwg_Ref.Location = New System.Drawing.Point(160, 505)
         Me.Dwg_Ref.Name = "Dwg_Ref"
         Me.Dwg_Ref.Size = New System.Drawing.Size(197, 22)
         Me.Dwg_Ref.TabIndex = 26
@@ -1193,7 +1237,7 @@ Partial Class New_Tool_Form
         '
         'MOQ_Lbl
         '
-        Me.MOQ_Lbl.Location = New System.Drawing.Point(367, 441)
+        Me.MOQ_Lbl.Location = New System.Drawing.Point(367, 476)
         Me.MOQ_Lbl.Name = "MOQ_Lbl"
         Me.MOQ_Lbl.Size = New System.Drawing.Size(150, 17)
         Me.MOQ_Lbl.TabIndex = 231
@@ -1203,7 +1247,7 @@ Partial Class New_Tool_Form
         '
         'Remarks_Lbl
         '
-        Me.Remarks_Lbl.Location = New System.Drawing.Point(0, 570)
+        Me.Remarks_Lbl.Location = New System.Drawing.Point(0, 605)
         Me.Remarks_Lbl.Name = "Remarks_Lbl"
         Me.Remarks_Lbl.Size = New System.Drawing.Size(157, 20)
         Me.Remarks_Lbl.TabIndex = 230
@@ -1213,7 +1257,7 @@ Partial Class New_Tool_Form
         '
         'Dwg_Ref_Lbl
         '
-        Me.Dwg_Ref_Lbl.Location = New System.Drawing.Point(0, 470)
+        Me.Dwg_Ref_Lbl.Location = New System.Drawing.Point(0, 505)
         Me.Dwg_Ref_Lbl.Name = "Dwg_Ref_Lbl"
         Me.Dwg_Ref_Lbl.Size = New System.Drawing.Size(157, 20)
         Me.Dwg_Ref_Lbl.TabIndex = 229
@@ -1223,7 +1267,7 @@ Partial Class New_Tool_Form
         '
         'Tool_Spec_Lbl
         '
-        Me.Tool_Spec_Lbl.Location = New System.Drawing.Point(0, 441)
+        Me.Tool_Spec_Lbl.Location = New System.Drawing.Point(0, 476)
         Me.Tool_Spec_Lbl.Name = "Tool_Spec_Lbl"
         Me.Tool_Spec_Lbl.Size = New System.Drawing.Size(157, 20)
         Me.Tool_Spec_Lbl.TabIndex = 228
@@ -1233,7 +1277,7 @@ Partial Class New_Tool_Form
         '
         'Min_Inv_Lbl
         '
-        Me.Min_Inv_Lbl.Location = New System.Drawing.Point(367, 471)
+        Me.Min_Inv_Lbl.Location = New System.Drawing.Point(367, 506)
         Me.Min_Inv_Lbl.Name = "Min_Inv_Lbl"
         Me.Min_Inv_Lbl.Size = New System.Drawing.Size(150, 17)
         Me.Min_Inv_Lbl.TabIndex = 248
@@ -1268,7 +1312,7 @@ Partial Class New_Tool_Form
         '
         Me.AutoScaleMode = System.Windows.Forms.AutoScaleMode.None
         Me.AutoSizeMode = System.Windows.Forms.AutoSizeMode.GrowAndShrink
-        Me.ClientSize = New System.Drawing.Size(933, 733)
+        Me.ClientSize = New System.Drawing.Size(1029, 1055)
         Me.Controls.Add(Me.Cancel)
         Me.Controls.Add(Me.OK)
         Me.Controls.Add(Me.New_Tools)
@@ -1385,4 +1429,8 @@ Partial Class New_Tool_Form
     Friend WithEvents Tool_Mode_2 As RadioButton
     Friend WithEvents Rough_Mins_Lbl As Label
     Friend WithEvents Finish_Mins_Lbl As Label
+    Friend WithEvents txtSpec As TextBox
+    Friend WithEvents Label2 As Label
+    Friend WithEvents txtDescription As TextBox
+    Friend WithEvents Label3 As Label
 End Class

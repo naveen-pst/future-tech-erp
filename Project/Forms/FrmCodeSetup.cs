@@ -14,6 +14,7 @@ namespace eTrans.Forms
 {
     public partial class FrmCodeSetup : Form
     {
+        public event EventHandler ItemAdded;
         public FrmCodeSetup()
         {
             InitializeComponent();
@@ -208,6 +209,12 @@ namespace eTrans.Forms
                 cboSetupType_SelectionChangeCommitted(sender, e);
 
             }
+            else if (Variabl.gCodeSetup == "4")  //Make
+            {
+                cboSetupType.SelectedIndex = 3;
+                cboSetupType_SelectionChangeCommitted(sender, e);
+
+            }
         }
 
         public void LoadDefaults()
@@ -294,7 +301,12 @@ namespace eTrans.Forms
                         {
                             txtCodeId.Text = General.Get_New_Id("" + txtTableName.Text.Trim() + "", "Id");
                         }
-                       
+                        else if (txtTableName.Text.Trim() == "Settings_Make")
+                        {
+                            txtCodeId.Text = General.Get_New_Id("" + txtTableName.Text.Trim() + "", "eid");
+                        }
+
+
                         objVCodeSetup.CodeNo = txtCodeId.Text.Trim();
 
                         if (objCodeSetup.SaveCodeSetup(objVCodeSetup) == true)
@@ -369,6 +381,11 @@ namespace eTrans.Forms
                 else if (txtTableName.Text == "Freight")
                 {
                     MessageBox.Show(Form.ActiveForm, "This Freight Type already exists...", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
+                    txtCodeName.Focus();
+                }
+                else if (txtTableName.Text == "Settings_Make")
+                {
+                    MessageBox.Show(Form.ActiveForm, "This Make already exists...", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1);
                     txtCodeName.Focus();
                 }
                 return false;
@@ -658,6 +675,9 @@ namespace eTrans.Forms
 
         private void btnQuit_Click(object sender, EventArgs e)
         {
+            // Raise the ItemAdded event to notify the parent form
+            ItemAdded?.Invoke(this, EventArgs.Empty);
+
             General.CloseForm(this);
         }
 

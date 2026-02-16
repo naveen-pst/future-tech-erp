@@ -26,13 +26,13 @@ namespace eTrans.Modules
 
                     if (tDateTime < minDate || tDateTime > maxDate)
                     {
-                        MessageBox.Show(Form.ActiveForm, "Not a valid Valid Date.", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1 );
+                        MessageBox.Show(Form.ActiveForm, "Not a valid date.", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1 );
                         e.Cancel = true;
                     }
                 }
                 catch
                 {
-                    MessageBox.Show(Form.ActiveForm, "Not a valid Valid Date.", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1 );
+                    MessageBox.Show(Form.ActiveForm, "Not a valid date.", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1 );
                     e.Cancel = true;
                 }
             }
@@ -70,7 +70,7 @@ namespace eTrans.Modules
 
             if (objRegex.IsMatch(tStrint))
             {
-                MessageBox.Show(Form.ActiveForm, "Spcial Charaters are not allowed..", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1 );
+                MessageBox.Show(Form.ActiveForm, "Spcial Characters are not allowed..", "e-Trans", MessageBoxButtons.OK, MessageBoxIcon.Information, MessageBoxDefaultButton.Button1 );
                 e.Cancel = true;
             }
             //Regex objAlphaNumericPattern = new Regex("[^a-zA-Z0-9]");
